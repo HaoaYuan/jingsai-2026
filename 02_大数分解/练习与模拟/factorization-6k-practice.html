@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6k±1 试除法 · 大数分解备赛</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17372f; --muted: #4e6359; --green: #1f5c45;
+      --paper: #f6f5ec; --card: #fffef8; --line: #c8d4ca;
+      --pale: #e1efe4; --gold: #f6dc94; --error: #8f372b; --blush: #faeee9;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+    header { border-top: 6px solid var(--gold); padding: 34px 0 25px; color: #fffef5; background: #163f33; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+    header p { margin-top: 9px; color: #ddebe1; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+    nav a { color: var(--gold); text-underline-offset: 4px; }
+    main { padding: 28px 0 52px; }
+    section + section { margin-top: 30px; }
+    section > p { margin-top: 8px; }
+    .remainders { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; max-width: 620px; margin: 13px 0 8px; }
+    .remainders div { padding: 7px 2px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+    .remainders .keep { background: var(--pale); border-color: var(--green); }
+    .remainders dt { font: 700 20px/1.3 Consolas, monospace; }
+    .remainders dd { margin: 2px 0 0; color: var(--muted); font-size: .8rem; }
+    .workbench { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 12px; }
+    .panel, .question { min-width: 0; border: 1px solid var(--line); background: var(--card); }
+    .panel-head { padding: 9px 13px; background: #edf1e9; font-weight: 700; }
+    pre, code, .value { font-family: Consolas, "Courier New", monospace; }
+    pre { margin: 0; overflow: auto; font-size: .85rem; line-height: 1.55; }
+    .trace-code { padding: 9px 0; counter-reset: line; }
+    .trace-code span { display: block; padding: 0 10px; min-height: 1.55em; }
+    .trace-code span::before { counter-increment: line; content: counter(line); display: inline-block; width: 2.15em; margin-right: .65em; text-align: right; color: var(--muted); }
+    .trace-code .current { background: var(--gold); color: #21382b; }
+    .trace-panel { padding: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .controls label { font-weight: 700; }
+    button, select, input { font: inherit; }
+    button, select { min-height: 42px; padding: 5px 11px; border: 1px solid var(--green); border-radius: 4px; color: var(--green); background: var(--card); }
+    button { font-weight: 700; cursor: pointer; }
+    button.primary { background: var(--green); color: #fff; }
+    button:disabled { border-color: var(--line); color: var(--muted); background: #eff1ec; cursor: default; }
+    button:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor; }
+    :focus-visible { outline: 3px solid #956211; outline-offset: 3px; }
+    header :focus-visible { outline-color: var(--gold); }
+    .step-count { margin: 11px 0 5px; color: var(--muted); font-size: .85rem; }
+    .step-note { min-height: 3.3em; }
+    .state { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 12px 0; }
+    .state div { padding: 6px 8px; background: #edf1e9; }
+    .state dt { font-size: .81rem; color: var(--muted); }
+    .state dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+    .quiet { color: var(--muted); font-size: .875rem; }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin-top: 5px; }
+    .quiz-part { margin: 16px 0 7px; font-size: 1.05rem; }
+    .question { margin: 0 0 8px; padding: 11px 13px; scroll-margin-top: 12px; }
+    fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+    legend { padding: 0; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 12px; margin-top: 6px; }
+    .choices label { display: flex; align-items: baseline; gap: 7px; padding: 4px 6px; min-height: 34px; cursor: pointer; }
+    .choices input { margin: 0; flex: none; accent-color: var(--green); }
+    .fill { display: block; width: min(100%, 220px); min-height: 40px; margin-top: 7px; padding: 4px 8px; border: 1px solid var(--green); border-radius: 4px; }
+    .feedback { margin-top: 6px; padding: 5px 8px; background: var(--pale); font-size: .9rem; }
+    .feedback.wrong { background: var(--blush); color: var(--error); }
+    .question.missing { border-color: var(--error); }
+    .quiz-footer { margin-top: 12px; }
+    .quiz-footer p { margin-top: 6px; }
+    #score { font-weight: 700; }
+    @media (max-width: 800px) {
+      .wrap { width: calc(100% - 32px); }
+      .workbench { grid-template-columns: minmax(0, 1fr); }
+      .trace-panel { grid-row: 1; }
+    }
+    @media (max-width: 520px) {
+      header { padding-top: 23px; }
+      .choices { grid-template-columns: minmax(0, 1fr); }
+      .trace-code span::before { width: 1.5em; margin-right: .45em; }
+      .trace-code span { padding: 0 5px; }
+      .remainders dd { font-size: .73rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>6k±1 试除法</h1>
+      <p>先跟着代码分解一个数，再做大数分解竞赛改编题。</p>
+      <nav aria-label="页内导航"><a href="#rule">为什么跳着试</a><a href="#trace">逐步读代码</a><a href="#practice">客观题</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="rule" aria-labelledby="rule-title">
+      <h2 id="rule-title">为什么只试这两类数？</h2>
+      <p>先除尽 2 和 3。把之后的试除数按「除以 6 的余数」分组，就能看出哪些数可以跳过。</p>
+      <dl class="remainders" aria-label="除以 6 的六种余数">
+        <div><dt>0</dt><dd>跳过</dd></div>
+        <div class="keep"><dt>1</dt><dd>保留</dd></div>
+        <div><dt>2</dt><dd>跳过</dd></div>
+        <div><dt>3</dt><dd>跳过</dd></div>
+        <div><dt>4</dt><dd>跳过</dd></div>
+        <div class="keep"><dt>5</dt><dd>保留</dd></div>
+      </dl>
+      <p>余 0、2、4 的数是 2 的倍数，余 3 的数是 3 的倍数。余 5 和余 1 的数分别在 6 的倍数前后，所以每轮试一对 <strong>5、7 → 11、13 → 17、19</strong>。</p>
+      <details><summary>保留的数都是质数吗？</summary><p>25 也在候选里，因为 25 = 24 + 1。它有更小的质因数 5。程序会先除尽 5，再继续向后检查。</p></details>
+    </section>
+
+    <section id="trace" aria-labelledby="trace-title">
+      <h2 id="trace-title">逐步读代码</h2>
+      <p>观察「剩余数」是怎样变小的。函数接受正整数，返回从小到大排列的质因数列表。</p>
+      <div class="workbench">
+        <div class="panel">
+          <p class="panel-head">Python · factorize_6k</p>
+          <pre class="trace-code" tabindex="0"><code><span>def factorize_6k(n):</span><span>    factors = []</span><span>    for d in (2, 3):</span><span>        while n % d == 0:</span><span>            factors.append(d)</span><span>            n //= d</span><span></span><span>    first = 5</span><span>    while first * first &lt;= n:</span><span>        for d in (first, first + 2):</span><span>            while n % d == 0:</span><span>                factors.append(d)</span><span>                n //= d</span><span>        first += 6</span><span></span><span>    if n &gt; 1:</span><span>        factors.append(n)</span><span>    return factors</span></code></pre>
+        </div>
+        <div class="panel trace-panel">
+          <div class="controls">
+            <label for="sample">跟踪输入</label>
+            <select id="sample"><option value="385">385 · 剩余质因数</option><option value="420">420 · 先除尽 2、3</option><option value="49">49 · 同一个数除两次</option></select>
+          </div>
+          <p id="step-count" class="step-count"></p>
+          <p id="step-note" class="step-note" aria-live="polite"></p>
+          <dl class="state">
+            <div><dt>剩余数 n</dt><dd id="remaining" class="value"></dd></div>
+            <div><dt>当前试除数 d</dt><dd id="divisor" class="value"></dd></div>
+            <div><dt>已记录的质因数</dt><dd id="factors" class="value"></dd></div>
+            <div><dt>本轮起点 first</dt><dd id="first" class="value"></dd></div>
+          </dl>
+          <div class="controls">
+            <button type="button" id="back-step">上一步</button>
+            <button type="button" id="next-step" class="primary">下一步</button>
+          </div>
+        </div>
+      </div>
+      <details><summary>为什么最后剩下的数可以直接加入列表？</summary><p>假如剩余数仍是合数，它一定有一个不超过平方根的质因数。试除法已经把这些小质因数逐一检查并除尽，因此大于 1 的剩余数只能是质数。</p></details>
+    </section>
+
+    <section id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">大数分解客观题</h2>
+      <p>先做前 6 道读代码题，再挑战 6 道竞赛场景题。答完后提交查看得分和解析。</p>
+      <p class="quiet">竞赛场景题参考历史《编程竞赛模拟卷》和第 05 讲《全真模拟卷》改编。</p>
+      <form id="quiz">
+        <h3 class="quiz-part">基础 · 读代码</h3>
+        <div id="basic"></div>
+        <h3 class="quiz-part">进阶 · 竞赛场景</h3>
+        <div id="advanced"></div>
+        <div class="quiz-footer">
+          <div class="controls"><button type="submit" class="primary">提交判分</button><button type="button" id="clear-answers">重新作答</button></div>
+          <p id="score" role="status" tabindex="-1"></p>
+          <p id="draft-status" class="quiet">作答记录保存在当前浏览器。</p>
+        </div>
+      </form>
+      <noscript><p>请启用 JavaScript 后使用逐步跟踪和作答功能。</p></noscript>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function makeTrace(n) {
+        var records = [];
+        var factors = [];
+        var first = null;
+        function record(lines, note, d) {
+          records.push({ lines: lines, note: note, n: n, d: d, first: first, factors: factors.slice() });
+        }
+        function divide(d, checkLine) {
+          while (n % d === 0) {
+            var before = n;
+            factors.push(d);
+            n /= d;
+            record([checkLine, checkLine + 1, checkLine + 2],
+              before + " ÷ " + d + " = " + n + "。记下 " + d + "，用剩余数继续检查同一个试除数。", d);
+          }
+          record([checkLine], n + " 除以 " + d + " 有余数，这个试除数检查完毕。", d);
+        }
+
+        record([2], "先把质因数列表设为空。");
+        [2, 3].forEach(function (d) { divide(d, 4); });
+        first = 5;
+        record([8], "2 和 3 已处理完，从第一对候选数 5、7 开始。");
+        while (first * first <= n) {
+          record([9, 10], first + "² ≤ " + n + "，检查 " + first + " 和 " + (first + 2) + "。");
+          divide(first, 11);
+          divide(first + 2, 11);
+          first += 6;
+          record([14], "本轮结束。下一对是 " + first + " 和 " + (first + 2) + "。");
+        }
+        record([9, 16], first + "² > " + n + "，试除结束。");
+        if (n > 1) {
+          factors.push(n);
+          record([16, 17], "剩余数 " + n + " 大于 1，直接加入质因数列表。");
+        }
+        record([18], "分解完成，返回质因数列表。");
+        return records;
+      }
+
+      var trace = [];
+      var position = 0;
+      var back = document.getElementById("back-step");
+      var next = document.getElementById("next-step");
+      var sample = document.getElementById("sample");
+      var codeLines = document.querySelectorAll(".trace-code span");
+      function showStep() {
+        var step = trace[position];
+        codeLines.forEach(function (line, index) {
+          line.classList.toggle("current", step.lines.indexOf(index + 1) !== -1);
+        });
+        document.getElementById("step-count").textContent = "第 " + (position + 1) + " / " + trace.length + " 步";
+        document.getElementById("step-note").textContent = step.note;
+        document.getElementById("remaining").textContent = step.n;
+        document.getElementById("divisor").textContent = step.d === undefined ? "待检查" : step.d;
+        document.getElementById("first").textContent = step.first === null ? "待设置" : step.first;
+        document.getElementById("factors").textContent = "[" + step.factors.join(", ") + "]";
+        back.disabled = position === 0;
+        next.disabled = position === trace.length - 1;
+      }
+      function loadTrace() {
+        trace = makeTrace(Number(sample.value));
+        position = 0;
+        showStep();
+      }
+      sample.addEventListener("change", loadTrace);
+      back.addEventListener("click", function () { position -= 1; showStep(); });
+      next.addEventListener("click", function () { position += 1; showStep(); });
+      loadTrace();
+
+      var questions = [
+        { prompt: "下面哪个数会出现在 6k±1 的候选中，但它是合数？",
+          options: ["25", "27", "30", "36"], answer: "A", why: "25 = 24 + 1，符合候选条件，而且 25 = 5 × 5。" },
+        { prompt: "对 756 先除尽 2 和 3，进入 6k±1 循环之前，剩余数 n 是多少？",
+          options: ["3", "7", "21", "28"], answer: "B", why: "756 = 2² × 3³ × 7，除尽 2 和 3 后只剩 7。" },
+        { prompt: "误把代码中的 (first, first + 2) 改成只试 first。下列哪个输入会分解错误？",
+          options: ["121", "125", "169", "242"], answer: "C", why: "169 = 13 × 13。13 是 11、13 这一对的第二个数，会被漏掉。" },
+        { prompt: "分解 187 时，程序刚除掉质因数 11。此时剩余数 n 是多少？",
+          options: ["1", "11", "13", "17"], answer: "D", why: "187 ÷ 11 = 17。之后 17² 大于剩余数，17 会在末尾加入列表。" },
+        { prompt: "输入 1，这段程序返回空列表，表示 1 没有质因数。",
+          options: ["对", "错"], answer: "对", why: "输入 1 时没有任何除数可以整除它，最后也不会把 1 加入列表。" },
+        { prompt: "分解质数 211 时，代码对 2、3 检查完毕。进入 6k±1 循环后，共试了几个候选数？",
+          answer: "4", why: "实际检查 5、7、11、13。下一轮的起点 17 满足 17² > 211，循环停止。" },
+        { prompt: "历史模拟题要求找出小于 100 的最大质因数。已知 n = 3 × 97 × 101，应输出哪个数？",
+          options: ["3", "97", "100", "101"], answer: "B", why: "小于 100 的质因数有 3 和 97，取两者中较大的 97。" },
+        { prompt: "某题要求质因数从小到大输出，重复因数逐个写出。哪一行符合 588 的分解要求？",
+          options: ["588 = 2 × 3 × 7", "588 = 7 × 7 × 3 × 2 × 2", "588 = 4 × 3 × 49", "588 = 2 × 2 × 3 × 7 × 7"], answer: "D",
+          why: "588 = 2² × 3 × 7²。要按顺序逐个写出 2 和 7，4 与 49 都是合数。" },
+        { prompt: "要分解 2 到 100000 的每一个整数，并复用同一份质数表。哪个方案最合适？",
+          options: ["每分解一个整数，就重建一次同样的质数表", "只保留质数表中的偶数", "提前做一次埃氏筛，再用质数表分解整批数据", "只用质数表中最大的数试除"], answer: "C",
+          why: "先做一次预处理，整批数据都使用同一份质数表。" },
+        { prompt: "对同一组输入，在同一台电脑上用相同次数计时。A 版的总耗时更短，两版结果一致。哪句结论有实测支持？",
+          options: ["在这组输入和测试条件下，A 版耗时更短", "对所有输入，A 版都更快", "换电脑后两版耗时一定相同", "A 版的检查次数一定更少"], answer: "A",
+          why: "这组数据支持当前条件下的耗时比较。检查次数需要单独记录，其他输入也需要重新测量。" },
+        { prompt: "题目要求输出不同的质因数。若分解结果中 97 出现两次，输出时也应写两次 97。",
+          options: ["对", "错"], answer: "错", why: "不同的质因数要去重，97 只写一次。" },
+        { prompt: "已知 72 = 2³ × 3²。72 的全部正因数中有多少个偶数？",
+          answer: "9", why: "偶因数必须含 2。2 的指数可取 1、2、3，3 的指数可取 0、1、2，共 3 × 3 = 9 个。" }
+      ];
+
+      var form = document.getElementById("quiz");
+      var score = document.getElementById("score");
+      var draftStatus = document.getElementById("draft-status");
+      var key = "ds_factorization_6k_practice_v1";
+      var graded = false;
+      function element(tag, text) {
+        var node = document.createElement(tag);
+        if (text) node.textContent = text;
+        return node;
+      }
+      var rows = questions.map(function (question, index) {
+        var name = "q" + (index + 1);
+        var card = element("div");
+        card.className = "question";
+        var field = element("fieldset");
+        field.appendChild(element("legend", (index + 1) + "．" + question.prompt));
+        var options = question.options;
+        if (options) {
+          var choices = element("div");
+          choices.className = "choices";
+          options.forEach(function (option, optionIndex) {
+            var label = element("label");
+            var input = element("input");
+            input.type = "radio";
+            input.name = name;
+            input.value = options.length === 2 ? option : "ABCD"[optionIndex];
+            label.appendChild(input);
+            label.appendChild(element("span", options.length === 2 ? option : input.value + "．" + option));
+            choices.appendChild(label);
+          });
+          field.appendChild(choices);
+        } else {
+          var blank = element("input");
+          blank.className = "fill";
+          blank.name = name;
+          blank.inputMode = "numeric";
+          blank.autocomplete = "off";
+          blank.setAttribute("aria-label", "第 " + (index + 1) + " 题答案");
+          field.appendChild(blank);
+        }
+        var feedback = element("p");
+        feedback.className = "feedback";
+        feedback.hidden = true;
+        card.appendChild(field);
+        card.appendChild(feedback);
+        document.getElementById(index < 6 ? "basic" : "advanced").appendChild(card);
+        return { name: name, card: card, field: field, feedback: feedback };
+      });
+
+      function answers() {
+        var data = new FormData(form);
+        return rows.map(function (row) { return data.get(row.name) || ""; });
+      }
+      function normalize(value) { return value.normalize("NFKC").trim(); }
+      function update(values) {
+        var correctCount = 0;
+        var filledCount = 0;
+        rows.forEach(function (row, index) {
+          var question = questions[index];
+          var value = normalize(values[index]);
+          if (value) filledCount += 1;
+          row.card.classList.remove("missing");
+          row.feedback.hidden = !graded;
+          if (!graded) return;
+          var correct = value === question.answer;
+          if (correct) correctCount += 1;
+          row.feedback.classList.toggle("wrong", !correct);
+          var answer = question.options && question.options.length === 4 ?
+            question.answer + "．" + question.options["ABCD".indexOf(question.answer)] : question.answer;
+          row.feedback.textContent = (correct ? "答对了。" : "正确答案为 " + answer + "。") + question.why;
+        });
+        score.textContent = graded ? "得分 " + correctCount + " / 12。" : "已答 " + filledCount + " / 12 题。";
+      }
+      function refreshAndSave() {
+        var values = answers();
+        update(values);
+        try {
+          localStorage.setItem(key, JSON.stringify({ values: values, graded: graded }));
+          draftStatus.textContent = "作答记录保存在当前浏览器。";
+        } catch (error) {
+          draftStatus.textContent = "当前浏览器无法保存作答记录。请在关闭或刷新页面前查看结果。";
+        }
+      }
+      try {
+        var saved = JSON.parse(localStorage.getItem(key) || "null");
+        if (saved && Array.isArray(saved.values)) {
+          rows.forEach(function (row, index) {
+            var value = saved.values[index];
+            if (typeof value !== "string") return;
+            Array.prototype.forEach.call(row.field.querySelectorAll("input"), function (input) {
+              if (input.type === "radio") input.checked = input.value === value;
+              else input.value = value;
+            });
+          });
+          graded = saved.graded === true && answers().every(function (value) { return normalize(value) !== ""; });
+        }
+      } catch (error) {
+        draftStatus.textContent = "当前浏览器无法恢复作答记录。";
+      }
+      update(answers());
+      form.addEventListener("input", function () {
+        graded = false;
+        refreshAndSave();
+      });
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var firstBlank = answers().findIndex(function (value) { return normalize(value) === ""; });
+        if (firstBlank !== -1) {
+          update(answers());
+          var row = rows[firstBlank];
+          row.card.classList.add("missing");
+          row.feedback.classList.add("wrong");
+          row.feedback.textContent = "请先完成这道题。";
+          row.feedback.hidden = false;
+          row.field.querySelector("input").focus();
+          return;
+        }
+        graded = true;
+        refreshAndSave();
+        score.focus();
+      });
+      document.getElementById("clear-answers").addEventListener("click", function () {
+        if (!answers().some(Boolean) || !window.confirm("清空本页的 12 道题作答记录？")) return;
+        form.reset();
+        graded = false;
+        refreshAndSave();
+        rows[0].field.querySelector("input").focus();
+      });
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大数分解综合练习 · 教师参考解</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f4ec; color: #17372f; font: 16px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .wrap { width: min(860px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 24px 0; color: #fffef8; background: #163f33; border-top: 6px solid #f6dc94; }
+    header a { color: #f6dc94; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font: 700 clamp(1.8rem, 5vw, 2.8rem)/1.25 "Songti SC", SimSun, serif; }
+    main { padding: 18px 0 40px; }
+    section + section { margin-top: 16px; }
+    article { margin-top: 12px; padding: 12px 14px; background: #fffef8; border: 1px solid #c8d4ca; border-left: 3px solid #1f5945; }
+    article p { margin-top: 6px; }
+    details { margin-top: 8px; }
+    summary { cursor: pointer; font-weight: 700; color: #1f5945; }
+    pre, code { font-family: Consolas, "Courier New", monospace; }
+    pre { margin: 5px 0 0; padding: 8px 10px; background: #edf1ea; overflow: auto; }
+    @media print { header { background: #fff; color: #17372f; } header a { display: none; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>大数分解综合练习 · 教师参考解</h1>
+    <a href="../../练习与模拟/factorization-mixed-practice.html">打开学生题面</a>
+  </div></header>
+  <main class="wrap">
+    <section aria-labelledby="objective">
+      <h2 id="objective">客观题答案</h2>
+      <p>第 1–8 题依次为 <strong>A、C、D、B、C、A、B、D</strong>。第 9、10 题依次填 <strong>11、36</strong>。逐题解析可在学生页提交后查看。</p>
+    </section>
+    <section aria-labelledby="programming">
+      <h2 id="programming">程序题参考解</h2>
+      <article>
+        <h3>第 1 题 · 出现次数最多的质因数</h3>
+        <p>按从小到大的顺序试除，用内层循环记录同一个因数出现的次数。只有次数严格变大才更新答案，并列时就会保留先遇到的较小质因数。</p>
+        <details open><summary>Python 参考代码</summary>
+          <pre tabindex="0"><code data-task="exponents">n = int(input())
+d = 2
+best_prime = 0
+best_count = 0
+
+while d * d &lt;= n:
+    count = 0
+    while n % d == 0:
+        n //= d
+        count += 1
+    if count &gt; best_count:
+        best_prime = d
+        best_count = count
+    d += 1
+
+# 若还有剩余质因数，它只出现一次，而且比已记录的质因数大
+if n &gt; 1 and best_count == 0:
+    best_prime = n
+    best_count = 1
+
+print(best_prime, best_count)</code></pre>
+        </details>
+        <p>复测 <code>162</code> 输出 <code>3 4</code>，<code>97</code> 输出 <code>97 1</code>。样例 <code>1764</code> 检查三者并列时能否保留 2。</p>
+      </article>
+      <article>
+        <h3>第 2 题 · 两数的共同质因数</h3>
+        <p>同时整除两个数的质数，恰好是最大公约数的质因数。只分解最大公约数，遇到一个质因数先记录一次，再把它除尽。</p>
+        <details open><summary>Python 参考代码</summary>
+          <pre tabindex="0"><code data-task="common">from math import gcd
+
+a, b = map(int, input().split())
+n = gcd(a, b)
+factors = []
+d = 2
+
+while d * d &lt;= n:
+    if n % d == 0:
+        factors.append(d)
+        while n % d == 0:
+            n //= d
+    d += 1
+
+if n &gt; 1:
+    factors.append(n)
+
+print(len(factors))
+if factors:
+    print(*factors)
+else:
+    print("无")</code></pre>
+        </details>
+        <p>复测 <code>49 77</code> 输出两行 <code>1</code> 和 <code>7</code>。输入 <code>1 99</code> 或 <code>25 14</code> 时，输出两行 <code>0</code> 和「无」。</p>
+      </article>
+      <article>
+        <h3>第 3 题 · 批量查询质因数出现次数</h3>
+        <p>先建立最小质因数表。每个输入遇到一个质因数时只计数一次，随即除尽它。查询时查计数字典，键不存在就输出 0。</p>
+        <details open><summary>Python 参考代码</summary>
+          <pre tabindex="0"><code data-task="batch">import sys
+from math import isqrt
+
+
+def build_spf(limit):
+    spf = list(range(limit + 1))
+    for p in range(2, isqrt(limit) + 1):
+        if spf[p] == p:
+            for multiple in range(p * p, limit + 1, p):
+                if spf[multiple] == multiple:
+                    spf[multiple] = p
+    return spf
+
+
+values = list(map(int, sys.stdin.buffer.read().split()))
+t, q = values[:2]
+numbers = values[2:2 + t]
+queries = values[2 + t:2 + t + q]
+spf = build_spf(max(numbers))
+counts = {}
+
+for n in numbers:
+    while n &gt; 1:
+        p = spf[n]
+        counts[p] = counts.get(p, 0) + 1
+        while n % p == 0:
+            n //= p
+
+for p in queries:
+    print(counts.get(p, 0))</code></pre>
+        </details>
+        <p>复测输入列表 <code>1 1 1</code>，查 <code>2 97</code>，应输出两个 0。输入列表 <code>100000 100000 1</code>，查 <code>2 5 10 99991</code>，应依次输出 <code>2、2、0、0</code>。</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

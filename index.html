@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2026年青少年人工智能素养提升实践活动 · 三大赛项备赛总工作台</title>
+<title>2026 年青少年人工智能素养提升实践活动 · 备赛总工作台</title>
 <style>
   :root {
     --blue:#0b5fff; --blue2:#2fa4ff; --navy:#1e3a5f; --purple:#6d28d9;
@@ -28,6 +28,7 @@
   .track-no { width:42px; height:42px; line-height:42px; text-align:center; border-radius:12px; font-weight:800; font-size:17px; color:#fff; background:var(--blue); margin-right:12px; flex:0 0 auto; }
   .track-no.ds { background:var(--navy); }
   .track-no.ir { background:var(--purple); }
+  .track-no.mp { background:var(--green); }
   .track-top h2 { margin:0; font-size:20px; color:#0f2b5c; }
   .track-top span { font-size:12.5px; color:var(--mut); display:block; }
   .track-desc { font-size:14px; color:#334155; margin:4px 0 14px; flex:1; }
@@ -38,11 +39,7 @@
   .btn.ghost { background:#fff; color:var(--blue); }
   .btn.ghost:hover { background:#eef5ff; }
 
-  .quick-box { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13px; }
-  .quick-box b { display:block; color:#334155; margin-bottom:6px; }
-  .quick-links { display:flex; flex-wrap:wrap; gap:6px; }
-  .quick-links a { display:inline-block; padding:3px 9px; border-radius:6px; background:#fff; border:1px solid #cbd5e1; color:#1e293b; text-decoration:none; font-size:12.5px; }
-  .quick-links a:hover { border-color:var(--blue); color:var(--blue); }
+  .resource-nav { display:flex; flex-wrap:wrap; gap:10px; max-width:460px; }
 
   footer { text-align:center; color:var(--mut); font-size:13px; padding:28px 0 0; border-top:1px solid var(--line); margin-top:40px; }
 </style>
@@ -52,20 +49,24 @@
 <header class="hero">
   <div class="wrap">
     <p class="kicker">2026 青少年人工智能素养提升实践活动</p>
-    <h1>三大赛项备赛总工作台</h1>
-    <p class="sub">查看三个赛项的考核内容，进入对应课程、模拟卷和拓展练习。</p>
+    <h1>竞赛备赛总工作台</h1>
+    <p class="sub">查看编程闯关、大数分解、图像识别和知识工程的课程与练习。</p>
     <div class="meta">
-      <span>运行环境：<b>Python 3.9 + IDLE</b></span>
+      <span>编程练习：<b>Python 3.9 + IDLE</b></span>
       <span>网页模式：<b>纯离线单文件 HTML · 零外部请求</b></span>
-      <span>进度存储：<b>本机浏览器自动保存（三线互不冲突）</b></span>
+      <span>进度存储：<b>本机浏览器自动保存</b></span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-<!-- daily distribution links --><nav aria-label="每日训练" style="margin:1rem auto;padding:1rem;max-width:70rem;background:#fff;color:#18283d"><a href="01_编程闯关/练习与模拟/教师下发清单.html">编程闯关 · 教师下发清单</a> · <a href="02_大数分解/练习与模拟/教师下发清单.html">大数分解 · 教师下发清单</a> · <a href="03_图像识别/练习与模拟/教师下发清单.html">图像识别 · 教师下发清单</a></nav>
+  <nav class="resource-nav" aria-label="培训计划与教师资料">
+    <a class="btn" href="培训计划.html">各项目培训计划</a>
+    <a class="btn" href="practice.html">学生练习目录</a>
+    <a class="btn ghost" href="teacher-practice.html">教师资料目录</a>
+  </nav>
 
-  <h2 class="sec-title">三大赛项主入口（1:1 规范目录）</h2>
+  <h2 class="sec-title">编程闯关、大数分解与图像识别</h2>
   <div class="grid-3">
     <!-- 01 编程闯关 -->
     <section class="track-card">
@@ -80,17 +81,7 @@
       <div class="btn-row">
         <a class="btn" href="01_编程闯关/编程闯关全课程.html">一页通全课程 &rarr;</a>
         <a class="btn ghost" href="01_编程闯关/index.html">闯关地图</a>
-      </div>
-      <div class="quick-box">
-        <b>备赛练习（模拟、拓展与加练）</b>
-        <div class="quick-links">
-          <a href="01_编程闯关/练习与模拟/mock01.html">模拟一 · 60 分钟</a>
-          <a href="01_编程闯关/练习与模拟/mock02.html">值班表处理专项 · 60 分钟</a>
-          <a href="01_编程闯关/练习与模拟/ext01.html">候选编号配对专项 · 60 分钟</a>
-          <a href="01_编程闯关/练习与模拟/final.html">终极模拟 · 40 分钟</a>
-          <a href="01_编程闯关/练习与模拟/drillA.html">加练A</a>
-          <a href="01_编程闯关/练习与模拟/drillB.html">加练B</a>
-        </div>
+        <a class="btn ghost" href="practice.html#coding">练习目录</a>
       </div>
     </section>
 
@@ -107,14 +98,7 @@
       <div class="btn-row">
         <a class="btn" href="02_大数分解/大数分解全课程.html">一页通全课程 &rarr;</a>
         <a class="btn ghost" href="02_大数分解/index.html">赛项主页</a>
-      </div>
-      <div class="quick-box">
-        <b>备赛练习（模拟与拓展）</b>
-        <div class="quick-links">
-          <a href="02_大数分解/练习与模拟/模拟卷01.html">核心任务模拟一 · 60 分钟</a>
-          <a href="02_大数分解/练习与模拟/拓展卷01.html">半质数判定专项 · 60 分钟</a>
-          <a href="02_大数分解/练习与模拟/第05讲_报告与全真模拟/数据/全真模拟卷.md">全真模拟 · 120 分钟</a>
-        </div>
+        <a class="btn ghost" href="practice.html#factorization">练习目录</a>
       </div>
     </section>
 
@@ -131,18 +115,36 @@
       <div class="btn-row">
         <a class="btn" href="03_图像识别/图像识别全课程.html">一页通全课程 &rarr;</a>
         <a class="btn ghost" href="03_图像识别/index.html">赛项主页</a>
-      </div>
-      <div class="quick-box">
-        <b>备赛练习（模拟、拓展与客观题）</b>
-        <div class="quick-links">
-          <a href="03_图像识别/练习与模拟/全真模拟试卷2.html">阶段模拟一 · 60 分钟</a>
-          <a href="03_图像识别/练习与模拟/拓展练习_多形与空心.html">空心与实心专项 · 60 分钟</a>
-          <a href="03_图像识别/练习与模拟/全真模拟试卷.html">模拟卷一 · 40 分钟</a>
-          <a href="03_图像识别/练习与模拟/客观题练习.html">客观题练习 · 30 题</a>
-        </div>
+        <a class="btn ghost" href="practice.html#image-recognition">练习目录</a>
       </div>
     </section>
   </div>
+
+  <h2 class="sec-title">知识工程</h2>
+  <section class="track-card" aria-label="知识工程备赛课程">
+    <p class="track-desc">七年级零基础，两天各 90 分钟。练习知识表示、规则推理、搜索与伦理判断，配套 100 分自编模拟卷。</p>
+    <div class="btn-row">
+      <a class="btn" href="05_知识工程/index.html">两天备赛课 &rarr;</a>
+      <a class="btn ghost" href="practice.html#knowledge">练习目录</a>
+    </div>
+  </section>
+
+  <h2 class="sec-title">跨赛项数学基础（一周一讲：周二学原理，周三、周四各做一组泛化题）</h2>
+  <section class="track-card">
+    <div class="track-top">
+      <div class="track-no mp">数</div>
+      <div>
+        <h2>数学原理与编程实现</h2>
+        <span>16 周，每周一个数学原理并用 Python 实现；每周三、周四各 3 道泛化题，共 96 题；另 20 个补充选题各 4 题</span>
+      </div>
+    </div>
+    <p class="track-desc">数论 4 周（对接大数分解）、算法 4 周（编程闯关）、几何与图像 4 周（图像识别）、组合概率与信息 4 周。每题带参考代码和预期输出，勾选「完成」保存在本机浏览器。</p>
+    <div class="btn-row">
+      <a class="btn" href="04_数学原理/index.html">周工作台 &rarr;</a>
+      <a class="btn ghost" href="04_数学原理/数学原理与编程实现.html">原理全文</a>
+      <a class="btn ghost" href="practice.html#math">练习目录</a>
+    </div>
+  </section>
 
   <footer>
     2026年青少年人工智能素养提升实践活动 · 备赛知识库总入口 · 双击离线即用

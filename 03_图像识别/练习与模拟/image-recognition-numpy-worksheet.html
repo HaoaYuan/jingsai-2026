@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 NumPy 识别形状 · 学生练习</title>
+  <style>
+    :root { color-scheme: light; --paper: #f7f5ec; --ink: #182c25; --green: #216149; --line: #cdd8ca; --soft: #edf4e6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Microsoft YaHei UI", "PingFang SC", sans-serif; }
+    .wrap { width: calc(100% - 32px); max-width: 925px; margin: auto; }
+    header { background: #183b2e; color: #fffdf0; border-bottom: 4px solid #a5c976; padding: 25px 0; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { margin: 4px 0 8px; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; }
+    .kicker { color: #cfebaa; font-size: .9rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    a { color: var(--green); text-underline-offset: 3px; }
+    main { padding-bottom: 32px; }
+    section { margin-top: 16px; scroll-margin-top: 12px; padding: 14px 18px; background: #fffefa; border: 1px solid var(--line); border-radius: 7px; }
+    h2 { color: var(--green); margin-bottom: 6px; font-size: 1.25rem; }
+    h3 { color: var(--green); margin-top: 10px; font-size: 1rem; }
+    p + p { margin-top: 6px; }
+    code, pre { font-family: Consolas, "Microsoft YaHei UI", monospace; }
+    pre { background: #1e352d; color: #f3f8e9; border-radius: 5px; padding: 9px 12px; margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .experiment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; align-items: start; margin: 10px 0; }
+    .point-table { border-spacing: 3px; text-align: center; }
+    .point-table th { font-size: .8rem; font-weight: normal; }
+    .point-table td { height: 1.45rem; width: 1.45rem; background: #eff2eb; border-radius: 3px; font-family: Consolas, monospace; }
+    .point-table .solid { background: #badb98; }
+    .point-table .neighbor { box-shadow: inset 0 0 0 2px #b08139; }
+    .point-table .current { background: #246348; color: #fff; font-weight: bold; }
+    .controls { margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    button { border: 1px solid var(--green); background: #fffefa; color: var(--green); padding: 5px 9px; border-radius: 4px; font: inherit; cursor: pointer; }
+    button[aria-pressed="true"] { background: var(--green); color: #fff; }
+    :focus-visible { outline: 3px solid #3d8055; outline-offset: 3px; }
+    .result { margin-top: 6px; padding: 7px 10px; background: var(--soft); border-left: 3px solid #78a858; }
+    .task { margin-top: 7px; }
+    @media (max-width: 580px) {
+      section { padding: 12px; }
+      .experiment { grid-template-columns: minmax(0, 1fr); }
+      .point-table { justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="kicker">图像识别 · 学生练习</p>
+      <h1>用 NumPy 识别形状</h1>
+      <p>读成数组 → 找边界并排序 → 数转角 → 给出类别</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="学习步骤">
+      <a href="#array">1. 认识数组</a>
+      <a href="#boundary">2. 找边界</a>
+      <a href="#turn">3. 数转角</a>
+      <a href="#output">4. 验证分类</a>
+    </nav>
+
+    <section id="array">
+      <h2>1. 先把点阵读成数组</h2>
+      <p>文件的一行对应图形的一行。先去掉行尾换行，把字符 <code>"0"</code>、<code>"1"</code> 转成整数，再把各行组成二维数组 <code>g</code>。坐标写成 <code>(行, 列)</code>，下标从 0 开始。</p>
+      <pre><code>import numpy as np
+
+g = np.array([[0, 1, 0],
+              [1, 1, 1],
+              [0, 1, 0]])
+print(g.shape)
+print(g[0, 1])</code></pre>
+      <p class="task"><strong>先预测，再核对。</strong>第一行输出数组的形状，第二行取出哪个像素？把 <code>g[0, 1]</code> 改成 <code>g[1, 0]</code>，它们在图上的位置有什么不同？</p>
+      <details><summary>查看预测核对</summary><p>输出是 <code>(3, 3)</code> 和 <code>1</code>。两个位置的值都是 1。前者在顶行中间，后者在中间一行的左边。</p></details>
+    </section>
+
+    <section id="boundary">
+      <h2>2. 从前景点里找边界</h2>
+      <p><code>np.argwhere(g == 1)</code> 返回所有前景的行列坐标。只要一个前景点的上下左右有一个邻居是背景或越界，它就是四邻域边界点。</p>
+      <div class="experiment">
+        <table class="point-table" aria-label="五行五列的示例点阵" id="point-table"></table>
+        <div>
+          <h3>切换坐标，检查四个邻居</h3>
+          <div class="controls" role="group" aria-label="选择一个像素位置">
+            <button type="button" data-point="2,2" aria-pressed="true">(2, 2)</button>
+            <button type="button" data-point="1,2" aria-pressed="false">(1, 2)</button>
+            <button type="button" data-point="1,1" aria-pressed="false">(1, 1)</button>
+            <button type="button" data-point="0,2" aria-pressed="false">(0, 2)</button>
+          </div>
+          <p>深绿色是当前点，棕色边框标出能在图内找到的邻居。</p>
+          <p class="result" id="point-result" role="status"></p>
+        </div>
+      </div>
+      <p>边界点找齐后，分别求行、列坐标的平均值作为中心。计算每个边界点相对中心的方向角，再用 <code>np.argsort()</code> 按角度排列。可以把它想成用一根从中心伸出的指针扫过一圈。</p>
+      <p class="task"><strong>动手补写。</strong>从点阵取出值为 1 的位置，再从这些位置里筛出边界点。先用上面的点阵手算，再检查程序是否得到 8 个边界点。</p>
+    </section>
+
+    <section id="turn">
+      <h2>3. 从三个边界点算转角</h2>
+      <p>选当前点 P₂，并在排好序的边界中向前、向后各取一步长的点 P₁、P₃。从 P₂ 指向另外两个点，得到两条向量。</p>
+      <p><strong>数学关系</strong>　余弦值等于点积除以两向量长度的乘积。用反余弦得到夹角，再用 180° 减去夹角，就是程序使用的转角。</p>
+      <div class="controls" role="group" aria-label="选择三个点的排列">
+        <button type="button" data-angle="0" aria-pressed="true">三点在直线上</button>
+        <button type="button" data-angle="1" aria-pressed="false">中间点是直角</button>
+      </div>
+      <p class="result" id="angle-result" role="status"></p>
+      <p class="task"><strong>动手补写。</strong>用 <code>np.dot()</code> 和 <code>np.linalg.norm()</code> 算余弦值，再用 <code>np.arccos()</code> 和 <code>np.degrees()</code> 算夹角。让程序输出直线和直角两种情况下的转角。</p>
+      <p>原讲义把步长设为 <code>max(2, n // 25)</code>，其中 <code>n</code> 是边界点数。转角超过 30° 就记一个角，并向前跳过一段距离。比较前后两个点时，可用取模让下标首尾相接。</p>
+    </section>
+
+    <section id="output">
+      <h2>4. 用角数给出类别，并做一次检验</h2>
+      <p>本题给定圆形、等腰三角形、正五边形三个候选。对这组三份样例，检测到 0、3、5 个角分别对应这三种类别。程序还需要为其他角数留出「未识别」的结果。</p>
+      <h3>基础：用两组数据验证转角</h3>
+      <p>先运行直线和直角的三个点，检查是否得到 0° 和 90°。</p>
+      <h3>进阶：把四步接起来</h3>
+      <p>下载并解压点阵数据，用安装了 NumPy 的 Python 编写程序。用 <code>for</code> 依次处理三个文件，每次记录边界点数量、检测到的角数和最后的类别。如果结果出错，先定位出错的是哪一步。</p>
+      <div class="controls"><button type="button" id="download-grids">下载三份点阵数据</button></div>
+      <h3>拓展：角数够不够？</h3>
+      <p>三条边长度都不同的三角形也有 3 个角。若候选类别里还增加了这种三角形，需要再测量哪个几何特征，才能区分它和等腰三角形？</p>
+    </section>
+  </main>
+  <script type="text/plain" id="grid-package">UEsDBBQAAAgIAK6KeV2LMa2W2gAAANgnAAAQAAAAZGF0YS/lm77lvaIxLnR4dO3ZyQ2AMAxE0TsSvYT+m+NOvGaZCGvcwJO4BH+3tn/uC4BQoUKFCpVtyrNVeb6zXumIDBRTFCIMRRTTCDm+4hoBx1VCiMc4StDwHFtJICZjKinEYiwliRiMoaQRndGVAURlVGUI0RhNGUQU5qgyjMiMrEwgInNQmUIk5pwyiQhMcWUa6ZnaygKkY6hQKaosQb5M6S9Ghcp2pdKLDFIq/fWBlEqbRamND7Qjl6oKoA4DakqgPgZqfaBuCWqwoJ4MauOozg+6WbjOz25JCvTjG9/4UKFChQqVFlJeUEsDBBQAAAgIAK6KeV01YdsM+QAAANgnAAAQAAAAZGF0YS/lm77lvaIyLnR4dO3Z2w3CMBBE0X8keon7bw6BEEqcfczaDjuK9jZwCrjbdn3Pxx+QUkoppZRSLlPafZTW2l2U9u4eygeJMlHliwQZSuWHxBhGZYeEGELlgESYiNIhAYZOOSE4w6YICMyQKSKCMqiiICBDpagIxjApBgIxRIqJIAyiOAjA0Cgu4jMsCoC4DIkCIR7jKSDiMBQKjNgMgxJATIZACSEWYylBxGDSlTCiM9nKAKIyycoQojGaMogoTKoyjMhMpjKBiEyiMoVIjKRMIgKTpkwjZyZLWYCcmCRlCdIzvbII6ZgUZRlyZDKUhciBSVCWInuG9ySWUkoppZSyXaS8AFBLAwQUAAAICACuinldDTmxsc8AAADYJwAAEAAAAGRhdGEv5Zu+5b2iMy50eHTt2UEOwyAQQ9F9pd6F3P9yWXVVQGObuhF4LvAWkSD8ae33834ZkChRokSJEiVKlM9c9Xm6AiBT5hgFQmZMlJUKiEyYQxQYGTNnKAQyZI5QKGTERFmlkMiAOUChkT6zvyIgXWZ7RUJ6TJQVioh0mM0VGflm/qaYvovrHDPdL6Z73/WfbHq/uF7ipg5j6mNlRy2KC5BSt1SNYh1VkWKDFZFy6VUMoCcrCFCtBQRq46wBFngWATs/icDbBMYgdhYMwmxGYOMh+5coUaJEidKcyg1QSwECFAAUAAAICACuinldizGtltoAAADYJwAAEAAAAAAAAAAAAAAAgAEAAAAAZGF0YS/lm77lvaIxLnR4dFBLAQIUABQAAAgIAK6KeV01YdsM+QAAANgnAAAQAAAAAAAAAAAAAACAAQgBAABkYXRhL+WbvuW9ojIudHh0UEsBAhQAFAAACAgArop5XQ05sbHPAAAA2CcAABAAAAAAAAAAAAAAAIABLwIAAGRhdGEv5Zu+5b2iMy50eHRQSwUGAAAAAAMAAwC6AAAALAMAAAAA</script>
+  <script>
+    'use strict';
+
+    const grid = ['00000', '01110', '01110', '01110', '00000'];
+    const table = document.getElementById('point-table');
+    const header = table.createTHead().insertRow();
+    const body = table.createTBody();
+    for (let c = -1; c < grid[0].length; c++) {
+      const label = document.createElement('th');
+      label.scope = 'col';
+      label.textContent = c < 0 ? '行/列' : c;
+      header.appendChild(label);
+    }
+    const cells = grid.map(function (digits, r) {
+      const row = body.insertRow();
+      const label = document.createElement('th');
+      label.scope = 'row';
+      label.textContent = r;
+      row.appendChild(label);
+      return digits.split('').map(function (digit) {
+        const cell = row.insertCell();
+        cell.textContent = digit;
+        cell.classList.toggle('solid', digit === '1');
+        return cell;
+      });
+    });
+
+    const pointButtons = document.querySelectorAll('[data-point]');
+    function showPoint(value) {
+      const point = value.split(',').map(Number);
+      const r = point[0];
+      const c = point[1];
+      const adjacent = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]];
+      cells.forEach(function (row) {
+        row.forEach(function (cell) { cell.classList.remove('neighbor', 'current'); });
+      });
+      const neighbors = adjacent.map(function (neighbor) {
+        const y = neighbor[0];
+        const x = neighbor[1];
+        if (y < 0 || y >= grid.length || x < 0 || x >= grid[0].length) return '越界';
+        cells[y][x].classList.add('neighbor');
+        return grid[y][x];
+      });
+      cells[r][c].classList.add('current');
+      const digit = grid[r][c];
+      const outcome = digit === '0' ? '背景点' : (neighbors.every(function (n) { return n === '1'; }) ? '内部前景点' : '边界点');
+      document.getElementById('point-result').textContent =
+        '当前值为 ' + digit + '。上、下、左、右依次是 ' + neighbors.join('、') + '。这个点属于' + outcome + '。';
+      pointButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.point === value));
+      });
+    }
+
+    const angleButtons = document.querySelectorAll('[data-angle]');
+    function showAngle(index) {
+      const points = index === 0 ? [[1, 1], [1, 2], [1, 3]] : [[1, 2], [1, 1], [2, 1]];
+      const vectors = [points[0], points[2]].map(function (point) {
+        return [point[0] - points[1][0], point[1] - points[1][1]];
+      });
+      const a = vectors[0];
+      const b = vectors[1];
+      const dot = a[0] * b[0] + a[1] * b[1];
+      const cosine = dot / (Math.hypot(a[0], a[1]) * Math.hypot(b[0], b[1]));
+      const angle = Math.round(Math.acos(cosine) * 180 / Math.PI);
+      document.getElementById('angle-result').textContent =
+        'P₁、P₂、P₃ 依次为 ' + points.map(function (p) { return '(' + p.join(', ') + ')'; }).join('、') +
+        '。两向量点积为 ' + dot + '，夹角 ' + angle + '°，转角 ' + (180 - angle) + '°。';
+      angleButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.angle) === index));
+      });
+    }
+
+    pointButtons.forEach(function (button) {
+      button.addEventListener('click', function () { showPoint(button.dataset.point); });
+    });
+    angleButtons.forEach(function (button) {
+      button.addEventListener('click', function () { showAngle(Number(button.dataset.angle)); });
+    });
+    document.getElementById('download-grids').addEventListener('click', function () {
+      const encoded = document.getElementById('grid-package').textContent.trim();
+      const bytes = Uint8Array.from(atob(encoded), function (character) { return character.charCodeAt(0); });
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'image-recognition-grids.zip';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+    showPoint('2,2');
+    showAngle(0);
+  </script>
+</body>
+</html>

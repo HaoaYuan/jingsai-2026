@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图像识别专项客观题 · 初中组</title>
+  <style>
+    :root { color-scheme: light; --paper: #f7f5ec; --ink: #182c25; --green: #216149; --line: #cdd8ca; --muted: #4c6257; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Microsoft YaHei UI", "PingFang SC", sans-serif; }
+    .wrap { width: calc(100% - 36px); max-width: 880px; margin: auto; }
+    header { background: #183b2e; color: #fffdf0; border-bottom: 4px solid #a5c976; padding: 28px 0; }
+    h1, h2, p { margin: 0; }
+    h1 { margin: 4px 0 8px; font-size: clamp(1.65rem, 4vw, 2.65rem); line-height: 1.2; }
+    .intro { color: #cfebaa; font-size: .9rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    a { color: var(--green); text-underline-offset: 3px; }
+    section { margin-top: 24px; scroll-margin-top: 12px; }
+    h2 { color: var(--green); font-size: 1.2rem; margin-bottom: 10px; }
+    .question { background: #fffefa; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 12px 15px; }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    legend { font-weight: bold; margin-bottom: 8px; padding: 0; }
+    .options { display: grid; gap: 5px; }
+    .options label { display: flex; align-items: baseline; gap: 7px; padding: 5px 8px; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+    .options label:hover, .options label:focus-within { background: #edf4e6; }
+    .options input { margin: 0; accent-color: var(--green); }
+    .options .correct { background: #e7f1df; border-color: #6e965a; }
+    .options .incorrect { background: #f8ebe3; border-color: #b2795e; }
+    .explanation { margin-top: 10px; padding: 8px 10px; font-size: .94rem; background: #edf4e6; border-left: 3px solid #78a858; }
+    .samples { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 4px 0 9px; }
+    figure { margin: 0; }
+    figcaption { font-size: .88rem; color: var(--muted); }
+    .pixels { display: grid; grid-template-columns: repeat(4, 1.1rem); gap: 2px; }
+    .pixel { min-height: 1.1rem; text-align: center; line-height: 1.1rem; font: .78rem/1.1rem Consolas, monospace; background: #e9eee6; border-radius: 2px; }
+    .filled { background: #27563f; color: #fff; }
+    .actions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; background: #fffefa; border-top: 1px solid var(--line); padding: 10px 0; }
+    .progress { font-weight: bold; }
+    .status { color: var(--muted); font-size: .9rem; }
+    button { border: 1px solid var(--green); border-radius: 5px; background: var(--green); color: #fff; padding: 7px 15px; font: inherit; cursor: pointer; }
+    button:hover { background: #184b38; }
+    :focus-visible { outline: 3px solid #3d8055; outline-offset: 3px; }
+    .question { scroll-margin-bottom: 112px; }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 24px); }
+      header { padding: 22px 0; }
+      .question { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="intro">初中组 · 20 道单选题</p>
+      <h1>图像识别专项客观题</h1>
+      <p>每题选一项。答完后提交，查看得分与逐题解析。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="题目分组">
+      <a href="#preprocess">图像信息与预处理</a>
+      <a href="#features">特征与图形判断</a>
+      <a href="#validation">模板、规则与验证</a>
+    </nav>
+    <form id="quiz">
+      <div id="questions"></div>
+      <div class="actions">
+        <div>
+          <p class="progress" id="progress">已答 0 / 20</p>
+          <p class="status" id="status" role="status">作答保存在当前浏览器。</p>
+        </div>
+        <button type="submit">提交并查看解析</button>
+      </div>
+    </form>
+    <p class="status">本套为专项练习，参考 2025 年初中组 B 卷的部分考点，并加入课堂拓展题。</p>
+  </main>
+  <script>
+    'use strict';
+
+    const groups = [
+      { id: 'preprocess', title: '一、图像信息与预处理', count: 5 },
+      { id: 'features', title: '二、特征与图形判断', count: 7 },
+      { id: 'validation', title: '三、模板、规则与验证', count: 8 }
+    ];
+    const questions = [
+      {
+        text: '一张图片里有多个交通标志。系统需要指出每个标志的位置，并给出它的类别。这属于哪类任务？',
+        options: ['图像分类，只给整张图一个类别', '目标检测，给出各目标的位置和类别', '图像去噪，减少画面中的干扰', '图像压缩，减小图片文件体积'],
+        answer: 'B', why: '题目要求逐个找出目标的位置和类别，因此属于目标检测。'
+      },
+      {
+        text: '同一批图形有红色、蓝色和绿色，任务是区分圆形和三角形。优先选哪个特征？',
+        options: ['图形的平均亮度', '图形的主要颜色', '图形在画面中的位置', '图形的外轮廓'],
+        answer: 'D', why: '圆形的外轮廓是曲线，三角形有三条直边，轮廓直接提供分类依据。'
+      },
+      {
+        text: '某批图片都是白底黑图形。为了把图形区域与背景分开，最直接可以尝试哪种方法？',
+        options: ['按亮度阈值把像素分成图形和背景两类', '把图片尺寸统一放大两倍', '比较图片的平均颜色', '把每张图片旋转同样的角度'],
+        answer: 'A', why: '黑色图形和白色背景的亮度差异明显，可以用一个亮度分界值把像素分成两类。'
+      },
+      {
+        text: '拍摄纸面图形时，纸张一侧被阴影遮住。将整张图用同一个亮度阈值处理后，阴影区域也被当作图形。最直接的原因是什么？',
+        options: ['图片尺寸限制了图形类别', '图形的边数随阴影增加了', '阴影降低了背景亮度，部分背景也落入图形的亮度范围', '图形的位置发生改变，模板库里少了一类'],
+        answer: 'C', why: '阴影使白纸背景变暗，部分背景像素达到了同一个阈值用来判定黑色图形的条件。'
+      },
+      {
+        text: '图形主体旁边有几个彼此分散的孤立小黑点。已知目标是画面中面积最大的连通区域，哪种处理更有针对性？',
+        options: ['保留最靠近图像边缘的连通区域', '找出各连通区域，只保留面积最大的区域', '保留所有黑点，统一放大图像', '用包含所有黑点的最小矩形直接当作图形'],
+        answer: 'B', why: '孤立小黑点与图形主体分属不同区域。按题设保留最大连通区域，就能保留主体。'
+      },
+      {
+        text: '两张图片的像素总数相同，图形像素也都是 36 个。根据这些信息，能确定什么？',
+        options: ['两张图的外轮廓相同', '两个图形的位置相同', '两个图形的对称性相同', '两个图形的像素面积相同'],
+        answer: 'D', why: '每个图形都由 36 个前景像素组成，因此像素面积相同。像素如何分布需要另外观察。'
+      },
+      {
+        text: '下列哪条证据可以用来判断一个点阵图形是否关于竖直中线左右对称？',
+        options: ['中线两侧互为镜像的位置，像素值逐一相同', '左右两边各有 20 个前景像素', '图形顶行和底行的宽度相等', '图形的外接框宽度和高度相等'],
+        answer: 'A', why: '左右对称要求镜像位置一一对应。两侧前景像素总数相同，还可能排在不同的位置。'
+      },
+      {
+        text: '用上下左右四连通来判断空洞。某片背景区域能经过其他背景像素到达图像边界，应怎样看待这片区域？',
+        options: ['它一定是空洞，因为它在图形的外接框内', '只要它的面积较小，就算作空洞', '它与外部背景相通，属于外部背景', '只要它接触到图形边缘，就算作图形的一部分'],
+        answer: 'C', why: '沿上下左右能到达图像边界，说明这片背景和外部连通。被图形围住的背景区域才算空洞。'
+      },
+      {
+        text: '在本课约定的三种正向实心图形中，观察到一个图形顶端和底端都较窄，中间较宽，左右轮廓呈弧线。它更可能是哪一种？',
+        options: ['等腰三角形', '圆形', '顶部有平边的正五边形', '三种都同样可能'],
+        answer: 'B', why: '圆形从顶部到中部逐渐变宽，再向底部收窄，左右边缘也呈弧线。'
+      },
+      {
+        text: '只记录每行有几个前景像素。下面两个点阵都会得到行宽列表 [2, 2, 2]。这个例子说明什么？',
+        grids: [['1100', '1100', '1100'], ['1100', '0110', '0011']],
+        options: ['两个图形的外轮廓相同', '两个图形都左右对称', '行宽列表能够还原每个像素的位置', '行宽列表保留每行的像素数量，但无法区分这两个轮廓'],
+        answer: 'D', why: '图 A 的前景像素始终在同两列，图 B 的前景逐行右移。每行的数量相同，位置分布不同。'
+      },
+      {
+        text: '同一个图形在画面里整体右移，所有像素都还在画面内。哪个特征会随之改变？',
+        options: ['外接框的最左列位置', '图形像素总数', '外接框的宽度', '外轮廓的边数'],
+        answer: 'A', why: '整体右移会增大最左列的列号。图形没有被裁切，形状、尺寸和像素总数都保持原样。'
+      },
+      {
+        text: '同一种矩形在照片里有大有小。要区分细长矩形和接近正方形的矩形，哪个特征更合适？',
+        options: ['左上角的位置', '图形占用的像素总数', '外接框的宽高比', '外接框的像素宽度'],
+        answer: 'C', why: '宽高比反映形状的长宽比例。在等比例缩放时，宽和高的数值都会变，二者的比值保持。'
+      },
+      {
+        text: '模板匹配时，同样大小的圆形只因出现在画面的不同位置，逐像素比较就给出了很低的相似度。最直接的改进是什么？',
+        options: ['提高二值化阈值', '先把图形与模板对齐，再比较', '增加更多模板类别', '给每张图添加同样宽度的边框'],
+        answer: 'B', why: '对齐后，逐像素比较才能把两个圆形的对应位置拿来比较。'
+      },
+      {
+        text: '一个轮廓有四条边、四个直角，但相邻两边长度不同。根据这些特征，应判为哪一种？',
+        options: ['正方形', '菱形', '等腰梯形', '长方形'],
+        answer: 'D', why: '四条边和四个直角确定它是矩形；相邻边长度不同，进一步确定它是长方形。'
+      },
+      {
+        text: '两个模板与待识别图形的相似度一样高，而这次比较只用了图形面积。下一步怎样判断更合理？',
+        options: ['加入轮廓或长宽比等特征，再比较', '选择模板库里排在前面的一类', '再用面积比较一次', '把两张模板的面积都乘以 2，再比较'],
+        answer: 'A', why: '面积相近时，可以增加与形状有关的特征，让两个模板提供可区分的证据。'
+      },
+      {
+        text: '一个图形被书本遮住一角，画面中只剩三条边清晰可见。识别时应怎样理解这条信息？',
+        options: ['真实图形一定是三角形', '只要三条边长度相近，就能确定它是等边三角形', '遮挡可能隐藏了部分轮廓，需要更多证据才能确定类别', '数清可见边就足以判断实际边数'],
+        answer: 'C', why: '被遮住的部分可能还有边或角。可以换角度观察，或获取未遮挡的图像来补充证据。'
+      },
+      {
+        text: '识别规则在白底黑图上表现很好。想知道它能否用于真实拍摄的图片，应优先怎样设计测试集？',
+        options: ['把同一张清晰图片复制多份', '加入不同光照、位置、大小的样本，并记录哪些条件容易出错', '只选择此前已识别正确的样本', '只增加一类图形的清晰图片'],
+        answer: 'B', why: '真实拍摄条件会变化。样本覆盖这些变化后，才能看到规则容易在哪些条件下失效。'
+      },
+      {
+        text: '测试中发现，有些正五边形和圆形的行宽都会先增大再减小。哪种修改最有助于减少这两类之间的误判？',
+        options: ['只看最大行宽', '把两个类别都改成圆形', '把行宽按从小到大排序再比较', '加入顶部是否为平边、轮廓是否有角等特征，再用样本验证'],
+        answer: 'D', why: '既然两类都可能出现同样的行宽趋势，就需要加入能区分平边、角点和弧线的证据，再验证规则。'
+      },
+      {
+        text: '测试集有 90 张圆形和 10 张三角形。一套系统把所有图片都判为圆形，整体正确率达到 90%。最应该得出什么结论？',
+        options: ['整体正确率掩盖了三角形全部识别失败的问题', '两种图形的正确率都是 90%', '三角形识别效果优于圆形', '只要整体正确率达到 90%，就能说明两类都识别得好'],
+        answer: 'A', why: '90 张圆形全部判对，10 张三角形全部判错。分别统计每类的表现才能看到这个问题。'
+      },
+      {
+        text: '已知下一批图片可能包含模板库里没有的图形。当待识别图形与所有模板的相似度都很低时，系统怎样输出更合理？',
+        options: ['仍然输出相似度最高的类别', '输出模板库中样本最多的类别', '标记「无法确定」并交给人工核查', '提高显示的相似度，再输出判断结果'],
+        answer: 'C', why: '整体相似度很低时，现有模板提供的证据不足。保留不确定结果，方便人工复核。'
+      }
+    ];
+
+    const key = 'imgrec_special_quiz_v1';
+    const letters = 'ABCD';
+    const list = document.getElementById('questions');
+    const form = document.getElementById('quiz');
+    const progress = document.getElementById('progress');
+    const status = document.getElementById('status');
+    let storageAvailable = true;
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
+    } catch (error) {
+      storageAvailable = false;
+    }
+    const choices = questions.map(function (_, index) {
+      const value = Array.isArray(saved.choices) ? saved.choices[index] : '';
+      return typeof value === 'string' && /^[A-D]$/.test(value) ? value : '';
+    });
+    let graded = saved.graded === true && choices.every(Boolean);
+    const cards = [];
+
+    function element(tag, text) {
+      const node = document.createElement(tag);
+      node.textContent = text || '';
+      return node;
+    }
+
+    function drawGrids(grids) {
+      const container = element('div');
+      container.className = 'samples';
+      grids.forEach(function (grid, index) {
+        const figure = element('figure');
+        const pixels = element('div');
+        pixels.className = 'pixels';
+        pixels.setAttribute('role', 'img');
+        pixels.setAttribute('aria-label', '三行点阵，' + grid.join('、'));
+        grid.join('').split('').forEach(function (digit) {
+          const pixel = element('span', digit);
+          pixel.className = digit === '1' ? 'pixel filled' : 'pixel';
+          pixels.appendChild(pixel);
+        });
+        figure.appendChild(element('figcaption', '图 ' + letters[index]));
+        figure.appendChild(pixels);
+        container.appendChild(figure);
+      });
+      return container;
+    }
+
+    let offset = 0;
+    groups.forEach(function (group) {
+      const section = element('section');
+      section.id = group.id;
+      section.appendChild(element('h2', group.title));
+      questions.slice(offset, offset + group.count).forEach(function (question, localIndex) {
+        const index = offset + localIndex;
+        const card = element('div');
+        card.className = 'question';
+        const field = element('fieldset');
+        field.appendChild(element('legend', (index + 1) + '. ' + question.text));
+        if (question.grids) field.appendChild(drawGrids(question.grids));
+        const options = element('div');
+        options.className = 'options';
+        const labels = question.options.map(function (option, optionIndex) {
+          const letter = letters[optionIndex];
+          const label = element('label');
+          const input = element('input');
+          input.type = 'radio';
+          input.name = 'q' + index;
+          input.value = letter;
+          input.checked = choices[index] === letter;
+          label.appendChild(input);
+          label.appendChild(element('span', letter + '. ' + option));
+          options.appendChild(label);
+          return label;
+        });
+        field.appendChild(options);
+        card.appendChild(field);
+        const explanation = element('p');
+        explanation.className = 'explanation';
+        explanation.hidden = true;
+        card.appendChild(explanation);
+        cards.push({ card: card, labels: labels, explanation: explanation });
+        section.appendChild(card);
+      });
+      list.appendChild(section);
+      offset += group.count;
+    });
+
+    function render() {
+      const complete = choices.filter(Boolean).length;
+      if (graded) {
+        const score = questions.filter(function (question, index) { return question.answer === choices[index]; }).length;
+        progress.textContent = '得分 ' + score + ' / ' + questions.length;
+      } else {
+        progress.textContent = '已答 ' + complete + ' / ' + questions.length;
+      }
+      cards.forEach(function (item, index) {
+        const question = questions[index];
+        item.explanation.hidden = !graded;
+        if (graded) {
+          const outcome = choices[index] === question.answer ? '答对' : '答错';
+          item.explanation.textContent = outcome + '。正确选项 ' + question.answer + '。' + question.why;
+        }
+        item.labels.forEach(function (label, optionIndex) {
+          const letter = letters[optionIndex];
+          label.classList.toggle('correct', graded && letter === question.answer);
+          label.classList.toggle('incorrect', graded && letter === choices[index] && letter !== question.answer);
+        });
+      });
+    }
+
+    function save() {
+      if (!storageAvailable) return;
+      try {
+        localStorage.setItem(key, JSON.stringify({ choices: choices, graded: graded }));
+      } catch (error) {
+        storageAvailable = false;
+      }
+    }
+
+    function report(message) {
+      status.textContent = storageAvailable ? message : message + ' 当前浏览器无法保存作答。';
+    }
+
+    form.addEventListener('change', function (event) {
+      const input = event.target;
+      if (input.type !== 'radio') return;
+      choices[Number(input.name.slice(1))] = input.value;
+      const wasGraded = graded;
+      graded = false;
+      render();
+      save();
+      report(wasGraded ? '已修改答案，可重新提交。' : '已记录本次作答。');
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const firstMissing = choices.indexOf('');
+      if (firstMissing !== -1) {
+        report('还有题目未作答，已定位到第 ' + (firstMissing + 1) + ' 题。');
+        cards[firstMissing].card.scrollIntoView({ block: 'center' });
+        cards[firstMissing].card.querySelector('input').focus({ preventScroll: true });
+        return;
+      }
+      graded = true;
+      render();
+      save();
+      report(progress.textContent + '。每题下方已显示解析。');
+    });
+
+    render();
+    if (graded) report('每题下方已显示解析。');
+    else if (!storageAvailable) report('请选择每题的答案。');
+  </script>
+</body>
+</html>

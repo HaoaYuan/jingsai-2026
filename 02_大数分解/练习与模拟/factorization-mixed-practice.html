@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大数分解 · 综合练习</title>
+  <style>
+    :root { color-scheme: light; --ink: #17372f; --green: #1f5945; --muted: #4f6359; --paper: #f6f4ec; --card: #fffef8; --line: #c8d4ca; --gold: #f6dc94; --bad: #8c392d; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .wrap { max-width: 960px; width: calc(100% - 40px); margin: 0 auto; }
+    header { background: #163f33; color: #fffef8; border-top: 6px solid var(--gold); padding: 30px 0 25px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: "Songti SC", SimSun, serif; line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { font-size: 1.65rem; }
+    header p { margin-top: 8px; color: #e2eee5; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-top: 11px; }
+    nav a { color: var(--gold); text-underline-offset: 4px; }
+    main { padding: 22px 0 45px; }
+    section { scroll-margin-top: 12px; }
+    section + section { margin-top: 24px; }
+    .questions { padding: 0; margin: 12px 0 0; list-style: none; }
+    .questions > li, .task { border: 1px solid var(--line); background: var(--card); padding: 10px 13px; margin-bottom: 8px; }
+    .questions .missing { border-color: var(--bad); }
+    fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+    legend { padding: 0; font-weight: 700; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin-top: 5px; }
+    .choices label { display: flex; align-items: baseline; gap: 7px; padding: 3px 4px; cursor: pointer; }
+    .choices input { margin: 0; flex: none; accent-color: var(--green); }
+    button, textarea, input { font: inherit; }
+    button { border: 1px solid var(--green); border-radius: 4px; padding: 6px 12px; color: #fff; background: var(--green); cursor: pointer; }
+    button:hover { background: #164735; }
+    :focus-visible { outline: 3px solid #976111; outline-offset: 3px; }
+    header :focus-visible { outline-color: var(--gold); }
+    input[type="text"], textarea { border: 1px solid #819b8b; border-radius: 4px; color: var(--ink); padding: 5px 8px; }
+    input[type="text"] { width: min(100%, 210px); margin-top: 6px; }
+    textarea { width: 100%; display: block; margin: 4px 0 6px; resize: vertical; }
+    pre, code { font-family: Consolas, "Courier New", monospace; }
+    pre { padding: 6px 8px; margin: 3px 0 0; overflow: auto; background: #edf1ea; font-size: .9rem; }
+    .feedback { margin-top: 7px; padding: 4px 7px; background: #e4f0e7; font-size: .91rem; }
+    .feedback.wrong { background: #faece8; color: var(--bad); }
+    .quiz-actions, .output-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .task { margin-top: 11px; border-left: 3px solid var(--green); }
+    .task h3 { margin-bottom: 6px; }
+    .task > p + p { margin-top: 5px; }
+    .sample { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+    .sample dt { font-size: .88rem; font-weight: 700; }
+    .sample dd { margin: 0; }
+    details { margin: 7px 0; }
+    summary { color: var(--green); font-weight: 700; cursor: pointer; }
+    .note { color: var(--muted); font-size: .9rem; margin-top: 7px; }
+    .error { color: var(--bad); }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 28px); }
+      .choices { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>大数分解综合练习</h1>
+      <p>先做 10 道客观题，再写 2 道必做程序题。完成后可挑战批量查询。</p>
+      <nav aria-label="页内导航"><a href="#objective">客观题</a><a href="#programming">程序题</a><a href="#batch">选做题</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="objective" aria-labelledby="objective-title">
+      <h2 id="objective-title">客观题</h2>
+      <p class="note">8 道单选、2 道填空，每题 1 分。提交后查看解析。</p>
+      <form id="quiz">
+        <ol id="questions" class="questions"></ol>
+        <div class="quiz-actions"><button type="submit">提交判分</button><output id="score" role="status" tabindex="-1"></output></div>
+      </form>
+    </section>
+
+    <section id="programming" aria-labelledby="programming-title">
+      <h2 id="programming-title">程序题</h2>
+      <p class="note">在 Python 中运行程序，再粘贴输出核对样例。样例通过后，自己换一组数据复测。</p>
+      <article class="task" id="exponents">
+        <h3>第 1 题 · 出现次数最多的质因数</h3>
+        <p>分解一个整数，找出出现次数最多的质因数。如果多个质因数并列，选其中最小的一个。</p>
+        <p><strong>输入</strong> 一个整数 <code>n</code>，满足 2 ≤ n ≤ 10<sup>10</sup>。</p>
+        <p><strong>输出</strong> 一行两个整数，依次为选中的质因数和它的出现次数，中间用一个空格隔开。</p>
+        <dl class="sample">
+          <div><dt>样例输入</dt><dd><pre>1764</pre></dd></div>
+          <div><dt>样例输出</dt><dd><pre id="example-exponents">2 2</pre></dd></div>
+        </dl>
+        <details><summary>查看提示</summary><p>试除时，用一个计数器记录当前质因数连续整除了几次。处理完一个质因数，就跟目前的最高次数比较。</p></details>
+        <label for="out-exponents">粘贴第 1 题样例的运行输出</label>
+        <textarea id="out-exponents" data-output rows="2" spellcheck="false"></textarea>
+        <div class="output-actions"><button type="button" data-check="exponents">核对样例</button><output id="result-exponents" role="status"></output></div>
+      </article>
+
+      <article class="task" id="common">
+        <h3>第 2 题 · 两数的共同质因数</h3>
+        <p>找出既能整除 <code>a</code> 又能整除 <code>b</code> 的质数。每个质数只输出一次。</p>
+        <p><strong>输入</strong> 一行两个整数 <code>a b</code>，满足 1 ≤ a, b ≤ 10<sup>10</sup>。</p>
+        <p><strong>输出</strong> 第一行是不同的共同质因数个数。第二行从小到大输出这些质因数，中间用一个空格隔开。没有时第二行输出「无」。</p>
+        <dl class="sample">
+          <div><dt>样例输入</dt><dd><pre>4200 1782</pre></dd></div>
+          <div><dt>样例输出</dt><dd><pre id="example-common">2
+2 3</pre></dd></div>
+        </dl>
+        <details><summary>查看提示</summary><p>可以分别分解两个数，再找两份质因数列表中共同出现的数。也可以先求最大公约数，再分解它。</p></details>
+        <label for="out-common">粘贴第 2 题样例的运行输出</label>
+        <textarea id="out-common" data-output rows="2" spellcheck="false"></textarea>
+        <div class="output-actions"><button type="button" data-check="common">核对样例</button><output id="result-common" role="status"></output></div>
+      </article>
+
+      <article class="task" id="batch">
+        <h3>第 3 题 · 批量查询质因数出现次数（选做）</h3>
+        <p>给定一批整数。对每个查询 <code>p</code>，数一数有多少个输入整数含有质因数 <code>p</code>。同一个输入中出现多次只计一次。输入列表里的相同数字按各自所在的位置分别计数。</p>
+        <p><strong>输入</strong> 第一行输入数据个数 <code>T</code> 和查询个数 <code>Q</code>（1 ≤ T, Q ≤ 10000）。第二行输入 T 个整数，每个在 1 至 100000 之间。第三行输入 Q 个查询整数，每个在 2 至 100000 之间。</p>
+        <p><strong>输出</strong> 按查询顺序，每个查询输出一行计数。如果查询值不是质数，输出 <code>0</code>。</p>
+        <dl class="sample">
+          <div><dt>样例输入</dt><dd><pre>6 6
+12 45 49 77 1 12
+2 3 7 11 13 9</pre></dd></div>
+          <div><dt>样例输出</dt><dd><pre id="example-batch">2
+3
+2
+1
+0
+0</pre></dd></div>
+        </dl>
+        <details><summary>查看提示</summary><p>先处理整批数据，准备一份「质因数 → 出现于多少个输入」的表。回答查询时直接查表。要加速分解，可以预先建立最小质因数表。</p></details>
+        <label for="out-batch">粘贴第 3 题样例的运行输出</label>
+        <textarea id="out-batch" data-output rows="4" spellcheck="false"></textarea>
+        <div class="output-actions"><button type="button" data-check="batch">核对样例</button><output id="result-batch" role="status"></output></div>
+      </article>
+    </section>
+    <p class="note" id="storage-status">作答和样例输出保存在当前浏览器。</p>
+    <noscript><p>请启用 JavaScript 后使用客观题判分和样例核对。程序题仍可阅读。</p></noscript>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+      var questions = [
+        { prompt: "已知 4374 = 2 × 3⁷。不同的质因数有几个？计入重复时，质因数一共有几个？",
+          options: ["2 个，8 个", "2 个，7 个", "7 个，8 个", "8 个，8 个"], answer: "A",
+          why: "不同的质因数只有 2 和 3。把指数 1 和 7 相加，得到 8 个。" },
+        { prompt: "用最小质因数表分解 91。已知 spf[91] = 7，除掉 7 后，下一步应查哪一个位置？",
+          options: ["spf[7]", "spf[84]", "spf[13]", "spf[91]"], answer: "C",
+          why: "91 除以 7 后的商是 13，下一步查商对应的位置。" },
+        { prompt: "核对程序给出的质因数分解结果时，哪组条件能确认结果正确，并且符合从小到大输出的要求？",
+          options: ["只检查顺序", "只检查所有因数的乘积", "检查第一项是 2", "检查各项是质数、乘积等于原数、顺序不下降"], answer: "D",
+          why: "乘积相等还可能混入合数，质数与乘积都正确也可能顺序不符。因此三项都要检查。" },
+        { prompt: "一批输入的最大值是 2209。要覆盖这批数需要的所有试除质数，按平方根上界应把素数表建到多少？",
+          options: ["23", "47", "45", "46"], answer: "B",
+          why: "2209 = 47²，分解 2209 时必须查到 47。" },
+        { prompt: "和跳偶试除相比，6k±1 试除在处理完 2、3 后会跳过下面哪一组原本还要检查的奇数？",
+          options: ["11 和 13", "5 和 7", "9 和 15", "17 和 19"], answer: "C",
+          why: "9 和 15 都是奇数，也是 3 的倍数。除尽 3 后可直接跳过这类数。" },
+        { prompt: "平方差法找到 a = 25、b = 4，且原数 n = a² − b²。用 (a − b, a + b) 得到哪一对因数？",
+          options: ["21 和 29", "4 和 25", "16 和 625", "25 和 29"], answer: "A",
+          why: "分别计算 25 − 4 和 25 + 4，得到 21 和 29。21 还可以继续分解。" },
+        { prompt: "对质因数列表 [2, 2, 2, 3, 3, 11] 逐项计数。counts[3] 应记录多少？",
+          options: ["1", "2", "3", "6"], answer: "B",
+          why: "键 3 对应质因数 3，值记录 3 在列表里出现的次数，即 2。" },
+        { prompt: "在批量质因数查询中，输入列表是 [8, 9, 12, 1]，问有多少个输入含质因数 2。应按哪种规则计数？",
+          options: ["把 8 里的三个 2 和 12 里的两个 2 相加", "只统计恰好等于 2 的输入", "把小于 12 的输入都计入", "8 和 12 各计一次"], answer: "D",
+          why: "统计的是符合条件的输入个数，同一个输入里重复出现的 2 只计一次。" },
+        { prompt: "从 88 开始反复除以 2，直到不能再整除，最后剩下的数是多少？", answer: "11",
+          why: "88 依次变为 44、22、11。11 不能再被 2 整除。" },
+        { prompt: "已知 n = 2⁴ × 3³ × 5²。n 的正因数中，有几个能被 4 整除？", answer: "36",
+          why: "2 的指数可取 2、3、4，3 和 5 的指数分别有 4 种、3 种取法，共 3 × 4 × 3 = 36 个。" }
+      ];
+      var form = document.getElementById("quiz");
+      var score = document.getElementById("score");
+      var storageStatus = document.getElementById("storage-status");
+      var outputs = Array.from(document.querySelectorAll("[data-output]"));
+      var key = "ds_factorization_mixed_practice_v1";
+      var graded = false;
+
+      function element(tag, text) {
+        var node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      var rows = questions.map(function (question, index) {
+        var name = "q" + (index + 1);
+        var item = element("li");
+        var field = element("fieldset");
+        var prompt = element("legend", (index + 1) + "．" + question.prompt);
+        prompt.id = name + "-label";
+        field.appendChild(prompt);
+        if (question.options) {
+          var choices = element("div");
+          choices.className = "choices";
+          question.options.forEach(function (option, optionIndex) {
+            var label = element("label");
+            var input = element("input");
+            input.type = "radio";
+            input.name = name;
+            input.value = "ABCD"[optionIndex];
+            label.appendChild(input);
+            label.appendChild(element("span", input.value + "．" + option));
+            choices.appendChild(label);
+          });
+          field.appendChild(choices);
+        } else {
+          var blank = element("input");
+          blank.type = "text";
+          blank.inputMode = "numeric";
+          blank.autocomplete = "off";
+          blank.name = name;
+          blank.setAttribute("aria-labelledby", prompt.id);
+          field.appendChild(blank);
+        }
+        var feedback = element("p");
+        feedback.className = "feedback";
+        feedback.hidden = true;
+        item.appendChild(field);
+        item.appendChild(feedback);
+        document.getElementById("questions").appendChild(item);
+        return { name: name, item: item, inputs: field.querySelectorAll("input"), feedback: feedback };
+      });
+
+      function answers() {
+        var data = new FormData(form);
+        return rows.map(function (row) { return data.get(row.name) || ""; });
+      }
+
+      function normalize(value) { return value.normalize("NFKC").trim(); }
+      function render(values) {
+        var correctCount = 0;
+        var filled = 0;
+        rows.forEach(function (row, index) {
+          var question = questions[index];
+          var value = normalize(values[index]);
+          if (value) filled += 1;
+          row.item.classList.remove("missing");
+          row.feedback.hidden = !graded;
+          if (!graded) return;
+          var correct = question.answer === value;
+          if (correct) correctCount += 1;
+          row.feedback.classList.toggle("wrong", !correct);
+          row.feedback.textContent = (correct ? "答对了。" : "正确答案为 " + question.answer + "。") + question.why;
+        });
+        score.textContent = graded ? "得分 " + correctCount + " / 10。" : "已答 " + filled + " / 10 题。";
+      }
+
+      function save(values) {
+        try {
+          localStorage.setItem(key, JSON.stringify({
+            answers: values, graded: graded, outputs: outputs.map(function (input) { return input.value; })
+          }));
+          storageStatus.textContent = "作答和样例输出保存在当前浏览器。";
+        } catch (error) {
+          storageStatus.textContent = "浏览器无法保存作答，刷新后需要重新填写。";
+        }
+      }
+
+      try {
+        var saved = JSON.parse(localStorage.getItem(key) || "null");
+        if (saved && Array.isArray(saved.answers)) {
+          rows.forEach(function (row, index) {
+            var value = saved.answers[index];
+            if (typeof value !== "string") return;
+            row.inputs.forEach(function (input) {
+              if (input.type === "radio") input.checked = input.value === value;
+              else input.value = value;
+            });
+          });
+          graded = saved.graded === true && answers().every(function (value) { return normalize(value) !== ""; });
+        }
+        if (saved && Array.isArray(saved.outputs)) {
+          outputs.forEach(function (input, index) {
+            if (typeof saved.outputs[index] === "string") input.value = saved.outputs[index];
+          });
+        }
+      } catch (error) {
+        storageStatus.textContent = "浏览器无法恢复作答记录。";
+      }
+      render(answers());
+
+      form.addEventListener("input", function () {
+        graded = false;
+        var values = answers();
+        render(values);
+        save(values);
+      });
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var values = answers();
+        var blank = values.findIndex(function (value) { return normalize(value) === ""; });
+        graded = blank === -1;
+        render(values);
+        if (graded) {
+          save(values);
+          score.focus();
+        } else {
+          var row = rows[blank];
+          row.item.classList.add("missing");
+          row.feedback.classList.add("wrong");
+          row.feedback.textContent = "请先完成这道题。";
+          row.feedback.hidden = false;
+          row.inputs[0].focus();
+        }
+      });
+
+      function normalizeOutput(value) { return value.replace(/\r\n?/g, "\n").trim(); }
+      document.querySelectorAll("[data-check]").forEach(function (button) {
+        var id = button.dataset.check;
+        var input = document.getElementById("out-" + id);
+        var result = document.getElementById("result-" + id);
+        var expected = normalizeOutput(document.getElementById("example-" + id).textContent);
+        input.addEventListener("input", function () {
+          result.textContent = "";
+          save(answers());
+        });
+        button.addEventListener("click", function () {
+          var actual = normalizeOutput(input.value);
+          var matches = actual === expected;
+          result.classList.toggle("error", !matches);
+          result.textContent = !actual ? "请先粘贴运行输出。" :
+            (matches ? "输出与本题样例一致。" : "与样例不同。请核对数字、空格和换行。");
+        });
+      });
+    }());
+  </script>
+</body>
+</html>

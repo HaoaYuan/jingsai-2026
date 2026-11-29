@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识工程备赛课</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#172a31; --muted:#45606a; --deep:#102c33; --paper:#f4f4ea;
+  --card:#fffefa; --accent:#156454; --mint:#dceee4; --yellow:#f1dd98;
+  --line:#cbd7d2; --warn:#8a380e;
+}
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.65 "Instrument Sans","Microsoft YaHei UI","Microsoft YaHei",sans-serif; }
+h1,h2,h3,p { margin:0 0 .65rem; }
+h1 { font-size:clamp(2rem,4.7vw,3.35rem); line-height:1.16; }
+h2 { font-size:clamp(1.45rem,3.5vw,2.2rem); line-height:1.3; }
+h3 { font-size:1.15rem; line-height:1.45; }
+.wrap { width:min(1160px,calc(100% - 2rem)); margin-inline:auto; }
+header { color:white; background:var(--deep); padding:2.3rem 0 1.8rem; border-bottom:5px solid var(--yellow); }
+.header-inner { display:grid; grid-template-columns:1.1fr 1fr; align-items:end; gap:2rem; }
+header p { color:#d2e8e2; }
+header p:last-child { margin-bottom:0; }
+.schedule-note { margin-top:.9rem; font-size:.92rem; }
+.schedule { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr)); gap:.6rem; }
+.schedule button { min-height:4rem; text-align:left; background:#1f4349; color:white; border:1px solid #547577; }
+.schedule button[aria-pressed=true] { background:var(--yellow); border-color:var(--yellow); color:var(--deep); }
+.schedule small { display:block; font-size:.84rem; }
+.layout { display:grid; grid-template-columns:246px minmax(0,1fr); gap:1.55rem; align-items:start; padding:1.4rem 0 2rem; }
+nav { min-width:0; background:var(--card); border:1px solid var(--line); padding:.85rem; border-radius:12px; }
+nav a { display:flex; justify-content:space-between; gap:.45rem; align-items:center; color:var(--ink); padding:.42rem .6rem; text-decoration:none; border-radius:6px; line-height:1.45; }
+nav a:hover, nav a[aria-current=step] { background:var(--mint); }
+nav a[aria-current=step] { font-weight:700; color:#124f43; }
+nav small { flex:none; font-size:.77rem; color:var(--muted); }
+nav .extras { border-top:1px solid var(--line); margin-top:.7rem; padding-top:.6rem; }
+progress { width:100%; height:.55rem; accent-color:var(--accent); }
+.status, .time { color:var(--muted); font-size:.9rem; }
+.card { padding:1.05rem 1.2rem; margin:.75rem 0; background:var(--card); border:1px solid var(--line); border-radius:12px; min-width:0; overflow-wrap:anywhere; }
+.intro { background:var(--mint); border:1px solid #bdd8cb; }
+.intro p:last-child,.card p:last-child { margin-bottom:0; }
+.copy { white-space:pre-line; }
+.frame-table { width:100%; border-collapse:collapse; margin:.75rem 0 0; }
+.frame-table caption { caption-side:top; text-align:left; font-weight:700; color:#124f43; padding-bottom:.35rem; }
+.frame-table th,.frame-table td { border:1px solid var(--line); padding:.42rem .65rem; text-align:left; vertical-align:top; }
+.frame-table th { background:#e2eee6; }
+.field-title { margin:1rem 0 .35rem; padding-bottom:.3rem; border-bottom:1px dashed var(--line); font-size:1.02rem; }
+.card > .field-title:first-child { margin-top:0; }
+.card > label.copy { display:block; margin-top:.7rem; }
+.topic-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr)); gap:.5rem; margin:.6rem 0; }
+button.topic { text-align:left; background:var(--card); color:var(--ink); border:1px solid #829c95; padding:.5rem .7rem; line-height:1.35; }
+button.topic small { display:block; font-size:.78rem; font-weight:400; color:var(--muted); }
+button.topic[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:white; }
+button.topic[aria-pressed=true] small { color:#d2e8e2; }
+button.topic[hidden] { display:none; }
+.day-list { grid-template-columns:repeat(2,minmax(0,1fr)); border-bottom:1px solid var(--line); padding-bottom:.8rem; }
+code { font:1em/1.5 "IBM Plex Mono",Consolas,"Microsoft YaHei UI",monospace; color:#114b40; background:#e5f0e9; padding:.05em .2em; border-radius:3px; }
+button,select,textarea { font:inherit; }
+button { color:#fff; background:var(--accent); border:1px solid var(--accent); padding:.42rem .85rem; border-radius:7px; cursor:pointer; min-height:2.65rem; }
+button.secondary { background:var(--card); color:var(--ink); border-color:#829c95; }
+button:disabled { opacity:.55; cursor:default; }
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid #b96b29; outline-offset:2px; }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin:.7rem 0; }
+select,textarea { max-width:100%; border:1px solid #819c93; border-radius:7px; background:white; color:var(--ink); padding:.45rem .55rem; }
+textarea { display:block; width:100%; min-height:5.4rem; resize:vertical; margin-top:.55rem; }
+fieldset { min-width:0; border:0; padding:0; margin:0; }
+legend { font-weight:700; padding:0; margin-bottom:.5rem; }
+.option { display:flex; align-items:baseline; gap:.5rem; background:#f3f6f2; padding:.44rem .65rem; border-radius:6px; margin:.28rem 0; cursor:pointer; }
+input[type=radio] { accent-color:var(--accent); }
+.feedback { color:#105344; }
+.feedback.error { color:var(--warn); }
+.feedback:empty { display:none; }
+.feedback:not(:empty) { margin-top:.55rem; }
+.edge { display:flex; gap:.45rem; align-items:center; flex-wrap:wrap; margin:.7rem 0; }
+.edge span, .nodes span { padding:.27rem .55rem; border-radius:5px; background:var(--mint); }
+.edge strong { color:#17594c; }
+.tree { background:#edf2ed; padding:.7rem .9rem; border-radius:8px; line-height:1.45; font:1rem/1.45 Consolas,"Microsoft YaHei UI",monospace; overflow:auto; }
+.nodes { display:flex; flex-wrap:wrap; gap:.28rem; min-height:1.8rem; align-items:center; }
+.nodes span:last-child { background:var(--yellow); }
+.drawing { background:#f2f6f0; border:1px solid var(--line); border-radius:9px; padding:.65rem; margin:.65rem 0; }
+.drawing h4 { margin:0 0 .45rem; font-size:1rem; }
+.drawing .node-group + h4 { margin-top:.65rem; }
+.graph-node { display:inline-block; background:white; border:1px solid #789f93; border-radius:7px; padding:.2rem .45rem; text-align:center; font-weight:650; }
+.graph-node.path { background:var(--yellow); border-color:#9a772e; }
+.node-group { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; }
+.rule-node { background:var(--accent); color:white; padding:.18rem .4rem; border-radius:5px; }
+.inference-step { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:.42rem 0; }
+.rule-list { margin:.45rem 0; padding-left:1.4rem; }
+.premises { display:flex; flex-wrap:wrap; gap:.45rem; }
+.premises label { padding:.15rem .3rem; background:white; border:1px solid var(--line); border-radius:5px; }
+.search-tree { margin:.4rem 0; }
+.search-tree ul { list-style:none; padding:0 0 0 1.5rem; margin:.15rem 0 .15rem .65rem; }
+.search-tree li { position:relative; padding:.2rem 0; }
+.search-tree li::before { content:''; position:absolute; border-left:2px solid #789f93; border-bottom:2px solid #789f93; left:-1.5rem; top:0; width:1.5rem; height:1.12rem; }
+.search-tree li:not(:last-child)::after { content:''; position:absolute; border-left:2px solid #789f93; left:-1.5rem; top:1.1rem; bottom:0; }
+.route-map { position:relative; max-width:440px; aspect-ratio:440 / 215; margin:.45rem auto; }
+.route-map .graph-node { position:absolute; transform:translate(-50%,-50%); min-width:1.8rem; padding:.02rem .3rem; }
+.route-line { position:absolute; height:2px; background:#527e71; transform-origin:0 50%; }
+.route-line::after { content:''; position:absolute; right:0; top:-3px; border-left:6px solid #527e71; border-top:4px solid transparent; border-bottom:4px solid transparent; }
+.controls input[type=text] { font:inherit; width:11rem; max-width:100%; padding:.35rem; border:1px solid #819c93; border-radius:6px; }
+details > summary { cursor:pointer; font-weight:650; }
+.pager { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.95rem 0; }
+.pager button:last-child { margin-left:auto; }
+.score { padding:.65rem .8rem; border-radius:7px; background:var(--mint); }
+footer { padding:0 0 1.5rem; font-size:.86rem; color:var(--muted); }
+@media (min-width:881px) { nav { position:sticky; top:1rem; } }
+@media (max-width:880px) {
+  .header-inner,.layout { grid-template-columns:1fr; gap:.85rem; }
+  header { padding:1.45rem 0 1rem; }
+  nav div#steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+  .layout { padding-top:.85rem; }
+}
+@media (max-width:420px) {
+  .wrap { width:calc(100% - 1rem); }
+  .card { padding:.85rem; }
+  .schedule button { padding-inline:.5rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <div>
+      <p>2026 人工智能素养提升实践活动 · 初中组</p>
+      <h1>知识工程备赛课</h1>
+      <p>七年级零基础 · 两天各 90 分钟，或一节课 40 分钟冲刺 · 离线学习</p>
+    </div>
+    <div class="schedule" aria-label="课程日期">
+      <button type="button" data-day="1" aria-pressed="false">第一天<small>把材料表示清楚</small></button>
+      <button type="button" data-day="2" aria-pressed="false">第二天<small>根据依据推理与搜索</small></button>
+      <button type="button" data-day="3" aria-pressed="false">一节课冲刺<small>40 分钟 · 只有一节课时用</small></button>
+    </div>
+  </div>
+  <p class="wrap schedule-note">缺了课、只有一节课？直接点「一节课冲刺」。两天完整讲解仍然保留。</p>
+</header>
+<div class="wrap layout">
+  <nav aria-label="学习目录">
+    <div id="progress-text" class="status"></div>
+    <progress id="progress" aria-label="课堂任务完成进度"></progress>
+    <div id="steps"></div>
+    <div class="extras">
+      <a href="#practice-bank">生活情境专项题库</a>
+      <a href="#extensions">选练与考前速查</a>
+    </div>
+  </nav>
+  <main id="task" tabindex="-1"><noscript>请在浏览器中启用 JavaScript，以使用课程和练习。</noscript></main>
+</div>
+<footer class="wrap">按《知识工程》项目说明编排。草稿与完成状态保存在当前浏览器。需要带走记录时，可下载学习记录。</footer>
+<script type="application/json" id="course-data">{"schemaVersion":"1.0","title":"知识工程备赛课","grade":"七年级","duration":"2 × 90 分钟 + 一节课冲刺 40 分钟","modules":[{"id":"start","day":1,"minutes":8,"title":"从一句话找信息","goal":"圈出对象和关系，区分事实与规则。","components":[{"type":"concept-example","title":"先读三句话","text":"① 雨量计位于气象站。\n② 七（2）班设计了巡线车。\n③ 如果温度超过 30 ℃，则开启风扇。"},{"type":"concept-example","title":"原文说了什么","text":"① 和 ② 提供了可以直接记录的事实。③ 给出条件和动作，是一条规则。从 ③ 可以读出什么情况下要开风扇，要判断现在该不该开，还需要当前温度。"},{"type":"mcq-quiz","id":"start-q","question":"哪句话给出了一条规则？","options":[{"text":"活动室里有投影仪。","correct":false},{"text":"只要天色变暗，就开启路灯。","correct":true},{"text":"科学社团有七名成员。","correct":false}],"explanation":"「天色变暗」是触发条件，「开启路灯」是动作。"},{"type":"worksheet","id":"start-a","fields":[{"id":"start-a","exportLabel":"事实与规则","prompt":"写一句校园事实，再写一句带触发条件的规则。"}]}]},{"id":"frames","day":1,"minutes":12,"title":"用框架整理一个对象","goal":"能区分槽、侧面和值，遇到材料缺失时保留未知。","components":[{"type":"frame-table","title":"例题 · 雨量计设备卡","object":"雨量计 G1","columns":["槽","侧面","值"],"rows":[["测量值","单位：毫米","12"],["设备编号","格式：字母与数字","G1"]],"text":"框架对象是雨量计 G1。槽是要记录的属性，如「测量值」。值是这个属性的具体内容，如 12。侧面补充属性的单位、范围或限制，如「单位为毫米」。"},{"type":"mcq-quiz","id":"frames-q","question":"登记表记录了巡线车的电池数量，重量一栏没有资料。重量值应该怎样填？","options":[{"text":"填 0。","correct":false},{"text":"填和另一辆车相同的重量。","correct":false},{"text":"标记未知，等测量后补填。","correct":true}],"explanation":"材料缺少重量事实。填 0 会把暂时未知误记为已经测得的数值。"},{"type":"worksheet","id":"frames-a","fields":[{"id":"frames-a","exportLabel":"巡线车设备卡","prompt":"给「巡线车 T2，电池 2 节，重量未测」建卡。写出两个槽、各自的值，以及一个可以确定的侧面。"}]}]},{"id":"network","day":1,"minutes":16,"title":"用语义网络画关系","goal":"改变语序或边名后，仍能画出准确方向。","components":[{"type":"concept-example","title":"把两个对象连起来","text":"语义网络用节点表示对象或类别，用带名称的箭头表示关系。读图时，沿箭头念「起点＋关系名＋终点」。\n雨量计 → 位于 → 气象站\n巡线车 → 属于 → 机器人\n车轮 → 是……的一部分 → 巡线车"},{"type":"relation-lab","title":"改写同一句话"},{"type":"mcq-quiz","id":"network-q","question":"「车轮是巡线车的一部分」应画哪条边？","options":[{"text":"车轮 → 是……的一部分 → 巡线车","correct":true},{"text":"车轮 → 属于类别 → 巡线车","correct":false},{"text":"巡线车 → 是……的一部分 → 车轮","correct":false}],"explanation":"顺箭头读回原句。组成关系描述部件与整体，类别关系描述某个对象属于哪一类。"},{"type":"worksheet","id":"network-a","fields":[{"id":"network-a","exportLabel":"校园作品关系图","prompt":"美术社制作了校园海报，海报位于一楼展板，海报是一种宣传材料。用三条带关系名的箭头表示，可在纸上画。"}]}]},{"id":"predicates","day":1,"minutes":14,"title":"用谓词写事实","goal":"数清参数，用读回原句的方法检查参数顺序。","components":[{"type":"concept-example","title":"谓词名和括号里的对象","text":"`机器人(小巡)` 表示「小巡是机器人」。一个参数，叫一元谓词。\n`设计(七二班, 小巡)` 表示「七二班设计了小巡」。两个参数，叫二元谓词。\n`位于(雨量计, 气象站)` 可还原为「雨量计 → 位于 → 气象站」。"},{"type":"concept-example","title":"交换参数再读一次","text":"地图上的「相邻」在本题中是双向关系，`相邻(A, B)` 和 `相邻(B, A)` 同时成立。`借给(A, B)` 中第一个参数是出借者，第二个是借入者，调换后表达另一件事。"},{"type":"mcq-quiz","id":"predicates-q","question":"谓词 `保管(x, y)` 表示「x 保管 y」。哪项表示「话筒由广播员保管」？","options":[{"text":"保管(话筒, 广播员)","correct":false},{"text":"保管(广播员, 话筒)","correct":true},{"text":"话筒(保管, 广播员)","correct":false}],"explanation":"先确定关系名「保管」，再依序填保管者和被保管的对象。"},{"type":"worksheet","id":"predicates-a","fields":[{"id":"predicates-a","exportLabel":"图与谓词互译","prompt":"把 `饲养(小林, 金鱼)` 画成一条边。再把「金鱼是一种动物」和「金鱼位于水族箱」分别写成谓词。"}]}]},{"id":"break-one","day":1,"minutes":5,"title":"离屏休息","goal":"起身活动，5 分钟后继续。","components":[]},{"id":"quantifiers","day":1,"minutes":14,"title":"判断「所有」与「至少一个」","goal":"能选用 ∀ 或 ∃，能用一个反例推翻全称判断。","components":[{"type":"concept-example","title":"先找证据，再写符号","text":"设备清单包含三台传感器。T1 有编号且能测温，H1 有编号且能测湿，L1 无编号且能测光。要推翻「所有传感器都有编号」，找出 L1 即可。要证实「至少一台传感器能测温」，找出 T1 即可。"},{"type":"concept-example","title":"两种公式的读法","text":"`∀x (传感器(x) → 有编号(x))` 读作「对任何 x，如果 x 是传感器，那么 x 有编号」。\n`∃x (传感器(x) ∧ 能测温(x))` 读作「至少有一个 x，它是传感器，而且它能测温」。\n`∀` 表示所有，`∃` 表示至少一个，`→` 读作如果……那么……，`∧` 读作并且，`¬` 读作并非。"},{"type":"mcq-quiz","id":"quant-q","question":"看到一名社员会编程，现有记录支持哪项判断？","options":[{"text":"至少有一名社员会编程。","correct":true},{"text":"所有社员都会编程。","correct":false},{"text":"恰好只有一名社员会编程。","correct":false}],"explanation":"一个符合条件的例子就支持「至少一个」。要判断其他社员的能力，需要更多资料。"},{"type":"worksheet","id":"quant-a","fields":[{"id":"quant-a","exportLabel":"社团量词练习","prompt":"分别表示「所有合唱团成员都参加彩排」「至少一名合唱团成员会弹琴」。再写出一个能推翻第一句话的反例。"}]}]},{"id":"rules","day":1,"minutes":13,"title":"写规则，逐项查条件","goal":"能判断一条规则是否触发，并区分边界和缺失信息。","components":[{"type":"concept-example","title":"风扇启动规则","text":"`IF 温度 > 30 ℃ AND 有人在场 THEN 开启风扇`\nIF 后是条件，THEN 后是结论或动作，AND 表示两个条件都要满足。这是一条产生式规则。测试时只判断这一条规则。"},{"type":"rule-lab","title":"改变温度和在场信息"},{"type":"mcq-quiz","id":"rules-q","question":"器材室规定「有预约且有管理员在场，才触发开门规则」。已预约，管理员是否在场未记录。怎样判断这条规则？","options":[{"text":"触发，因为已预约。","correct":false},{"text":"确定管理员不在。","correct":false},{"text":"是否触发还缺管理员在场的信息。","correct":true}],"explanation":"「已预约」只满足一个条件。需要管理员在场的事实，才能用这条规则开门。"},{"type":"worksheet","id":"rules-a","fields":[{"id":"rules-a","exportLabel":"改变规则的边界","prompt":"把风扇规则的温度条件改为「达到 30 ℃」。30 ℃ 且有人在场时，两版规则分别怎样判断？用 > 和 ≥ 写出区别。"}]}]},{"id":"day-one-check","day":1,"minutes":8,"title":"在广播站选用表示法","goal":"独立匹配属性、关系与规则，再说明理由。","components":[{"type":"concept-example","title":"广播站材料","text":"话筒 M2 的工作频率为 640 MHz，保管员是小林。每天开播前，如果设备通过检查且有人值班，就允许开播。"},{"type":"worksheet","id":"station-a","fields":[{"id":"station-a","exportLabel":"广播站过关","prompt":"写一行框架（槽、侧面、值），画一条保管关系边并写成二元谓词，再写出开播规则。有余力时，说明为什么三种写法各适合一种信息。"}]}]},{"id":"deduction","day":2,"minutes":12,"title":"沿规则推出新事实","goal":"把一段演绎写成可检查的推理链。","components":[{"type":"concept-example","title":"三段论与两步推理","text":"大前提是一般规则，小前提是具体事实。所有校队成员都参加集训。小岚是校队成员。所以小岚参加集训。\n反过来推要小心。只知道「小宇参加集训」，不能确定他是校队成员，因为体验组也可能参加集训。\n但规则一定执行时，可以排除条件：小岚没有参加集训，所以小岚不是校队成员。这叫否逆推法：结论没出现，条件就没成立。"},{"type":"concept-example","title":"把上一步的结论接到下一步","text":"事实库记录 `读数异常(气压计)`。规则库的 R1 是「如果读数异常，则设备需要复检」，R2 是「如果设备需要复检，则加入复检清单」。先用 R1 得到 `需要复检(气压计)`，再用 R2 得到 `加入清单(气压计)`。"},{"type":"inference-drawing","title":"画出推理链","scenarios":[{"id":"exhibit","title":"展板检查 · 两步相接","facts":["展板松动"],"rules":[{"id":"R1","inputs":["展板松动"],"output":"需要加固"},{"id":"R2","inputs":["需要加固"],"output":"暂停展示"}],"goal":"暂停展示"},{"id":"greenhouse","title":"温室监测 · 两项条件缺一项","facts":["土壤偏干","控制器在线"],"evidence":"设备检测合格","rules":[{"id":"R1","inputs":["土壤偏干"],"output":"需要补水"},{"id":"R2","inputs":["需要补水","设备检测合格"],"output":"允许自动补水"}],"goal":"允许自动补水"},{"id":"radio","title":"广播站 · 挑出和目标有关的事实","facts":["电池装好","话筒完成配对","海报已张贴"],"rules":[{"id":"R1","inputs":["海报已张贴"],"output":"公告已发布"},{"id":"R2","inputs":["话筒完成配对","电池装好"],"output":"话筒可使用"},{"id":"R3","inputs":["话筒可使用"],"output":"可以开始录音"}],"goal":"可以开始录音"}]},{"type":"mcq-quiz","id":"deduction-q","question":"「所有通过预检的展品都能入场」。展品甲能入场。根据这一条规则，关于展品甲通过预检能判断什么？","options":[{"text":"一定通过。","correct":false},{"text":"目前无法确定。","correct":true},{"text":"一定没通过。","correct":false}],"explanation":"只能从「通过预检」推出「能入场」。题面没有给出从入场反推预检的依据。"},{"type":"worksheet","id":"deduction-a","fields":[{"id":"deduction-a","exportLabel":"水族箱 · 把已知结论接到下一步","prompt":"已知「过滤泵停转」和「备用泵可用」。R1「过滤泵停转 → 需要处理」，R2「需要处理且备用泵可用 → 启动备用泵」。写出两步推理。若改为「备用泵状态未知」，哪一步还能画，哪一步需要补证据？"}]}]},{"id":"induction","day":2,"minutes":8,"title":"从事例提出猜想","goal":"能判断记录是支持、反例还是无关证据。","components":[{"type":"concept-example","title":"三次观察后的猜想","text":"周一、周二和周三，观察到有阳光时 A 花坛的花都开着。可提出猜想「A 花坛有阳光时，花会开放」。归纳是从具体事例提出一般判断。记录可以支持猜想，光照是否造成开花还需要比较温度、时间等因素。"},{"type":"mcq-quiz","id":"induction-q","question":"哪条新记录直接推翻「A 花坛有阳光时花会开」？","options":[{"text":"B 花坛没阳光，花没开。","correct":false},{"text":"A 花坛有阳光，花开了。","correct":false},{"text":"A 花坛有阳光，花没开。","correct":true}],"explanation":"A 花坛和有阳光都满足猜想的条件，「花没开」与猜想的结果相反。"},{"type":"worksheet","id":"induction-a","fields":[{"id":"induction-a","exportLabel":"修改归纳结论","prompt":"已知三台同型号设备的续航都超过 6 小时，后来发现第四台只有 4 小时。写一句符合这四次观察的结论，再写一种可以继续调查的因素。"}]}]},{"id":"conflict","day":2,"minutes":8,"title":"两条规则同时命中","goal":"先找出命中的规则，再查题面如何确定优先级。","components":[{"type":"concept-example","title":"活动室预约","text":"事实库：来访者是社团成员，活动室正在检修。\nR1：社团成员可预约。\nR2：活动室检修期间暂停预约。\n题面规定，检修规则 R2 优先于 R1。两条规则都命中且结论冲突，因此按 R2 暂停预约。"},{"type":"mcq-quiz","id":"conflict-q","question":"改用另一套系统，题面只有 R1、R2 和上述事实。要得到唯一结论，还需什么信息？","options":[{"text":"冲突规则的优先级或其他裁决规则。","correct":true},{"text":"随便选择先读到的一条规则。","correct":false},{"text":"把两个冲突结论都作为最终决定。","correct":false}],"explanation":"发现冲突之后，需要明确的裁决依据。题目有时会直接规定特定规则优先于一般规则。"},{"type":"worksheet","id":"conflict-a","fields":[{"id":"conflict-a","exportLabel":"迁移到借用规则","prompt":"规则 R1「有效预约允许领设备」，R2「设备标为维修时禁止领取」，并规定 R2 优先。设备甲有有效预约且标为维修。写出命中的规则、采用哪条规则和最终决定。"}]}]},{"id":"search","day":2,"minutes":15,"title":"用两种方法搜索路线","goal":"区分访问顺序、搜索树和最后走到目标的路线。","components":[{"type":"concept-example","title":"先约定怎样记录","text":"节点代表一个状态，例如「人在校门」。路代表允许的移动。搜索树从起点出发，每个新节点记下第一次发现它的父节点。题目给了候选顺序时，DFS 和 BFS 都按该顺序考虑邻居。"},{"type":"concept-example","title":"DFS 与 BFS","text":"深度优先（DFS）先沿一条分支向下，走不通就退到最近有未检查分支的位置。宽度优先（BFS）先检查离起点一步的节点，再检查两步的节点。两种搜索都可以按父节点回溯出路线。"},{"type":"search-lab","title":"先猜下一站，再点击验证"},{"type":"search-drawing","title":"自己画一棵搜索树","scenarios":[{"id":"gallery","title":"展馆通路 · 两条路都能到目标","goal":"G","edges":{"A":["B","C"],"B":["D"],"C":["G"],"D":["G"],"G":[]},"positions":{"A":[220,24],"B":[104,76],"C":[330,91],"D":[104,137],"G":[220,190]}},{"id":"gallery-closure","title":"展馆通路 · 从 C 到 G 的通路关闭","goal":"G","edges":{"A":["B","C"],"B":["D"],"C":[],"D":["G"],"G":[]},"positions":{"A":[220,24],"B":[104,76],"C":[330,91],"D":[104,137],"G":[220,190]}},{"id":"delivery","title":"机器人送货 · 回路与岔路","goal":"G","edges":{"A":["B","C"],"B":["D","E"],"C":["E"],"D":["A"],"E":["G"],"G":[]},"positions":{"A":[220,24],"B":[116,77],"C":[324,77],"D":[28,126],"E":[220,132],"G":[220,190]}},{"id":"menu","title":"文件菜单 · 两条分支深浅不同","goal":"G","edges":{"A":["B","C"],"B":["D"],"C":["E","F"],"D":[],"E":["G"],"F":[],"G":[]},"positions":{"A":[220,18],"B":[96,68],"C":[344,68],"D":[34,120],"E":[296,122],"F":[416,122],"G":[296,200]}}]},{"type":"worksheet","id":"search-a","fields":[{"id":"search-a","exportLabel":"访问顺序与路线","prompt":"在上面的「自己画一棵搜索树」里切换到「文件菜单」。从 A 开始，用 DFS 与 BFS 分别找 G。写出两个访问顺序，再写出目标路线，并画出任一策略在到达 G 时已发现的搜索树。"}]}]},{"id":"break-two","day":2,"minutes":5,"title":"离屏休息","goal":"离开屏幕，看向远处，5 分钟后继续。","components":[]},{"id":"ethics","day":2,"minutes":9,"title":"检查规则的数据与影响","goal":"指出具体数据或规则、受影响的人和可以执行的修改。","components":[{"type":"concept-example","title":"偏见 · 用提交次数衡量努力程度","text":"线上提交次数只记录部分学习行为。只看这个数，可能低估常做纸笔练习、共用一台电脑或网络不便的学生。可以加入课堂作品和教师观察，并允许学生补充证据。"},{"type":"concept-example","title":"隐私 · 失物招领屏","text":"大屏公开完整手机号，经过的人就可能看到并保存。可以在屏幕上显示物品编号和认领地点，由值班老师核验后联系失主。"},{"type":"mcq-quiz","id":"ethics-q","question":"图书馆只想统计每天进馆人次，哪种记录能满足目标并减少隐私暴露？","options":[{"text":"保存所有人的姓名、照片和进馆时间。","correct":false},{"text":"把每人的借阅记录公开。","correct":false},{"text":"由计数器累计每日进馆次数。","correct":true}],"explanation":"若统计目标是进馆人次，每日总计即可。若要数不同访客，需要另外约定去重方式和数据保存范围。"},{"type":"worksheet","id":"ethics-a","fields":[{"id":"ethics-a","exportLabel":"改写校园系统规则","prompt":"「智能作业榜按上传次数评努力程度，并展示每人完整手机号」。找出一项偏见风险和一项隐私风险，各写出受影响者和一个具体改法。"}]}]},{"id":"mock","day":2,"minutes":26,"title":"综合模拟","goal":"完成 10 道单选和 3 道问答。问答写清步骤，图可以画在纸上。","components":[{"type":"mock-exam","title":"校园科技节"}]},{"id":"review","day":2,"minutes":7,"title":"找出错因，再做一个变式","goal":"把一道错题订正到具体步骤，尝试条件变化后的同类题。","components":[{"type":"concept-example","title":"选择一项检查","text":"表示题：箭头和谓词参数按定义读得通吗？\n推理题：每一步能找到事实或规则作依据吗？\n搜索题：能分别写出检查过的节点、父节点和到达目标的路线吗？\n伦理题：能说清受影响的人和可行的改法吗？"},{"type":"mcq-quiz","id":"review-q","question":"系统规定「语音分贝达到 60 时发出提示」。实测恰好 60 分贝，规则怎样处理？","options":[{"text":"触发，达到包含等于。","correct":true},{"text":"不触发，必须超过 60。","correct":false},{"text":"一定是传感器坏了。","correct":false}],"explanation":"「达到」包含等于，可用 ≥ 表示。「超过」对应 >。"},{"type":"worksheet","id":"review-a","fields":[{"id":"review-a","exportLabel":"错因订正","prompt":"记录题号、错在何处、改写后的完整答案，以及条件改变后你会怎样判断。"}]},{"type":"export-record","title":"下载学习记录"}]},{"id":"sprint-start","day":3,"minutes":2,"title":"一节课怎么用","goal":"知道比赛怎样考，知道今天在课上做什么、课后补什么。","components":[{"type":"concept-example","title":"比赛怎样考","text":"初中组：10 道单选共 40 分，3 道问答共 60 分。\n问答要写出步骤和依据，图可以画在纸上。"},{"type":"concept-example","title":"今天 40 分钟","text":"只练比赛最常考的判断点：表示法、规则、推理、搜索、伦理。\n每一步先看例子，再动手做一次。练题放到课后，见本页最后一步。"}]},{"id":"sprint-represent","day":3,"minutes":6,"title":"表示法一页看懂","goal":"认得框架、箭头、谓词、量词四种写法，能互相对应。","components":[{"type":"frame-table","title":"框架 · 一行例子","object":"实验箱 K2","columns":["槽","侧面","值"],"rows":[["质量","单位：千克","2.5"],["保管人","格式：姓名","周老师"]],"text":"框架记录一个对象的属性：对象＋槽（属性名）＋侧面（单位、范围）＋值。材料没给的值标「未知」，不要填 0。"},{"type":"concept-example","title":"箭头与谓词是同一件事","text":"箭头沿方向读：「起点 → 关系名 → 终点」。\n谓词把这句话写成「关系名(起点, 终点)」。\n实验箱 K2 → 保管 → 周老师 ←→ `保管(实验箱 K2, 周老师)`\n注意「由……保管」会调换语序，先确定谁是保管者，再定起点。"},{"type":"relation-lab","title":"动手 · 30 秒核对一次方向"},{"type":"concept-example","title":"所有与至少一个","text":"「所有」写 ∀：要每个都符合，一个反例就能推翻。\n「至少一个」写 ∃：找到一个例子就能证实。\n反例必须落在判断的范围里。"},{"type":"ref-quiz","ref":"network-q"},{"type":"ref-quiz","ref":"predicates-q"},{"type":"ref-quiz","ref":"quant-q"}]},{"id":"sprint-rules","day":3,"minutes":5,"title":"规则：逐项查条件","goal":"能判断一条规则触发、不触发，还是缺信息。","components":[{"type":"concept-example","title":"四句话记住产生式","text":"`IF 条件 THEN 动作`。用「且」连接：每一项都要成立。\n缺一项记录 = 信息不足，不能当作不成立。\n「达到」含等于（≥），「超过」不含等于（>）。"},{"type":"rule-lab","title":"动手 · 试三种结果"},{"type":"ref-quiz","ref":"rules-q"}]},{"id":"sprint-deduction","day":3,"minutes":7,"title":"推理链：一步接一步","goal":"每一步都找到依据，知道哪种反推不能做。","components":[{"type":"concept-example","title":"三种推理方向","text":"顺推：所有校队成员都参加集训，小岚是校队成员，所以小岚参加集训。\n反推要小心：小宇参加集训，不能确定他是校队成员。\n可以排除：规则一定执行时，小岚没参加集训，所以小岚不是校队成员。"},{"type":"inference-drawing","title":"动手 · 先做展板，再做广播站","scenarios":[{"id":"sprint-board","title":"展板检查 · 两步相接","facts":["展板松动"],"rules":[{"id":"R1","inputs":["展板松动"],"output":"需要加固"},{"id":"R2","inputs":["需要加固"],"output":"暂停展示"}],"goal":"暂停展示"},{"id":"sprint-radio","title":"广播站 · 挑出和目标有关的事实","facts":["电池装好","话筒完成配对","海报已张贴"],"rules":[{"id":"R1","inputs":["海报已张贴"],"output":"公告已发布"},{"id":"R2","inputs":["话筒完成配对","电池装好"],"output":"话筒可使用"},{"id":"R3","inputs":["话筒可使用"],"output":"可以开始录音"}],"goal":"可以开始录音"}]},{"type":"ref-quiz","ref":"deduction-q"}]},{"id":"sprint-induct","day":3,"minutes":4,"title":"归纳与冲突","goal":"用一个反例推翻猜想，按优先级裁决冲突。","components":[{"type":"concept-example","title":"归纳看反例，冲突看优先级","text":"归纳：从几个例子提出猜想，结论不能超出观察范围。\n推翻猜想：找一个满足条件、结果却相反的例子。\n冲突：先找出命中的规则，再按题面给的优先级；优先的例外规则也要先满足自己的条件。"},{"type":"ref-quiz","ref":"induction-q"},{"type":"ref-quiz","ref":"conflict-q"}]},{"id":"sprint-search","day":3,"minutes":8,"title":"搜索：DFS 与 BFS","goal":"按邻居顺序写出访问顺序、搜索树和路线。","components":[{"type":"concept-example","title":"搜索三件事","text":"BFS 逐层：先访问离起点一步的，再两步的。\nDFS 到底：沿一条分支走到底，走不通再退回。\n每个节点只记第一次发现它的父节点，已发现的节点直接跳过。路线从目标沿父节点退回。"},{"type":"search-drawing","title":"动手 · 只做「文件菜单」的 BFS","scenarios":[{"id":"sprint-menu","title":"文件菜单 · 两条分支深浅不同","goal":"G","edges":{"A":["B","C"],"B":["D"],"C":["E","F"],"D":[],"E":["G"],"F":[],"G":[]},"positions":{"A":[220,18],"B":[96,68],"C":[344,68],"D":[34,120],"E":[296,122],"F":[416,122],"G":[296,200]}},{"id":"sprint-gallery","title":"展馆通路 · 两条路都能到目标","goal":"G","edges":{"A":["B","C"],"B":["D"],"C":["G"],"D":["G"],"G":[]},"positions":{"A":[220,24],"B":[104,76],"C":[330,91],"D":[104,137],"G":[220,190]}}]},{"type":"ref-quiz","ref":"extension-q"}]},{"id":"sprint-ethics","day":3,"minutes":3,"title":"伦理：数据与影响","goal":"答题时说得出数据、受影响的人和改法。","components":[{"type":"concept-example","title":"三句话答伦理题","text":"数据：只收集够用的，目标只是计数就不要姓名和照片。\n偏见：单一指标会漏掉一部分人，补上其他证据。\n写法：指出受影响的人，再给一个可以执行的改法。"},{"type":"ref-quiz","ref":"ethics-q"}]},{"id":"sprint-check","day":3,"minutes":5,"title":"当堂五问与课后安排","goal":"五道快问确认今天的判断点，再按清单课后补练。","components":[{"type":"mcq-quiz","id":"sprint-q1","question":"「显微镜由实验室保管」要画成箭头，哪一条正确？","explanation":"「由……保管」调换了语序。「保管」的起点是保管者。","options":[{"text":"显微镜 → 保管 → 实验室","correct":false},{"text":"实验室 → 保管 → 显微镜","correct":true},{"text":"显微镜 → 属于 → 实验室","correct":false},{"text":"实验室 → 位于 → 显微镜","correct":false}]},{"type":"mcq-quiz","id":"sprint-q2","question":"规则「写完作业且经家长确认，才可用平板」。作业已写完，家长是否确认没有记录。怎样判断？","explanation":"「且」的每一项都要有依据。未知不能当作不成立，也不能当作成立。","options":[{"text":"可用平板，作业写完就够了。","correct":false},{"text":"不可用，家长一定没确认。","correct":false},{"text":"还缺家长确认的信息，暂时不能判断。","correct":true},{"text":"规则一定不会触发。","correct":false}]},{"type":"mcq-quiz","id":"sprint-q3","question":"所有值日生都要扫地。小安不是值日生。能得出什么？","explanation":"规则只说明值日生的情况。不是值日生的人，不在这条规则的范围内。","options":[{"text":"小安不扫地。","correct":false},{"text":"无法确定小安是否扫地。","correct":true},{"text":"小安是值日生。","correct":false},{"text":"这条规则无效。","correct":false}]},{"type":"mcq-quiz","id":"sprint-q4","question":"从 A 出发找 G：A → B、C，C → G，B 无后续节点。按 BFS 找到 G 后沿父节点回溯，路线是？","explanation":"B 没有后续节点，G 由 C 首次发现，父节点是 C。","options":[{"text":"A → C → G","correct":true},{"text":"A → B → C → G","correct":false},{"text":"A → B → G","correct":false},{"text":"C → G","correct":false}]},{"type":"mcq-quiz","id":"sprint-q5","question":"班级想评选「最热心的同学」，只统计「在校门口值岗的次数」。最需要补充的是什么？","explanation":"只看一种活动会低估用其他方式助人的同学，要补充其他类型的记录。","options":[{"text":"同学的身高数据。","correct":false},{"text":"其他类型的助人记录，例如帮助同学、参与劳动。","correct":true},{"text":"把值岗次数乘以二。","correct":false},{"text":"只调查参加过值岗的同学。","correct":false}]},{"type":"concept-example","title":"课后安排 · 按顺序做","text":"① 专项题库「第一天」五个主题，每个主题先做 6 道单选。\n② 专项题库「第二天」五个主题，每个主题先做 6 道单选。\n③ 综合模拟：10 道单选 + 3 道问答，26 分钟，问答写在纸上。\n④ 有余力再做各主题的开放题和「选练与考前速查」。\n课内两天的完整讲解都保留在「第一天」「第二天」里，哪里不清楚就回去看哪一步。"},{"type":"export-record","title":"下载学习记录"}]},{"id":"extensions","day":0,"minutes":0,"title":"选练与考前速查","goal":"换对象、换关系、换条件后重新判断。","components":[{"type":"concept-example","title":"表示法速查","text":"属性适合整理成框架；对象间关系适合用语义网络画图；谓词适合表达性质、关系与量词；产生式适合表达条件和结论。一个场景可以同时用几种方式表示。"},{"type":"concept-example","title":"选练 · 规则的「或」","text":"规则「学生证有效，或教师在场授权，则允许进入」。如果证件无效但有教师授权，规则仍触发。若改成「且」，结论就会改变。"},{"type":"worksheet","id":"transfer-worksheet","fields":[{"id":"transfer-lost-property","exportLabel":"失物招领 · 换一种表示","prompt":"保温杯 L3 由小周拾到，暂存于值班室，容量为 350 毫升。用一行框架记录容量。用「拾到」和「拾得者是」分别画出关系边，再写一组含义相同的二元谓词。"},{"id":"transfer-quantifier","exportLabel":"运动会 · 证据能说明什么","prompt":"3 个小组中，甲组和乙组已提交名单，丙组的提交情况未知。分别判断「有小组提交了名单」「所有小组都提交了名单」。怎样一条新记录能推翻第二句？"},{"id":"transfer-classification","exportLabel":"标本系统 · 改推理方向","prompt":"R1「是松树标本 → 属于植物标本」，R2「蜡质模型 → 属于教学材料」，R3「植物标本 → 可参加自然展」。已知甲是松树标本，乙是蜡质模型。画出与甲能否参展有关的推理链。若只知道「乙可参展」，能确定乙属于植物标本吗？说明依据。"},{"id":"transfer-route","exportLabel":"社区导览 · 路线与隐私","prompt":"回到第二天「用两种方法搜索路线」一页的「自己画一棵搜索树」。在「展馆通路」分别画 DFS 和 BFS 的搜索树。切换到「从 C 到 G 的通路关闭」，重新画 BFS 搜索树，比较两次找到的路线。导览系统只需统计各路线的使用次数，应保存哪些数据？"}]},{"type":"mcq-quiz","id":"extension-q","question":"如果同一张有环的地图可多次回到同一节点，怎样避免搜索一直绕圈？","options":[{"text":"不断把已发现节点加入候选。","correct":false},{"text":"记录已发现的节点，遇到时跳过。","correct":true},{"text":"每到岔路就忘掉已经走过的路线。","correct":false}],"explanation":"把已发现节点记下来，可以避免重复加入候选。每个节点保留第一次发现时的父节点。"},{"type":"worksheet","id":"extensions-a","fields":[{"id":"extensions-a","exportLabel":"五道选练","prompt":"①「天文望远镜由周老师保管」用两种不同关系名画出等价方向。② 否定「所有社团都有指导教师」。③ 写出一条 AND 规则，并设计一个恰在边界的例子。④ 给搜索实验加上回路，比较访问记录。⑤ 系统改为只统计每周预约人次，列出够用的字段。"}]}]},{"id":"practice-bank","day":0,"minutes":0,"title":"生活情境专项题库","goal":"每天 5 个主题、50 道题。先选日期，再选主题。选择题即时反馈，开放题可在网页写草稿或在纸上画图。","components":[{"type":"practice-bank"},{"type":"export-record","title":"下载学习记录"}]}],"exam":{"questions":[{"type":"mcq-quiz","id":"mock-01","question":"展品 E1 的质量实测为 3 千克。关于框架中的槽、侧面和值，哪一项正确？","options":[{"text":"槽是 E1，值是质量。","correct":false},{"text":"槽是质量，值是 3，侧面可记录单位为千克。","correct":true},{"text":"侧面是 3，值是质量。","correct":false},{"text":"槽是千克，侧面是 E1。","correct":false}],"explanation":"槽描述属性，值给出具体结果，侧面可补充该属性的单位。"},{"type":"mcq-quiz","id":"mock-02","question":"「模型由科学社制作」。若边名用「制作」，哪条语义网络边正确？","options":[{"text":"模型 → 制作 → 科学社","correct":false},{"text":"模型 → 位于 → 科学社","correct":false},{"text":"科学社 → 属于 → 模型","correct":false},{"text":"科学社 → 制作 → 模型","correct":true}],"explanation":"「由……制作」改变了语序。按「制作」的含义，起点是制作者。"},{"type":"mcq-quiz","id":"mock-03","question":"`展示(x, y)` 表示「x 展示 y」。哪项写出了「小宇展示机械臂」？","options":[{"text":"展示(小宇, 机械臂)","correct":true},{"text":"展示(机械臂, 小宇)","correct":false},{"text":"机械臂(小宇)","correct":false},{"text":"小宇(展示, 机械臂)","correct":false}],"explanation":"根据定义在首位填展示者，第二位填被展示的对象。"},{"type":"mcq-quiz","id":"mock-04","question":"要证实「至少有一个展品可以互动」，哪个证据足够？","options":[{"text":"一件展品不可互动。","correct":false},{"text":"有一件展品缺少说明牌。","correct":false},{"text":"找到一件可以互动的展品。","correct":true},{"text":"随机查看一件展品但未记结果。","correct":false}],"explanation":"存在量词只需要一个符合所有条件的实例。"},{"type":"mcq-quiz","id":"mock-05","question":"规则「完成检查且通过审核，才触发发证规则」。某队完成了检查，审核状态未知。现在怎样判断？","options":[{"text":"规则触发。","correct":false},{"text":"审核明确未通过。","correct":false},{"text":"还缺审核结果，是否触发待定。","correct":true},{"text":"检查与审核任一条件满足就触发。","correct":false}],"explanation":"「且」连接的两个条件都需要依据。未知状态不能当作明确失败。"},{"type":"mcq-quiz","id":"mock-06","question":"所有志愿者都接受培训。小安接受了培训。能确定小安是志愿者吗？","options":[{"text":"能，培训与志愿者身份等价。","correct":false},{"text":"能，所有受训者都是志愿者。","correct":false},{"text":"能确定小安一定不在志愿者名单中。","correct":false},{"text":"目前无法确定，其他人也可能受训。","correct":true}],"explanation":"规则给出「志愿者 → 受训」，没有给出反向规则。"},{"type":"mcq-quiz","id":"mock-07","question":"三种展品的观众都喜欢扫码介绍。以下哪种归纳表述更合适？","options":[{"text":"这三次观察支持扫码介绍受欢迎的猜想，还可以调查其他展品。","correct":true},{"text":"所有观众必然最喜欢扫码。","correct":false},{"text":"扫码一定是展品受欢迎的原因。","correct":false},{"text":"换任何场合结论都必然成立。","correct":false}],"explanation":"观察可以支持猜想，结论的适用范围还需要更多证据。"},{"type":"mcq-quiz","id":"mock-08","question":"普通区域开放参观。检修区域禁止进入，且检修规则优先。某普通展区正在检修，怎样判断？","options":[{"text":"开放，普通区域规则先出现。","correct":false},{"text":"禁止进入，按命中的高优先级规则判断。","correct":true},{"text":"只根据编号判断。","correct":false},{"text":"同时作出开放和禁止进入两个决定。","correct":false}],"explanation":"两条规则都命中时，依据题目规定的优先级采用检修规则。"},{"type":"mcq-quiz","id":"mock-09","question":"从 A 出发，A 的邻居依次是 B、C，B 的子节点是 D。按 BFS，访问 B 之后先访问谁？","options":[{"text":"D","correct":false},{"text":"无法确定，要先看 B 还有无未访问的邻居","correct":false},{"text":"C","correct":true},{"text":"B","correct":false}],"explanation":"B、C 与 A 的距离都是一步，D 在下一层。"},{"type":"mcq-quiz","id":"mock-10","question":"系统只需统计各展区每天接待人次，哪种数据最合适？","options":[{"text":"每个展区的日期与当日总人次。","correct":true},{"text":"每名参观者的手机号。","correct":false},{"text":"逐个保存参观者的照片。","correct":false},{"text":"公开展示每个人去过的展区。","correct":false}],"explanation":"日期、展区和总人次已能支持统计，其他选项增加了不必要的个人信息。"}],"written":[{"id":"mock-w1","title":"11. 表示与转换","points":20,"prompt":"八年级科技社制作了水质检测仪 W1。W1 位于实验展区，测量周期为 5 秒。规则是「观众佩戴体验牌且有工作人员陪同，就允许操作 W1」。\n① 画「制作」和「位于」两条关系边，并各写一个二元谓词。\n② 把测量周期写成包含槽、侧面和值的一行框架。\n③ 用 IF…THEN…写出操作规则。"},{"id":"mock-w2","title":"12. 演绎与冲突","points":20,"prompt":"事实：展品 T 完成登记、通过安全检查、正在检修。R1「完成登记且通过检查 → 满足展示条件」，R2「满足展示条件 → 允许展示」，R3「正在检修 → 禁止展示」。R3 优先于 R2。\n① 写出先后命中的规则及中间结论。\n② 按优先级给出最终决定和依据。\n③ 只撤去「正在检修」这条记录。说明系统能用哪些规则得出什么，以及为什么仍需核实检修状态。"},{"id":"mock-w3","title":"13. 搜索与伦理","points":20,"prompt":"场馆通路按以下顺序展开：A → B、C，B → D，C → E、F，D/E/F 无后续节点。每次取出一个节点时检查是不是目标，访问到目标 F 即停。\n① 从 A 做 BFS，写出访问顺序并画已发现的搜索树。\n② 根据树写一条 A 到 F 的路线。\n③ 系统用手机扫码进馆记录评定志愿服务积极性，并在大屏显示完整手机号。分别写出一项偏见、一项隐私问题，并为两者各提出一种改法。"}]},"practiceBank":[{"id":"identify","day":1,"title":"事实、属性与规则辨认","description":"先分清哪句是事实、哪句是规则，再找出对象、属性和值。","questions":[{"type":"mcq-quiz","id":"bank-9-1","question":"下面哪一句是可以直接登记的事实？","explanation":"B 描述了一个对象的具体属性，可以直接记录。A 是规则，C 是建议，D 是意见。","options":[{"text":"如果雨伞架满了，就启用备用架。","correct":false},{"text":"备用架能放 20 把伞。","correct":true},{"text":"雨伞架满了就应启用备用架。","correct":false},{"text":"雨伞架应该更大。","correct":false}]},{"type":"mcq-quiz","id":"bank-9-2","question":"「教室的温度是 26 ℃」。在这句话里，对象、槽、值分别是什么？","explanation":"对象是被描述的实体，槽是属性名，值是这个属性的具体内容。","options":[{"text":"温度、教室、26 ℃","correct":false},{"text":"26 ℃、温度、教室","correct":false},{"text":"教室、26 ℃、温度","correct":false},{"text":"教室、温度、26 ℃","correct":true}]},{"type":"mcq-quiz","id":"bank-9-3","question":"下面哪两项属于同一种信息类型？","explanation":"两句都直接记录了对象的数量属性，是事实。其余选项里混入了规则或意见。","options":[{"text":"「实验箱里有 6 个砝码」和「如果砝码少于 6 个就补充」","correct":false},{"text":"「实验箱里有 6 个砝码」和「每盒彩笔有 12 色」","correct":true},{"text":"「如果砝码少于 6 个就补充」和「每盒彩笔有 12 色」","correct":false},{"text":"「每盒彩笔有 12 色」和「彩笔应该按颜色排序」","correct":false}]},{"type":"mcq-quiz","id":"bank-9-4","question":"比较「视力检查安排在周四下午」和「如果到了周四下午，就进行视力检查」。第二句比第一句多了什么？","explanation":"第二句把时间写成触发条件，把检查写成要执行的动作，是规则的写法。","options":[{"text":"多了一个对象。","correct":false},{"text":"多了一个侧面。","correct":false},{"text":"没有区别，都是事实。","correct":false},{"text":"多了一个触发条件和一个动作。","correct":true}]},{"type":"mcq-quiz","id":"bank-9-5","question":"下面哪条规则没有歧义，可以直接拿数据来测试？","explanation":"可测试的规则要有明确的条件和动作，条件能用数据判断。「不好」「太吵」「人多」都没有说明标准。","options":[{"text":"天气不好时取消活动。","correct":false},{"text":"如果降水量大于 0 毫米，则取消室外活动。","correct":true},{"text":"太吵时保持安静。","correct":false},{"text":"人多就多开窗口。","correct":false}]},{"type":"mcq-quiz","id":"bank-9-6","question":"从「科学社的巡线车有 3 个轮子」这句话里，能直接读出哪三种信息？","explanation":"对象是巡线车，槽是轮子数，值是 3。","options":[{"text":"对象、属性、值","correct":true},{"text":"对象、条件、动作","correct":false},{"text":"大前提、小前提、结论","correct":false},{"text":"起点、终点、路线","correct":false}]},{"type":"written","id":"bank-9-7","prompt":"把下面五句话分别标成「事实」「规则」或「意见」：① 七（5）班有 42 名学生。② 如果教室温度超过 28 ℃，就打开风扇。③ 风扇应该装得更多。④ 班级的绿萝每周一浇水。⑤ 只要绿萝的叶子发黄，就检查浇水次数。"},{"type":"written","id":"bank-9-8","prompt":"用一句话写出你班里的一个事实，再把它改写成带「如果……就……」的规则。说明规则比事实多了什么信息。"},{"type":"written","id":"bank-9-9","prompt":"给教室里的一张课桌写出 4 个槽和对应的值，再给其中一个槽加一条侧面。标出哪个值现在无法确定，需要测量或询问。"},{"type":"written","id":"bank-9-10","prompt":"阅读材料：「升旗仪式 7:40 开始。如果下雨，就改在室内广播。」写出一个事实和一条规则。要判断「今天在哪里举行」，还需要知道什么信息？"}]},{"id":"representation","title":"框架与语义网络","description":"从登记表、物品和空间关系中提取结构。","questions":[{"type":"mcq-quiz","id":"bank-1-1","question":"值日组登记一把小扫帚。属性「长度」的单位规定为厘米，实测填 78。哪一项正确？","explanation":"槽说明要记录哪个属性，侧面说明属性的单位或限制，值记录实测结果。","options":[{"text":"槽是长度，侧面可记录单位为厘米，值为 78。","correct":true},{"text":"槽是厘米，侧面是 78，值为长度。","correct":false},{"text":"槽是 78，值为扫帚。","correct":false},{"text":"侧面是扫帚，值为厘米。","correct":false}]},{"type":"mcq-quiz","id":"bank-1-2","question":"地理课上，小岚把等高线模型放进了收纳箱。哪条边能回答「模型现在哪里」？","explanation":"题目问位置。配合「位于」这个关系名，起点是模型，终点是收纳箱。","options":[{"text":"小岚 → 制作 → 等高线模型","correct":false},{"text":"等高线模型 → 属于 → 收纳箱","correct":false},{"text":"等高线模型 → 位于 → 收纳箱","correct":true},{"text":"收纳箱 → 位于 → 等高线模型","correct":false}]},{"type":"mcq-quiz","id":"bank-1-3","question":"根据「校报有一个摄影版」和「摄影版有一张操场照片」，哪条边需要另外的事实才能画出来？","explanation":"「有一个」「有一张」都能读出包含关系，三条包含边可直接画出。拍摄者身份需要其他事实。","options":[{"text":"校报 → 包含 → 摄影版","correct":false},{"text":"摄影版 → 包含 → 操场照片","correct":false},{"text":"操场照片 → 是……的一部分 → 摄影版","correct":false},{"text":"班长 → 拍摄 → 操场照片","correct":true}]},{"type":"mcq-quiz","id":"bank-1-6","question":"班级植物角的登记卡为绿萝记录「浇水间隔」，单位规定为天，值填 3，另有一条侧面写「范围 2–5」。哪一项正确？","explanation":"侧面用来补充属性的单位、范围或限制，一个槽可以有多条侧面。","options":[{"text":"槽是浇水间隔，值是 3，侧面既可写单位也可写范围。","correct":true},{"text":"槽是天，值是浇水间隔。","correct":false},{"text":"范围 2–5 应该取代值 3。","correct":false},{"text":"一个槽只能有一条侧面。","correct":false}]},{"type":"mcq-quiz","id":"bank-1-7","question":"语义网络里有边「实验楼 → 位于 → 校园东侧」。如果把关系名换成「包含」，哪条边与原边意思相同？","explanation":"「实验楼位于校园东侧」说明校园东侧包含实验楼。换关系名时，起点和终点也要一起调换。","options":[{"text":"实验楼 → 包含 → 校园东侧","correct":false},{"text":"校园东侧 → 位于 → 实验楼","correct":false},{"text":"校园东侧 → 包含 → 实验楼","correct":true},{"text":"实验楼 → 属于 → 校园东侧","correct":false}]},{"type":"mcq-quiz","id":"bank-1-8","question":"「跳绳比赛由体育组主办，比赛在操场举行」。要记录「主办」和「举行地点」两条关系，最少需要几个不同的对象节点？","explanation":"跳绳比赛、体育组、操场各是一个节点，跳绳比赛这个节点被两条边共用。","options":[{"text":"1 个","correct":false},{"text":"2 个","correct":false},{"text":"4 个","correct":false},{"text":"3 个","correct":true}]},{"type":"written","id":"bank-1-4","prompt":"体育委员登记 3 号、4 号篮球。3 号借给七（3）班，4 号在器材柜里，4 号的气压还未测。画出能从原文确定的两条关系边。给 4 号篮球写「气压」一槽的值，再选一个适合球具管理的槽，说明这个槽能回答什么问题。"},{"type":"written","id":"bank-1-5","prompt":"地理课的假想地图标出「石桥公园位于松林区，松林区位于溪城」。本题允许沿地理区域的包含关系传递「位于」。画出两条直接记录的边，再用虚线标出一条可推出的边。给出画虚线的依据。"},{"type":"written","id":"bank-1-9","prompt":"图书角的登记卡记录「《海底两万里》有 3 册，第 2 册借给七（1）班，第 3 册书脊破损，第 1 册下落尚未登记」。给第 1–3 册分别建卡，写出每册「状态」一槽的值。指出哪一册不能写「在馆」，说明原因。再为第 2 册和第 3 册各画一条关系边。"},{"type":"written","id":"bank-1-10","prompt":"教室里「讲台位于教室前方，讲台上放着一台投影遥控器，遥控器属于多媒体设备」。用节点和带名称的箭头画出三条关系，把每条边读回成一句话。指出哪一条是类别关系。如果只想回答「遥控器现在在哪里」，哪条边可以省略？"}],"day":1},{"id":"translate","day":1,"title":"谓词与图的互译","description":"把箭头读成谓词，把谓词写回箭头，逐个检查参数的位置。","questions":[{"type":"mcq-quiz","id":"bank-10-1","question":"边「七（3）班 → 打扫 → 操场」对应的谓词是？","explanation":"起点作第一个参数，终点作第二个参数。","options":[{"text":"打扫(操场, 七（3）班)","correct":false},{"text":"打扫(七（3）班, 操场)","correct":true},{"text":"操场(打扫, 七（3）班)","correct":false},{"text":"属于(七（3）班, 操场)","correct":false}]},{"type":"mcq-quiz","id":"bank-10-2","question":"谓词 `属于(跳绳, 运动器材)` 对应哪条边？","explanation":"第一个参数是起点，谓词名是关系名，第二个参数是终点。","options":[{"text":"跳绳 → 属于 → 运动器材","correct":true},{"text":"运动器材 → 属于 → 跳绳","correct":false},{"text":"跳绳 → 位于 → 运动器材","correct":false},{"text":"跳绳 → 运动器材 → 属于","correct":false}]},{"type":"mcq-quiz","id":"bank-10-3","question":"规定 `位于(A, B)` 读作「A 在 B」。要表达「美术教室在二楼」，应该怎么写？","explanation":"把「在」前面的对象放在第一个参数的位置。","options":[{"text":"位于(二楼, 美术教室)","correct":false},{"text":"两种写法意思相同。","correct":false},{"text":"位于(美术教室, 二楼)","correct":true},{"text":"两种写法都不对。","correct":false}]},{"type":"mcq-quiz","id":"bank-10-4","question":"一元谓词 `需要充电(平板车)` 表达的意思是？","explanation":"一元谓词描述对象的性质，读作「对象怎么样」。","options":[{"text":"充电需要平板车。","correct":false},{"text":"平板车需要充电。","correct":true},{"text":"平板车已经充满电。","correct":false},{"text":"平板车给别的设备充电。","correct":false}]},{"type":"mcq-quiz","id":"bank-10-5","question":"有两条边：「教室 → 有 → 投影仪」和「投影仪 → 位于 → 教室」。它们的关系是？","explanation":"「有」和「位于」方向相反，表达的是同一个位置事实。使用时要说明用的是哪一个关系名。","options":[{"text":"意思相近，但关系名和方向不同，读图时要分别按关系名理解。","correct":true},{"text":"完全不同，没有任何关联。","correct":false},{"text":"完全相同，可以随意替换。","correct":false},{"text":"第二条边画错了。","correct":false}]},{"type":"mcq-quiz","id":"bank-10-6","question":"有三个谓词：`借出(小费, 计算器)`、`属于(计算器, 学习用品)`、`可借出(计算器)`。哪一个描述的是性质，而不是两个对象之间的关系？","explanation":"只有一个参数的是一元谓词，描述对象的性质。","options":[{"text":"借出","correct":false},{"text":"三个都是","correct":false},{"text":"属于","correct":false},{"text":"可借出(计算器)","correct":true}]},{"type":"written","id":"bank-10-7","prompt":"把下列谓词写成带名称的箭头：`负责(小应, 图书角)`、`位于(图书角, 教室后墙)`、`开放(图书角)`。说明第三条为什么不能画成两个对象之间的箭头，它可以怎样记录。"},{"type":"written","id":"bank-10-8","prompt":"读图：失物箱 → 位于 → 门卫室；失物箱 → 包含 → 水杯；水杯 → 属于 → 塑料制品。把三条边写成谓词。要回答「水杯在哪里」，需要经过哪几条边？得到的结论是直接记录的事实，还是推出来的？"},{"type":"written","id":"bank-10-9","prompt":"下面四个写法各有一处错误，请指出错误并改正：① `负责(图书角)`，想表达「小应负责图书角」。② `属于(学习用品, 计算器)`，想表达「计算器属于学习用品」。③ `跳绳(属于, 运动器材)`。④ `位于(二楼, 美术教室)`，想表达「美术教室在二楼」。"},{"type":"written","id":"bank-10-10","prompt":"为班级的「好人好事记录」自己定义两个关系名，写出三条记录的谓词，其中至少有一条是一元谓词。再用 ∀ 或 ∃ 写一句关于这些记录的判断，并说出它的证据。"}]},{"id":"predicates","title":"谓词与量词","description":"从符号读回句义，检查参数位置与量词的证据。","questions":[{"type":"mcq-quiz","id":"bank-2-1","question":"地理作业中规定 `经过(x, y)` 表示「路线 x 经过地点 y」。已知 18 路公交经过学校和体育馆，哪组式子表达完整？","explanation":"该二元谓词先填路线、再填地点。两个地点对应两条事实。","options":[{"text":"经过(学校, 18路) 和 经过(体育馆, 18路)","correct":false},{"text":"经过(18路, 学校) 和 经过(18路, 体育馆)","correct":true},{"text":"经过(学校, 体育馆)","correct":false},{"text":"经过(18路) 和 经过(体育馆)","correct":false}]},{"type":"mcq-quiz","id":"bank-2-2","question":"音乐室里有一把吉他和一架电子琴，电子琴可以调节音量。哪一个式子能完整表达「电子琴可以调节音量」？","explanation":"「可以调节音量」可作为一元谓词，参数是具有这项功能的对象。","options":[{"text":"电子琴(可以调节音量)","correct":false},{"text":"可以调节音量(吉他)","correct":false},{"text":"吉他(电子琴)","correct":false},{"text":"可以调节音量(电子琴)","correct":true}]},{"type":"mcq-quiz","id":"bank-2-3","question":"要判断「每份数学订正都写了错因」。现有一条记录写着「英语听写单缺少错因」。这条记录能支持什么判断？","explanation":"反例需要属于数学订正的范围，而且缺少错因。英语听写单在范围外。","options":[{"text":"目前无法凭它确定数学订正的全称判断。","correct":true},{"text":"它足以推翻该全称判断。","correct":false},{"text":"它能证明每份数学订正都写了错因。","correct":false},{"text":"它能证明所有数学订正都缺少错因。","correct":false}]},{"type":"mcq-quiz","id":"bank-2-6","question":"规定 `坐在(x, y)` 表示「x 坐在座位 y」。小禾坐在 12 号座位。哪一项正确？","explanation":"先填坐着的人，再填座位，关系名写在括号前。","options":[{"text":"坐在(12 号座位, 小禾)","correct":false},{"text":"12 号座位(小禾)","correct":false},{"text":"坐在(小禾, 12 号座位)","correct":true},{"text":"坐在(小禾)","correct":false}]},{"type":"mcq-quiz","id":"bank-2-7","question":"规定 `是同组同学(x, y)`。已知小杜和小曼是同组同学。下面说法正确的是？","explanation":"「同组」是双向关系，交换参数意思不变。像「借给」这样有方向的关系，交换后会变成另一件事。","options":[{"text":"两句都成立，因为「同组」是双向关系。","correct":true},{"text":"只有第一句成立，反过来不成立。","correct":false},{"text":"这个关系应改写成一元谓词。","correct":false},{"text":"两个参数必须换成小组的名称。","correct":false}]},{"type":"mcq-quiz","id":"bank-2-8","question":"全班 40 人，已查 38 人的校牌，这 38 副都有照片。要判断「全班每个人的校牌都有照片」，目前的记录支持哪项？","explanation":"全称判断要求范围内的每个对象都符合。还有 2 人没查，既不能证实，也没有反例。","options":[{"text":"已经能确认这句全称判断为真。","correct":false},{"text":"这句全称判断已经被推翻。","correct":false},{"text":"只能写成存在判断，不能写成全称判断。","correct":false},{"text":"还不能确认，另有 2 人未查。","correct":true}]},{"type":"written","id":"bank-2-4","prompt":"班级合唱分三个声部。高声部和中声部有人带练，低声部无人带练。写出一个带 ∃ 的真命题和一个带 ∀ 的假命题。再指明支持前者的例子、推翻后者的反例。"},{"type":"written","id":"bank-2-5","prompt":"学习委员说「并非每位交了作文的同学都交了提纲」。把这句话改成「至少有一位……」的说法，再写成谓词公式。小齐两份都没交，能当作证据吗？"},{"type":"written","id":"bank-2-9","prompt":"生物角有 4 盆植物：绿萝、吊兰、多肉、薄荷。四盆都需要每周浇水；绿萝、吊兰喜阴，多肉、薄荷喜光；只有薄荷可以食用。写出一个带 ∃ 的真命题、一个带 ∀ 的假命题，再写一个带 ∀ 的真命题。每个命题给出证据或反例。"},{"type":"written","id":"bank-2-10","prompt":"写出下面三句话的谓词，并说明各是几元谓词：① 七（4）班的窗台上摆着多肉盆栽。② 多肉需要晒太阳。③ 值日生小鲁给多肉浇水。再把第 ③ 句改写成一条带名称的箭头。窗台上多肉的具体盆数，你认为更适合记在哪里？"}],"day":1},{"id":"production","title":"产生式规则","description":"读懂且、或及边界，再从样例反查规则。","questions":[{"type":"mcq-quiz","id":"bank-3-1","question":"午间操提醒规则为「两项条件满足任意一项就提醒：室外正在下雨，或操场封闭」。雨量情况未知，但操场已确认封闭。此时怎样判断？","explanation":"规则用「或」连接条件。只要有一项确认成立，就具备触发依据。","options":[{"text":"须等确认下雨才提醒。","correct":false},{"text":"两项都满足才提醒。","correct":false},{"text":"可触发，因为操场封闭已经满足规则。","correct":true},{"text":"因为雨量未知，所以判定操场也没封闭。","correct":false}]},{"type":"mcq-quiz","id":"bank-3-2","question":"练字应用在「连续练习不少于 5 天且每次练足 10 分钟」时发徽章。以下哪条记录会触发？","explanation":"「不少于 5」包含 5，「练足 10」包含 10，但每一次都要满足时长条件。","options":[{"text":"连续 4 天，每天 15 分钟。","correct":false},{"text":"连续 5 天，每天恰好 10 分钟。","correct":true},{"text":"连续 5 天，有一天练了 9 分钟。","correct":false},{"text":"连续 6 天，有一天时长未知。","correct":false}]},{"type":"mcq-quiz","id":"bank-3-3","question":"科学实验记录要求「观察照片和文字说明须至少提交一项」。哪条记录明确违反要求？","explanation":"两项都没交才明确不满足「至少一项」。有一项已交就足以满足要求。","options":[{"text":"提交了照片，文字说明未知。","correct":false},{"text":"未交照片，文字说明已交。","correct":false},{"text":"两项都已提交。","correct":false},{"text":"两项均明确未提交。","correct":true}]},{"type":"mcq-quiz","id":"bank-3-6","question":"班级小程序连续四天的提醒记录如下：周一有雨、出门早，提醒；周二有雨、出门晚，提醒；周三无雨、出门早，不提醒；周四无雨、出门晚，不提醒。哪条规则与记录一致？","explanation":"「提醒」只和「有雨」同时出现，出门早晚不影响结果。","options":[{"text":"IF 有雨 THEN 提醒","correct":true},{"text":"IF 出门早 THEN 提醒","correct":false},{"text":"IF 有雨 AND 出门早 THEN 提醒","correct":false},{"text":"IF 无雨 THEN 提醒","correct":false}]},{"type":"mcq-quiz","id":"bank-3-7","question":"规则「作业已交，或家长已在群内说明，则视为已说明情况」。小谭没交作业，家长在群里说明了；小池交了作业，家长没说明。两人各自的结果是？","explanation":"「或」连接的条件只要有一项成立，规则就触发。两人各满足一项。","options":[{"text":"只有小谭视为已说明情况。","correct":false},{"text":"只有小池视为已说明情况。","correct":false},{"text":"两人都视为已说明情况。","correct":true},{"text":"两人都不视为已说明情况。","correct":false}]},{"type":"mcq-quiz","id":"bank-3-8","question":"午餐规则写成 `IF 订餐 OR 自带饭 THEN 可进餐厅`。某生没有订餐，是否自带饭一栏是空白。怎样判断？","explanation":"要排除「或」规则，每一项都要确认不成立。自带情况未知，不能当作「没有」。","options":[{"text":"可进餐厅，因为没有订餐。","correct":false},{"text":"不可进餐厅，规则不触发。","correct":false},{"text":"规则一定不触发，不需要再查。","correct":false},{"text":"还缺「是否自带」的信息，暂不能判断。","correct":true}]},{"type":"written","id":"bank-3-4","prompt":"校医室门口的提醒灯在下列两种情况之一发生时点亮：有人按求助铃，或者值班老师按测试键。写一条产生式，再给三组输入，分别得到「触发」「不触发」「信息不足」。"},{"type":"written","id":"bank-3-5","prompt":"劳动课收工记录显示，桌面已擦且工具归位的组可以离开。甲组只完成擦桌，乙组只完成归位，丙组两项都完成。用测试结果解释规则为什么符合「且」。设想系统只检查工具归位，此时哪组记录能立即暴露错误？"},{"type":"written","id":"bank-3-9","prompt":"饮水机的提示灯规则是「水箱水量低于 20%，或连续工作超过 2 小时，则亮黄灯；按下复位键后熄灭」。写出两条产生式，再给三组输入，分别得到「亮灯」「不亮」「信息不足」。"},{"type":"written","id":"bank-3-10","prompt":"打印室规定「教师账号或学生干部账号可以打印，并且每次不超过 20 页」。写出这条产生式。某学生干部账号要打印 20 页，某教师账号要打印 25 页，分别能否打印？如果把「不超过 20 页」改成「少于 20 页」，哪一个例子的结果会改变？"}],"day":1},{"id":"deduction","title":"演绎推理","description":"写清事实、规则和结论，判断哪些链条有充分依据。","questions":[{"type":"mcq-quiz","id":"bank-4-1","question":"英语角规定「同一名学生完成语音签到且提交朗读，才可按此规则获评练习完成」。已知小夏完成签到，小宇提交朗读。根据这两条记录，系统能推出什么？","explanation":"规则的两项条件指向同一个对象。两名学生各完成一项，不能拼成任一人的完整依据。","options":[{"text":"小夏评为完成，因为有人交了朗读。","correct":false},{"text":"小宇评为完成，因为有人进行了签到。","correct":false},{"text":"两人都评为完成。","correct":false},{"text":"两个人目前都缺一项能用于自身的依据。","correct":true}]},{"type":"mcq-quiz","id":"bank-4-2","question":"自习区的自动公告设有规则 R1「晚自习取消 → 教室空出」，R2「教室空出 → 可申请调课」。已知晚自习取消。哪一步是中间结论？","explanation":"R1 先推出教室空出，R2 再使用这一结论。","options":[{"text":"教室空出。","correct":true},{"text":"晚自习取消。","correct":false},{"text":"可申请调课。","correct":false},{"text":"所有申请均已通过。","correct":false}]},{"type":"mcq-quiz","id":"bank-4-3","question":"相册系统只给出规则「标为班级活动的照片会加入学期回顾」。照片甲已经确认未加入学期回顾。假定该规则始终执行且记录完整，可以推出什么？","explanation":"若标为班级活动，按规则一定会加入回顾。已确认没有加入且执行可靠，可以排除该标记。","options":[{"text":"照片甲肯定被删除了。","correct":false},{"text":"照片甲属于班级活动照片。","correct":false},{"text":"照片甲未标为班级活动。","correct":true},{"text":"除了甲以外的照片都加入了回顾。","correct":false}]},{"type":"mcq-quiz","id":"bank-4-6","question":"图书馆系统有 R1「借阅逾期 → 发提醒」，R2「发提醒 → 暂停借阅」，R3「归还并说明原因 → 恢复借阅」。小屈的借阅已逾期，没有其他记录。可以推出什么？","explanation":"R1 的结论正好是 R2 的条件，两步可以连起来。R3 的条件没有依据，不能使用。","options":[{"text":"可以依次推出「发提醒」和「暂停借阅」，不能推出「恢复借阅」。","correct":true},{"text":"只能推出「发提醒」。","correct":false},{"text":"可以推出「恢复借阅」。","correct":false},{"text":"什么都推不出。","correct":false}]},{"type":"mcq-quiz","id":"bank-4-7","question":"规则「小组每名成员都完成资料卡，才可进入答辩」。甲组有小游、小艾、小路三人，小游和小艾已完成，小路的情况没有记录。可以推出什么？","explanation":"「每名成员」要求三人都完成。缺一项记录，既不能证实，也不能否定。","options":[{"text":"甲组可以进入答辩。","correct":false},{"text":"甲组一定不能进入答辩。","correct":false},{"text":"小游和小艾可以单独进入答辩。","correct":false},{"text":"目前不能判断，还要确认小路的情况。","correct":true}]},{"type":"mcq-quiz","id":"bank-4-8","question":"规定一定执行：所有参加研学的人都交了回执。小袁没有交回执。可以得出什么结论？","explanation":"参加就一定交回执；小袁没交，可以排除「参加研学」这个条件。","options":[{"text":"小袁参加了研学。","correct":false},{"text":"小袁没有参加研学。","correct":true},{"text":"无法确定。","correct":false},{"text":"研学活动取消了。","correct":false}]},{"type":"written","id":"bank-4-4","prompt":"美术课的作品架有三条规则。R1「纸张还湿 → 暂不可装裱」，R2「暂不可装裱 → 转入晾晒区」，R3「作品已装框 → 转入完成区」。作品甲纸张还湿，桌上另有作品乙已装框。给甲画两步推理，再说明 R3 能否用于甲。"},{"type":"written","id":"bank-4-5","prompt":"科学课要验证「软木放入装水的量杯会浮在水面」。已知手中这块材料是软木，假定实验规则成立。用大前提、小前提、结论写三段论。若换成「看到某物浮在水面」，还要查什么事实才能判断它是软木？"},{"type":"written","id":"bank-4-9","prompt":"校车值班规则：R1「值日生到场 → 检查车载名单」，R2「检查车载名单且有人缺席 → 电话联系班主任」，R3「电话联系班主任 → 记录处理结果」。已知值日生到场，名单上小武缺席。写出三步推理链，标出每一步用到的中间结论。如果只知道「值日生到场」，推理能走到哪一步？"},{"type":"written","id":"bank-4-10","prompt":"大前提「所有参加合唱比赛的歌曲都需要伴奏」，小前提「七（6）班演唱的歌曲是参加合唱比赛的歌曲」。写出结论。如果把大前提改成「有些参加合唱比赛的歌曲需要伴奏」，还能不能得出同样的结论？说明理由。"}],"day":2},{"id":"induction","title":"归纳与反例","description":"从观察生成可检验的猜想，检查样本和因果关系。","questions":[{"type":"mcq-quiz","id":"bank-5-1","question":"小组抄录了最近两周的出勤数据，发现其中下雨的三天，迟到人数都比平时多。下一步最合适的是哪一项？","explanation":"多收集可比较的样本，并记录可能影响迟到的因素，能支持更可靠的判断。","options":[{"text":"直接宣布下雨必然使每个人迟到。","correct":false},{"text":"增加不同天气的记录，并比较上学路线、活动安排等可能因素。","correct":true},{"text":"只把雨天迟到最多的一天写进结论。","correct":false},{"text":"查到一次晴天也有人迟到，就说明这三天的记录都是假的。","correct":false}]},{"type":"mcq-quiz","id":"bank-5-2","question":"手工课上，小组对纸飞机提出猜想「用同样大小的纸，纸张越厚，折成的纸飞机一定飞得更远」。以下哪组结果能构成反例？","explanation":"厚度不同且其他关键条件一致。薄纸飞得更远，直接挑战「越厚一定越远」。","options":[{"text":"比较同种折法，每架都用同样厚度的纸，飞行距离相同。","correct":false},{"text":"薄纸折不同样式，飞行距离不同。","correct":false},{"text":"厚纸和薄纸的作品颜色相同。","correct":false},{"text":"同样大小、同种折法，薄纸飞机飞得比厚纸飞机远。","correct":true}]},{"type":"mcq-quiz","id":"bank-5-3","question":"七年级有人想调查「全校学生喜欢怎样的午休活动」，只问了阅读社的成员。主要问题是什么？","explanation":"一个社团的成员有共同兴趣。扩大样本范围能看到其他学生的习惯。","options":[{"text":"样本可能偏向喜欢阅读的人，应该扩展到其他班级或社团。","correct":true},{"text":"阅读社成员人数多就必然代表全校。","correct":false},{"text":"只要问题字数少，样本就有代表性。","correct":false},{"text":"只要所有成员回答一致，就可以直接写全校都喜欢阅读。","correct":false}]},{"type":"mcq-quiz","id":"bank-5-6","question":"连续四次课间，小凡观察到走廊的声控灯在有人经过时都亮了。据此提出的猜想，哪项最合适？","explanation":"猜想应与观察到的条件和结果一致，不扩大范围，也不随意断定原因。","options":[{"text":"声控灯只在课间才亮。","correct":false},{"text":"有人经过时，走廊的声控灯会亮。","correct":true},{"text":"只要有声音，学校所有的灯都会亮。","correct":false},{"text":"灯亮是因为小凡经过。","correct":false}]},{"type":"mcq-quiz","id":"bank-5-7","question":"猜想「小组合作学习时，分工写得越清楚，完成得越快」。哪条记录能直接构成反例？","explanation":"反例要满足「分工更清楚」，却得到相反的结果「完成得更慢」。","options":[{"text":"一个分工写得不清楚的小组完成得慢。","correct":false},{"text":"两个分工都清楚的小组完成时间相同。","correct":false},{"text":"没有小组记录完成时间。","correct":false},{"text":"一个分工写得很清楚的小组，完成得比另一个分工不清楚的小组慢。","correct":true}]},{"type":"mcq-quiz","id":"bank-5-8","question":"小组发现「带水杯到校的日子，课堂举手的次数更多」，一共记录了 6 天。要判断两者有没有关系，下一步最合适的是？","explanation":"两个现象一起出现，不等于一个是另一个的原因，还要排查其他因素。","options":[{"text":"宣布带水杯能让人更爱举手。","correct":false},{"text":"删掉举手少的那几天。","correct":false},{"text":"继续记录，并记下睡眠、课程内容等其他可能因素。","correct":true},{"text":"只保留带水杯的日子。","correct":false}]},{"type":"written","id":"bank-5-4","prompt":"劳动课观察了四个花盆。使用相同的种子，窗边两盆先发芽，门口两盆晚发芽。有人说「窗边光照使种子发芽更早」。写出这组数据支持的一句观察结论，再设计一次更有说服力的对照。"},{"type":"written","id":"bank-5-5","prompt":"小禾记录了 5 次背单词，每次听录音后都比上次多对 2 个以上。第 6 次同样听录音，结果只多对 1 个。写出一个被推翻的猜想、一个仍然符合全部记录的描述，再说下一次还应记录什么。"},{"type":"written","id":"bank-5-9","prompt":"校园义卖的前三届，文具类都在上午卖完。有人据此说「今年文具类也一定上午卖完」。写出这个结论依赖的假设，再列出两个可能让今年不同的因素，并设计一条今年应该记录的信息。"},{"type":"written","id":"bank-5-10","prompt":"教室里有 5 盏灯，观察到 1、2、3 号亮，4、5 号不亮。有人说「编号小的灯都会亮」。这个归纳有什么问题？给出一个更合理的猜想，并说出还需要检查什么。"}],"day":2},{"id":"conflict","title":"冲突与优先级","description":"判断正式例外是否适用，分清优先级和条件同时满足。","questions":[{"type":"mcq-quiz","id":"bank-6-1","question":"校园演出规定：R1「报名成功的节目可彩排」。R2「使用未检查器材的节目暂停彩排」。R2 优先。甲已报名，器材已检查。哪项正确？","explanation":"优先规则也要先匹配条件。器材已检查，R2 这条例外当前不适用。","options":[{"text":"R2 优先，所以每个节目都暂停。","correct":false},{"text":"R1、R2 都触发，因此本题无解。","correct":false},{"text":"R1 匹配，R2 条件不成立，允许彩排。","correct":true},{"text":"两条规则都不匹配。","correct":false}]},{"type":"mcq-quiz","id":"bank-6-2","question":"小组整理班级图书架。R1「科学类图书放在上层」。R2「贴有待修标签的书放维修盒」。题面没有规定先后。一本科学书贴着待修标签，要给出唯一存放位置还缺什么？","explanation":"两条规则都满足。需要说明同时适用时哪个位置优先。","options":[{"text":"书的作者姓名。","correct":false},{"text":"书籍和架子的颜色。","correct":false},{"text":"规则的字数。","correct":false},{"text":"两个位置冲突时采用的优先级。","correct":true}]},{"type":"mcq-quiz","id":"bank-6-3","question":"校园比赛规定：R1「报名成功的队可领参赛贴纸」，R2「完成签到的队进入候赛区」。某队已报名成功并完成签到。哪个判断合理？","explanation":"规则能同时命中，两个动作也能并存。需要裁决的是相互矛盾的结论。","options":[{"text":"领贴纸和进入候赛区可以同时执行。","correct":true},{"text":"涉及两条规则就必须舍弃一条。","correct":false},{"text":"只有排在第一条的规则才能执行。","correct":false},{"text":"两条规则命中说明存在逻辑矛盾。","correct":false}]},{"type":"mcq-quiz","id":"bank-6-6","question":"规则 R1「迟到学生须登记」，R2「因校车晚点到校的学生免登记」，R2 优先。小岑迟到，今天校车确实晚点。怎样处理？","explanation":"例外规则 R2 的条件成立，又规定它优先，所以免登记。","options":[{"text":"须登记，因为 R1 先出现。","correct":false},{"text":"免登记，因为 R2 的条件成立且优先。","correct":true},{"text":"两条规则都不适用。","correct":false},{"text":"题面没有足够信息，无法决定。","correct":false}]},{"type":"mcq-quiz","id":"bank-6-7","question":"雨天的体育课安排有两条规则：R1「雨天在体育馆上课」，R2「体育馆被占用时在教室上自习」。明天下雨，体育馆已被占用，题面没有规定优先级。哪项做法最合理？","explanation":"两条规则各自没有说明另一个条件。补充一条同时考虑两个条件的规则后，就不再冲突。","options":[{"text":"按规则编号小的执行。","correct":false},{"text":"两条同时执行。","correct":false},{"text":"删除所有规则。","correct":false},{"text":"补充一条规则：雨天且体育馆被占用时，在教室上体育课。","correct":true}]},{"type":"mcq-quiz","id":"bank-6-8","question":"校门口系统有 R1「体温达到 37.3 ℃ → 留观」，R2「体温达到 37.3 ℃ → 通知班主任」，R1 优先于 R2。小雷的体温是 36.8 ℃。怎样判断？","explanation":"优先级只在规则命中时才起作用。小雷没有达到阈值，两条都不触发。","options":[{"text":"留观，因为 R1 优先。","correct":false},{"text":"通知班主任，因为 R2 没被排除。","correct":false},{"text":"两条规则都不触发，优先级此时用不上。","correct":true},{"text":"必须再量一次才能使用这两条规则。","correct":false}]},{"type":"written","id":"bank-6-4","prompt":"机房座位系统使用 R1「按座位表安排」，R2「设备故障时换到空座」，R3「没有空座时由教师安排」。已确认原座设备故障，有一个空座。R2 优先于 R1。写出最终安排。若空座信息尚未登记，哪一步需要核查？"},{"type":"written","id":"bank-6-5","prompt":"班群作业提醒规则 R1「正常上课日 20 点提醒」，R2「考试周取消常规提醒」，R3「若次日要提交实验报告，则发实验报告提醒」。已是考试周的正常上课日，次日交报告。请补写优先级或适用范围，让系统只发报告提醒，再解释三条规则各自怎么处理。"},{"type":"written","id":"bank-6-9","prompt":"图书角规则：R1「逾期未还 → 暂停借阅」，R2「完成志愿服务 → 恢复借阅」，R3「暂停借阅期间不办理新借阅」，R1 优先于 R2。小贝逾期未还，也完成了志愿服务，现在想借一本新书。写出命中的规则、最终决定和依据。如果把优先级改成 R2 优先于 R1，决定会怎样变化？"},{"type":"written","id":"bank-6-10","prompt":"班级电脑管理规定：R1「课前准备材料可使用电脑」，R2「使用电脑须先登记」，R3「考试期间电脑封存」，R3 优先。明天开始考试，某老师想课前用电脑准备材料。写出命中的规则和最终决定。如果希望这段时间老师仍能备课，应该怎样修改规则，才不会再冲突？"}],"day":2},{"id":"search","title":"DFS 与 BFS","description":"按指定次序发现节点，区分搜索树、访问记录与目标路线。","questions":[{"type":"mcq-quiz","id":"bank-7-1","question":"在校内作品网站找照片。首页 A 的邻居依次是 B「班级主页」、C「活动索引」。B 下有 D「风采展示」，C 下有 E「活动照片」。按 DFS 从 A 开始，访问 B 后哪一项先被访问？","explanation":"DFS 优先沿当前分支深入，B 有未访问的邻居 D。","options":[{"text":"C 活动索引","correct":false},{"text":"D 风采展示","correct":true},{"text":"E 活动照片","correct":false},{"text":"回到 A 首页","correct":false}]},{"type":"mcq-quiz","id":"bank-7-2","question":"校园导览设从 A 可去 B、C。B 可以到 G；C 可到 E，E 可到 G。用 BFS，且每条通路代价相同，找到 G 后沿父节点回溯。路线是哪一条？","explanation":"BFS 先发现离起点两步的 G。B 发现 G，所以回溯得到 A→B→G。","options":[{"text":"A→C→E→G","correct":false},{"text":"A→B→C→E→G","correct":false},{"text":"A→B→G","correct":true},{"text":"A→G","correct":false}]},{"type":"mcq-quiz","id":"bank-7-3","question":"校史展览图 A→B、C，B→D，C→D。邻居按题面次序访问。BFS 在把新节点放进队列时就记父节点。D 的父节点是哪一个？","explanation":"B 先于 C 出队。D 被发现并加入队列时就确定了父节点，之后 C 遇到 D 不再重复加入。","options":[{"text":"B 和 C 各记一次。","correct":false},{"text":"C，因为它最后检查 D。","correct":false},{"text":"D 发现自己。","correct":false},{"text":"B，因为从 B 首次发现 D。","correct":true}]},{"type":"mcq-quiz","id":"bank-7-6","question":"从 A 出发找 E：A → B、C，B → D，C → D，D → E，E 无后续节点。按 DFS，访问顺序是什么？","explanation":"DFS 先沿 A、B、D 这条分支走到底，到 D 后发现 E，访问 E 即停。","options":[{"text":"A、C、D、E","correct":false},{"text":"A、B、D、E","correct":true},{"text":"A、B、C、D、E","correct":false},{"text":"A、B、D、C、E","correct":false}]},{"type":"mcq-quiz","id":"bank-7-7","question":"从 A 出发做 BFS：A → B、C，B → D，C → D，D → G。目标不是 G 时一直搜索到结束。哪条边不在搜索树里？","explanation":"D 先由 B 发现，父节点记为 B。之后从 C 再看到 D，它已经被发现，跳过。","options":[{"text":"A → B","correct":false},{"text":"B → D","correct":false},{"text":"C → D","correct":true},{"text":"D → G","correct":false}]},{"type":"mcq-quiz","id":"bank-7-8","question":"从 A 出发找 G：A 的邻居依次是 C、B，C → G，B → G。用 BFS 找到 G 后沿父节点回溯，路线是哪一条？","explanation":"BFS 先检查 C，G 首次由 C 发现，父节点是 C。","options":[{"text":"A → B → G","correct":false},{"text":"A → C → G","correct":true},{"text":"A → C → B → G","correct":false},{"text":"A → G","correct":false}]},{"type":"written","id":"bank-7-4","prompt":"值日组要从教室 A 找到保洁工具 G。可走通路及顺序是 A→B、C，B→D，D→B，C→E，E→G，其余节点无后续。遇到已发现节点就跳过，访问到 G 时停止。写 DFS 的访问顺序并画树，再给真正去取工具的同学写路线。说清 D→B 怎样处理。"},{"type":"written","id":"bank-7-5","prompt":"图书馆找座位系统从 A 出发。原邻居顺序为 A→B、C，B→G，C→G，G 无后续。再将 A 的邻居顺序改成 C、B。分别写出两次 BFS 访问顺序、G 的父节点和最终路线。有什么变化？"},{"type":"written","id":"bank-7-9","prompt":"在校园里寻找快递架 G：A → B、C，B → E，C → D、E，D → G，E → G，其余节点无后续，访问到 G 时停止。分别写出 BFS 和 DFS 的访问顺序、搜索树的边和目标路线。"},{"type":"written","id":"bank-7-10","prompt":"把上一题中 A 的邻居顺序改成 C、B，其余不变。重写 BFS 的访问顺序、G 的父节点和目标路线。再给这张图加上一条 E → B，说明搜索中遇到这条边时该怎样处理。"}],"day":2},{"id":"ethics","title":"偏见、隐私与数据选择","description":"从真实用途判断记录什么、遗漏了谁、怎样修正规则。","questions":[{"type":"mcq-quiz","id":"bank-8-1","question":"体育作业只用每天跑步步数评估是否认真完成锻炼。哪类学生最容易被这条规则低估？","explanation":"步数只覆盖部分锻炼方式。游泳或拉伸的运动量很难以步数体现。","options":[{"text":"常参加游泳、拉伸等运动且没有对应步数的学生。","correct":true},{"text":"手机里安装了计算器的学生。","correct":false},{"text":"书包颜色与同学不同的学生。","correct":false},{"text":"早到教室的所有学生。","correct":false}]},{"type":"mcq-quiz","id":"bank-8-2","question":"食堂调查只想知道每周哪些菜受欢迎。哪种记录更贴合目标？","explanation":"按菜品汇总已能比较受欢迎程度，无需个人身份和逐人用餐记录。","options":[{"text":"每名学生的家庭住址和所选菜品。","correct":false},{"text":"菜品编号和每周合计的选择次数。","correct":true},{"text":"保存所有学生的面部照片。","correct":false},{"text":"公布同学逐日的用餐明细。","correct":false}]},{"type":"mcq-quiz","id":"bank-8-3","question":"图书推荐工具只向借过科幻书的同学展示科技类新书，其他人看不到这些书。怎样改善推荐机会？","explanation":"让学生有机会接触历史记录以外的内容，偏好也可随时修正。","options":[{"text":"永远只展示曾经借过的类别。","correct":false},{"text":"把所有人的借书清单发到班群。","correct":false},{"text":"提供可自行浏览的新书总表，并允许同学主动调整兴趣选项。","correct":true},{"text":"取消所有新书的展示。","correct":false}]},{"type":"mcq-quiz","id":"bank-8-6","question":"班级想用「课堂发言次数」自动评选「积极参与星」。哪项改法最能减少偏见？","explanation":"单一指标只覆盖一种参与方式。多种证据更能反映不同学生的参与。","options":[{"text":"取消所有评选。","correct":false},{"text":"把发言次数的权重加倍。","correct":false},{"text":"结合小组合作记录、作业订正和同伴互评等多种证据。","correct":true},{"text":"只让发言多的同学投票。","correct":false}]},{"type":"mcq-quiz","id":"bank-8-7","question":"图书馆只想统计每天进馆人数，门禁可以选人脸识别，也可以刷校园卡计数。从隐私角度看，哪种更合适？","explanation":"目标只是计数，应选择够用且收集信息更少的方式。","options":[{"text":"人脸识别，因为更方便。","correct":false},{"text":"刷卡计数，只需人数，不必保存面部信息。","correct":true},{"text":"两种方式收集的信息一样多。","correct":false},{"text":"把识别到的人脸照片发给班主任。","correct":false}]},{"type":"mcq-quiz","id":"bank-8-8","question":"某学习应用把学生的错题和排名默认公开到班级圈，小闵不希望被同学看到。哪项做法最恰当？","explanation":"成绩和错题属于个人信息，公开之前应征得本人同意。","options":[{"text":"公开有利于激励，保持不变。","correct":false},{"text":"只公开排名靠后的同学。","correct":false},{"text":"改为仅本人和教师可见，由学生自己选择是否分享。","correct":true},{"text":"把这些数据提供给广告商。","correct":false}]},{"type":"written","id":"bank-8-4","prompt":"班级小程序根据发言次数推荐小组长，并把每名学生的原始发言列表公开。分别写出一个可能受到影响的群体、一个具体的隐私问题，再提出两个对应改法。"},{"type":"written","id":"bank-8-5","prompt":"学校做午餐剩菜改进：甲方案保存「姓名、班级、每日餐盘照」，乙方案只记「日期、菜名、当天剩余总量」。分别判断两个方案能否做出每周菜品剩余排行。若目标变为比较不同年级，乙方案怎样用最少的字段实现？"},{"type":"written","id":"bank-8-9","prompt":"班级想用摄像头自动识别「上课低头」，并认定这些同学不听讲，把名单发给家长。指出一项偏见风险和一项隐私风险，再提出两个具体的改法。"},{"type":"written","id":"bank-8-10","prompt":"学校想比较各年级午间的噪音情况，用来调整广播音量。甲方案保存「每段录音、时间、班级」，乙方案只保存「日期、年级、平均分贝」。哪个方案更符合目的，为什么？如果广播站还想找出「哪个时段最吵」，乙方案最少要增加什么字段？"}],"day":2}]}</script>
+<script>
+(function () {
+  'use strict';
+  const course = JSON.parse(document.getElementById('course-data').textContent);
+  const modules = course.modules;
+  const key = 'knowledge_engineering_course_v1';
+  let storageAvailable = true;
+  let state = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    if (saved && typeof saved === 'object') state = saved;
+  } catch (error) {
+    storageAvailable = false;
+  }
+  ['answers', 'completed', 'dayStep', 'drawings'].forEach(function (name) {
+    if (!state[name] || typeof state[name] !== 'object') state[name] = {};
+  });
+
+  const task = document.getElementById('task');
+  const steps = document.getElementById('steps');
+  const dayButtons = Array.from(document.querySelectorAll('[data-day]'));
+  let current;
+  let activeDay = 1;
+
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch (error) {
+      storageAvailable = false;
+    }
+    updateProgress();
+  }
+
+  function element(tag, value, className) {
+    const node = document.createElement(tag);
+    if (value != null) node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function button(label, action, secondary) {
+    const control = element('button', label, secondary ? 'secondary' : '');
+    control.type = 'button';
+    control.addEventListener('click', action);
+    return control;
+  }
+
+  function rich(node, value) {
+    value.split('`').forEach(function (part, index) {
+      node.append(index % 2 ? element('code', part) : document.createTextNode(part));
+    });
+    return node;
+  }
+
+  function card(title) {
+    const panel = element('section', null, 'card');
+    if (title) panel.append(element('h3', title));
+    return panel;
+  }
+
+  function status(node, message, error) {
+    node.textContent = message;
+    node.classList.toggle('error', Boolean(error));
+  }
+
+  function feedback() {
+    const text = element('p', '', 'feedback');
+    text.setAttribute('role', 'status');
+    return text;
+  }
+
+  function select(label, items) {
+    const field = element('label', label + ' ');
+    const control = element('select');
+    items.forEach(function (item) { control.append(element('option', item)); });
+    field.append(control);
+    return {field:field, control:control};
+  }
+
+  function worksheet(field) {
+    const label = element('label', field.prompt, 'copy');
+    const input = element('textarea');
+    input.id = field.id;
+    input.value = state.answers[field.id] || '';
+    input.addEventListener('input', function () {
+      state.answers[field.id] = input.value;
+      save();
+    });
+    label.append(input);
+    return label;
+  }
+
+  function renderQuiz(question, deferred, onChange, ordinal) {
+    const panel = card();
+    const group = element('fieldset');
+    group.id = question.id;
+    const legend = rich(element('legend'), (ordinal ? ordinal + '. ' : '') + question.question);
+    const result = feedback();
+    const correct = question.options.findIndex(function (option) { return option.correct; });
+    function show() {
+      const answer = state.answers[question.id];
+      if (typeof answer !== 'number') return;
+      const success = answer === correct;
+      status(result, (success ? '答对了。' : '正确选项 ' + 'ABCD'[correct] + '。') + question.explanation, !success);
+    }
+    group.append(legend);
+    question.options.forEach(function (option, index) {
+      const choice = element('label', null, 'option');
+      const input = element('input');
+      input.type = 'radio';
+      input.name = question.id;
+      input.checked = state.answers[question.id] === index;
+      input.addEventListener('change', function () {
+        state.answers[question.id] = index;
+        if (onChange) onChange();
+        save();
+        if (!deferred) show();
+      });
+      choice.append(input, rich(element('span'), 'ABCD'[index] + '．' + option.text));
+      group.append(choice);
+    });
+    panel.append(group, result);
+    if (!deferred || state.submitted) show();
+    return {panel:panel, show:show, clear:function () { status(result, ''); }};
+  }
+
+  function relationLab(title) {
+    const panel = card(title);
+    const cases = [
+      ['七（2）班设计了巡线车。','设计','七（2）班','巡线车',false],
+      ['巡线车由七（2）班设计。','设计','巡线车','七（2）班',true],
+      ['巡线车的设计者是七（2）班。','设计者是','七（2）班','巡线车',true],
+      ['实验箱由科技社保管。','保管','实验箱','科技社',true]
+    ];
+    const scene = select('换一句话', cases.map(function (item) { return item[0]; }));
+    const edge = element('div', null, 'edge');
+    const order = select('箭头方向', ['按题面对象顺序','交换起点和终点']);
+    const result = feedback();
+    function draw() {
+      const item = cases[scene.control.selectedIndex];
+      const reverse = Boolean(order.control.selectedIndex);
+      edge.textContent = '';
+      edge.append(
+        element('span', item[reverse ? 3 : 2]),
+        element('strong', '→ ' + item[1] + ' →'),
+        element('span', item[reverse ? 2 : 3])
+      );
+      status(result, '');
+    }
+    scene.control.addEventListener('change', function () {
+      order.control.selectedIndex = 0;
+      draw();
+    });
+    order.control.addEventListener('change', draw);
+    const controls = element('div', null, 'controls');
+    controls.append(scene.field, order.field);
+    edge.setAttribute('aria-live', 'polite');
+    panel.append(controls, edge, result);
+    controls.append(button('核对方向', function () {
+      const item = cases[scene.control.selectedIndex];
+      const match = Boolean(order.control.selectedIndex) === item[4];
+      const start = item[item[4] ? 3 : 2];
+      const end = item[item[4] ? 2 : 3];
+      status(result, (match ? '方向正确。' : '再看关系名。') + start + ' → ' + item[1] + ' → ' + end + '。', !match);
+    }));
+    draw();
+    return panel;
+  }
+
+  function frameTable(component) {
+    const panel = card(component.title);
+    panel.append(rich(element('p', '', 'copy'), component.text));
+    const table = element('table', null, 'frame-table');
+    table.append(element('caption', '框架对象　' + component.object));
+    const head = element('thead');
+    const labels = element('tr');
+    component.columns.forEach(function (name) {
+      const cell = element('th', name);
+      cell.scope = 'col';
+      labels.append(cell);
+    });
+    head.append(labels);
+    const body = element('tbody');
+    component.rows.forEach(function (row) {
+      const line = element('tr');
+      row.forEach(function (value) { line.append(element('td', value)); });
+      body.append(line);
+    });
+    table.append(head, body);
+    panel.append(table);
+    return panel;
+  }
+
+  function ruleLab(title) {
+    const panel = card(title);
+    const temperature = select('温度', ['30 ℃','31 ℃','未记录']);
+    const presence = select('在场情况', ['有人','无人','未记录']);
+    const result = feedback();
+    function judge() {
+      const conditions = [temperature.control.selectedIndex, presence.control.selectedIndex];
+      const cold = conditions[0] === 0;
+      const empty = conditions[1] === 1;
+      if (cold || empty) {
+        const reason = [cold ? '30 ℃ 没有超过阈值' : '', empty ? '现场无人' : ''].filter(Boolean).join('，');
+        status(result, '条件不满足。' + reason + '，这条规则不触发。', true);
+      } else if (conditions.includes(2)) {
+        status(result, '证据不足。还需确认' + [conditions[0] === 2 ? '温度' : '', conditions[1] === 2 ? '在场情况' : ''].filter(Boolean).join('与') + '。', true);
+      } else {
+        status(result, '两项条件都满足。规则触发，开启风扇。');
+      }
+    }
+    const row = element('div', null, 'controls');
+    row.append(temperature.field, presence.field);
+    row.append(button('检查条件', judge));
+    [temperature, presence].forEach(function (item) {
+      item.control.addEventListener('change', function () { status(result, ''); });
+    });
+    panel.append(row, result);
+    return panel;
+  }
+
+  function graphNode(label, highlighted) {
+    return element('span', label, 'graph-node' + (highlighted ? ' path' : ''));
+  }
+
+  function drawingDraft(key, defaults) {
+    if (!state.drawings[key]) state.drawings[key] = defaults;
+    return state.drawings[key];
+  }
+
+  function inferenceDrawing(component) {
+    const panel = card(component.title);
+    const scene = select('材料', component.scenarios.map(function (item) { return item.title; }));
+    const area = element('div');
+    function renderScenario() {
+      const scenario = component.scenarios[scene.control.selectedIndex];
+      const draft = drawingDraft('inference-' + scenario.id, {withEvidence:false, base:[], extended:null});
+      function renderBoard() {
+        const steps = draft.withEvidence ? draft.extended : draft.base;
+        const initial = scenario.facts.concat(draft.withEvidence ? [scenario.evidence] : []);
+        const results = steps.map(function (index) { return scenario.rules[index].output; });
+        const available = initial.concat(results);
+        const graph = element('div', null, 'drawing');
+        const facts = element('div', null, 'node-group');
+        initial.forEach(function (fact) { facts.append(graphNode(fact)); });
+        graph.append(element('h4', '已知事实'), facts, element('h4', '已画出的推理步骤'));
+        if (!steps.length) graph.append(element('p', '选择依据后添加第一步。'));
+        steps.forEach(function (index) {
+          const rule = scenario.rules[index];
+          const line = element('div', null, 'inference-step');
+          rule.inputs.forEach(function (input, position) {
+            if (position) line.append(element('span', '且'));
+            line.append(graphNode(input));
+          });
+          line.append(element('span', '→'), element('span', rule.id, 'rule-node'),
+            element('span', '→'), graphNode(rule.output, rule.output === scenario.goal));
+          graph.append(line);
+        });
+        const rules = element('ul', null, 'rule-list');
+        scenario.rules.forEach(function (rule) {
+          rules.append(element('li', rule.id + '　' + rule.inputs.join(' 且 ') + ' → ' + rule.output));
+        });
+        area.textContent = '';
+        area.append(element('p', '目标是判断能否推出「' + scenario.goal + '」。'), rules);
+        if (scenario.evidence) {
+          const label = element('label');
+          const checkbox = element('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = draft.withEvidence;
+          checkbox.addEventListener('change', function () {
+            draft.withEvidence = checkbox.checked;
+            if (draft.withEvidence && !draft.extended) draft.extended = draft.base.slice();
+            save();
+            renderBoard();
+            area.querySelector('input[type=checkbox]').focus();
+          });
+          label.append(checkbox, document.createTextNode(' 补充事实「' + scenario.evidence + '」'));
+          area.append(label);
+        }
+        const inputGroup = element('fieldset');
+        inputGroup.append(element('legend', '勾选这一步的全部依据'));
+        const premises = element('div', null, 'premises');
+        available.forEach(function (fact) {
+          const label = element('label');
+          const checkbox = element('input');
+          checkbox.type = 'checkbox';
+          checkbox.value = fact;
+          label.append(checkbox, document.createTextNode(' ' + fact));
+          premises.append(label);
+        });
+        inputGroup.append(premises);
+        const ruleChoice = select('使用规则', scenario.rules.map(function (rule) { return rule.id; }));
+        const outcome = select('推出结论', scenario.rules.map(function (rule) { return rule.output; }));
+        const controls = element('div', null, 'controls');
+        const message = feedback();
+        const add = button('画出这一步', function () {
+          const index = ruleChoice.control.selectedIndex;
+          const rule = scenario.rules[index];
+          const chosen = Array.from(premises.querySelectorAll(':checked')).map(function (item) { return item.value; });
+          if (steps.includes(index)) {
+            status(message, '这一步已画出。可以用新结论继续推理。', true);
+          } else if (chosen.length !== rule.inputs.length || !rule.inputs.every(function (fact) { return chosen.includes(fact); })) {
+            status(message, '依据与 ' + rule.id + ' 的条件不一致。逐项核对事实和已推出的结论。', true);
+          } else if (outcome.control.value !== rule.output) {
+            status(message, '将结论与 ' + rule.id + ' 箭头右侧核对。', true);
+          } else {
+            steps.push(index);
+            save();
+            renderBoard();
+            area.querySelector('.inference-add').focus();
+            status(area.querySelector('.feedback'), '已画出 ' + rule.id + '，得到「' + rule.output + '」。');
+          }
+        });
+        add.classList.add('inference-add');
+        const undo = button('撤销上一步', function () {
+          steps.pop();
+          save();
+          renderBoard();
+          area.querySelector('.inference-add').focus();
+        }, true);
+        undo.disabled = !steps.length;
+        controls.append(ruleChoice.field, outcome.field, add, undo, button('检查目标', function () {
+          if (results.includes(scenario.goal)) {
+            status(message, '已推出「' + scenario.goal + '」。沿箭头说一遍每一步的依据。');
+          } else if (scenario.evidence && !draft.withEvidence) {
+            status(message, '目前无法推出目标。缺少事实「' + scenario.evidence + '」。试着补充后再画一次。', true);
+          } else {
+            status(message, '推理链还未到达目标。查看推出目标的规则，找出它需要的条件。', true);
+          }
+        }, true));
+        area.append(graph, inputGroup, controls, message);
+      }
+      renderBoard();
+    }
+    scene.control.addEventListener('change', renderScenario);
+    panel.append(element('p', '勾选依据、选规则和结论。规则有多个条件时，图上会用「且」把它们连到同一步。'), scene.field, area);
+    renderScenario();
+    return panel;
+  }
+
+  function pathTo(parents, goal) {
+    if (!Object.prototype.hasOwnProperty.call(parents, goal)) return [];
+    const route = [];
+    for (let node = goal; node; node = parents[node]) route.unshift(node);
+    return route;
+  }
+
+  function treeDiagram(parents, route) {
+    function branch(node) {
+      const body = element('div');
+      body.append(graphNode(node, route.includes(node)));
+      const children = Object.keys(parents).filter(function (id) { return parents[id] === node; });
+      if (children.length) {
+        const list = element('ul');
+        children.forEach(function (id) {
+          const item = element('li');
+          item.append(branch(id));
+          list.append(item);
+        });
+        body.append(list);
+      }
+      return body;
+    }
+    const tree = element('div', null, 'search-tree');
+    tree.append(branch('A'));
+    return tree;
+  }
+
+  function routeMap(scenario) {
+    const graph = element('div', null, 'route-map');
+    graph.setAttribute('aria-hidden', 'true');
+    Object.keys(scenario.edges).forEach(function (from) {
+      const start = scenario.positions[from];
+      scenario.edges[from].forEach(function (to) {
+        const end = scenario.positions[to];
+        const dx = end[0] - start[0];
+        const dy = end[1] - start[1];
+        const distance = Math.hypot(dx, dy);
+        const inset = 21;
+        const line = element('span', null, 'route-line');
+        line.style.left = (start[0] + inset * dx / distance) / 4.4 + '%';
+        line.style.top = (start[1] + inset * dy / distance) / 2.15 + '%';
+        line.style.width = (distance - 2 * inset) / 4.4 + '%';
+        line.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+        graph.append(line);
+      });
+    });
+    Object.keys(scenario.positions).forEach(function (id) {
+      const node = graphNode(id, id === scenario.goal);
+      node.style.left = scenario.positions[id][0] / 4.4 + '%';
+      node.style.top = scenario.positions[id][1] / 2.15 + '%';
+      graph.append(node);
+    });
+    return graph;
+  }
+
+  const maps = [
+    {name:'校园岔路', labels:['校门','花园','大厅','长廊','气象站','操场','科学角'],
+      edges:{A:['B','C'],B:['D','E'],C:['F','G'],D:[],E:[],F:[],G:[]}},
+    {name:'文件菜单', labels:['首页','作品','课程','照片','教案','演示','任务单'],
+      edges:{A:['B','C'],B:['D'],C:['E','F'],D:[],E:['G'],F:[],G:[]}}
+  ];
+
+  function searchFrames(edges, breadth, goal) {
+    const parents = {A:null};
+    const visited = [];
+    const frames = [{visited:[], parents:{A:null}, pending:breadth ? ['A'] : []}];
+    function record(pending) {
+      frames.push({visited:visited.slice(),parents:Object.assign({}, parents),pending:pending.slice()});
+    }
+    if (breadth) {
+      const queue = ['A'];
+      while (queue.length) {
+        const node = queue.shift();
+        visited.push(node);
+        if (node !== goal) {
+          edges[node].forEach(function (next) {
+            if (!(next in parents)) {
+              parents[next] = node;
+              queue.push(next);
+            }
+          });
+        }
+        record(queue);
+        if (node === goal) break;
+      }
+    } else {
+      function descend(node, path) {
+        visited.push(node);
+        record(path);
+        if (node === goal) return true;
+        for (const next of edges[node]) {
+          if (next in parents) continue;
+          parents[next] = node;
+          if (descend(next, path.concat(next))) return true;
+        }
+        return false;
+      }
+      descend('A', ['A']);
+    }
+    return frames;
+  }
+
+  function searchLab(title) {
+    const panel = card(title);
+    const mapChoice = select('场景', maps.map(function (map) { return map.name; }));
+    const method = select('方法', ['深度优先 DFS','宽度优先 BFS']);
+    const target = select('目标', ['G','E']);
+    const cycleLabel = element('label');
+    const cycle = element('input');
+    cycle.type = 'checkbox';
+    cycleLabel.append(cycle, document.createTextNode(' 加上回到 A 的连接'));
+    const picker = element('div', null, 'controls');
+    picker.append(mapChoice.field, method.field, target.field, cycleLabel);
+    const mapText = element('pre', '', 'tree');
+    const nodes = element('div', null, 'nodes');
+    const trace = element('p', '', 'copy');
+    trace.setAttribute('role', 'status');
+    const tree = element('div', null, 'drawing');
+    const controls = element('div', null, 'controls');
+    let frames;
+    let step = 0;
+    function move(delta) {
+      step += delta;
+      draw();
+    }
+    const previous = button('上一步', function () { move(-1); }, true);
+    const next = button('访问下一节点', function () { move(1); });
+    controls.append(previous, next);
+    function draw() {
+      const frame = frames[step];
+      const last = frame.visited[frame.visited.length - 1];
+      const breadth = method.control.selectedIndex === 1;
+      nodes.textContent = '';
+      nodes.append(document.createTextNode('访问顺序'));
+      frame.visited.forEach(function (id) { nodes.append(element('span', id)); });
+      const description = [breadth ? '待访问队列' : '当前分支', frame.pending.join(' → ') || '暂空'].join(' · ');
+      if (last === target.control.value) {
+        const route = pathTo(frame.parents, last);
+        trace.textContent = '找到目标 ' + last + '。目标路线为 ' + route.join(' → ') + '。';
+      } else {
+        trace.textContent = description;
+      }
+      tree.textContent = '';
+      tree.append(element('h4', '已发现的搜索树'),
+        treeDiagram(frame.parents, last === target.control.value ? pathTo(frame.parents, last) : []));
+      previous.disabled = step === 0;
+      next.disabled = step === frames.length - 1;
+    }
+    function reset() {
+      const map = maps[mapChoice.control.selectedIndex];
+      const edges = Object.assign({}, map.edges);
+      if (cycle.checked) edges.D = ['A'];
+      const lines = map.labels.map(function (name, index) {
+        const id = 'ABCDEFG'[index];
+        return id + ' ' + name + (edges[id].length ? '  →  ' + edges[id].join('、') : '  ·  无后续节点');
+      });
+      mapText.textContent = lines.join('\n');
+      frames = searchFrames(edges, method.control.selectedIndex === 1, target.control.value);
+      step = 0;
+      draw();
+    }
+    [mapChoice.control, method.control, target.control, cycle].forEach(function (control) {
+      control.addEventListener('change', reset);
+    });
+    panel.append(element('p', '从 A 开始。按箭头后的顺序考虑邻居，遇到已发现的节点就跳过。访问到目标时停止。'), picker, mapText, controls, nodes, trace, tree);
+    reset();
+    return panel;
+  }
+
+  function searchDrawing(component) {
+    const panel = card(component.title);
+    const scene = select('绘图材料', component.scenarios.map(function (item) { return item.title; }));
+    const method = select('绘图策略', ['深度优先 DFS','宽度优先 BFS']);
+    const settings = element('div', null, 'controls');
+    settings.append(scene.field, method.field);
+    const area = element('div');
+    function renderBoard() {
+      const scenario = component.scenarios[scene.control.selectedIndex];
+      const breadth = method.control.selectedIndex === 1;
+      const draft = drawingDraft('search-' + scenario.id + '-' + (breadth ? 'bfs' : 'dfs'), {edges:[], visits:''});
+      const parents = {A:null};
+      draft.edges.forEach(function (edge) { parents[edge[1]] = edge[0]; });
+      const parentChoice = select('父节点', Object.keys(parents));
+      const childChoice = select('新发现节点', Object.keys(scenario.edges).filter(function (id) { return !(id in parents); }));
+      const neighbors = Object.keys(scenario.edges).filter(function (id) {
+        return scenario.edges[id].length;
+      }).map(function (id) {
+        return id + ' → ' + scenario.edges[id].join('、');
+      });
+      const graph = element('div', null, 'drawing');
+      const tree = element('div', null, 'drawing');
+      const message = feedback();
+      function drawTree(route) {
+        tree.textContent = '';
+        tree.append(element('h4', '我的搜索树'), treeDiagram(parents, route));
+      }
+      graph.append(element('h4', '原始通路图'), routeMap(scenario),
+        element('p', '邻居顺序　' + neighbors.join('　｜　'), 'status'));
+      drawTree([]);
+      const add = button('画一条父子边', function () {
+        const from = parentChoice.control.value;
+        const to = childChoice.control.value;
+        if (!scenario.edges[from].includes(to)) {
+          status(message, '原始通路图中没有 ' + from + ' → ' + to + ' 这条有向边。', true);
+          return;
+        }
+        draft.edges.push([from, to]);
+        save();
+        renderBoard();
+        area.querySelector('.search-add').focus();
+        status(area.querySelector('.feedback'), '已画 ' + from + ' → ' + to + '。');
+      });
+      add.classList.add('search-add');
+      add.disabled = !childChoice.control.options.length;
+      const undo = button('撤销最后一条边', function () {
+        draft.edges.pop();
+        save();
+        renderBoard();
+        area.querySelector('.search-add').focus();
+      }, true);
+      undo.disabled = !draft.edges.length;
+      const controls = element('div', null, 'controls');
+      controls.append(parentChoice.field, childChoice.field, add, undo);
+      const orderLabel = element('label', '我写的访问顺序 ');
+      const order = element('input');
+      order.type = 'text';
+      order.placeholder = '如 A、B、C';
+      order.value = draft.visits;
+      order.addEventListener('input', function () {
+        draft.visits = order.value;
+        save();
+        drawTree([]);
+        status(message, '');
+      });
+      orderLabel.append(order);
+      const check = button('核对树和访问顺序', function () {
+        const frames = searchFrames(scenario.edges, breadth, scenario.goal);
+        const answer = frames[frames.length - 1];
+        const correctTree = Object.keys(answer.parents).length === Object.keys(parents).length &&
+          Object.keys(answer.parents).every(function (node) { return parents[node] === answer.parents[node]; });
+        const sequence = order.value.toUpperCase().replace(/[\s、,，→>\-]+/g, '');
+        if (!correctTree) {
+          status(message, '搜索树还有出入。检查每个节点是从哪里第一次发现的，以及停下时还发现了哪些节点。', true);
+        } else if (sequence !== answer.visited.join('')) {
+          status(message, '父子边正确。再按 ' + (breadth ? '逐层访问' : '深入与回退') + ' 的规则核对访问顺序。', true);
+        } else {
+          const route = pathTo(parents, scenario.goal);
+          drawTree(route);
+          status(message, '搜索树和访问顺序都正确。图中高亮路线是 ' + route.join(' → ') + '。');
+        }
+      });
+      const verify = element('div', null, 'controls');
+      verify.append(orderLabel, check);
+      area.textContent = '';
+      area.append(graph, tree, controls, verify, message);
+    }
+    [scene.control, method.control].forEach(function (control) { control.addEventListener('change', renderBoard); });
+    panel.append(element('p', '从 A 出发，到访问 G 时停止。选已经发现的父节点，再选新节点连边。根据邻居顺序，写出实际检查的节点。'), settings, area);
+    renderBoard();
+    return panel;
+  }
+
+  function mockExam(title) {
+    const panel = element('div');
+    const info = card(title + ' · 课堂模拟');
+    info.append(element('p', '建议用时 26 分钟。先做单选，再做三道问答。选择题共 40 分，问答共 60 分。'));
+    info.append(element('p', '单选提交后判分。问答用网页或纸笔作答，由教师按步骤核对。'));
+    panel.append(info);
+    const result = element('p', '', 'score');
+    result.setAttribute('role', 'status');
+    result.hidden = true;
+    function clearScore() {
+      state.submitted = false;
+      result.hidden = true;
+      views.forEach(function (view) { view.clear(); });
+    }
+    const views = course.exam.questions.map(function (question, index) {
+      const view = renderQuiz(question, true, clearScore, index + 1);
+      panel.append(view.panel);
+      return view;
+    });
+    course.exam.written.forEach(function (item) {
+      const written = card(item.title + ' · ' + item.points + ' 分');
+      written.append(worksheet({id:item.id,prompt:item.prompt}));
+      panel.append(written);
+    });
+    function grade() {
+      const unanswered = course.exam.questions.find(function (item) { return !item.options[state.answers[item.id]]; });
+      result.hidden = false;
+      if (unanswered) {
+        result.textContent = '还有单选题未完成。已定位到第一道漏答题。';
+        document.getElementById(unanswered.id).querySelector('input').focus();
+        return;
+      }
+      state.submitted = true;
+      const right = course.exam.questions.filter(function (item) {
+        return item.options[state.answers[item.id]].correct;
+      }).length;
+      result.textContent = '单选得分 ' + (right * 4) + ' / 40，答对 ' + right + ' / 10。逐题解析已显示。';
+      views.forEach(function (view) { view.show(); });
+      save();
+    }
+    panel.append(button('提交单选并查看解析', grade), result);
+    if (state.submitted) grade();
+    return panel;
+  }
+
+  function practiceBank() {
+    const groups = course.practiceBank;
+    const panel = element('div');
+    const picker = card();
+    const dayList = element('div', null, 'topic-list day-list');
+    dayList.setAttribute('role', 'group');
+    dayList.setAttribute('aria-label', '选练习日期');
+    const days = [1, 2].map(function (day) {
+      const list = groups.filter(function (group) { return group.day === day; });
+      return {day:day, groups:list, count:list.reduce(function (sum, group) { return sum + group.questions.length; }, 0)};
+    });
+    const saved = groups.findIndex(function (group) { return group.id === state.practiceGroup; });
+    let dayIndex = saved > -1 ? groups[saved].day - 1 : Math.max(0, Math.min(days.length - 1, (state.practiceDay || 1) - 1));
+    const summary = element('p', '', 'status');
+    const topicList = element('div', null, 'topic-list');
+    topicList.setAttribute('role', 'group');
+    topicList.setAttribute('aria-label', '选练习主题');
+    let topicIndex = Math.max(0, saved);
+    const dayNames = ['第一天', '第二天'];
+    const dayButtons = days.map(function (item, index) {
+      const control = element('button', null, 'topic');
+      control.type = 'button';
+      control.setAttribute('aria-pressed', 'false');
+      control.append(element('span', dayNames[index]), element('small', item.groups.length + ' 个主题 · ' + item.count + ' 道题'));
+      control.addEventListener('click', function () {
+        dayIndex = index;
+        if (groups[topicIndex].day !== item.day) {
+          topicIndex = groups.findIndex(function (group) { return group.day === item.day; });
+        }
+        drawGroup();
+      });
+      dayList.append(control);
+      return control;
+    });
+    const progress = element('p', '', 'status');
+    progress.setAttribute('role', 'status');
+    const area = element('div');
+
+    function answered(group) {
+      return group.questions.filter(function (item) {
+        const answer = state.answers[item.id];
+        return typeof answer === 'number' || String(answer || '').trim();
+      }).length;
+    }
+    function refreshTopics() {
+      const day = days[dayIndex];
+      const done = day.groups.reduce(function (sum, group) { return sum + answered(group); }, 0);
+      dayButtons.forEach(function (item, index) {
+        item.setAttribute('aria-pressed', String(index === dayIndex));
+      });
+      summary.textContent = dayNames[dayIndex] + ' · ' + day.groups.length + ' 个主题 · ' + day.count + ' 道题 · 已答 ' + done + ' 道';
+      topicButtons.forEach(function (item, index) {
+        const group = groups[index];
+        item.hidden = group.day !== day.day;
+        item.setAttribute('aria-pressed', String(index === topicIndex));
+        item.querySelector('small').textContent = '已答 ' + answered(group) + ' / ' + group.questions.length;
+      });
+    }
+    function refreshProgress() {
+      const group = groups[topicIndex];
+      const total = group.questions.filter(function (item) { return item.type === 'mcq-quiz'; }).length;
+      const chosen = group.questions.filter(function (item) {
+        return item.type === 'mcq-quiz' && typeof state.answers[item.id] === 'number';
+      }).length;
+      const written = group.questions.filter(function (item) {
+        return item.type === 'written' && String(state.answers[item.id] || '').trim();
+      }).length;
+      progress.textContent = '本组已选 ' + chosen + ' / ' + total + ' 题，已写草稿 ' + written + ' / ' + (group.questions.length - total) + ' 题';
+      refreshTopics();
+    }
+    const topicButtons = groups.map(function (group, index) {
+      const item = element('button', null, 'topic');
+      item.type = 'button';
+      item.setAttribute('aria-pressed', 'false');
+      item.append(element('span', group.title), element('small', ''));
+      item.addEventListener('click', function () {
+        topicIndex = index;
+        drawGroup();
+      });
+      topicList.append(item);
+      return item;
+    });
+    function drawGroup() {
+      const group = groups[topicIndex];
+      state.practiceGroup = group.id;
+      state.practiceDay = group.day;
+      area.textContent = '';
+      const head = card(group.title);
+      head.append(element('p', group.description));
+      area.append(head);
+      group.questions.forEach(function (item, index) {
+        if (item.type === 'mcq-quiz') {
+          area.append(renderQuiz(item, false, refreshProgress, index + 1).panel);
+        } else {
+          const written = card((index + 1) + '. 开放题');
+          written.append(worksheet({id:item.id, prompt:item.prompt}));
+          written.querySelector('textarea').addEventListener('input', refreshProgress);
+          area.append(written);
+        }
+      });
+      refreshProgress();
+      save();
+    }
+    picker.append(dayList, summary, topicList, progress);
+    panel.append(picker, area);
+    refreshTopics();
+    drawGroup();
+    return panel;
+  }
+
+  function exportRecord() {
+    const panel = card('下载学习记录');
+    const message = feedback();
+    const fields = course.modules.reduce(function (all, module) {
+      module.components.forEach(function (component) {
+        if (component.type === 'worksheet') all.push.apply(all, component.fields);
+      });
+      return all;
+    }, []);
+    course.exam.written.forEach(function (item) { fields.push({id:item.id,exportLabel:item.title}); });
+    panel.append(button('下载 TXT', function () {
+      const lines = [course.title];
+      const completed = modules.filter(function (module) {
+        return state.completed[module.id];
+      }).map(function (module) { return module.title; });
+      lines.push('已完成：' + (completed.join('、') || '暂无'));
+      fields.forEach(function (field) {
+        if (state.answers[field.id]) lines.push('', field.exportLabel, state.answers[field.id]);
+      });
+      modules.forEach(function (module) {
+        module.components.forEach(function (component) {
+          if (component.type === 'inference-drawing') {
+            component.scenarios.forEach(function (scene) {
+              const draft = state.drawings['inference-' + scene.id];
+              if (!draft) return;
+              [draft.base, draft.extended || []].forEach(function (steps, index) {
+                if (!steps.length) return;
+                const extra = scene.evidence ? (index ? '（已补充证据）' : '（原始事实）') : '';
+                lines.push('', '推理图 · ' + scene.title + extra);
+                steps.forEach(function (step) {
+                  const rule = scene.rules[step];
+                  lines.push(rule.inputs.join(' 且 ') + ' → ' + rule.id + ' → ' + rule.output);
+                });
+              });
+            });
+          }
+          if (component.type === 'search-drawing') {
+            component.scenarios.forEach(function (scene) {
+              ['dfs', 'bfs'].forEach(function (method) {
+                const draft = state.drawings['search-' + scene.id + '-' + method];
+                if (!draft || (!draft.edges.length && !draft.visits.trim())) return;
+                lines.push('', '搜索树 · ' + scene.title + '（' + method.toUpperCase() + '）',
+                  '所画父子边：' + (draft.edges.map(function (edge) { return edge.join(' → '); }).join('、') || '暂无'),
+                  '所填访问顺序：' + (draft.visits || '暂无'));
+              });
+            });
+          }
+        });
+      });
+      lines.push('', '模拟卷单选作答（题号与选项）');
+      course.exam.questions.forEach(function (item, index) {
+        const answer = state.answers[item.id];
+        lines.push((index + 1) + '. ' + (typeof answer === 'number' ? 'ABCD'[answer] : '未作答'));
+      });
+      course.practiceBank.forEach(function (group) {
+        const entries = group.questions.reduce(function (list, item, index) {
+          const answer = state.answers[item.id];
+          const value = typeof answer === 'number' ? 'ABCD'[answer] : String(answer || '').trim();
+          if (value) list.push((index + 1) + '. ' + value);
+          return list;
+        }, []);
+        if (entries.length) lines.push('', '专项题库 · ' + group.title, ...entries);
+      });
+      const url = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], {type:'text/plain;charset=utf-8'}));
+      const link = element('a');
+      link.href = url;
+      link.download = 'knowledge-engineering-record.txt';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      status(message, '已发起下载。');
+    }), message);
+    return panel;
+  }
+
+  function renderComponent(component) {
+    if (component.type === 'mcq-quiz') return renderQuiz(component).panel;
+    if (component.type === 'relation-lab') return relationLab(component.title);
+    if (component.type === 'frame-table') return frameTable(component);
+    if (component.type === 'ref-quiz') {
+      const quiz = modules.reduce(function (found, module) {
+        return found || module.components.find(function (item) { return item.id === component.ref; });
+      }, null);
+      return quiz && quiz.type === 'mcq-quiz' ? renderQuiz(quiz).panel : element('p', '没有找到引用的题目。');
+    }
+    if (component.type === 'rule-lab') return ruleLab(component.title);
+    if (component.type === 'search-lab') return searchLab(component.title);
+    if (component.type === 'inference-drawing') return inferenceDrawing(component);
+    if (component.type === 'search-drawing') return searchDrawing(component);
+    if (component.type === 'mock-exam') return mockExam(component.title);
+    if (component.type === 'practice-bank') return practiceBank();
+    if (component.type === 'export-record') return exportRecord();
+    if (component.type === 'worksheet') {
+      const panel = card(component.fields.length === 1 ? component.fields[0].exportLabel : null);
+      component.fields.forEach(function (field) {
+        if (component.fields.length > 1) panel.append(element('h4', field.exportLabel, 'field-title'));
+        panel.append(worksheet(field));
+      });
+      return panel;
+    }
+    const panel = card(component.title);
+    panel.append(rich(element('p', '', 'copy'), component.text));
+    return panel;
+  }
+
+  function updateProgress() {
+    const dayModules = modules.filter(function (module) { return module.day === activeDay && !module.id.startsWith('break-'); });
+    const count = dayModules.filter(function (module) { return state.completed[module.id]; }).length;
+    const label = count + ' / ' + dayModules.length + ' 项已完成';
+    document.getElementById('progress-text').textContent = label + (storageAvailable ? '' : ' · 本机存储不可用');
+    const progress = document.getElementById('progress');
+    progress.max = dayModules.length;
+    progress.value = count;
+  }
+
+  function render(id, focus) {
+    const previousDay = activeDay;
+    current = modules.find(function (module) { return module.id === id; }) || modules[0];
+    if (current.day) {
+      activeDay = current.day;
+      state.dayStep[activeDay] = current.id;
+      state.lastStep = current.id;
+    }
+    const dayModules = modules.filter(function (module) { return module.day === activeDay; });
+    let elapsed = 0;
+    steps.textContent = '';
+    dayModules.forEach(function (module) {
+      const link = element('a');
+      link.href = '#' + module.id;
+      if (module === current) link.setAttribute('aria-current', 'step');
+      link.append(element('span', module.title), element('small', state.completed[module.id] ? '完成' : elapsed + '–' + (elapsed + module.minutes)));
+      elapsed += module.minutes;
+      steps.append(link);
+    });
+    dayButtons.forEach(function (control) {
+      control.setAttribute('aria-pressed', String(Number(control.dataset.day) === activeDay));
+    });
+    document.querySelectorAll('.extras a').forEach(function (link) {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+
+    const intro = element('section', null, 'card intro');
+    intro.append(element('p', current.day === 3 ? '一节课冲刺 · 本步 ' + current.minutes + ' 分钟' : current.day ? '第' + (activeDay === 1 ? '一' : '二') + '天 · ' + current.minutes + ' 分钟' : '课外选练', 'time'));
+    intro.append(element('h2', current.title), element('p', current.goal));
+    task.textContent = '';
+    task.append(intro);
+    current.components.forEach(function (component) { task.append(renderComponent(component)); });
+    const pager = element('div', null, 'pager');
+    const index = modules.indexOf(current);
+    if (index > 0) pager.append(button('上一项', function () { location.hash = modules[index - 1].id; }, true));
+    if (current.day && !current.id.startsWith('break-')) {
+      const toggle = button(state.completed[id] ? '取消完成标记' : '标记完成', function () {
+        state.completed[current.id] = !state.completed[current.id];
+        toggle.textContent = state.completed[current.id] ? '取消完成标记' : '标记完成';
+        const selected = steps.querySelector('[aria-current=step] small');
+        selected.textContent = state.completed[current.id] ? '完成' : selected.dataset.time;
+        save();
+      }, true);
+      const selected = steps.querySelector('[aria-current=step] small');
+      const start = dayModules.slice(0, dayModules.indexOf(current)).reduce(function (sum, module) { return sum + module.minutes; }, 0);
+      selected.dataset.time = start + '–' + (start + current.minutes);
+      pager.append(toggle);
+    }
+    if (index < modules.length - 1) pager.append(button('下一项', function () { location.hash = modules[index + 1].id; }));
+    task.append(pager);
+    save();
+    if (focus) {
+      task.focus({preventScroll:true});
+      if (previousDay !== activeDay || window.innerWidth <= 880) task.scrollIntoView({block:'start'});
+      else window.scrollTo(0, 0);
+    }
+  }
+
+  dayButtons.forEach(function (control) {
+    control.addEventListener('click', function () {
+      const day = Number(control.dataset.day);
+      location.hash = state.dayStep[day] || modules.find(function (module) { return module.day === day; }).id;
+    });
+  });
+  window.addEventListener('hashchange', function () { render(location.hash.slice(1), true); });
+  render(location.hash.slice(1) || state.lastStep || modules[0].id, false);
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大数分解 · 客观题练习</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17372f;
+      --muted: #50645a;
+      --paper: #f5f4ec;
+      --white: #fffef9;
+      --line: #c8d3c9;
+      --green: #205a46;
+      --pale: #e4f1e8;
+      --gold: #f5d88c;
+      --wrong: #8f372d;
+      --blush: #faece8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    .wrap { max-width: 1060px; width: calc(100% - 56px); margin: 0 auto; }
+    .hero {
+      padding: 42px 0 38px;
+      border-top: 6px solid var(--gold);
+      background-color: #153f33;
+      background-image: linear-gradient(#ffffff0c 1px, transparent 1px), linear-gradient(90deg, #ffffff0c 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--white);
+    }
+    h1, h2, p { margin: 0; }
+    h1, h2 { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; }
+    h1 { font-size: clamp(2.25rem, 5vw, 3.6rem); line-height: 1.15; }
+    .hero p { margin-top: 12px; color: #e2eee6; }
+    main.wrap {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 40px;
+      padding: 34px 0 56px;
+    }
+    aside { position: sticky; top: 20px; align-self: start; }
+    .progress-panel, .question, .actions { border: 1px solid var(--line); background: var(--white); }
+    .progress-panel { padding: 16px; border-top: 3px solid var(--green); }
+    .progress-panel h2 { font-size: 1.1rem; }
+    .progress-panel p { margin-top: 4px; font-size: .875rem; color: var(--muted); }
+    progress { width: 100%; height: 9px; margin: 9px 0 14px; accent-color: var(--green); display: block; }
+    nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    nav a {
+      display: grid;
+      place-items: center;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+      font-family: Consolas, monospace;
+      text-decoration: none;
+    }
+    nav a[data-state="answered"], nav a[data-state="correct"] { background: var(--pale); border-color: var(--green); }
+    nav a[data-state="wrong"] { color: var(--wrong); background: var(--blush); border-color: var(--wrong); }
+    nav a:hover { text-decoration: underline; }
+    a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid #8e5809; outline-offset: 3px; }
+    form { min-width: 0; }
+    form > section + section { margin-top: 24px; }
+    section h2 {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.35rem;
+    }
+    .question { margin: 0 0 12px; padding: 17px 18px; scroll-margin-top: 16px; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    legend { padding: 0; font-weight: 700; }
+    .number {
+      display: inline-block;
+      margin-right: .6rem;
+      color: var(--green);
+      font: 700 .9rem Consolas, monospace;
+    }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 11px; }
+    .option {
+      display: flex;
+      align-items: center;
+      padding: 8px 10px;
+      min-height: 43px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .option:hover { border-color: var(--green); }
+    .option.selected { background: var(--pale); border-color: var(--green); }
+    .option input { margin: 0 9px 0 0; flex: none; accent-color: var(--green); }
+    .fill { display: block; width: 100%; max-width: 280px; margin-top: 10px; }
+    .fill input {
+      width: 100%;
+      min-height: 44px;
+      padding: 7px 10px;
+      border: 1px solid #819c8d;
+      border-radius: 4px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+    }
+    .fill input[aria-invalid="true"], .question.missing { border-color: var(--wrong); }
+    pre { margin: 11px 0; padding: 10px 12px; overflow: auto; background: #eff2ec; }
+    code { font-family: Consolas, monospace; }
+    .feedback { margin-top: 12px; padding: 8px 10px; border-left: 3px solid var(--green); background: var(--pale); font-size: .9rem; }
+    .feedback.wrong { border-color: var(--wrong); background: var(--blush); }
+    .actions { margin-top: 22px; padding: 16px 18px; border-top: 3px solid var(--green); }
+    .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      min-height: 44px;
+      padding: 7px 15px;
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      color: var(--green);
+      background: var(--white);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    button[type="submit"] { background: var(--green); color: #fff; }
+    button[type="submit"]:hover { background: #164837; }
+    button[type="button"]:hover { background: var(--pale); }
+    .message { margin-top: 9px; font-weight: 700; }
+    .message:empty { margin: 0; }
+    .storage { margin-top: 6px; color: var(--muted); font-size: .84rem; }
+    @media (max-width: 740px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero { padding: 28px 0 22px; }
+      main.wrap { display: block; padding-top: 18px; }
+      aside { position: static; margin-bottom: 20px; }
+      nav { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+    }
+    @media (max-width: 480px) {
+      .choices { grid-template-columns: 1fr; }
+      .question { padding: 13px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>大数分解客观题练习</h1>
+      <p>4 道单选 · 2 道判断 · 2 道填空。答完后提交查看得分和解析。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside>
+      <div class="progress-panel">
+        <h2>作答进度</h2>
+        <p id="progress-text">已答 0 / 8</p>
+        <progress id="progress" value="0" max="8" aria-label="已作答题数"></progress>
+        <nav id="question-nav" aria-label="题号导航"></nav>
+      </div>
+    </aside>
+
+    <form id="quiz">
+      <section aria-labelledby="single-title">
+        <h2 id="single-title">单选题</h2>
+        <div id="single"></div>
+      </section>
+      <section aria-labelledby="judge-title">
+        <h2 id="judge-title">判断题</h2>
+        <div id="judge"></div>
+      </section>
+      <section aria-labelledby="blank-title">
+        <h2 id="blank-title">填空题</h2>
+        <div id="blank"></div>
+      </section>
+      <div class="actions">
+        <div class="buttons">
+          <button type="submit">提交判分</button>
+          <button type="button" id="reset-answers">重新作答</button>
+        </div>
+        <p id="message" class="message" role="status" tabindex="-1"></p>
+        <p id="storage" class="storage">作答记录保存在当前浏览器。</p>
+      </div>
+      <noscript><p>请启用 JavaScript 后作答。</p></noscript>
+    </form>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+
+      var questions = [
+        { kind: "single", prompt: "已知 1512 = 2³ × 3³ × 7。最少要乘哪个正整数，才能让 1512 变成完全平方数？",
+          options: ["6", "21", "42", "84"], answer: "C",
+          why: "2、3、7 的指数都是奇数，各补一个，最小乘数是 2 × 3 × 7 = 42。" },
+        { kind: "single", prompt: "已知 288 = 2⁵ × 3²。288 的所有正因数中，有多少个是完全平方数？计入 1。",
+          options: ["6 个", "8 个", "12 个", "18 个"], answer: "A",
+          why: "2 的指数可取 0、2、4，3 的指数可取 0、2，共有 3 × 2 = 6 种取法。" },
+        { kind: "single", prompt: "用平方差法分解 119，从 a = 11 开始，每次把 a 加 1。第一次遇到 a² − 119 = b² 时，得到的因数对 (a − b, a + b) 是哪一组？",
+          options: ["(1, 119)", "(5, 23)", "(9, 13)", "(7, 17)"], answer: "D",
+          why: "11² − 119 = 2，继续检查。12² − 119 = 25 = 5²，因此因数对为 (7, 17)。" },
+        { kind: "single", prompt: "小林用同一台电脑、同一组输入，让两种算法各运行 20 次。他把算法 A 的打印操作计入耗时，算法 B 只计分解函数的耗时。比较之前，最应该怎么改？",
+          options: ["把两种算法都改成只运行 1 次", "两种算法都只计分解函数的耗时", "给算法 B 换一个更大的输入", "把两种算法的耗时都换算成毫秒"], answer: "B",
+          why: "两边只计分解函数的耗时，计时范围一致。" },
+        { kind: "judge", prompt: "平方差法连续检查 200 次仍未找到因数对，就可以判定输入是质数。",
+          options: ["对", "错"], answer: "错",
+          why: "达到检查上限时，只能确定这 200 次检查没找到因数对。" },
+        { kind: "judge", prompt: "用平方差法分解 169 时，第一次检查得到 13² − 169 = 0。此时 b = 0，可以得到因数对 (13, 13)。",
+          options: ["对", "错"], answer: "对", why: "0 = 0²，两个因数都等于 13。" },
+        { kind: "blank", prompt: "下面的 Python 循环要从 start 开始连续检查 200 个整数，每个数检查一次。横线处应填什么？",
+          code: "for a in range(start, ____):\n    check(a)", answer: "start + 200", equivalent: "200+start",
+          why: "range 不包含右端点，最后检查的是 start + 199。" },
+        { kind: "blank", prompt: "已知 2160 = 2⁴ × 3³ × 5。2160 的所有正因数中，最大的完全平方数是多少？",
+          answer: "144", why: "每个质因数取允许的最大偶数指数，得到 2⁴ × 3² = 144。" }
+      ];
+      var key = "ds_factorization_objective_practice_v1";
+      var form = document.getElementById("quiz");
+      var nav = document.getElementById("question-nav");
+      var progress = document.getElementById("progress");
+      var progressText = document.getElementById("progress-text");
+      var message = document.getElementById("message");
+      var storageNote = document.getElementById("storage");
+      var savedMessage = storageNote.textContent;
+      var submit = form.querySelector('button[type="submit"]');
+      var stateLabels = { correct: "答对", wrong: "答错", answered: "已答", empty: "未答" };
+      var graded = false;
+
+      function element(tag, className, value) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (value) node.textContent = value;
+        return node;
+      }
+
+      var rows = questions.map(function (question, index) {
+        var number = index + 1;
+        var card = element("div", "question");
+        card.id = "q" + number;
+        var group = element("fieldset");
+        var legend = element("legend");
+        legend.appendChild(element("span", "number", String(number).padStart(2, "0")));
+        legend.appendChild(document.createTextNode(question.prompt));
+        group.appendChild(legend);
+
+        var inputs = [];
+        if (question.options) {
+          var options = element("div", "choices");
+          question.options.forEach(function (option, optionIndex) {
+            var label = element("label", "option");
+            var input = element("input");
+            var letter = "ABCD".charAt(optionIndex);
+            input.type = "radio";
+            input.name = card.id;
+            input.value = question.kind === "single" ? letter : option;
+            label.appendChild(input);
+            label.appendChild(element("span", "", question.kind === "single" ? letter + "．" + option : option));
+            options.appendChild(label);
+            inputs.push(input);
+          });
+          group.appendChild(options);
+        } else {
+          if (question.code) {
+            var pre = element("pre");
+            pre.appendChild(element("code", "", question.code));
+            group.appendChild(pre);
+          }
+          var fillLabel = element("label", "fill", "填写答案");
+          var fill = element("input");
+          fill.type = "text";
+          fill.autocomplete = "off";
+          fill.spellcheck = false;
+          if (!question.code) fill.inputMode = "numeric";
+          fillLabel.appendChild(fill);
+          group.appendChild(fillLabel);
+          inputs.push(fill);
+        }
+
+        var feedback = element("p", "feedback");
+        feedback.hidden = true;
+        card.appendChild(group);
+        card.appendChild(feedback);
+        document.getElementById(question.kind).appendChild(card);
+
+        var link = element("a", "", String(number));
+        link.href = "#" + card.id;
+        nav.appendChild(link);
+        return { card: card, inputs: inputs, feedback: feedback, link: link };
+      });
+
+      function getAnswers() {
+        return rows.map(function (row) {
+          if (row.inputs[0].type === "text") return row.inputs[0].value;
+          var checked = row.card.querySelector("input:checked");
+          return checked ? checked.value : "";
+        });
+      }
+
+      function warnStorage() {
+        storageNote.textContent = "当前浏览器无法保存草稿，刷新或关闭页面会丢失作答记录。";
+      }
+
+      function save(answers) {
+        try {
+          localStorage.setItem(key, JSON.stringify({ answers: answers, graded: graded }));
+          storageNote.textContent = savedMessage;
+        } catch (error) {
+          warnStorage();
+        }
+      }
+
+      function normalize(value) {
+        return value.normalize("NFKC").replace(/\s+/g, "").replace(/^\(([^()]+)\)$/, "$1");
+      }
+
+      function update(answers) {
+        var answered = 0;
+        var score = 0;
+        rows.forEach(function (row, index) {
+          var question = questions[index];
+          var value = normalize(answers[index]);
+          var filled = value !== "";
+          var correct = value === normalize(question.answer) || value === question.equivalent;
+          if (filled) answered += 1;
+          if (graded && correct) score += 1;
+          var state = graded ? (correct ? "correct" : "wrong") : (filled ? "answered" : "empty");
+          row.link.dataset.state = state;
+          row.link.setAttribute("aria-label", "第 " + (index + 1) + " 题，" + stateLabels[state]);
+          row.card.classList.remove("missing");
+          row.inputs.forEach(function (input) {
+            input.removeAttribute("aria-invalid");
+            if (input.type === "radio") input.parentElement.classList.toggle("selected", input.checked);
+          });
+          row.feedback.hidden = !graded;
+          row.feedback.classList.toggle("wrong", graded && !correct);
+          if (graded) {
+            var solution = question.kind === "single" ?
+              question.answer + "．" + question.options["ABCD".indexOf(question.answer)] : question.answer;
+            row.feedback.textContent = (correct ? "答对了。" : "答错了。") + "参考答案为 " + solution + "。" + question.why;
+          }
+        });
+        progress.value = answered;
+        progressText.textContent = "已答 " + answered + " / " + questions.length;
+        message.textContent = graded ? "得分 " + score + " / " + questions.length + "。逐题解析已显示。" : "";
+        submit.textContent = graded ? "重新判分" : "提交判分";
+      }
+
+      try {
+        var saved = JSON.parse(localStorage.getItem(key) || "null");
+        if (saved && Array.isArray(saved.answers)) {
+          rows.forEach(function (row, index) {
+            var value = saved.answers[index];
+            if (typeof value !== "string") return;
+            row.inputs.forEach(function (input) {
+              if (input.type === "text") input.value = value;
+              else input.checked = input.value === value;
+            });
+          });
+          graded = saved.graded === true && getAnswers().every(function (value) { return normalize(value) !== ""; });
+        }
+      } catch (error) {
+        warnStorage();
+      }
+      update(getAnswers());
+
+      form.addEventListener("input", function () {
+        graded = false;
+        var answers = getAnswers();
+        update(answers);
+        save(answers);
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var answers = getAnswers();
+        var firstBlank = answers.findIndex(function (value) { return normalize(value) === ""; });
+        if (firstBlank !== -1) {
+          update(answers);
+          var row = rows[firstBlank];
+          row.card.classList.add("missing");
+          message.textContent = "请先完成第 " + (firstBlank + 1) + " 题，再提交。";
+          row.feedback.textContent = "请完成这道题。";
+          row.feedback.classList.add("wrong");
+          row.feedback.hidden = false;
+          var input = row.inputs[0];
+          input.setAttribute("aria-invalid", "true");
+          row.card.scrollIntoView({ block: "center" });
+          input.focus();
+          return;
+        }
+        graded = true;
+        update(answers);
+        save(answers);
+        message.focus();
+      });
+
+      document.getElementById("reset-answers").addEventListener("click", function () {
+        if (!getAnswers().some(function (value) { return value !== ""; })) return;
+        if (!window.confirm("清空本页的作答记录并重新开始？")) return;
+        form.reset();
+        graded = false;
+        var answers = getAnswers();
+        update(answers);
+        save(answers);
+        rows[0].inputs[0].focus();
+      });
+    }());
+  </script>
+</body>
+</html>

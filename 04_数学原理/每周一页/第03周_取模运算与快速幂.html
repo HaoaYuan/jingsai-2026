@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 周 取模运算与快速幂 · 数学原理一周一讲</title>
+<style>
+:root{--blue:#0b5fff;--navy:#1e3a5f;--purple:#6d28d9;--teal:#0f766e;--amber:#b45309;--ink:#1c2b3a;--mut:#64748b;
+--line:#e2e8f0;--bg:#f1f5f9;--soft:#f8fafc;--green:#15803d;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px;}
+a{color:var(--blue);}
+button{font-family:inherit;}
+.layout{display:flex;align-items:flex-start;max-width:1400px;margin:0 auto;padding:0 16px 56px;}
+.side{position:sticky;top:0;flex:0 0 252px;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:14px 10px 30px;}
+.side-head{font-weight:800;color:var(--navy);padding:4px 10px 10px;font-size:15px;line-height:1.45;}
+.side-head small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;}
+.side .grp{margin:12px 0 2px;padding:0 10px;font-size:12px;color:var(--mut);font-weight:700;letter-spacing:1px;}
+.side a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 10px;border-radius:8px;color:#334155;text-decoration:none;font-size:14px;line-height:1.5;}
+.side a:hover{background:#eef5ff;}
+.side a.on{background:var(--blue);color:#fff;}
+.side a small{color:var(--mut);white-space:nowrap;font-size:12px;}
+.side a.on small{color:#dbeafe;}
+.side a.lvl2{font-weight:700;color:#0f2b5c;margin-top:8px;}
+.side a.lvl3{padding-left:20px;}
+.side a.lvl4{padding-left:34px;font-size:13.5px;}
+.main{flex:1 1 auto;min-width:0;max-width:960px;margin:0 auto;padding:22px 22px 60px;}
+.hero{background:linear-gradient(135deg,#0b5fff 0%,#2fa4ff 100%);color:#fff;padding:34px 0 30px;}
+.hero .in{max-width:1400px;margin:0 auto;padding:0 16px;}
+.hero h1{margin:0 0 6px;font-size:28px;}
+.hero p{margin:0;opacity:.93;max-width:860px;font-size:15px;}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:13.5px;}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;}
+.topbar .crumbs{display:flex;gap:8px;align-items:center;color:var(--mut);}
+.topbar .links{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;}
+.topbar .links a{padding:3px 11px;border:1px solid var(--blue);border-radius:8px;text-decoration:none;font-size:13.5px;}
+.topbar .links a.solid{background:var(--blue);color:#fff;}
+.topbar .prog{color:var(--mut);font-size:13.5px;}
+.menu{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer;}
+.jump{display:none;margin:0 0 14px;width:100%;padding:8px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:#fff;}
+.switch{display:inline-flex;align-items:center;gap:6px;color:#334155;font-size:14px;cursor:pointer;user-select:none;}
+.switch input{width:16px;height:16px;}
+article h2{font-size:23px;margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line);color:#0f2b5c;}
+article h3{font-size:19.5px;margin:28px 0 10px;color:#0f2b5c;}
+article h4{font-size:17px;margin:22px 0 8px;color:#1e3a5f;}
+h4.lbl{display:inline-block;margin:18px 0 6px;padding:1px 10px;border-radius:6px;background:#e0ecff;color:#0b4fcf;font-size:15px;font-weight:700;}
+blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--blue);background:#eef5ff;border-radius:0 8px 8px 0;color:#1e293b;}
+p{margin:0 0 10px;}
+p.q{background:#fff7e6;border:1px solid #fde3b5;border-radius:8px;padding:8px 12px;margin:8px 0;}
+p.hint{color:#334155;}
+p.ans{background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0 0;}
+ul,ol{margin:0 0 12px;padding-left:1.6em;}
+li{margin:2px 0;}
+li.todo{list-style:none;margin-left:-1.3em;}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f7;padding:1px 5px;border-radius:4px;color:#9d174d;word-break:break-all;}
+pre code{background:none;padding:0;color:inherit;word-break:normal;}
+.tw{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:10px;background:#fff;}
+table{border-collapse:collapse;width:100%;font-size:14.5px;}
+th,td{border-bottom:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top;}
+th{background:var(--soft);color:#0f2b5c;white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+tr.done td{background:#f0fdf4;}
+.codebox{margin:12px 0 18px;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#0f1b2d;}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;background:#182a44;color:#cbd5e1;font-size:12.5px;}
+.copy{border:1px solid #3b5578;background:#22385a;color:#e2e8f0;border-radius:6px;padding:2px 10px;font-size:12.5px;cursor:pointer;}
+.copy:hover{background:#2c4a75;}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.6;color:#e6edf3;font-family:Consolas,"Courier New",monospace;tab-size:4;}
+pre i{font-style:normal;}
+.cm{color:#8b949e;font-style:italic;}
+.st{color:#a5d6ff;}
+.kw{color:#ff7b72;}
+.nm{color:#79c0ff;}
+details.ref{margin:10px 0 16px;border:1px dashed #94a3b8;border-radius:10px;background:#fff;padding:0 12px;}
+details.ref>summary{cursor:pointer;padding:8px 0;color:var(--blue);font-weight:700;font-size:14.5px;list-style:none;}
+details.ref>summary::-webkit-details-marker{display:none;}
+details.ref>summary:before{content:"\25B8 ";color:var(--mut);}
+details.ref[open]>summary:before{content:"\25BE ";}
+details.ref[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px;}
+.tw details.ref{margin:0;border:0;padding:0;}
+.tw details.ref>summary{padding:0;}
+.prob{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 10px;margin:16px 0;box-shadow:0 4px 14px rgba(15,35,70,.04);}
+.prob.done{border-color:#86efac;background:#f0fdf4;}
+.prob-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+.prob-head h5{margin:0;font-size:16.5px;color:#0f2b5c;flex:1 1 240px;font-weight:700;}
+label.done{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap;}
+label.done input{width:16px;height:16px;margin:0;accent-color:var(--green);cursor:pointer;}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:12.5px;font-weight:600;vertical-align:2px;color:#fff;background:var(--blue);}
+.k-变条件{background:var(--blue);}
+.k-逆问题{background:var(--purple);}
+.k-换情境{background:var(--teal);}
+.k-上赛项{background:var(--amber);}
+.stars{color:#d97706;font-size:13px;letter-spacing:1px;}
+.panel{display:none;}
+.panel.on{display:block;}
+.wk-head{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px;}
+.wk-head .kicker{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:700;letter-spacing:1px;}
+.wk-head h2{margin:0;border:0;padding:0;font-size:24px;}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;}
+.tab{border:1px solid var(--line);background:#fff;color:#334155;border-radius:999px;padding:6px 16px;font-size:14.5px;cursor:pointer;}
+.tab:hover{border-color:var(--blue);color:var(--blue);}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.tab small{opacity:.9;margin-left:4px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 20px 14px;margin:0 0 16px;}
+.card>h3{margin-top:12px;}
+.pane{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 22px 16px;}
+.pane>h4.lbl:first-child{margin-top:14px;}
+.daytip{font-size:14px;color:var(--mut);margin:14px 0 0;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:12px 0 6px;}
+.chip{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;color:#1e293b;font-size:14px;line-height:1.45;}
+.chip:hover{border-color:var(--blue);}
+.chip b{color:#0f2b5c;}
+.chip small{color:var(--mut);white-space:nowrap;}
+.sub{font-size:14px;color:var(--mut);margin:14px 0 6px;font-weight:700;}
+.bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:6px 0 2px;}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0b5fff,#2fa4ff);width:0;transition:width .3s;}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;}
+.toast.on{opacity:1;}
+.chip.fulldone{border-color:#86efac;background:#f0fdf4;}
+.layout.one{display:block;}
+.layout.one .main{padding-top:18px;}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 0;}
+.pager a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1e293b;text-decoration:none;font-size:14.5px;}
+.pager a:hover{border-color:var(--blue);color:var(--blue);}
+.pager a.hub{color:var(--blue);border-color:var(--blue);}
+@media (max-width:900px){
+ .side{display:none;}
+ .menu{display:inline-block;}
+ .side.open{display:block;position:fixed;z-index:50;top:0;left:0;box-shadow:0 0 30px rgba(0,0,0,.2);}
+ .jump{display:block;}
+ .main{padding:16px 12px 50px;max-width:none;}
+ .hero h1{font-size:22px;}
+ article h2{font-size:20px;}
+}
+@media print{
+ .side,.topbar,.menu,.jump,.tabs,.copy{display:none!important;}
+ .layout{display:block;padding:0;}
+ .main{max-width:none;padding:0;}
+ body{background:#fff;}
+ details.ref:not([open])>*:not(summary){display:block!important;}
+ .panel{display:block!important;}
+}
+</style>
+</head>
+<body>
+<div class="layout one"><main class="main"><header class="topbar"><div class="crumbs"><a href="../../index.html">总入口</a><span>/</span><a href="../index.html">数学原理总览</a></div><div class="links"><a href="../数学原理与编程实现.html#w3">原理全文</a><a href="../数学原理泛化练习.html#w3">练习全文与参考解</a></div><span class="prog" data-progress></span></header><section class="panel on" id="w3" data-item="w3" data-pids="w3-1 w3-2 w3-3 w3-4 w3-5 w3-6"><div class="wk-head"><p class="kicker">第 3 周 · 对接大数分解</p><h2>取模运算与快速幂</h2></div><div class="tabs"><button type="button" class="tab on" data-tab="tue">周二 · 学原理<small></small></button><button type="button" class="tab" data-tab="wed">周三 · 变式<small></small></button><button type="button" class="tab" data-tab="thu">周四 · 迁移<small></small></button><button type="button" class="tab" data-tab="ext">挑战与整理<small></small></button></div><div class="pane" data-pane="tue"><h4 class="lbl">原理</h4><p>取模（求余数）就是「钟表算术」：12 点过 5 小时还是 5 点，因为 17 mod 12 = 5。记 a ≡ b (mod m)，表示 a 和 b 除以 m 的余数相同，读作「a 与 b 模 m 同余」。</p><p>同余有三条好性质，加、减、乘都保留：</p><ul><li>(a + b) mod m = ((a mod m) + (b mod m)) mod m</li><li>(a − b) mod m = ((a mod m) − (b mod m)) mod m</li><li>(a × b) mod m = ((a mod m) × (b mod m)) mod m</li></ul><p>注意：<strong>除法不行</strong>。不能对被除数和除数分别取模再相除，除法取模要用「乘法逆元」，这里不展开。</p><p><strong>快速幂</strong>：要算 aⁿ mod m，n 很大时（比如 10¹⁰⁰）一次次乘要算到天荒地老。利用两条递推式：</p><ul><li>n 是偶数：aⁿ = (a^(n/2))²</li><li>n 是奇数：aⁿ = a × a^(n−1)</li></ul><p>每一步把指数减半，总共只需约 log₂n 次乘法。写成循环时按二进制拆指数：例如 13 = 1101₂，所以 a¹³ = a⁸ × a⁴ × a¹。</p><h4 class="lbl">动笔验证</h4><ul><li>用快速幂算 2¹³ 需要几次平方？（依次得到 2¹、2²、2⁴、2⁸，共 4 次。）</li><li>手算 3⁷ mod 5：3² = 9 ≡ 4，3⁴ ≡ 4² = 16 ≡ 1，所以 3⁷ = 3⁴ × 3² × 3¹ ≡ 1 × 4 × 3 = 12 ≡ 2。</li></ul><h4 class="lbl">编程实现</h4><div class="codebox"><div class="codebar"><span class="lang">Python</span><button type="button" class="copy">复制代码</button></div><pre><code><i class=kw>def</i> pow_mod(base, exp, mod):
+    <i class=st>&quot;&quot;&quot;快速幂：返回 base^exp mod mod&quot;&quot;&quot;</i>
+    result = <i class=nm>1</i>
+    base %= mod
+    <i class=kw>while</i> exp:
+        <i class=kw>if</i> exp &amp; <i class=nm>1</i>:                     <i class=cm># 当前二进制位为 1，乘上 base</i>
+            result = result * base % mod
+        base = base * base % mod        <i class=cm># base 依次变为 1 次方、2 次方、4 次方……</i>
+        exp &gt;&gt;= <i class=nm>1</i>                       <i class=cm># 指数右移一位</i>
+    <i class=st>return</i> result
+
+
+MOD = <i class=nm>10</i>**<i class=nm>9</i> + <i class=nm>7</i>          <i class=cm># 常用大质数模数</i>
+print(pow_mod(<i class=nm>2</i>, <i class=nm>100</i>, MOD))    <i class=cm># 976371285</i>
+print(pow(<i class=nm>2</i>, <i class=nm>100</i>, MOD))        <i class=cm># Python 内置三参数 pow，结果相同</i>
+print(pow_mod(<i class=nm>3</i>, <i class=nm>7</i>, <i class=nm>5</i>))        <i class=cm># 2</i>
+
+<i class=cm># 应用：今天是星期日，2^100 天后是星期几？</i>
+print(pow_mod(<i class=nm>2</i>, <i class=nm>100</i>, <i class=nm>7</i>))      <i class=cm># 2，即星期二</i></code></pre></div></div><div class="pane" data-pane="wed" style="display:none"><p class="daytip">变式：原理不变，改条件、改问法。本日 3 题，按顺序做，后面的题可以调用前面题目写过的函数。</p><details class="ref"><summary>本周工具箱（后面各题的代码都接着它写）</summary><div class="codebox"><div class="codebar"><span class="lang">Python</span><button type="button" class="copy">复制代码</button></div><pre><code><i class=kw>def</i> pow_mod(base, exp, mod):
+    result = <i class=nm>1</i>
+    base %= mod
+    <i class=kw>while</i> exp:
+        <i class=kw>if</i> exp &amp; <i class=nm>1</i>:
+            result = result * base % mod
+        base = base * base % mod
+        exp &gt;&gt;= <i class=nm>1</i>
+    <i class=st>return</i> result</code></pre></div></details><article class="prob" id="p-w3-1"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="w3-1">完成</label><h5>题 1 幂的末几位 <span class="tag k-变条件">变条件</span><span class="stars" title="难度">★</span></h5></div><p class="q">题目：求 2¹²³⁴⁵ 的末 5 位、3¹⁰⁰⁰ 的末 4 位、7⁷ 的末 3 位。</p><p class="hint">思路：只要末 k 位，就对 10ᵏ 取模。指数再大也不怕，因为快速幂的步数只和指数的二进制位数有关。</p><details><summary>核对预期输出</summary><pre>44832
+1
+543</pre></details></article><article class="prob" id="p-w3-2"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="w3-2">完成</label><h5>题 2 循环左移 <span class="tag k-换情境">换情境</span><span class="stars" title="难度">★★</span></h5></div><p class="q">题目：把字符串 &quot;abcdefgh&quot; 向左循环移动 k 位，就是把开头的 k 个字符接到末尾。求 k = 3 和 k = 10 的结果。</p><p class="hint">思路：移动 8 位等于没动，所以 k 对 8 取余后再移。k = 10 等价于移动 2 位。</p><details><summary>核对预期输出</summary><pre>defghabc
+cdefghab</pre></details></article><article class="prob" id="p-w3-3"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="w3-3">完成</label><h5>题 3 等比数列取模 <span class="tag k-变条件">变条件</span><span class="stars" title="难度">★★★</span></h5></div><p class="q">题目：求 1 + 2 + 4 + … + 2¹⁰⁰ 除以 10⁹ + 7 的余数。</p><p class="hint">思路：等比数列求和公式是 2¹⁰¹ − 1，只需一次快速幂。再写一个循环逐项累加的版本，两者应该相等。体会「公式 + 快速幂」比「循环 + 快速幂」快在哪。</p><details><summary>核对预期输出</summary><pre>952742562
+True</pre></details></article></div><div class="pane" data-pane="thu" style="display:none"><p class="daytip">迁移：把原理用到新情境，多数周的最后一题上赛项。本日 3 题，按顺序做，后面的题可以调用前面题目写过的函数。</p><details class="ref"><summary>本周工具箱（后面各题的代码都接着它写）</summary><div class="codebox"><div class="codebar"><span class="lang">Python</span><button type="button" class="copy">复制代码</button></div><pre><code><i class=kw>def</i> pow_mod(base, exp, mod):
+    result = <i class=nm>1</i>
+    base %= mod
+    <i class=kw>while</i> exp:
+        <i class=kw>if</i> exp &amp; <i class=nm>1</i>:
+            result = result * base % mod
+        base = base * base % mod
+        exp &gt;&gt;= <i class=nm>1</i>
+    <i class=st>return</i> result</code></pre></div></details><article class="prob" id="p-w3-4"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="w3-4">完成</label><h5>题 4 凯撒密码 <span class="tag k-换情境">换情境</span><span class="stars" title="难度">★★</span></h5></div><p class="q">题目：凯撒密码把每个字母向后移 k 位（Z 后面回到 A）。写加密函数，把 &quot;HELLO WORLD&quot; 的每个字母向后移 3 位；再证明用同一个函数移 26 − 3 位可以还原。</p><p class="hint">思路：字母表有 26 个，是模 26 的周期。<code>% 26</code> 负责从 Z 绕回 A。</p><details><summary>核对预期输出</summary><pre>KHOOR ZRUOG
+HELLO WORLD
+ABC</pre></details></article><article class="prob" id="p-w3-5"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="w3-5">完成</label><h5>题 5 第 t 秒是什么灯 <span class="tag k-换情境">换情境</span><span class="stars" title="难度">★★</span></h5></div><p class="q">题目：红绿灯从第 0 秒开始，红 30 秒、绿 25 秒、黄 5 秒，循环往复。写函数判断第 t 秒是什么颜色，并检查第 0、29、30、54、55、59、60、500 秒。</p><p class="hint">思路：周期 60 秒，先取余再判断落在哪一段。边界是易错点：第 30 秒已经变绿。</p><details><summary>核对预期输出</summary><pre>[&#x27;红&#x27;, &#x27;红&#x27;, &#x27;绿&#x27;, &#x27;绿&#x27;, &#x27;黄&#x27;, &#x27;黄&#x27;, &#x27;红&#x27;, &#x27;红&#x27;]</pre></details></article><article class="prob" id="p-w3-6"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="w3-6">完成</label><h5>题 6 把天文数字的指数变小 <span class="tag k-上赛项">上赛项</span><span class="stars" title="难度">★★★</span></h5></div><p class="q">题目：大数分解要算 a 的超大次方对质数 p 取余。费马小定理说 a^(p − 1) ≡ 1 (mod p)，所以指数可以先对 p − 1 取余。验证：3^(10¹⁸) mod (10⁹ + 7) 用「指数先取余」算，和直接算结果一样。</p><p class="hint">思路：p 是质数且 p 不整除 a 时，a^e ≡ a^(e mod (p − 1)) (mod p)。指数从 10¹⁸ 缩到 10⁹ 以内。</p><details><summary>核对预期输出</summary><pre>True
+246336683</pre></details></article></div><div class="pane" data-pane="ext" style="display:none"><h4 class="lbl">练习</h4><ol><li>求 3¹⁰⁰⁰ 的末 4 位数字（mod 10000）。</li><li>求 2¹⁰⁰⁰ 的末 3 位数字（mod 1000）。</li><li>今天是星期三，10¹⁰⁰ 天后是星期几？（答案：星期日。）</li></ol><h4 class="lbl">挑战任务</h4><ul><li>用快速幂思想实现「矩阵快速幂」，在 O(log n) 时间内求斐波那契数列第 n 项 mod MOD（提示：用矩阵 [[1, 1], [1, 0]] 的 n 次方）。</li></ul><h4 class="lbl">对接赛项</h4><p>大数分解的素性检测（费马小定理）要算 a^(n−1) mod n，没有快速幂寸步难行。编程闯关里「结果对 10⁹ + 7 取模」类题目也直接用到。</p></div></section><nav class="pager"><a class="prev" href="第02周_最大公约数与欧几里得算法.html">← 第 2 周 最大公约数与欧几里得算法</a><a class="hub" href="../index.html">全部周次</a><a class="next" href="第04周_因数分解与素性检测.html">第 4 周 因数分解与素性检测 →</a></nav></main></div>
+<script>
+var PROGRESS_KEY="mp_progress_v1", SETTINGS_KEY="mp_settings_v1";
+
+function copyText(text, btn){
+  function ok(){ var old=btn.getAttribute('data-label')||btn.textContent; btn.textContent='已复制'; setTimeout(function(){ btn.textContent=old; },1500); }
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select();
+    var okDone=false; try{ okDone=document.execCommand('copy'); }catch(e){ okDone=false; }
+    document.body.removeChild(ta);
+    if(okDone){ ok(); } else { btn.textContent='复制失败，请手动选择'; }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok, fallback);
+  } else { fallback(); }
+}
+function bindCopy(root){
+  var boxes=root.querySelectorAll('.codebox');
+  for(var i=0;i<boxes.length;i++){
+    (function(box){
+      var btn=box.querySelector('.copy'), code=box.querySelector('pre code');
+      if(!btn||!code||btn.getAttribute('data-bound')){ return; }
+      btn.setAttribute('data-bound','1');
+      btn.setAttribute('data-label',btn.textContent);
+      btn.addEventListener('click', function(){ copyText(code.textContent, btn); });
+    })(boxes[i]);
+  }
+}
+function readStore(key){
+  try{ var raw=localStorage.getItem(key); var v=raw?JSON.parse(raw):null; return (v && typeof v==='object' && !Array.isArray(v))?v:{}; }
+  catch(e){ return {}; }
+}
+function writeStore(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+}
+function cardOf(node){
+  var n=node;
+  while(n && n!==document){
+    if(n.tagName==='ARTICLE'){ return (' '+n.className+' ').indexOf(' prob ')>=0 ? n : null; }
+    n=n.parentNode;
+  }
+  return null;
+}
+function applyDone(){
+  var done=readStore(PROGRESS_KEY);
+  var boxes=document.querySelectorAll('input[data-pid]');
+  for(var i=0;i<boxes.length;i++){
+    var cb=boxes[i], on=!!done[cb.getAttribute('data-pid')];
+    cb.checked=on;
+    var art=cardOf(cb);
+    if(art){ art.className = on ? 'prob done' : 'prob'; }
+    else if(cb.parentNode && cb.parentNode.parentNode && cb.parentNode.parentNode.tagName==='TD'){ cb.parentNode.parentNode.parentNode.className = on ? 'done' : ''; }
+  }
+  return done;
+}
+document.addEventListener('DOMContentLoaded', function(){
+  bindCopy(document);
+  var set=readStore(SETTINGS_KEY);
+  var sw=document.getElementById('showCode');
+  if(sw){
+    sw.checked=!!set.showCode;
+    sw.addEventListener('change', function(){
+      set.showCode=sw.checked; writeStore(SETTINGS_KEY,set);
+      var ds=document.querySelectorAll('details.ref'); for(var i=0;i<ds.length;i++){ ds[i].open=sw.checked; }
+    });
+  }
+  if(set.showCode){
+    var ds=document.querySelectorAll('details.ref'); for(var j=0;j<ds.length;j++){ ds[j].open=true; }
+  }
+  var btn=document.getElementById('menuBtn');
+  if(btn){
+    btn.addEventListener('click', function(){
+      var side=document.getElementById('side');
+      if(side){ side.className = side.className.indexOf('open')>=0 ? 'side' : 'side open'; }
+    });
+  }
+});
+
+
+document.addEventListener('DOMContentLoaded', function(){
+  var done=applyDone(), set=readStore(SETTINGS_KEY);
+  var last=(set.last && typeof set.last==='object') ? set.last : {};
+  function pidsIn(el){
+    var out=[], boxes=el.querySelectorAll('input[data-pid]');
+    for(var i=0;i<boxes.length;i++){ out.push(boxes[i].getAttribute('data-pid')); }
+    return out;
+  }
+  function count(ids){ var c=0; for(var i=0;i<ids.length;i++){ if(done[ids[i]]){ c++; } } return c; }
+  function refresh(){
+    var total=0, fin=0, holders=document.querySelectorAll('[data-pids]');
+    for(var i=0;i<holders.length;i++){
+      var raw=holders[i].getAttribute('data-pids')||'';
+      var ids=raw===''?[]:raw.split(' ');
+      var n=count(ids), small=holders[i].querySelector('small');
+      total+=ids.length; fin+=n;
+      if(small && ids.length){ small.textContent=n+'/'+ids.length; }
+      if(holders[i].tagName==='A'){
+        var c=holders[i].className.replace(' fulldone','');
+        holders[i].className = (ids.length && n===ids.length) ? c+' fulldone' : c;
+      }
+    }
+    var tabs=document.querySelectorAll('.tab[data-tab]');
+    for(var t=0;t<tabs.length;t++){
+      var box=tabs[t].parentNode;
+      while(box && box!==document && !(box.getAttribute && box.getAttribute('data-item'))){ box=box.parentNode; }
+      var pane=(box && box!==document) ? box.querySelector('.pane[data-pane="'+tabs[t].getAttribute('data-tab')+'"]') : null;
+      var small=tabs[t].querySelector('small');
+      if(pane && small){
+        var pids=pidsIn(pane);
+        small.textContent = pids.length ? (count(pids)+'/'+pids.length) : '';
+      }
+    }
+    var bar=document.getElementById('allBar'), txt=document.getElementById('allText');
+    if(bar && txt){
+      var pct=total ? Math.round(fin/total*100) : 0;
+      bar.style.width=pct+'%'; txt.textContent='全部题目已完成 '+fin+' / '+total+' 题（'+pct+'%）';
+    }
+    var badge=document.querySelector('[data-progress]');
+    if(badge){ badge.textContent='已完成 '+fin+' / '+total+' 题'; }
+  }
+  function activate(){
+    var parts=(location.hash||'').replace('#','').split('-');
+    var item=parts[0], tab=parts[1]||'';
+    var panels=document.querySelectorAll('.panel');
+    for(var i=0;i<panels.length;i++){ panels[i].className='panel'; }
+    var panel=null;
+    if(item){
+      var el=document.getElementById(item);
+      if(el && (' '+el.className+' ').indexOf(' panel ')>=0){ panel=el; }
+    }
+    if(!panel){
+      var singles=document.querySelectorAll('.panel[data-item]');
+      if(singles.length===1){ panel=singles[0]; }
+    }
+    if(!panel){
+      item=(last.item && document.getElementById(last.item)) ? last.item : 'overview';
+      panel=document.getElementById(item);
+    }
+    if(!panel){ return; }
+    item=panel.id;
+    panel.className='panel on';
+    if(panel.getAttribute('data-item')){
+      var tabs=panel.querySelectorAll('.tab[data-tab]');
+      if(tabs.length){
+        var use=tab||last[item]||tabs[0].getAttribute('data-tab'), ok=false;
+        for(var t=0;t<tabs.length;t++){ if(tabs[t].getAttribute('data-tab')===use){ ok=true; } }
+        if(!ok){ use=tabs[0].getAttribute('data-tab'); }
+        for(var t2=0;t2<tabs.length;t2++){
+          var name=tabs[t2].getAttribute('data-tab'), on=name===use;
+          tabs[t2].className='tab'+(on?' on':'');
+          var pane=panel.querySelector('.pane[data-pane="'+name+'"]');
+          if(pane){ pane.style.display=on?'block':'none'; }
+        }
+        last[item]=use; set.last=last; writeStore(SETTINGS_KEY,set);
+      }
+    }
+    var navs=document.querySelectorAll('.side a');
+    for(var n=0;n<navs.length;n++){ navs[n].className = navs[n].getAttribute('href')==='#'+item ? 'on' : ''; }
+    var jump=document.getElementById('jump');
+    if(jump){ jump.value=item; }
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && !(t.getAttribute && t.getAttribute('data-tab'))){ t=t.parentNode; }
+    if(t && t!==document && t.getAttribute && t.getAttribute('data-tab')){
+      var box=t.parentNode;
+      while(box && box!==document && !(box.getAttribute && box.getAttribute('data-item'))){ box=box.parentNode; }
+      if(box && box!==document){
+        var want='#'+box.getAttribute('data-item')+'-'+t.getAttribute('data-tab');
+        if(location.hash===want){ activate(); } else { location.hash=want; activate(); }
+      }
+    }
+  });
+  document.addEventListener('change', function(e){
+    var t=e.target;
+    if(t && t.getAttribute && t.getAttribute('data-pid')){
+      done=readStore(PROGRESS_KEY);
+      done[t.getAttribute('data-pid')]=t.checked;
+      writeStore(PROGRESS_KEY,done);
+      var art=cardOf(t);
+      if(art){ art.className = t.checked ? 'prob done' : 'prob'; }
+      refresh();
+    } else if(t && t.id==='jump'){
+      location.hash='#'+t.value;
+    }
+  });
+  window.addEventListener('hashchange', activate);
+  window.addEventListener('pageshow', function(e){
+    if(e.persisted){ done=applyDone(); refresh(); }
+  });
+  refresh();
+  activate();
+});
+
+</script>
+</body>
+</html>

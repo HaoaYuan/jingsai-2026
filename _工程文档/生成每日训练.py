@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TRACKS = ("01_编程闯关", "02_大数分解", "03_图像识别")
+PRACTICE_SECTIONS = ("coding", "factorization", "image-recognition")
 # Title, task, worked example or practice input, retest, optional extension.
 COURSES = (
     (
@@ -20,6 +21,9 @@ COURSES = (
         ("站点数据汇总", "读 n，再读 n 行站点名和非负数量。同名累加，先按总数降序，再按站点名升序输出每行站点名与总数。", "3 行：B 2 / A 3 / B 1 → A 3 / B 3", "2 行：B 0 / A 0 → A 0 / B 0", "另输出占总量一半及以上的站点；总量为零时输出无。"),
         ("阶段模拟二", "1. 判断 17//5 与 17%5 的结果。2. 说出 range(2, 7, 2) 遍历哪些值。3. 编程：读入预算，再读一行从左到右的商品价格。按顺序尝试购买，余额不足则跳过该商品。输出成功件数和余额。4. 编程：读一行小写字母，输出最长连续相同字母的长度，空行输出 0。", "题 3：预算 8；5 4 2 → 2 1。题 4：aabbbaa → 3", "题 3：预算 0；1 2 → 0 0。题 4：a → 1", "检查最后一段最长、余额恰好为零两种情况。"),
         ("重复记录筛查", "输入一行收件编号，按首次出现顺序输出去重后的编号，空行输出空行。", "B A B C A → B A C", "A A A → A", "另输出被去除的记录条数。"),
+        ("自习室读数分档", "输入一行空格分隔的非负整数读数，可以为空。按本题规则，小于 40 归入低档，40 到 59 归入中档，60 及以上归入高档。按低、中、高的顺序输出三档数量，用空格分隔。", "39 40 59 60 75 → 1 2 2", "空行 → 0 0 0；40 40 → 0 2 0。", "另起一行输出数量最多的档位（低、中或高），并列时取较高档；无读数时输出无。"),
+        ("相邻巡检读数比较", "输入一行空格分隔的整数，至少有一个。找出相邻两次读数的最大绝对差，输出这个差和对应数对中前一个读数的序号，序号从 1 开始。用空格分隔两个结果。并列时取最早的一对。只有一个读数时输出 0 0。", "12 7 10 15 → 5 1", "8 8 → 0 1；6 → 0 0；-3 -2 4 → 6 2。", "有相邻数对时，另起一行按巡检顺序输出选中数对的两个读数；只有一个读数时省略这一行。"),
+        ("图书角借还核对", "第一行输入 A、B 两类图书的初始册数（非负整数），也分别是可存放的上限。第二行输入记录数 n（非负整数），随后 n 行各包含类别 A 或 B 和操作 OUT（借出 1 本）或 IN（归还 1 本），用空格分隔。按顺序处理，没书可借或已达上限的归还记为拒绝，库存保持原值。输出 A 剩余册数、B 剩余册数、拒绝次数，用空格分隔。", "第一、二行分别为 1 2 和 6，随后六行依次为 A OUT、A OUT、B IN、A IN、B OUT、B OUT。输出 1 0 2。", "初始为 0 1，记录数为 2，随后两行是 A IN 和 B OUT，输出 0 0 1。初始为 2 0 且记录数为 0，输出 2 0 0。", "另起一行输出第一条被拒绝的记录序号，序号从 1 开始；没有拒绝时输出 0。"),
     ),
     (
         ("批量分解记录", "输入一行大于等于 2 的整数，每个整数输出一行，按质因数升序显示 p^指数，指数为 1 也写。", "12 13 → 2^2 3^1 / 13^1", "49 64 → 7^2 / 2^6", "汇总指数大于 1 的质因数个数。"),
@@ -124,6 +128,26 @@ def write_track(index):
         kind = "改版" if day in LEGACY[index] else "新编"
         table.append((day, title, kind, filename))
     write_list(directory, track, table)
+    write_student_daily_links(index, table)
+
+
+def write_student_daily_links(index, table):
+    path = ROOT / "practice.html"
+    page = path.read_text(encoding="utf-8")
+    section = PRACTICE_SECTIONS[index]
+    start = "<!-- daily:%s:start -->" % section
+    end = "<!-- daily:%s:end -->" % section
+    before, content = page.split(start, 1)
+    _, after = content.split(end, 1)
+    folder = TRACKS[index] + "/练习与模拟/"
+    links = [
+        '        <li><a href="%s">D%02d · %s</a></li>'
+        % (html.escape(folder + filename), day, html.escape(title))
+        for day, title, _, filename in table
+    ]
+    updated = before + start + "\n" + "\n".join(links) + "\n" + end + after
+    if updated != page:
+        path.write_text(updated, encoding="utf-8")
 
 
 def write_list(directory, track, table):
@@ -244,30 +268,30 @@ button:disabled{opacity:.55}#dailyClock{font-variant-numeric:tabular-nums}
 """ % (title, title, timing, materials, exercise, form, script)
 
 
-def link_portal(path, hrefs):
+def link_track_portal(index):
+    path = ROOT / TRACKS[index] / "index.html"
     page = path.read_text(encoding="utf-8")
     marker = "<!-- daily distribution links -->"
+    section = PRACTICE_SECTIONS[index]
+    insert = (marker + '<nav aria-label="练习与教师资料" '
+              'style="margin:1rem auto;padding:1rem;max-width:70rem;background:#fff;color:#18283d">'
+              '<a href="../practice.html#%s">学生练习目录</a> · '
+              '<a href="../teacher-practice.html#%s">教师资料目录</a></nav>' % (section, section))
     if marker in page:
-        return
-    links = " · ".join('<a href="%s">%s教师下发清单</a>' % (href, label) for href, label in hrefs)
-    insert = marker + '<nav aria-label="每日训练" style="margin:1rem auto;padding:1rem;max-width:70rem;background:#fff;color:#18283d">' + links + "</nav>\n"
-    # Place the links before the first heading section when the portal has no main element.
-    if "<main" in page:
-        start = page.index(">", page.index("<main")) + 1
+        start = page.index(marker)
+        end = page.index("</nav>", start) + len("</nav>")
+        updated = page[:start] + insert + page[end:]
     else:
-        start = page.index(">", page.index("<body")) + 1
-    path.write_text(page[:start] + "\n" + insert + page[start:], encoding="utf-8")
+        container = "<main" if "<main" in page else "<body"
+        start = page.index(">", page.index(container)) + 1
+        updated = page[:start] + "\n" + insert + "\n" + page[start:]
+    if updated != page:
+        path.write_text(updated, encoding="utf-8")
 
 
 def connect_portals():
-    path = "练习与模拟/教师下发清单.html"
-    link_portal(ROOT / "index.html", [(track + "/" + path, track[3:] + " · ") for track in TRACKS])
     for index in range(len(TRACKS)):
         link_track_portal(index)
-
-
-def link_track_portal(index):
-    link_portal(ROOT / TRACKS[index] / "index.html", [("练习与模拟/教师下发清单.html", "")])
 
 
 if __name__ == "__main__":

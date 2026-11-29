@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识工程备赛课</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#172a31; --muted:#45606a; --deep:#102c33; --paper:#f4f4ea;
+  --card:#fffefa; --accent:#156454; --mint:#dceee4; --yellow:#f1dd98;
+  --line:#cbd7d2; --warn:#8a380e;
+}
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.65 "Instrument Sans","Microsoft YaHei UI","Microsoft YaHei",sans-serif; }
+h1,h2,h3,p { margin:0 0 .65rem; }
+h1 { font-size:clamp(2rem,4.7vw,3.35rem); line-height:1.16; }
+h2 { font-size:clamp(1.45rem,3.5vw,2.2rem); line-height:1.3; }
+h3 { font-size:1.15rem; line-height:1.45; }
+.wrap { width:min(1160px,calc(100% - 2rem)); margin-inline:auto; }
+header { color:white; background:var(--deep); padding:2.3rem 0 1.8rem; border-bottom:5px solid var(--yellow); }
+.header-inner { display:grid; grid-template-columns:1.1fr 1fr; align-items:end; gap:2rem; }
+header p { color:#d2e8e2; }
+header p:last-child { margin-bottom:0; }
+.schedule-note { margin-top:.9rem; font-size:.92rem; }
+.schedule { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr)); gap:.6rem; }
+.schedule button { min-height:4rem; text-align:left; background:#1f4349; color:white; border:1px solid #547577; }
+.schedule button[aria-pressed=true] { background:var(--yellow); border-color:var(--yellow); color:var(--deep); }
+.schedule small { display:block; font-size:.84rem; }
+.layout { display:grid; grid-template-columns:246px minmax(0,1fr); gap:1.55rem; align-items:start; padding:1.4rem 0 2rem; }
+nav { min-width:0; background:var(--card); border:1px solid var(--line); padding:.85rem; border-radius:12px; }
+nav a { display:flex; justify-content:space-between; gap:.45rem; align-items:center; color:var(--ink); padding:.42rem .6rem; text-decoration:none; border-radius:6px; line-height:1.45; }
+nav a:hover, nav a[aria-current=step] { background:var(--mint); }
+nav a[aria-current=step] { font-weight:700; color:#124f43; }
+nav small { flex:none; font-size:.77rem; color:var(--muted); }
+nav .extras { border-top:1px solid var(--line); margin-top:.7rem; padding-top:.6rem; }
+progress { width:100%; height:.55rem; accent-color:var(--accent); }
+.status, .time { color:var(--muted); font-size:.9rem; }
+.card { padding:1.05rem 1.2rem; margin:.75rem 0; background:var(--card); border:1px solid var(--line); border-radius:12px; min-width:0; overflow-wrap:anywhere; }
+.intro { background:var(--mint); border:1px solid #bdd8cb; }
+.intro p:last-child,.card p:last-child { margin-bottom:0; }
+.copy { white-space:pre-line; }
+.frame-table { width:100%; border-collapse:collapse; margin:.75rem 0 0; }
+.frame-table caption { caption-side:top; text-align:left; font-weight:700; color:#124f43; padding-bottom:.35rem; }
+.frame-table th,.frame-table td { border:1px solid var(--line); padding:.42rem .65rem; text-align:left; vertical-align:top; }
+.frame-table th { background:#e2eee6; }
+.field-title { margin:1rem 0 .35rem; padding-bottom:.3rem; border-bottom:1px dashed var(--line); font-size:1.02rem; }
+.card > .field-title:first-child { margin-top:0; }
+.card > label.copy { display:block; margin-top:.7rem; }
+.topic-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr)); gap:.5rem; margin:.6rem 0; }
+button.topic { text-align:left; background:var(--card); color:var(--ink); border:1px solid #829c95; padding:.5rem .7rem; line-height:1.35; }
+button.topic small { display:block; font-size:.78rem; font-weight:400; color:var(--muted); }
+button.topic[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:white; }
+button.topic[aria-pressed=true] small { color:#d2e8e2; }
+button.topic[hidden] { display:none; }
+.day-list { grid-template-columns:repeat(2,minmax(0,1fr)); border-bottom:1px solid var(--line); padding-bottom:.8rem; }
+code { font:1em/1.5 "IBM Plex Mono",Consolas,"Microsoft YaHei UI",monospace; color:#114b40; background:#e5f0e9; padding:.05em .2em; border-radius:3px; }
+button,select,textarea { font:inherit; }
+button { color:#fff; background:var(--accent); border:1px solid var(--accent); padding:.42rem .85rem; border-radius:7px; cursor:pointer; min-height:2.65rem; }
+button.secondary { background:var(--card); color:var(--ink); border-color:#829c95; }
+button:disabled { opacity:.55; cursor:default; }
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible { outline:3px solid #b96b29; outline-offset:2px; }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin:.7rem 0; }
+select,textarea { max-width:100%; border:1px solid #819c93; border-radius:7px; background:white; color:var(--ink); padding:.45rem .55rem; }
+textarea { display:block; width:100%; min-height:5.4rem; resize:vertical; margin-top:.55rem; }
+fieldset { min-width:0; border:0; padding:0; margin:0; }
+legend { font-weight:700; padding:0; margin-bottom:.5rem; }
+.option { display:flex; align-items:baseline; gap:.5rem; background:#f3f6f2; padding:.44rem .65rem; border-radius:6px; margin:.28rem 0; cursor:pointer; }
+input[type=radio] { accent-color:var(--accent); }
+.feedback { color:#105344; }
+.feedback.error { color:var(--warn); }
+.feedback:empty { display:none; }
+.feedback:not(:empty) { margin-top:.55rem; }
+.edge { display:flex; gap:.45rem; align-items:center; flex-wrap:wrap; margin:.7rem 0; }
+.edge span, .nodes span { padding:.27rem .55rem; border-radius:5px; background:var(--mint); }
+.edge strong { color:#17594c; }
+.tree { background:#edf2ed; padding:.7rem .9rem; border-radius:8px; line-height:1.45; font:1rem/1.45 Consolas,"Microsoft YaHei UI",monospace; overflow:auto; }
+.nodes { display:flex; flex-wrap:wrap; gap:.28rem; min-height:1.8rem; align-items:center; }
+.nodes span:last-child { background:var(--yellow); }
+.drawing { background:#f2f6f0; border:1px solid var(--line); border-radius:9px; padding:.65rem; margin:.65rem 0; }
+.drawing h4 { margin:0 0 .45rem; font-size:1rem; }
+.drawing .node-group + h4 { margin-top:.65rem; }
+.graph-node { display:inline-block; background:white; border:1px solid #789f93; border-radius:7px; padding:.2rem .45rem; text-align:center; font-weight:650; }
+.graph-node.path { background:var(--yellow); border-color:#9a772e; }
+.node-group { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; }
+.rule-node { background:var(--accent); color:white; padding:.18rem .4rem; border-radius:5px; }
+.inference-step { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:.42rem 0; }
+.rule-list { margin:.45rem 0; padding-left:1.4rem; }
+.premises { display:flex; flex-wrap:wrap; gap:.45rem; }
+.premises label { padding:.15rem .3rem; background:white; border:1px solid var(--line); border-radius:5px; }
+.search-tree { margin:.4rem 0; }
+.search-tree ul { list-style:none; padding:0 0 0 1.5rem; margin:.15rem 0 .15rem .65rem; }
+.search-tree li { position:relative; padding:.2rem 0; }
+.search-tree li::before { content:''; position:absolute; border-left:2px solid #789f93; border-bottom:2px solid #789f93; left:-1.5rem; top:0; width:1.5rem; height:1.12rem; }
+.search-tree li:not(:last-child)::after { content:''; position:absolute; border-left:2px solid #789f93; left:-1.5rem; top:1.1rem; bottom:0; }
+.route-map { position:relative; max-width:440px; aspect-ratio:440 / 215; margin:.45rem auto; }
+.route-map .graph-node { position:absolute; transform:translate(-50%,-50%); min-width:1.8rem; padding:.02rem .3rem; }
+.route-line { position:absolute; height:2px; background:#527e71; transform-origin:0 50%; }
+.route-line::after { content:''; position:absolute; right:0; top:-3px; border-left:6px solid #527e71; border-top:4px solid transparent; border-bottom:4px solid transparent; }
+.controls input[type=text] { font:inherit; width:11rem; max-width:100%; padding:.35rem; border:1px solid #819c93; border-radius:6px; }
+details > summary { cursor:pointer; font-weight:650; }
+.pager { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.95rem 0; }
+.pager button:last-child { margin-left:auto; }
+.score { padding:.65rem .8rem; border-radius:7px; background:var(--mint); }
+footer { padding:0 0 1.5rem; font-size:.86rem; color:var(--muted); }
+@media (min-width:881px) { nav { position:sticky; top:1rem; } }
+@media (max-width:880px) {
+  .header-inner,.layout { grid-template-columns:1fr; gap:.85rem; }
+  header { padding:1.45rem 0 1rem; }
+  nav div#steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+  .layout { padding-top:.85rem; }
+}
+@media (max-width:420px) {
+  .wrap { width:calc(100% - 1rem); }
+  .card { padding:.85rem; }
+  .schedule button { padding-inline:.5rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <div>
+      <p>2026 人工智能素养提升实践活动 · 初中组</p>
+      <h1>知识工程备赛课</h1>
+      <p>七年级零基础 · 两天各 90 分钟，或一节课 40 分钟冲刺 · 离线学习</p>
+    </div>
+    <div class="schedule" aria-label="课程日期">
+      <button type="button" data-day="1" aria-pressed="false">第一天<small>把材料表示清楚</small></button>
+      <button type="button" data-day="2" aria-pressed="false">第二天<small>根据依据推理与搜索</small></button>
+      <button type="button" data-day="3" aria-pressed="false">一节课冲刺<small>40 分钟 · 只有一节课时用</small></button>
+    </div>
+  </div>
+  <p class="wrap schedule-note">缺了课、只有一节课？直接点「一节课冲刺」。两天完整讲解仍然保留。</p>
+</header>
+<div class="wrap layout">
+  <nav aria-label="学习目录">
+    <div id="progress-text" class="status"></div>
+    <progress id="progress" aria-label="课堂任务完成进度"></progress>
+    <div id="steps"></div>
+    <div class="extras">
+      <a href="#practice-bank">生活情境专项题库</a>
+      <a href="#extensions">选练与考前速查</a>
+    </div>
+  </nav>
+  <main id="task" tabindex="-1"><noscript>请在浏览器中启用 JavaScript，以使用课程和练习。</noscript></main>
+</div>
+<footer class="wrap">按《知识工程》项目说明编排。草稿与完成状态保存在当前浏览器。需要带走记录时，可下载学习记录。</footer>
+<script type="application/json" id="course-data">__COURSE_DATA__</script>
+<script>
+(function () {
+  'use strict';
+  const course = JSON.parse(document.getElementById('course-data').textContent);
+  const modules = course.modules;
+  const key = 'knowledge_engineering_course_v1';
+  let storageAvailable = true;
+  let state = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    if (saved && typeof saved === 'object') state = saved;
+  } catch (error) {
+    storageAvailable = false;
+  }
+  ['answers', 'completed', 'dayStep', 'drawings'].forEach(function (name) {
+    if (!state[name] || typeof state[name] !== 'object') state[name] = {};
+  });
+
+  const task = document.getElementById('task');
+  const steps = document.getElementById('steps');
+  const dayButtons = Array.from(document.querySelectorAll('[data-day]'));
+  let current;
+  let activeDay = 1;
+
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch (error) {
+      storageAvailable = false;
+    }
+    updateProgress();
+  }
+
+  function element(tag, value, className) {
+    const node = document.createElement(tag);
+    if (value != null) node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function button(label, action, secondary) {
+    const control = element('button', label, secondary ? 'secondary' : '');
+    control.type = 'button';
+    control.addEventListener('click', action);
+    return control;
+  }
+
+  function rich(node, value) {
+    value.split('`').forEach(function (part, index) {
+      node.append(index % 2 ? element('code', part) : document.createTextNode(part));
+    });
+    return node;
+  }
+
+  function card(title) {
+    const panel = element('section', null, 'card');
+    if (title) panel.append(element('h3', title));
+    return panel;
+  }
+
+  function status(node, message, error) {
+    node.textContent = message;
+    node.classList.toggle('error', Boolean(error));
+  }
+
+  function feedback() {
+    const text = element('p', '', 'feedback');
+    text.setAttribute('role', 'status');
+    return text;
+  }
+
+  function select(label, items) {
+    const field = element('label', label + ' ');
+    const control = element('select');
+    items.forEach(function (item) { control.append(element('option', item)); });
+    field.append(control);
+    return {field:field, control:control};
+  }
+
+  function worksheet(field) {
+    const label = element('label', field.prompt, 'copy');
+    const input = element('textarea');
+    input.id = field.id;
+    input.value = state.answers[field.id] || '';
+    input.addEventListener('input', function () {
+      state.answers[field.id] = input.value;
+      save();
+    });
+    label.append(input);
+    return label;
+  }
+
+  function renderQuiz(question, deferred, onChange, ordinal) {
+    const panel = card();
+    const group = element('fieldset');
+    group.id = question.id;
+    const legend = rich(element('legend'), (ordinal ? ordinal + '. ' : '') + question.question);
+    const result = feedback();
+    const correct = question.options.findIndex(function (option) { return option.correct; });
+    function show() {
+      const answer = state.answers[question.id];
+      if (typeof answer !== 'number') return;
+      const success = answer === correct;
+      status(result, (success ? '答对了。' : '正确选项 ' + 'ABCD'[correct] + '。') + question.explanation, !success);
+    }
+    group.append(legend);
+    question.options.forEach(function (option, index) {
+      const choice = element('label', null, 'option');
+      const input = element('input');
+      input.type = 'radio';
+      input.name = question.id;
+      input.checked = state.answers[question.id] === index;
+      input.addEventListener('change', function () {
+        state.answers[question.id] = index;
+        if (onChange) onChange();
+        save();
+        if (!deferred) show();
+      });
+      choice.append(input, rich(element('span'), 'ABCD'[index] + '．' + option.text));
+      group.append(choice);
+    });
+    panel.append(group, result);
+    if (!deferred || state.submitted) show();
+    return {panel:panel, show:show, clear:function () { status(result, ''); }};
+  }
+
+  function relationLab(title) {
+    const panel = card(title);
+    const cases = [
+      ['七（2）班设计了巡线车。','设计','七（2）班','巡线车',false],
+      ['巡线车由七（2）班设计。','设计','巡线车','七（2）班',true],
+      ['巡线车的设计者是七（2）班。','设计者是','七（2）班','巡线车',true],
+      ['实验箱由科技社保管。','保管','实验箱','科技社',true]
+    ];
+    const scene = select('换一句话', cases.map(function (item) { return item[0]; }));
+    const edge = element('div', null, 'edge');
+    const order = select('箭头方向', ['按题面对象顺序','交换起点和终点']);
+    const result = feedback();
+    function draw() {
+      const item = cases[scene.control.selectedIndex];
+      const reverse = Boolean(order.control.selectedIndex);
+      edge.textContent = '';
+      edge.append(
+        element('span', item[reverse ? 3 : 2]),
+        element('strong', '→ ' + item[1] + ' →'),
+        element('span', item[reverse ? 2 : 3])
+      );
+      status(result, '');
+    }
+    scene.control.addEventListener('change', function () {
+      order.control.selectedIndex = 0;
+      draw();
+    });
+    order.control.addEventListener('change', draw);
+    const controls = element('div', null, 'controls');
+    controls.append(scene.field, order.field);
+    edge.setAttribute('aria-live', 'polite');
+    panel.append(controls, edge, result);
+    controls.append(button('核对方向', function () {
+      const item = cases[scene.control.selectedIndex];
+      const match = Boolean(order.control.selectedIndex) === item[4];
+      const start = item[item[4] ? 3 : 2];
+      const end = item[item[4] ? 2 : 3];
+      status(result, (match ? '方向正确。' : '再看关系名。') + start + ' → ' + item[1] + ' → ' + end + '。', !match);
+    }));
+    draw();
+    return panel;
+  }
+
+  function frameTable(component) {
+    const panel = card(component.title);
+    panel.append(rich(element('p', '', 'copy'), component.text));
+    const table = element('table', null, 'frame-table');
+    table.append(element('caption', '框架对象　' + component.object));
+    const head = element('thead');
+    const labels = element('tr');
+    component.columns.forEach(function (name) {
+      const cell = element('th', name);
+      cell.scope = 'col';
+      labels.append(cell);
+    });
+    head.append(labels);
+    const body = element('tbody');
+    component.rows.forEach(function (row) {
+      const line = element('tr');
+      row.forEach(function (value) { line.append(element('td', value)); });
+      body.append(line);
+    });
+    table.append(head, body);
+    panel.append(table);
+    return panel;
+  }
+
+  function ruleLab(title) {
+    const panel = card(title);
+    const temperature = select('温度', ['30 ℃','31 ℃','未记录']);
+    const presence = select('在场情况', ['有人','无人','未记录']);
+    const result = feedback();
+    function judge() {
+      const conditions = [temperature.control.selectedIndex, presence.control.selectedIndex];
+      const cold = conditions[0] === 0;
+      const empty = conditions[1] === 1;
+      if (cold || empty) {
+        const reason = [cold ? '30 ℃ 没有超过阈值' : '', empty ? '现场无人' : ''].filter(Boolean).join('，');
+        status(result, '条件不满足。' + reason + '，这条规则不触发。', true);
+      } else if (conditions.includes(2)) {
+        status(result, '证据不足。还需确认' + [conditions[0] === 2 ? '温度' : '', conditions[1] === 2 ? '在场情况' : ''].filter(Boolean).join('与') + '。', true);
+      } else {
+        status(result, '两项条件都满足。规则触发，开启风扇。');
+      }
+    }
+    const row = element('div', null, 'controls');
+    row.append(temperature.field, presence.field);
+    row.append(button('检查条件', judge));
+    [temperature, presence].forEach(function (item) {
+      item.control.addEventListener('change', function () { status(result, ''); });
+    });
+    panel.append(row, result);
+    return panel;
+  }
+
+  function graphNode(label, highlighted) {
+    return element('span', label, 'graph-node' + (highlighted ? ' path' : ''));
+  }
+
+  function drawingDraft(key, defaults) {
+    if (!state.drawings[key]) state.drawings[key] = defaults;
+    return state.drawings[key];
+  }
+
+  function inferenceDrawing(component) {
+    const panel = card(component.title);
+    const scene = select('材料', component.scenarios.map(function (item) { return item.title; }));
+    const area = element('div');
+    function renderScenario() {
+      const scenario = component.scenarios[scene.control.selectedIndex];
+      const draft = drawingDraft('inference-' + scenario.id, {withEvidence:false, base:[], extended:null});
+      function renderBoard() {
+        const steps = draft.withEvidence ? draft.extended : draft.base;
+        const initial = scenario.facts.concat(draft.withEvidence ? [scenario.evidence] : []);
+        const results = steps.map(function (index) { return scenario.rules[index].output; });
+        const available = initial.concat(results);
+        const graph = element('div', null, 'drawing');
+        const facts = element('div', null, 'node-group');
+        initial.forEach(function (fact) { facts.append(graphNode(fact)); });
+        graph.append(element('h4', '已知事实'), facts, element('h4', '已画出的推理步骤'));
+        if (!steps.length) graph.append(element('p', '选择依据后添加第一步。'));
+        steps.forEach(function (index) {
+          const rule = scenario.rules[index];
+          const line = element('div', null, 'inference-step');
+          rule.inputs.forEach(function (input, position) {
+            if (position) line.append(element('span', '且'));
+            line.append(graphNode(input));
+          });
+          line.append(element('span', '→'), element('span', rule.id, 'rule-node'),
+            element('span', '→'), graphNode(rule.output, rule.output === scenario.goal));
+          graph.append(line);
+        });
+        const rules = element('ul', null, 'rule-list');
+        scenario.rules.forEach(function (rule) {
+          rules.append(element('li', rule.id + '　' + rule.inputs.join(' 且 ') + ' → ' + rule.output));
+        });
+        area.textContent = '';
+        area.append(element('p', '目标是判断能否推出「' + scenario.goal + '」。'), rules);
+        if (scenario.evidence) {
+          const label = element('label');
+          const checkbox = element('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = draft.withEvidence;
+          checkbox.addEventListener('change', function () {
+            draft.withEvidence = checkbox.checked;
+            if (draft.withEvidence && !draft.extended) draft.extended = draft.base.slice();
+            save();
+            renderBoard();
+            area.querySelector('input[type=checkbox]').focus();
+          });
+          label.append(checkbox, document.createTextNode(' 补充事实「' + scenario.evidence + '」'));
+          area.append(label);
+        }
+        const inputGroup = element('fieldset');
+        inputGroup.append(element('legend', '勾选这一步的全部依据'));
+        const premises = element('div', null, 'premises');
+        available.forEach(function (fact) {
+          const label = element('label');
+          const checkbox = element('input');
+          checkbox.type = 'checkbox';
+          checkbox.value = fact;
+          label.append(checkbox, document.createTextNode(' ' + fact));
+          premises.append(label);
+        });
+        inputGroup.append(premises);
+        const ruleChoice = select('使用规则', scenario.rules.map(function (rule) { return rule.id; }));
+        const outcome = select('推出结论', scenario.rules.map(function (rule) { return rule.output; }));
+        const controls = element('div', null, 'controls');
+        const message = feedback();
+        const add = button('画出这一步', function () {
+          const index = ruleChoice.control.selectedIndex;
+          const rule = scenario.rules[index];
+          const chosen = Array.from(premises.querySelectorAll(':checked')).map(function (item) { return item.value; });
+          if (steps.includes(index)) {
+            status(message, '这一步已画出。可以用新结论继续推理。', true);
+          } else if (chosen.length !== rule.inputs.length || !rule.inputs.every(function (fact) { return chosen.includes(fact); })) {
+            status(message, '依据与 ' + rule.id + ' 的条件不一致。逐项核对事实和已推出的结论。', true);
+          } else if (outcome.control.value !== rule.output) {
+            status(message, '将结论与 ' + rule.id + ' 箭头右侧核对。', true);
+          } else {
+            steps.push(index);
+            save();
+            renderBoard();
+            area.querySelector('.inference-add').focus();
+            status(area.querySelector('.feedback'), '已画出 ' + rule.id + '，得到「' + rule.output + '」。');
+          }
+        });
+        add.classList.add('inference-add');
+        const undo = button('撤销上一步', function () {
+          steps.pop();
+          save();
+          renderBoard();
+          area.querySelector('.inference-add').focus();
+        }, true);
+        undo.disabled = !steps.length;
+        controls.append(ruleChoice.field, outcome.field, add, undo, button('检查目标', function () {
+          if (results.includes(scenario.goal)) {
+            status(message, '已推出「' + scenario.goal + '」。沿箭头说一遍每一步的依据。');
+          } else if (scenario.evidence && !draft.withEvidence) {
+            status(message, '目前无法推出目标。缺少事实「' + scenario.evidence + '」。试着补充后再画一次。', true);
+          } else {
+            status(message, '推理链还未到达目标。查看推出目标的规则，找出它需要的条件。', true);
+          }
+        }, true));
+        area.append(graph, inputGroup, controls, message);
+      }
+      renderBoard();
+    }
+    scene.control.addEventListener('change', renderScenario);
+    panel.append(element('p', '勾选依据、选规则和结论。规则有多个条件时，图上会用「且」把它们连到同一步。'), scene.field, area);
+    renderScenario();
+    return panel;
+  }
+
+  function pathTo(parents, goal) {
+    if (!Object.prototype.hasOwnProperty.call(parents, goal)) return [];
+    const route = [];
+    for (let node = goal; node; node = parents[node]) route.unshift(node);
+    return route;
+  }
+
+  function treeDiagram(parents, route) {
+    function branch(node) {
+      const body = element('div');
+      body.append(graphNode(node, route.includes(node)));
+      const children = Object.keys(parents).filter(function (id) { return parents[id] === node; });
+      if (children.length) {
+        const list = element('ul');
+        children.forEach(function (id) {
+          const item = element('li');
+          item.append(branch(id));
+          list.append(item);
+        });
+        body.append(list);
+      }
+      return body;
+    }
+    const tree = element('div', null, 'search-tree');
+    tree.append(branch('A'));
+    return tree;
+  }
+
+  function routeMap(scenario) {
+    const graph = element('div', null, 'route-map');
+    graph.setAttribute('aria-hidden', 'true');
+    Object.keys(scenario.edges).forEach(function (from) {
+      const start = scenario.positions[from];
+      scenario.edges[from].forEach(function (to) {
+        const end = scenario.positions[to];
+        const dx = end[0] - start[0];
+        const dy = end[1] - start[1];
+        const distance = Math.hypot(dx, dy);
+        const inset = 21;
+        const line = element('span', null, 'route-line');
+        line.style.left = (start[0] + inset * dx / distance) / 4.4 + '%';
+        line.style.top = (start[1] + inset * dy / distance) / 2.15 + '%';
+        line.style.width = (distance - 2 * inset) / 4.4 + '%';
+        line.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+        graph.append(line);
+      });
+    });
+    Object.keys(scenario.positions).forEach(function (id) {
+      const node = graphNode(id, id === scenario.goal);
+      node.style.left = scenario.positions[id][0] / 4.4 + '%';
+      node.style.top = scenario.positions[id][1] / 2.15 + '%';
+      graph.append(node);
+    });
+    return graph;
+  }
+
+  const maps = [
+    {name:'校园岔路', labels:['校门','花园','大厅','长廊','气象站','操场','科学角'],
+      edges:{A:['B','C'],B:['D','E'],C:['F','G'],D:[],E:[],F:[],G:[]}},
+    {name:'文件菜单', labels:['首页','作品','课程','照片','教案','演示','任务单'],
+      edges:{A:['B','C'],B:['D'],C:['E','F'],D:[],E:['G'],F:[],G:[]}}
+  ];
+
+  function searchFrames(edges, breadth, goal) {
+    const parents = {A:null};
+    const visited = [];
+    const frames = [{visited:[], parents:{A:null}, pending:breadth ? ['A'] : []}];
+    function record(pending) {
+      frames.push({visited:visited.slice(),parents:Object.assign({}, parents),pending:pending.slice()});
+    }
+    if (breadth) {
+      const queue = ['A'];
+      while (queue.length) {
+        const node = queue.shift();
+        visited.push(node);
+        if (node !== goal) {
+          edges[node].forEach(function (next) {
+            if (!(next in parents)) {
+              parents[next] = node;
+              queue.push(next);
+            }
+          });
+        }
+        record(queue);
+        if (node === goal) break;
+      }
+    } else {
+      function descend(node, path) {
+        visited.push(node);
+        record(path);
+        if (node === goal) return true;
+        for (const next of edges[node]) {
+          if (next in parents) continue;
+          parents[next] = node;
+          if (descend(next, path.concat(next))) return true;
+        }
+        return false;
+      }
+      descend('A', ['A']);
+    }
+    return frames;
+  }
+
+  function searchLab(title) {
+    const panel = card(title);
+    const mapChoice = select('场景', maps.map(function (map) { return map.name; }));
+    const method = select('方法', ['深度优先 DFS','宽度优先 BFS']);
+    const target = select('目标', ['G','E']);
+    const cycleLabel = element('label');
+    const cycle = element('input');
+    cycle.type = 'checkbox';
+    cycleLabel.append(cycle, document.createTextNode(' 加上回到 A 的连接'));
+    const picker = element('div', null, 'controls');
+    picker.append(mapChoice.field, method.field, target.field, cycleLabel);
+    const mapText = element('pre', '', 'tree');
+    const nodes = element('div', null, 'nodes');
+    const trace = element('p', '', 'copy');
+    trace.setAttribute('role', 'status');
+    const tree = element('div', null, 'drawing');
+    const controls = element('div', null, 'controls');
+    let frames;
+    let step = 0;
+    function move(delta) {
+      step += delta;
+      draw();
+    }
+    const previous = button('上一步', function () { move(-1); }, true);
+    const next = button('访问下一节点', function () { move(1); });
+    controls.append(previous, next);
+    function draw() {
+      const frame = frames[step];
+      const last = frame.visited[frame.visited.length - 1];
+      const breadth = method.control.selectedIndex === 1;
+      nodes.textContent = '';
+      nodes.append(document.createTextNode('访问顺序'));
+      frame.visited.forEach(function (id) { nodes.append(element('span', id)); });
+      const description = [breadth ? '待访问队列' : '当前分支', frame.pending.join(' → ') || '暂空'].join(' · ');
+      if (last === target.control.value) {
+        const route = pathTo(frame.parents, last);
+        trace.textContent = '找到目标 ' + last + '。目标路线为 ' + route.join(' → ') + '。';
+      } else {
+        trace.textContent = description;
+      }
+      tree.textContent = '';
+      tree.append(element('h4', '已发现的搜索树'),
+        treeDiagram(frame.parents, last === target.control.value ? pathTo(frame.parents, last) : []));
+      previous.disabled = step === 0;
+      next.disabled = step === frames.length - 1;
+    }
+    function reset() {
+      const map = maps[mapChoice.control.selectedIndex];
+      const edges = Object.assign({}, map.edges);
+      if (cycle.checked) edges.D = ['A'];
+      const lines = map.labels.map(function (name, index) {
+        const id = 'ABCDEFG'[index];
+        return id + ' ' + name + (edges[id].length ? '  →  ' + edges[id].join('、') : '  ·  无后续节点');
+      });
+      mapText.textContent = lines.join('\n');
+      frames = searchFrames(edges, method.control.selectedIndex === 1, target.control.value);
+      step = 0;
+      draw();
+    }
+    [mapChoice.control, method.control, target.control, cycle].forEach(function (control) {
+      control.addEventListener('change', reset);
+    });
+    panel.append(element('p', '从 A 开始。按箭头后的顺序考虑邻居，遇到已发现的节点就跳过。访问到目标时停止。'), picker, mapText, controls, nodes, trace, tree);
+    reset();
+    return panel;
+  }
+
+  function searchDrawing(component) {
+    const panel = card(component.title);
+    const scene = select('绘图材料', component.scenarios.map(function (item) { return item.title; }));
+    const method = select('绘图策略', ['深度优先 DFS','宽度优先 BFS']);
+    const settings = element('div', null, 'controls');
+    settings.append(scene.field, method.field);
+    const area = element('div');
+    function renderBoard() {
+      const scenario = component.scenarios[scene.control.selectedIndex];
+      const breadth = method.control.selectedIndex === 1;
+      const draft = drawingDraft('search-' + scenario.id + '-' + (breadth ? 'bfs' : 'dfs'), {edges:[], visits:''});
+      const parents = {A:null};
+      draft.edges.forEach(function (edge) { parents[edge[1]] = edge[0]; });
+      const parentChoice = select('父节点', Object.keys(parents));
+      const childChoice = select('新发现节点', Object.keys(scenario.edges).filter(function (id) { return !(id in parents); }));
+      const neighbors = Object.keys(scenario.edges).filter(function (id) {
+        return scenario.edges[id].length;
+      }).map(function (id) {
+        return id + ' → ' + scenario.edges[id].join('、');
+      });
+      const graph = element('div', null, 'drawing');
+      const tree = element('div', null, 'drawing');
+      const message = feedback();
+      function drawTree(route) {
+        tree.textContent = '';
+        tree.append(element('h4', '我的搜索树'), treeDiagram(parents, route));
+      }
+      graph.append(element('h4', '原始通路图'), routeMap(scenario),
+        element('p', '邻居顺序　' + neighbors.join('　｜　'), 'status'));
+      drawTree([]);
+      const add = button('画一条父子边', function () {
+        const from = parentChoice.control.value;
+        const to = childChoice.control.value;
+        if (!scenario.edges[from].includes(to)) {
+          status(message, '原始通路图中没有 ' + from + ' → ' + to + ' 这条有向边。', true);
+          return;
+        }
+        draft.edges.push([from, to]);
+        save();
+        renderBoard();
+        area.querySelector('.search-add').focus();
+        status(area.querySelector('.feedback'), '已画 ' + from + ' → ' + to + '。');
+      });
+      add.classList.add('search-add');
+      add.disabled = !childChoice.control.options.length;
+      const undo = button('撤销最后一条边', function () {
+        draft.edges.pop();
+        save();
+        renderBoard();
+        area.querySelector('.search-add').focus();
+      }, true);
+      undo.disabled = !draft.edges.length;
+      const controls = element('div', null, 'controls');
+      controls.append(parentChoice.field, childChoice.field, add, undo);
+      const orderLabel = element('label', '我写的访问顺序 ');
+      const order = element('input');
+      order.type = 'text';
+      order.placeholder = '如 A、B、C';
+      order.value = draft.visits;
+      order.addEventListener('input', function () {
+        draft.visits = order.value;
+        save();
+        drawTree([]);
+        status(message, '');
+      });
+      orderLabel.append(order);
+      const check = button('核对树和访问顺序', function () {
+        const frames = searchFrames(scenario.edges, breadth, scenario.goal);
+        const answer = frames[frames.length - 1];
+        const correctTree = Object.keys(answer.parents).length === Object.keys(parents).length &&
+          Object.keys(answer.parents).every(function (node) { return parents[node] === answer.parents[node]; });
+        const sequence = order.value.toUpperCase().replace(/[\s、,，→>\-]+/g, '');
+        if (!correctTree) {
+          status(message, '搜索树还有出入。检查每个节点是从哪里第一次发现的，以及停下时还发现了哪些节点。', true);
+        } else if (sequence !== answer.visited.join('')) {
+          status(message, '父子边正确。再按 ' + (breadth ? '逐层访问' : '深入与回退') + ' 的规则核对访问顺序。', true);
+        } else {
+          const route = pathTo(parents, scenario.goal);
+          drawTree(route);
+          status(message, '搜索树和访问顺序都正确。图中高亮路线是 ' + route.join(' → ') + '。');
+        }
+      });
+      const verify = element('div', null, 'controls');
+      verify.append(orderLabel, check);
+      area.textContent = '';
+      area.append(graph, tree, controls, verify, message);
+    }
+    [scene.control, method.control].forEach(function (control) { control.addEventListener('change', renderBoard); });
+    panel.append(element('p', '从 A 出发，到访问 G 时停止。选已经发现的父节点，再选新节点连边。根据邻居顺序，写出实际检查的节点。'), settings, area);
+    renderBoard();
+    return panel;
+  }
+
+  function mockExam(title) {
+    const panel = element('div');
+    const info = card(title + ' · 课堂模拟');
+    info.append(element('p', '建议用时 26 分钟。先做单选，再做三道问答。选择题共 40 分，问答共 60 分。'));
+    info.append(element('p', '单选提交后判分。问答用网页或纸笔作答，由教师按步骤核对。'));
+    panel.append(info);
+    const result = element('p', '', 'score');
+    result.setAttribute('role', 'status');
+    result.hidden = true;
+    function clearScore() {
+      state.submitted = false;
+      result.hidden = true;
+      views.forEach(function (view) { view.clear(); });
+    }
+    const views = course.exam.questions.map(function (question, index) {
+      const view = renderQuiz(question, true, clearScore, index + 1);
+      panel.append(view.panel);
+      return view;
+    });
+    course.exam.written.forEach(function (item) {
+      const written = card(item.title + ' · ' + item.points + ' 分');
+      written.append(worksheet({id:item.id,prompt:item.prompt}));
+      panel.append(written);
+    });
+    function grade() {
+      const unanswered = course.exam.questions.find(function (item) { return !item.options[state.answers[item.id]]; });
+      result.hidden = false;
+      if (unanswered) {
+        result.textContent = '还有单选题未完成。已定位到第一道漏答题。';
+        document.getElementById(unanswered.id).querySelector('input').focus();
+        return;
+      }
+      state.submitted = true;
+      const right = course.exam.questions.filter(function (item) {
+        return item.options[state.answers[item.id]].correct;
+      }).length;
+      result.textContent = '单选得分 ' + (right * 4) + ' / 40，答对 ' + right + ' / 10。逐题解析已显示。';
+      views.forEach(function (view) { view.show(); });
+      save();
+    }
+    panel.append(button('提交单选并查看解析', grade), result);
+    if (state.submitted) grade();
+    return panel;
+  }
+
+  function practiceBank() {
+    const groups = course.practiceBank;
+    const panel = element('div');
+    const picker = card();
+    const dayList = element('div', null, 'topic-list day-list');
+    dayList.setAttribute('role', 'group');
+    dayList.setAttribute('aria-label', '选练习日期');
+    const days = [1, 2].map(function (day) {
+      const list = groups.filter(function (group) { return group.day === day; });
+      return {day:day, groups:list, count:list.reduce(function (sum, group) { return sum + group.questions.length; }, 0)};
+    });
+    const saved = groups.findIndex(function (group) { return group.id === state.practiceGroup; });
+    let dayIndex = saved > -1 ? groups[saved].day - 1 : Math.max(0, Math.min(days.length - 1, (state.practiceDay || 1) - 1));
+    const summary = element('p', '', 'status');
+    const topicList = element('div', null, 'topic-list');
+    topicList.setAttribute('role', 'group');
+    topicList.setAttribute('aria-label', '选练习主题');
+    let topicIndex = Math.max(0, saved);
+    const dayNames = ['第一天', '第二天'];
+    const dayButtons = days.map(function (item, index) {
+      const control = element('button', null, 'topic');
+      control.type = 'button';
+      control.setAttribute('aria-pressed', 'false');
+      control.append(element('span', dayNames[index]), element('small', item.groups.length + ' 个主题 · ' + item.count + ' 道题'));
+      control.addEventListener('click', function () {
+        dayIndex = index;
+        if (groups[topicIndex].day !== item.day) {
+          topicIndex = groups.findIndex(function (group) { return group.day === item.day; });
+        }
+        drawGroup();
+      });
+      dayList.append(control);
+      return control;
+    });
+    const progress = element('p', '', 'status');
+    progress.setAttribute('role', 'status');
+    const area = element('div');
+
+    function answered(group) {
+      return group.questions.filter(function (item) {
+        const answer = state.answers[item.id];
+        return typeof answer === 'number' || String(answer || '').trim();
+      }).length;
+    }
+    function refreshTopics() {
+      const day = days[dayIndex];
+      const done = day.groups.reduce(function (sum, group) { return sum + answered(group); }, 0);
+      dayButtons.forEach(function (item, index) {
+        item.setAttribute('aria-pressed', String(index === dayIndex));
+      });
+      summary.textContent = dayNames[dayIndex] + ' · ' + day.groups.length + ' 个主题 · ' + day.count + ' 道题 · 已答 ' + done + ' 道';
+      topicButtons.forEach(function (item, index) {
+        const group = groups[index];
+        item.hidden = group.day !== day.day;
+        item.setAttribute('aria-pressed', String(index === topicIndex));
+        item.querySelector('small').textContent = '已答 ' + answered(group) + ' / ' + group.questions.length;
+      });
+    }
+    function refreshProgress() {
+      const group = groups[topicIndex];
+      const total = group.questions.filter(function (item) { return item.type === 'mcq-quiz'; }).length;
+      const chosen = group.questions.filter(function (item) {
+        return item.type === 'mcq-quiz' && typeof state.answers[item.id] === 'number';
+      }).length;
+      const written = group.questions.filter(function (item) {
+        return item.type === 'written' && String(state.answers[item.id] || '').trim();
+      }).length;
+      progress.textContent = '本组已选 ' + chosen + ' / ' + total + ' 题，已写草稿 ' + written + ' / ' + (group.questions.length - total) + ' 题';
+      refreshTopics();
+    }
+    const topicButtons = groups.map(function (group, index) {
+      const item = element('button', null, 'topic');
+      item.type = 'button';
+      item.setAttribute('aria-pressed', 'false');
+      item.append(element('span', group.title), element('small', ''));
+      item.addEventListener('click', function () {
+        topicIndex = index;
+        drawGroup();
+      });
+      topicList.append(item);
+      return item;
+    });
+    function drawGroup() {
+      const group = groups[topicIndex];
+      state.practiceGroup = group.id;
+      state.practiceDay = group.day;
+      area.textContent = '';
+      const head = card(group.title);
+      head.append(element('p', group.description));
+      area.append(head);
+      group.questions.forEach(function (item, index) {
+        if (item.type === 'mcq-quiz') {
+          area.append(renderQuiz(item, false, refreshProgress, index + 1).panel);
+        } else {
+          const written = card((index + 1) + '. 开放题');
+          written.append(worksheet({id:item.id, prompt:item.prompt}));
+          written.querySelector('textarea').addEventListener('input', refreshProgress);
+          area.append(written);
+        }
+      });
+      refreshProgress();
+      save();
+    }
+    picker.append(dayList, summary, topicList, progress);
+    panel.append(picker, area);
+    refreshTopics();
+    drawGroup();
+    return panel;
+  }
+
+  function exportRecord() {
+    const panel = card('下载学习记录');
+    const message = feedback();
+    const fields = course.modules.reduce(function (all, module) {
+      module.components.forEach(function (component) {
+        if (component.type === 'worksheet') all.push.apply(all, component.fields);
+      });
+      return all;
+    }, []);
+    course.exam.written.forEach(function (item) { fields.push({id:item.id,exportLabel:item.title}); });
+    panel.append(button('下载 TXT', function () {
+      const lines = [course.title];
+      const completed = modules.filter(function (module) {
+        return state.completed[module.id];
+      }).map(function (module) { return module.title; });
+      lines.push('已完成：' + (completed.join('、') || '暂无'));
+      fields.forEach(function (field) {
+        if (state.answers[field.id]) lines.push('', field.exportLabel, state.answers[field.id]);
+      });
+      modules.forEach(function (module) {
+        module.components.forEach(function (component) {
+          if (component.type === 'inference-drawing') {
+            component.scenarios.forEach(function (scene) {
+              const draft = state.drawings['inference-' + scene.id];
+              if (!draft) return;
+              [draft.base, draft.extended || []].forEach(function (steps, index) {
+                if (!steps.length) return;
+                const extra = scene.evidence ? (index ? '（已补充证据）' : '（原始事实）') : '';
+                lines.push('', '推理图 · ' + scene.title + extra);
+                steps.forEach(function (step) {
+                  const rule = scene.rules[step];
+                  lines.push(rule.inputs.join(' 且 ') + ' → ' + rule.id + ' → ' + rule.output);
+                });
+              });
+            });
+          }
+          if (component.type === 'search-drawing') {
+            component.scenarios.forEach(function (scene) {
+              ['dfs', 'bfs'].forEach(function (method) {
+                const draft = state.drawings['search-' + scene.id + '-' + method];
+                if (!draft || (!draft.edges.length && !draft.visits.trim())) return;
+                lines.push('', '搜索树 · ' + scene.title + '（' + method.toUpperCase() + '）',
+                  '所画父子边：' + (draft.edges.map(function (edge) { return edge.join(' → '); }).join('、') || '暂无'),
+                  '所填访问顺序：' + (draft.visits || '暂无'));
+              });
+            });
+          }
+        });
+      });
+      lines.push('', '模拟卷单选作答（题号与选项）');
+      course.exam.questions.forEach(function (item, index) {
+        const answer = state.answers[item.id];
+        lines.push((index + 1) + '. ' + (typeof answer === 'number' ? 'ABCD'[answer] : '未作答'));
+      });
+      course.practiceBank.forEach(function (group) {
+        const entries = group.questions.reduce(function (list, item, index) {
+          const answer = state.answers[item.id];
+          const value = typeof answer === 'number' ? 'ABCD'[answer] : String(answer || '').trim();
+          if (value) list.push((index + 1) + '. ' + value);
+          return list;
+        }, []);
+        if (entries.length) lines.push('', '专项题库 · ' + group.title, ...entries);
+      });
+      const url = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], {type:'text/plain;charset=utf-8'}));
+      const link = element('a');
+      link.href = url;
+      link.download = 'knowledge-engineering-record.txt';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      status(message, '已发起下载。');
+    }), message);
+    return panel;
+  }
+
+  function renderComponent(component) {
+    if (component.type === 'mcq-quiz') return renderQuiz(component).panel;
+    if (component.type === 'relation-lab') return relationLab(component.title);
+    if (component.type === 'frame-table') return frameTable(component);
+    if (component.type === 'ref-quiz') {
+      const quiz = modules.reduce(function (found, module) {
+        return found || module.components.find(function (item) { return item.id === component.ref; });
+      }, null);
+      return quiz && quiz.type === 'mcq-quiz' ? renderQuiz(quiz).panel : element('p', '没有找到引用的题目。');
+    }
+    if (component.type === 'rule-lab') return ruleLab(component.title);
+    if (component.type === 'search-lab') return searchLab(component.title);
+    if (component.type === 'inference-drawing') return inferenceDrawing(component);
+    if (component.type === 'search-drawing') return searchDrawing(component);
+    if (component.type === 'mock-exam') return mockExam(component.title);
+    if (component.type === 'practice-bank') return practiceBank();
+    if (component.type === 'export-record') return exportRecord();
+    if (component.type === 'worksheet') {
+      const panel = card(component.fields.length === 1 ? component.fields[0].exportLabel : null);
+      component.fields.forEach(function (field) {
+        if (component.fields.length > 1) panel.append(element('h4', field.exportLabel, 'field-title'));
+        panel.append(worksheet(field));
+      });
+      return panel;
+    }
+    const panel = card(component.title);
+    panel.append(rich(element('p', '', 'copy'), component.text));
+    return panel;
+  }
+
+  function updateProgress() {
+    const dayModules = modules.filter(function (module) { return module.day === activeDay && !module.id.startsWith('break-'); });
+    const count = dayModules.filter(function (module) { return state.completed[module.id]; }).length;
+    const label = count + ' / ' + dayModules.length + ' 项已完成';
+    document.getElementById('progress-text').textContent = label + (storageAvailable ? '' : ' · 本机存储不可用');
+    const progress = document.getElementById('progress');
+    progress.max = dayModules.length;
+    progress.value = count;
+  }
+
+  function render(id, focus) {
+    const previousDay = activeDay;
+    current = modules.find(function (module) { return module.id === id; }) || modules[0];
+    if (current.day) {
+      activeDay = current.day;
+      state.dayStep[activeDay] = current.id;
+      state.lastStep = current.id;
+    }
+    const dayModules = modules.filter(function (module) { return module.day === activeDay; });
+    let elapsed = 0;
+    steps.textContent = '';
+    dayModules.forEach(function (module) {
+      const link = element('a');
+      link.href = '#' + module.id;
+      if (module === current) link.setAttribute('aria-current', 'step');
+      link.append(element('span', module.title), element('small', state.completed[module.id] ? '完成' : elapsed + '–' + (elapsed + module.minutes)));
+      elapsed += module.minutes;
+      steps.append(link);
+    });
+    dayButtons.forEach(function (control) {
+      control.setAttribute('aria-pressed', String(Number(control.dataset.day) === activeDay));
+    });
+    document.querySelectorAll('.extras a').forEach(function (link) {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+
+    const intro = element('section', null, 'card intro');
+    intro.append(element('p', current.day === 3 ? '一节课冲刺 · 本步 ' + current.minutes + ' 分钟' : current.day ? '第' + (activeDay === 1 ? '一' : '二') + '天 · ' + current.minutes + ' 分钟' : '课外选练', 'time'));
+    intro.append(element('h2', current.title), element('p', current.goal));
+    task.textContent = '';
+    task.append(intro);
+    current.components.forEach(function (component) { task.append(renderComponent(component)); });
+    const pager = element('div', null, 'pager');
+    const index = modules.indexOf(current);
+    if (index > 0) pager.append(button('上一项', function () { location.hash = modules[index - 1].id; }, true));
+    if (current.day && !current.id.startsWith('break-')) {
+      const toggle = button(state.completed[id] ? '取消完成标记' : '标记完成', function () {
+        state.completed[current.id] = !state.completed[current.id];
+        toggle.textContent = state.completed[current.id] ? '取消完成标记' : '标记完成';
+        const selected = steps.querySelector('[aria-current=step] small');
+        selected.textContent = state.completed[current.id] ? '完成' : selected.dataset.time;
+        save();
+      }, true);
+      const selected = steps.querySelector('[aria-current=step] small');
+      const start = dayModules.slice(0, dayModules.indexOf(current)).reduce(function (sum, module) { return sum + module.minutes; }, 0);
+      selected.dataset.time = start + '–' + (start + current.minutes);
+      pager.append(toggle);
+    }
+    if (index < modules.length - 1) pager.append(button('下一项', function () { location.hash = modules[index + 1].id; }));
+    task.append(pager);
+    save();
+    if (focus) {
+      task.focus({preventScroll:true});
+      if (previousDay !== activeDay || window.innerWidth <= 880) task.scrollIntoView({block:'start'});
+      else window.scrollTo(0, 0);
+    }
+  }
+
+  dayButtons.forEach(function (control) {
+    control.addEventListener('click', function () {
+      const day = Number(control.dataset.day);
+      location.hash = state.dayStep[day] || modules.find(function (module) { return module.day === day; }).id;
+    });
+  });
+  window.addEventListener('hashchange', function () { render(location.hash.slice(1), true); });
+  render(location.hash.slice(1) || state.lastStep || modules[0].id, false);
+}());
+</script>
+</body>
+</html>

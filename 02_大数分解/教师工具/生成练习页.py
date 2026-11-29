@@ -1896,7 +1896,7 @@ DS_INDEX_HTML = """<!DOCTYPE html>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="back" href="../index.html">← 返回三大赛项总入口</a>
+    <a class="back" href="../index.html">← 返回备赛总工作台</a>
     <h1>02 大数分解 · 零基础 5 讲与模拟特训</h1>
     <p class="sub">对准 2026 官方评分表：数字分解与处理（15 分）+ 算法设计（20 分）+ 效率探究（20 分）+ 报告与分享（35 分）</p>
   </div>
@@ -1921,7 +1921,7 @@ DS_INDEX_HTML = """<!DOCTYPE html>
     <div class="card">
       <h3>120 分钟赛场模拟与报告模板</h3>
       <p>第 05 讲配套：120 分钟全真模拟卷、PPT 六页框架模板、标准流程图画法、5 分钟陈述脚本骨架与自评清单。</p>
-      <div class="actions"><a class="btn ghost" href="练习与模拟/第05讲_报告与全真模拟/数据/全真模拟卷.md">120分钟模拟卷</a><a class="btn ghost" href="练习与模拟/第05讲_报告与全真模拟/数据/PPT六页框架模板.md">PPT模板</a></div>
+      <div class="actions"><a class="btn ghost" href="练习与模拟/factorization-contest-mock.html">120 分钟模拟卷</a><a class="btn ghost" href="练习与模拟/第05讲_报告与全真模拟/数据/PPT六页框架模板.md">PPT 报告框架</a></div>
     </div>
   </div>
   <h2 class="sec">二、零基础 5 讲系统课程</h2>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>各项目培训计划 · 2026 青少年人工智能素养提升实践活动</title>
+<style>
+  :root {
+    --blue:#0b5fff; --blue2:#2fa4ff; --navy:#1e3a5f; --purple:#6d28d9;
+    --teal:#0f766e; --green:#15803d; --amber:#b45309;
+    --ink:#1c2b3a; --mut:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --soft:#f8fafc;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:15.5px; }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  code { font-family:Consolas,"Courier New",monospace; font-size:.9em; background:#eef2f7; color:#9d174d; padding:1px 4px; border-radius:3px; }
+
+  .hero { background:linear-gradient(135deg,#0b3d91 0%,#0b5fff 55%,#2fa4ff 100%); color:#fff; padding:44px 0 38px; }
+  .hero-in { max-width:1240px; margin:0 auto; padding:0 24px; }
+  .kicker { margin:0 0 10px; font-size:13px; letter-spacing:3px; opacity:.88; font-weight:700; }
+  .hero h1 { margin:0 0 10px; font-size:34px; line-height:1.3; }
+  .hero p { margin:0; max-width:860px; font-size:16px; opacity:.93; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .chip { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:5px 13px; font-size:13px; }
+
+  .layout { display:flex; align-items:flex-start; max-width:1240px; margin:0 auto; padding:0 24px 64px; gap:26px; }
+  .side { position:sticky; top:16px; flex:0 0 220px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 10px; box-shadow:0 8px 22px rgba(15,35,70,.05); margin-top:22px; }
+  .side h2 { margin:2px 10px 10px; font-size:13px; color:var(--mut); letter-spacing:1px; }
+  .side a { display:flex; justify-content:space-between; gap:8px; padding:7px 10px; border-radius:8px; color:#334155; font-size:14px; }
+  .side a:hover { background:#eef5ff; text-decoration:none; }
+  .side a b { color:var(--blue); font-weight:800; }
+  .side .print { margin-top:12px; display:block; text-align:center; padding:9px 10px; border:1px solid var(--blue); border-radius:8px; color:var(--blue); font-weight:700; font-size:13.5px; cursor:pointer; }
+  .side .print:hover { background:var(--blue); color:#fff; }
+
+  main { flex:1 1 auto; min-width:0; padding-top:22px; }
+  .topbar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; font-size:13.5px; color:var(--mut); }
+  .topbar .links { margin-left:auto; display:flex; gap:10px; flex-wrap:wrap; }
+  .topbar .links a { padding:4px 11px; border:1px solid var(--blue); border-radius:8px; font-size:13px; }
+  .topbar .links a.solid { background:var(--blue); color:#fff; }
+
+  section { margin:0 0 44px; }
+  .sec-head { display:flex; align-items:baseline; gap:12px; margin:0 0 16px; padding-bottom:10px; border-bottom:2px solid var(--line); }
+  .sec-no { font-size:13px; font-weight:800; color:var(--blue); letter-spacing:1px; }
+  .sec-head h2 { margin:0; font-size:25px; color:#0f2b5c; }
+  .sec-head .tag { margin-left:auto; font-size:12.5px; color:var(--mut); }
+
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:1080px) { .cards { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:720px) { .cards { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:0 6px 18px rgba(15,35,70,.04); }
+  .card .no { display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; padding:0 8px; border-radius:8px; background:var(--blue); color:#fff; font-weight:800; font-size:13px; margin-bottom:8px; }
+  .card.p .no { background:var(--purple); }
+  .card.g .no { background:var(--green); }
+  .card.t .no { background:var(--teal); }
+  .card h3 { margin:0 0 4px; font-size:17px; color:#0f2b5c; }
+  .card .meta { font-size:12.5px; color:var(--mut); margin-bottom:8px; }
+  .card p { margin:0; font-size:13.5px; color:#334155; }
+
+  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; box-shadow:0 6px 18px rgba(15,35,70,.04); }
+  .panel + .panel { margin-top:14px; }
+  .panel h3 { margin:0 0 10px; font-size:18px; color:#0f2b5c; }
+  .panel h4 { margin:16px 0 8px; font-size:15.5px; color:#1e3a5f; }
+  .panel p { margin:0 0 10px; }
+
+  .info { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+  @media (max-width:900px) { .info { grid-template-columns:repeat(2,1fr); } }
+  .info div { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .info span { display:block; font-size:12px; color:var(--mut); margin-bottom:2px; }
+  .info b { font-size:14px; color:#0f2b5c; }
+
+  .tw { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:#fff; margin:10px 0 4px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; min-width:640px; }
+  th,td { border-bottom:1px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); color:#0f2b5c; font-weight:700; white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  tbody tr:nth-child(even) { background:#fbfdff; }
+  td b { color:#0f2b5c; }
+  .num { color:var(--blue); font-weight:800; white-space:nowrap; }
+
+  ul.goals { margin:0; padding-left:1.2em; }
+  ul.goals li { margin:5px 0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:900px) { .two { grid-template-columns:1fr; } }
+
+  .callout { border-left:4px solid var(--blue); background:#eef5ff; border-radius:0 10px 10px 0; padding:12px 16px; margin:12px 0; font-size:14px; }
+  .callout.warn { border-left-color:var(--amber); background:#fff7e6; }
+  .callout.ok { border-left-color:var(--green); background:#f0fdf4; }
+
+  .res { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .res a { padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; font-size:13px; color:#334155; }
+  .res a:hover { border-color:var(--blue); color:var(--blue); text-decoration:none; }
+
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  @media (max-width:900px) { .steps { grid-template-columns:repeat(2,1fr); } }
+  .step { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .step b { display:block; color:var(--blue); font-size:13px; letter-spacing:1px; margin-bottom:4px; }
+  .step span { font-size:13.5px; color:#334155; }
+
+  .check { columns:2; column-gap:28px; margin:0; padding-left:1.3em; }
+  @media (max-width:720px) { .check { columns:1; } }
+  .check li { margin:5px 0; break-inside:avoid; }
+
+  footer { text-align:center; color:var(--mut); font-size:12.5px; padding:22px 0 0; border-top:1px solid var(--line); margin-top:10px; }
+
+  @media (max-width:960px) {
+    .layout { display:block; padding:0 16px 48px; }
+    .side { position:static; margin:16px 0 0; }
+    .side nav { display:flex; flex-wrap:wrap; gap:4px; }
+    .side a { font-size:13px; }
+    .hero h1 { font-size:27px; }
+  }
+  @media print {
+    @page { size:A4; margin:14mm; }
+    body { background:#fff; font-size:10.5pt; line-height:1.5; }
+    .hero { background:none; color:#000; padding:0 0 10px; border-bottom:2px solid #0b3d91; }
+    .hero p, .chips { color:#000; opacity:1; }
+    .chip { border-color:#999; background:#f3f4f6; }
+    .side, .topbar, .print { display:none !important; }
+    .layout { display:block; padding:0; max-width:none; }
+    main { padding-top:0; }
+    section { break-inside:auto; margin-bottom:18px; }
+    section.track { break-before:page; }
+    section.track:first-of-type { break-before:auto; }
+    .sec-head h2 { font-size:17pt; }
+    .cards { grid-template-columns:repeat(3,1fr) !important; gap:8px; }
+    .card { padding:9px 11px; }
+    .card h3 { font-size:12pt; }
+    .card p { font-size:8.6pt; }
+    .info { gap:6px; }
+    .info div { padding:6px 8px; }
+    .panel { padding:10px 12px; break-inside:avoid; }
+    .panel h3 { break-after:avoid; }
+    .card, .panel, .info div, .step { box-shadow:none; }
+    table { font-size:8.2pt; min-width:0; }
+    .overview-table { font-size:7.8pt; }
+    .overview-table td:first-child { white-space:nowrap; }
+    th,td { padding:3px 5px; }
+    .tw { overflow:visible; }
+    a { color:#000; text-decoration:none; }
+    .screen-only { display:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <p class="kicker">2026 青少年人工智能素养提升实践活动</p>
+    <h1>各项目培训计划</h1>
+    <p>编程闯关、大数分解、图像识别、知识工程与跨赛项数学原理的课程安排、课时进度、训练任务与赛前冲刺。</p>
+    <div class="chips">
+      <span class="chip">5 个项目</span>
+      <span class="chip">课堂 + 每日训练 + 阶段模拟</span>
+      <span class="chip">Python 3.9 + IDLE</span>
+      <span class="chip">全离线单文件网页</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <h2>目录</h2>
+    <nav>
+      <a href="#overview"><b>00</b>总体安排</a>
+      <a href="#track-01"><b>01</b>编程闯关</a>
+      <a href="#track-02"><b>02</b>大数分解</a>
+      <a href="#track-03"><b>03</b>图像识别</a>
+      <a href="#track-04"><b>04</b>知识工程</a>
+      <a href="#track-05"><b>05</b>数学原理</a>
+      <a href="#support"><b>06</b>保障与检查</a>
+    </nav>
+    <span class="print" onclick="window.print()">打印 / 导出 PDF</span>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <span>版本：2026 年 11 月</span>
+      <div class="links">
+        <a href="index.html">返回总工作台</a>
+        <a class="solid" href="practice.html">学生练习目录</a>
+        <a href="teacher-practice.html">教师资料目录</a>
+      </div>
+    </div>
+
+    <!-- 00 总览 -->
+    <section id="overview">
+      <div class="sec-head">
+        <span class="sec-no">00</span>
+        <h2>培训总体安排</h2>
+        <span class="tag">五条线并行，按学生基础分层设计</span>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <span class="no">01</span>
+          <h3>编程闯关</h3>
+          <div class="meta">2026-11-30 · 零基础初中生</div>
+          <p>3 节课堂 + 课后 8 关 + 12 天训练。目标是独立写出 30 行以内 Python 基础程序，完成 40 分钟全真模拟。</p>
+        </div>
+        <div class="card">
+          <span class="no">02</span>
+          <h3>大数分解</h3>
+          <div class="meta">2026-12 待通知 · 初中组 1–2 人/队</div>
+          <p>5 讲 + 8 天训练。对准 100 分评分表，完成质因数分解、双算法效率实验、PPT 报告与陈述。</p>
+        </div>
+        <div class="card p">
+          <span class="no">03</span>
+          <h3>图像识别</h3>
+          <div class="meta">2026-12 待通知 · 初中零基础</div>
+          <p>16 讲系统课 + 6 天冲刺。从空白文件写出点阵识别程序，完成客观题、流程图与答辩。</p>
+        </div>
+        <div class="card g">
+          <span class="no">04</span>
+          <h3>知识工程</h3>
+          <div class="meta">待通知 · 七年级零基础</div>
+          <p>2 天 × 90 分钟 + 40 分钟冲刺。纸笔作答，10 道单选 + 3 道问答，配套 100 题题库。</p>
+        </div>
+        <div class="card t">
+          <span class="no">05</span>
+          <h3>数学原理</h3>
+          <div class="meta">跨赛项 · 16 周</div>
+          <p>每周一个数学原理 + Python 实现，周三、周四各 3 题，共 96 道泛化题 + 80 道补充题。</p>
+        </div>
+        <div class="card">
+          <span class="no">四段</span>
+          <h3>统一组织</h3>
+          <div class="meta">课堂 · 课后 · 每日 · 阶段</div>
+          <p>课堂讲主线，课后网页自学，每天一份训练任务，阶段末限时模拟。所有网页离线单文件。</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h3>总览表</h3>
+        <div class="tw">
+          <table class="overview-table">
+            <thead>
+              <tr><th>项目</th><th>比赛时间</th><th>参赛对象</th><th>培训周期</th><th>课时安排</th><th>核心产出</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>编程闯关</b></td><td>2026-11-30</td><td>零基础初中生</td><td>11.10–11.30，3 周</td><td>3 × 40 分钟 + 课后闯关 + 12 天训练</td><td>30 行以内基础程序；40 分钟模拟</td></tr>
+              <tr><td><b>大数分解</b></td><td>2026-12 待通知</td><td>初中组，1–2 人/队</td><td>5 讲 + 8 天训练</td><td>5 × 40 分钟 + 课后练习</td><td>分解程序、双算法实验、PPT 报告</td></tr>
+              <tr><td><b>图像识别</b></td><td>2026-12 待通知</td><td>初中组，零基础</td><td>16 讲 + 6 天冲刺</td><td>16 × 40 分钟 + 36 × 40 分钟</td><td>点阵识别程序、客观题、答辩</td></tr>
+              <tr><td><b>知识工程</b></td><td>待通知</td><td>七年级，零基础</td><td>2 天 + 1 节冲刺</td><td>2 × 90 分钟 + 40 分钟</td><td>纸笔作答能力；100 分模拟</td></tr>
+              <tr><td><b>数学原理</b></td><td>跨赛项</td><td>全体参赛学生</td><td>16 周</td><td>每周 1 讲 + 6 题</td><td>96 道泛化题 + 80 道补充题</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">组织方式：课堂只讲核心概念，课后用离线网页练习巩固；每天一份训练任务，阶段末安排限时模拟。参考答案只进教师包，学生页面不暴露完整解答。</div>
+      </div>
+    </section>
+
+    <!-- 01 编程闯关 -->
+    <section id="track-01" class="track">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2>编程闯关赛培训计划</h2>
+        <span class="tag">2026-11-30 · 零基础 · 3 节课堂 + 课后闯关</span>
+      </div>
+
+      <div class="info">
+        <div><span>比赛时间</span><b>2026 年 11 月 30 日</b></div>
+        <div><span>参赛对象</span><b>零基础初中学生</b></div>
+        <div><span>培训周期</span><b>11.10–11.30，共 3 周</b></div>
+        <div><span>课时</span><b>3 × 40 分钟 + 课后训练</b></div>
+      </div>
+
+      <div class="panel">
+        <h3>培训目标</h3>
+        <ul class="goals">
+          <li>独立新建、保存、运行 <code>.py</code> 文件，能根据报错提示定位常见错误。</li>
+          <li>掌握 print、变量与字符串、四则运算与 <code>//</code> <code>%</code>、input 与类型转换、<code>if/elif/else</code>、<code>for</code> 与 <code>range()</code>、字符串索引与 <code>len()</code>。</li>
+          <li>独立写出 30 行以内的 Python 基础程序，按「读题 → 写码 → 运行 → 核对」流程完成编程任务。</li>
+          <li>答对 Python 基础单选与判断题，完成 40 分钟全真模拟关。</li>
+        </ul>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <h3>三节课安排</h3>
+          <div class="tw">
+            <table>
+              <thead><tr><th>课次</th><th>课题</th><th>课堂主线</th><th>课后</th></tr></thead>
+              <tbody>
+                <tr><td class="num">第 1 课</td><td><b>认识 IDLE 与 print</b></td><td>新建/保存/运行；print、注释、变量启蒙；认识报错</td><td>L01–L03</td></tr>
+                <tr><td class="num">第 2 课</td><td><b>运算与判断</b></td><td>四则运算与 <code>//</code> <code>%</code>；input 与 int；if/elif/else</td><td>L04–L06</td></tr>
+                <tr><td class="num">第 3 课</td><td><b>循环与综合</b></td><td>for 与 range、累加/累乘、字符串综合、模拟演练</td><td>L07–L08 + final</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>关卡地图</h3>
+          <div class="tw">
+            <table>
+              <thead><tr><th>关卡</th><th>知识点</th><th>编程任务</th></tr></thead>
+              <tbody>
+                <tr><td class="num">L01</td><td>print 与注释</td><td>输出指定三行</td></tr>
+                <tr><td class="num">L02</td><td>变量与字符串</td><td>变量 + 逗号拼接输出</td></tr>
+                <tr><td class="num">L03</td><td>四则运算与 <code>//</code> <code>%</code></td><td>行列摆放换算</td></tr>
+                <tr><td class="num">L04</td><td>input 与类型转换</td><td>读两个数求和与差</td></tr>
+                <tr><td class="num">L05</td><td>if/elif/else</td><td>分数定等级</td></tr>
+                <tr><td class="num">L06</td><td>for 与 range</td><td>1 到 100 求和</td></tr>
+                <tr><td class="num">L07</td><td>字符串索引与 len</td><td>0/1 串长度与取字符</td></tr>
+                <tr><td class="num">L08</td><td>综合</td><td>读入 n 算阶乘</td></tr>
+                <tr><td class="num">final</td><td>全真模拟</td><td>40 分钟：10 客观 + 2 编程</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>每日训练 D01–D12</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>天次</th><th>主题</th><th>训练重点</th><th>当日产出</th></tr></thead>
+            <tbody>
+              <tr><td class="num">D01</td><td><b>分段运费结算</b></td><td>分段计费、条件判断</td><td>代码、运行结果与复测结论</td></tr>
+              <tr><td class="num">D02</td><td><b>社团报名名额统计</b></td><td>多组输入、区间计数</td><td>代码、运行结果与复测结论</td></tr>
+              <tr><td class="num">D03</td><td><b>值班表处理</b></td><td>字符串切分、计数与序号</td><td>代码、运行结果与复测结论</td></tr>
+              <tr><td class="num">D04</td><td><b>阶段模拟一</b></td><td>综合模拟</td><td>阶段模拟卷</td></tr>
+              <tr><td class="num">D05</td><td><b>设备日志纠错</b></td><td>逻辑纠错、条件边界</td><td>代码、运行结果与复测结论</td></tr>
+              <tr><td class="num">D06</td><td><b>候选编号配对</b></td><td>双重循环、无序数对</td><td>代码、运行结果与复测结论</td></tr>
+              <tr><td class="num">D07</td><td><b>站点数据汇总</b></td><td>字典累加、排序输出</td><td>代码、运行结果与复测结论</td></tr>
+              <tr><td class="num">D08</td><td><b>阶段模拟二</b></td><td>综合模拟</td><td>阶段模拟卷</td></tr>
+              <tr><td class="num">D09</td><td><b>重复记录筛查</b></td><td>去重、首次出现顺序</td><td>代码、运行结果与复测结论</td></tr>
+              <tr><td class="num">D10</td><td><b>自习室读数分档</b></td><td>分档统计、空输入处理</td><td>代码、运行结果与复测结论</td></tr>
+              <tr><td class="num">D11</td><td><b>相邻巡检读数比较</b></td><td>相邻差值、并列取最早</td><td>代码、运行结果与复测结论</td></tr>
+              <tr><td class="num">D12</td><td><b>图书角借还核对</b></td><td>多行输入、状态模拟</td><td>代码、运行结果与复测结论</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <h3>考核与过关</h3>
+          <ul class="goals">
+            <li>闯关盖章制：客观题全对且编程输出核对通过，解锁下一关，不排名。</li>
+            <li>赛前检查 8 关盖章状态，未过关课后补齐；完成一次 40 分钟 final 并复盘。</li>
+            <li>加练 A、B 各做一遍，错题回看解析、回对应关卡补练。</li>
+            <li>教师通过本机进度记录查看，不上传、不公开排名。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>赛前冲刺（11.23–11.30）</h3>
+          <ul class="goals">
+            <li>11.23–11.27：补齐未通关卡；完成 final；加练 A、B 各一遍。</li>
+            <li>11.28：错题回炉，按关卡补练；限时完成一套 60 分钟每日模拟。</li>
+            <li>11.29：整理常见错误清单（中文符号、漏冒号、缩进、<code>==</code> 与 <code>=</code>）。</li>
+            <li>11.30：赛前 30 分钟浏览错题与关卡要点，不做新题。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>配套资源</h3>
+        <div class="res">
+          <a href="01_编程闯关/index.html">闯关地图</a>
+          <a href="01_编程闯关/编程闯关全课程.html">一页通全课程</a>
+          <a href="practice.html#coding">练习目录</a>
+          <a href="01_编程闯关/教师与教案/00_课程总览.md">课程总纲</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 大数分解 -->
+    <section id="track-02" class="track">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2>大数分解赛培训计划</h2>
+        <span class="tag">2026-12 待通知 · 现场 120 分钟 · 5 讲 + 8 天训练</span>
+      </div>
+
+      <div class="info">
+        <div><span>比赛时间</span><b>2026 年 12 月（待通知）</b></div>
+        <div><span>参赛对象</span><b>初中组，1–2 人一队，零基础</b></div>
+        <div><span>培训周期</span><b>5 讲 + 8 天每日训练</b></div>
+        <div><span>现场时长</span><b>120 分钟</b></div>
+      </div>
+
+      <div class="panel">
+        <h3>比赛任务与评分</h3>
+        <p>现场发布题目，120 分钟完成三项：数字分解与处理；算法效率探究（两种算法对比耗时、总结优化策略的数学原理）；制作 PPT 报告，用图表、流程图解读算法并陈述。</p>
+        <div class="tw">
+          <table>
+            <thead><tr><th>评分项</th><th>分值</th><th>对准讲次</th></tr></thead>
+            <tbody>
+              <tr><td>项目理解</td><td>10</td><td>第 05 讲</td></tr>
+              <tr><td>问题描述（流程图/伪代码/文字）</td><td>10</td><td>第 05 讲</td></tr>
+              <tr><td>数字分解与处理</td><td>15</td><td>第 02 讲</td></tr>
+              <tr><td>算法设计与实现</td><td>20</td><td>第 02 + 03 讲</td></tr>
+              <tr><td>算法效率探究与优化</td><td>20</td><td>第 03 + 04 讲（评分核心）</td></tr>
+              <tr><td>项目分析报告</td><td>20</td><td>第 05 讲</td></tr>
+              <tr><td>现场成果分享</td><td>5</td><td>第 05 讲</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>五讲安排</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>讲次</th><th>主题</th><th>定位与内容</th><th>课后任务</th></tr></thead>
+            <tbody>
+              <tr><td class="num">第 01 讲</td><td><b>Python 基础速通</b></td><td>输出、变量、输入、判断、循环累加、函数六大句型；任务全部是分解程序的原型模式</td><td>练习页全部任务</td></tr>
+              <tr><td class="num">第 02 讲</td><td><b>因数分解实战</b></td><td>全因数有序输出 → 质因数分解 → 指定成分提取与统计 → 输出格式规范</td><td>练习页 + 拓展题</td></tr>
+              <tr><td class="num">第 03 讲</td><td><b>双算法效率对比</b></td><td>朴素 / 优化（√N、跳偶）/ 6k±1 三版逐版详解；实验一三档计时；计时三规矩</td><td>练习页 T1/T2 + 记录表实验一</td></tr>
+              <tr><td class="num">第 04 讲</td><td><b>埃氏筛与批处理加速</b></td><td>手筛 30 → 埃氏筛五步 → 批处理先写对再加速；实验二；输出一致性护栏；结论句工坊</td><td>练习页 T1/T2 + 记录表实验二</td></tr>
+              <tr><td class="num">第 05 讲</td><td><b>报告与全真模拟</b></td><td>PPT 六页框架、流程图规范、5 分钟陈述脚本、120 分钟全真模拟</td><td>一次全真模拟 + 自评清单</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>每日训练 D01–D08</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>天次</th><th>主题</th><th>训练重点</th><th>当日产出</th></tr></thead>
+            <tbody>
+              <tr><td class="num">D01</td><td><b>批量分解记录</b></td><td>批量读入、质因数升序输出</td><td>运行结果与复测结论</td></tr>
+              <tr><td class="num">D02</td><td><b>因数筛选汇总</b></td><td>偶因数枚举、个数/和/最大值</td><td>运行结果与复测结论</td></tr>
+              <tr><td class="num">D03</td><td><b>半质数判定</b></td><td>质因数带重数计数、边界</td><td>运行结果与复测结论</td></tr>
+              <tr><td class="num">D04</td><td><b>核心任务模拟一</b></td><td>双算法一致性核对与计时</td><td>实验数据与结论</td></tr>
+              <tr><td class="num">D05</td><td><b>试除计时实验</b></td><td>逐个试除 vs 跳偶试除，重复 1000 次</td><td>实验数据与结论</td></tr>
+              <tr><td class="num">D06</td><td><b>批量素数筛查</b></td><td>埃氏筛、建表与查询计时</td><td>实验数据与结论</td></tr>
+              <tr><td class="num">D07</td><td><b>从实验数据写报告</b></td><td>对比图、流程图、三句结论</td><td>实验数据与结论</td></tr>
+              <tr><td class="num">D08</td><td><b>核心任务模拟二</b></td><td>指数和统计 + 计时 + 报告提纲</td><td>实验数据与结论</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <h3>比赛当天 120 分钟</h3>
+          <div class="tw">
+            <table>
+              <thead><tr><th>时间段</th><th>动作</th></tr></thead>
+              <tbody>
+                <tr><td class="num">0–10</td><td>读题，按第 05 讲框架写问题描述</td></tr>
+                <tr><td class="num">10–45</td><td>任务（一）数字分解与处理：套第 02 讲模板</td></tr>
+                <tr><td class="num">45–80</td><td>任务（二）效率探究：双实验脚本，边跑边填记录表</td></tr>
+                <tr><td class="num">80–110</td><td>任务（三）按六页框架拼 PPT，画流程图</td></tr>
+                <tr><td class="num">110–120</td><td>核对文件命名与输出格式，预演陈述</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>赛前冲刺</h3>
+          <ul class="goals">
+            <li>完成模拟卷 01（60 分钟）与拓展卷 01（60 分钟），按评分表自评。</li>
+            <li>做综合练习与 6k±1 专项，整理错题；算法手册作考场速查。</li>
+            <li>每队完成一次 120 分钟全流程演练：分解 → 双实验 → PPT → 陈述。</li>
+            <li>检查文件命名、输出格式、PPT 页数与流程图符号。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>配套资源</h3>
+        <div class="res">
+          <a href="02_大数分解/index.html">赛项主页</a>
+          <a href="02_大数分解/大数分解全课程.html">一页通全课程</a>
+          <a href="practice.html#factorization">练习目录</a>
+          <a href="02_大数分解/教师工具/00_课程总览.md">课程总览</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 图像识别 -->
+    <section id="track-03" class="track">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2>图像识别赛培训计划</h2>
+        <span class="tag">2026-12 待通知 · 16 讲系统课 + 6 天冲刺</span>
+      </div>
+
+      <div class="info">
+        <div><span>比赛时间</span><b>2026 年 12 月（待通知）</b></div>
+        <div><span>参赛对象</span><b>初中组，零基础</b></div>
+        <div><span>培训周期</span><b>5 周系统课 + 6 天冲刺</b></div>
+        <div><span>课时</span><b>16 × 40 分钟 + 36 × 40 分钟</b></div>
+      </div>
+
+      <div class="panel">
+        <h3>比赛任务与评分</h3>
+        <p>现场分基础知识客观题、程序设计、撰写报告和路演答辩四个环节。评分表共 7 项、满分 100 分：</p>
+        <div class="tw">
+          <table>
+            <thead><tr><th>评分项</th><th>分值</th></tr></thead>
+            <tbody>
+              <tr><td>项目理解</td><td>10</td></tr>
+              <tr><td>问题描述（程序流程图）</td><td>10</td></tr>
+              <tr><td>特征提取与识别</td><td>35</td></tr>
+              <tr><td>代码文件规范存储</td><td>10</td></tr>
+              <tr><td>代码编写规范</td><td>10</td></tr>
+              <tr><td>项目分析报告</td><td>10</td></tr>
+              <tr><td>现场成果分享</td><td>15</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>系统课程 16 讲</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>周次</th><th>课次</th><th>课题</th><th>编程主任务</th><th>人工智能知识</th></tr></thead>
+            <tbody>
+              <tr><td>第 1 周</td><td class="num">1</td><td><b>你好 Python</b></td><td>新建/保存/运行；print；读报错</td><td>什么是人工智能；比赛任务全貌</td></tr>
+              <tr><td>第 1 周</td><td class="num">2</td><td><b>图形变成数据</b></td><td>变量、字符串、索引、len</td><td>像素、分辨率、二值图</td></tr>
+              <tr><td>第 1 周</td><td class="num">3</td><td><b>程序会算术</b></td><td>四则运算；<code>//</code> <code>%</code>；行列换算</td><td>二进制铺垫</td></tr>
+              <tr><td>第 2 周</td><td class="num">4</td><td><b>小数之谜</b></td><td>小数、round、差值比较</td><td>数据表示与精度</td></tr>
+              <tr><td>第 2 周</td><td class="num">5</td><td><b>控制结构入门</b></td><td>if/elif/else、for range、and/or/not</td><td>规则系统</td></tr>
+              <tr><td>第 2 周</td><td class="num">6</td><td><b>让程序判断</b></td><td>比较运算、按特征分类</td><td>数据、特征、类别</td></tr>
+              <tr><td>第 3 周</td><td class="num">7</td><td><b>逐个检查像素</b></td><td>for 统计一行中的 1</td><td>特征提取</td></tr>
+              <tr><td>第 3 周</td><td class="num">7 补充</td><td><b>边数边判</b></td><td>综合巩固</td><td>规则判定</td></tr>
+              <tr><td>第 3 周</td><td class="num">8</td><td><b>从一行到整幅图</b></td><td>二维列表、嵌套循环、行列坐标</td><td>图像的数字表示</td></tr>
+              <tr><td>第 3 周</td><td class="num">9</td><td><b>读取比赛文件</b></td><td>open、readlines、strip</td><td>数据质量与噪声</td></tr>
+              <tr><td>第 4 周</td><td class="num">10</td><td><b>把步骤变成函数</b></td><td>def、参数、return</td><td>问题分解</td></tr>
+              <tr><td>第 4 周</td><td class="num">11</td><td><b>寻找形状特征</b></td><td>外接框、面积、填充率、行宽序列</td><td>特征有效性</td></tr>
+              <tr><td>第 4 周</td><td class="num">12</td><td><b>建立识别规则</b></td><td>组合特征、if/elif 分类、变体测试</td><td>规则与机器学习</td></tr>
+              <tr><td>第 5 周</td><td class="num">13</td><td><b>整合与调试</b></td><td>串起读取、特征、判断、输出</td><td>误判、泛化、过拟合</td></tr>
+              <tr><td>第 5 周</td><td class="num">14</td><td><b>独立编写与答辩</b></td><td>撤去提示重写核心；画流程图；口述</td><td>监督/无监督、评价指标、伦理</td></tr>
+              <tr><td>第 5 周</td><td class="num">15</td><td><b>模拟赛与复盘</b></td><td>40 分钟限时：客观题、编程、输出检查</td><td>准确率、数据偏差、隐私</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>六天冲刺（每天 6 节 × 40 分钟）</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>天</th><th>主题</th><th>当天硬产出</th><th>过关标准</th></tr></thead>
+            <tbody>
+              <tr><td class="num">第 1 天</td><td><b>把程序跑起来</b>：print、变量、<code>//</code> <code>%</code></td><td>hello.py；10 题像素小练</td><td>独立运行程序；行列换算三问全对</td></tr>
+              <tr><td class="num">第 2 天</td><td><b>会判断、会循环</b>：if 与 for</td><td>数 1 程序；找最后一个 1</td><td>循环数 1 全对；说出两句口诀</td></tr>
+              <tr><td class="num">第 3 天</td><td><b>整幅图与真题文件</b>：二维网格、读文件</td><td>读出三件套行数/列数/总 1 数</td><td>load 默写两次全对</td></tr>
+              <tr><td class="num">第 4 天</td><td><b>特征与规则</b>：行宽定分类</td><td>row_widths + classify 判对三件套</td><td>第 2、3 段默写全对；三件套判定全对</td></tr>
+              <tr><td class="num">第 5 天</td><td><b>组装与限时默写</b></td><td>空白文件默写完整程序并跑通</td><td>12 分钟内脱稿默写并一次跑通</td></tr>
+              <tr><td class="num">第 6 天</td><td><b>全真模拟与补漏</b></td><td>40 分钟模拟；流程图；答辩</td><td>模拟总分 ≥ 80；流程图与代码一致</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout ok">每天固定环节：晨间 10 分钟默写前一天必背段；离场前 2 分钟齐背当天口诀。识别主线一句话：读进网格 → 数每行宽度 → 按三条规则分类 → 按模板打印。</div>
+      </div>
+
+      <div class="panel">
+        <h3>每日训练 D01–D08</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>天次</th><th>主题</th><th>训练重点</th><th>当日产出</th></tr></thead>
+            <tbody>
+              <tr><td class="num">D01</td><td><b>点阵体检</b></td><td>读点阵、行列与 1 的个数、格式检查</td><td>识别或特征输出与复测结论</td></tr>
+              <tr><td class="num">D02</td><td><b>图形平移后怎么认</b></td><td>外接框、面积、填充率</td><td>识别或特征输出与复测结论</td></tr>
+              <tr><td class="num">D03</td><td><b>空心与实心</b></td><td>行跨度、空心判定</td><td>识别或特征输出与复测结论</td></tr>
+              <tr><td class="num">D04</td><td><b>阶段模拟一</b></td><td>特征提取与图库匹配</td><td>阶段模拟卷，另检查流程图与口述</td></tr>
+              <tr><td class="num">D05</td><td><b>给图形编特征</b></td><td>宽高比、填充率、首末跨度比</td><td>识别或特征输出与复测结论</td></tr>
+              <tr><td class="num">D06</td><td><b>在图库里找模板</b></td><td>两维特征距离、最近模板匹配</td><td>识别或特征输出与复测结论</td></tr>
+              <tr><td class="num">D07</td><td><b>相似图形复测</b></td><td>加边框、颠倒顺序后的稳定性</td><td>识别或特征输出与复测结论</td></tr>
+              <tr><td class="num">D08</td><td><b>阶段模拟二</b></td><td>综合匹配与人工复核</td><td>阶段模拟卷，另检查流程图与口述</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>赛前冲刺</h3>
+        <ul class="goals">
+          <li>完成两套全真模拟卷（40 分钟/套），按评分表讲评。</li>
+          <li>客观题专项：题库 + 新编 30 题 + 往年卷错题；错题重练。</li>
+          <li>背代码手册四段达到脱稿；完成一次空白文件默写。</li>
+          <li>答辩演练：1 分钟话术脱稿，「为什么五边形先判」人人过关。</li>
+          <li>检查代码文件命名、目录结构、输出模板（两个空格、英文冒号）。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>配套资源</h3>
+        <div class="res">
+          <a href="03_图像识别/index.html">赛项主页</a>
+          <a href="03_图像识别/图像识别全课程.html">一页通全课程</a>
+          <a href="practice.html#image-recognition">练习目录</a>
+          <a href="03_图像识别/系统课程16讲/index.html">系统课程 16 讲</a>
+          <a href="03_图像识别/冲刺讲义与速记/六天冲刺课程.html">六天冲刺课程</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 知识工程 -->
+    <section id="track-04" class="track">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <h2>知识工程赛培训计划</h2>
+        <span class="tag">待通知 · 七年级零基础 · 2 天 + 1 节冲刺</span>
+      </div>
+
+      <div class="info">
+        <div><span>比赛时间</span><b>待通知，纸笔作答</b></div>
+        <div><span>参赛对象</span><b>七年级，零基础</b></div>
+        <div><span>培训周期</span><b>2 天 × 90 分钟 + 40 分钟</b></div>
+        <div><span>试卷结构</span><b>10 单选 40 分 + 3 问答 60 分</b></div>
+      </div>
+
+      <div class="panel">
+        <h3>培训目标</h3>
+        <ul class="goals">
+          <li>用框架、语义网络、谓词、量词四种方式表示知识，能在它们之间互译。</li>
+          <li>写出产生式规则，逐项检查条件，判断触发、不触发或信息不足。</li>
+          <li>沿规则推出新事实，区分顺推、反推与否逆推；从事例提出猜想并用反例推翻。</li>
+          <li>按优先级裁决规则冲突；用 DFS 与 BFS 搜索路线并画出搜索树。</li>
+          <li>指出数据偏见与隐私风险，给出可执行的改法；完成 100 分模拟卷。</li>
+        </ul>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <h3>第一天：把材料表示清楚（90 分钟）</h3>
+          <div class="tw">
+            <table>
+              <thead><tr><th>时长</th><th>环节</th><th>过关点</th></tr></thead>
+              <tbody>
+                <tr><td class="num">8</td><td>从一句话找信息</td><td>说出哪句是规则</td></tr>
+                <tr><td class="num">12</td><td>用框架整理一个对象</td><td>建一张设备卡</td></tr>
+                <tr><td class="num">16</td><td>用语义网络画关系</td><td>改写语序后仍画对</td></tr>
+                <tr><td class="num">14</td><td>用谓词写事实</td><td>数清参数并读回原句</td></tr>
+                <tr><td class="num">5</td><td>离屏休息</td><td>—</td></tr>
+                <tr><td class="num">14</td><td>判断「所有」与「至少一个」</td><td>用一个反例推翻全称判断</td></tr>
+                <tr><td class="num">13</td><td>写规则，逐项查条件</td><td>判断触发/不触发/缺信息</td></tr>
+                <tr><td class="num">8</td><td>在广播站选用表示法</td><td>说明三种写法各适合什么</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>第二天：根据依据推理与搜索（90 分钟）</h3>
+          <div class="tw">
+            <table>
+              <thead><tr><th>时长</th><th>环节</th><th>过关点</th></tr></thead>
+              <tbody>
+                <tr><td class="num">12</td><td>沿规则推出新事实</td><td>每一步都有依据</td></tr>
+                <tr><td class="num">8</td><td>从事例提出猜想</td><td>找反例推翻猜想</td></tr>
+                <tr><td class="num">8</td><td>两条规则同时命中</td><td>按优先级得出唯一结论</td></tr>
+                <tr><td class="num">15</td><td>用两种方法搜索路线</td><td>写出访问顺序与路线</td></tr>
+                <tr><td class="num">5</td><td>离屏休息</td><td>—</td></tr>
+                <tr><td class="num">9</td><td>检查规则的数据与影响</td><td>给出具体改法</td></tr>
+                <tr><td class="num">26</td><td>综合模拟</td><td>问答写清步骤</td></tr>
+                <tr><td class="num">7</td><td>找出错因，再做一个变式</td><td>完成一道变式</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>一节课冲刺（40 分钟）</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>时长</th><th>环节</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td class="num">2</td><td>一节课怎么用</td><td>比赛怎样考、今天做什么</td></tr>
+              <tr><td class="num">6</td><td>表示法一页看懂</td><td>框架、箭头、谓词、量词互相对应</td></tr>
+              <tr><td class="num">5</td><td>规则：逐项查条件</td><td>触发、不触发、缺信息；<code>&gt;</code> 与 <code>≥</code></td></tr>
+              <tr><td class="num">7</td><td>推理链：一步接一步</td><td>顺推、反推要小心、可以排除</td></tr>
+              <tr><td class="num">4</td><td>归纳与冲突</td><td>反例推翻猜想；优先级裁决</td></tr>
+              <tr><td class="num">8</td><td>搜索：DFS 与 BFS</td><td>访问顺序、搜索树、路线</td></tr>
+              <tr><td class="num">3</td><td>伦理：数据与影响</td><td>数据、受影响的人、改法</td></tr>
+              <tr><td class="num">5</td><td>当堂五问与课后安排</td><td>五道快问；按清单课后补练</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>考核与资源</h3>
+        <ul class="goals">
+          <li>两天课后完成 100 题题库（第一天 50 题、第二天 50 题），再做 26 分钟综合模拟。</li>
+          <li>赛前打印 32 题纸笔练习（8 页 A4），按教师参考作答订正。</li>
+        </ul>
+        <div class="res">
+          <a href="05_知识工程/index.html">学生课程页</a>
+          <a href="05_知识工程/teacher-guide.html">教师讲评页</a>
+          <a href="05_知识工程/paper-logic-practice.html">32 题纸笔练习</a>
+          <a href="05_知识工程/knowledge-engineering-study-guide.pdf">15 页复习提纲</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 数学原理 -->
+    <section id="track-05" class="track">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <h2>跨赛项数学原理培训计划</h2>
+        <span class="tag">16 周 · 每周一个原理 · 周二学、周三周四练</span>
+      </div>
+
+      <div class="info">
+        <div><span>定位</span><b>跨赛项数学基础</b></div>
+        <div><span>周期</span><b>16 周 + 20 个补充选题</b></div>
+        <div><span>每周节奏</span><b>周二原理，周三、周四各 3 题</b></div>
+        <div><span>题量</span><b>96 道泛化题 + 80 道补充题</b></div>
+      </div>
+
+      <div class="panel">
+        <h3>16 周主线</h3>
+        <div class="tw">
+          <table>
+            <thead><tr><th>周次</th><th>主题</th><th>对接赛项</th></tr></thead>
+            <tbody>
+              <tr><td class="num">第 01 周</td><td>质数与筛法</td><td>大数分解</td></tr>
+              <tr><td class="num">第 02 周</td><td>最大公约数与欧几里得算法</td><td>大数分解</td></tr>
+              <tr><td class="num">第 03 周</td><td>取模运算与快速幂</td><td>大数分解</td></tr>
+              <tr><td class="num">第 04 周</td><td>因数分解与素性检测</td><td>大数分解</td></tr>
+              <tr><td class="num">第 05 周</td><td>二分查找与二分法</td><td>编程闯关</td></tr>
+              <tr><td class="num">第 06 周</td><td>排序与分治</td><td>编程闯关</td></tr>
+              <tr><td class="num">第 07 周</td><td>递归与递推</td><td>编程闯关</td></tr>
+              <tr><td class="num">第 08 周</td><td>动态规划</td><td>编程闯关</td></tr>
+              <tr><td class="num">第 09 周</td><td>坐标与距离</td><td>图像识别</td></tr>
+              <tr><td class="num">第 10 周</td><td>连通区域与洪水填充</td><td>图像识别</td></tr>
+              <tr><td class="num">第 11 周</td><td>面积与对称性</td><td>图像识别</td></tr>
+              <tr><td class="num">第 12 周</td><td>滑动窗口与模式匹配</td><td>图像识别</td></tr>
+              <tr><td class="num">第 13 周</td><td>计数原理与杨辉三角</td><td>综合</td></tr>
+              <tr><td class="num">第 14 周</td><td>概率与期望</td><td>综合</td></tr>
+              <tr><td class="num">第 15 周</td><td>蒙特卡洛方法</td><td>综合</td></tr>
+              <tr><td class="num">第 16 周</td><td>二进制、编码与校验</td><td>综合</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel">
+          <h3>每周节奏</h3>
+          <div class="tw">
+            <table>
+              <thead><tr><th>时间</th><th>内容</th><th>产出</th></tr></thead>
+              <tbody>
+                <tr><td><b>周二</b></td><td>学一个数学原理，读 Python 实现</td><td>看懂原理与代码</td></tr>
+                <tr><td><b>周三</b></td><td>3 道原理变式题</td><td>完成并核对输出</td></tr>
+                <tr><td><b>周四</b></td><td>3 道迁移题</td><td>完成并核对输出</td></tr>
+                <tr><td><b>周末</b></td><td>挑战题（选做）</td><td>挑战成功记录</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>补充选题（20 个）</h3>
+          <p><b>A 组：</b>等差数列求和、鸡兔同笼与枚举法、平均数/中位数/众数、浮点数误差、周期问题与取余、集合与逻辑运算、找规律、计步、频数统计与直方图、多项式求值。</p>
+          <p><b>B 组：</b>牛顿迭代法、矩阵与线性变换、欧拉函数与中国剩余定理、Pollard ρ 算法、最短路、贪心算法与交换论证、并查集与最小生成树、最小二乘法与线性回归、最近邻分类（kNN）、梯度下降。</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>配套资源</h3>
+        <div class="res">
+          <a href="04_数学原理/index.html">周工作台</a>
+          <a href="04_数学原理/数学原理与编程实现.html">原理全文</a>
+          <a href="04_数学原理/数学原理泛化练习.html">练习全文</a>
+          <a href="practice.html#math">练习目录</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 保障 -->
+    <section id="support">
+      <div class="sec-head">
+        <span class="sec-no">06</span>
+        <h2>统一保障与检查清单</h2>
+        <span class="tag">环境、材料、流程与赛前检查</span>
+      </div>
+
+      <div class="steps">
+        <div class="step"><b>课堂</b><span>每课一个核心概念，教师现场演示，学生当堂动手。</span></div>
+        <div class="step"><b>课后</b><span>离线网页练习巩固，三级提示，进度保存在本机。</span></div>
+        <div class="step"><b>每日</b><span>每天一份训练任务，教师按天下发清单检查。</span></div>
+        <div class="step"><b>阶段</b><span>阶段末限时模拟，按评分表复盘，登记薄弱点。</span></div>
+      </div>
+
+      <div class="two" style="margin-top:14px">
+        <div class="panel">
+          <h3>环境与材料</h3>
+          <ul class="goals">
+            <li>机房：Windows 10 + Edge，离线；Python 3.9.0 + IDLE。</li>
+            <li>网页：单文件 HTML，CSS/JS 内嵌，零外部请求，兼容 ES2017。</li>
+            <li>打印：知识工程 32 题纸笔练习（8 页 A4）、15 页复习提纲、图像识别背代码手册。</li>
+            <li>数据：<code>图形N.txt</code> 为 0/1 网格，ASCII、无 BOM、CRLF。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>教学组织</h3>
+          <ul class="goals">
+            <li>参考答案只进教师包，学生页面不暴露完整解答。</li>
+            <li>每周登记过关状态，未过关学生课后 10 分钟补练，不占用新课。</li>
+            <li>每讲四件套：教案、课件、练习页、代码/数据。</li>
+            <li>所有参考代码在 Python 3.9 实跑，输出与练习页一致。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>赛前检查清单</h3>
+        <ul class="check">
+          <li>课程与练习页能离线双击打开，无外部请求。</li>
+          <li>参考代码在 Python 3.9 实跑通过，输出与练习页一致。</li>
+          <li>学生进度保存正常，本机存储键名未被改动。</li>
+          <li>模拟卷、评分表、答题卡、草稿纸已备齐。</li>
+          <li>代码文件命名与目录结构符合赛项要求。</li>
+          <li>答辩话术与流程图演练完成。</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">说明：编程闯关、图像识别、大数分解的具体比赛日期与赛制以正式通知为准；通知到达后按赛项校核关卡、模拟卷形式与评分口径。</div>
+    </section>
+
+    <footer>2026 年青少年人工智能素养提升实践活动 · 各项目培训计划 · 离线单文件，可打印或导出 PDF</footer>
+  </main>
+</div>
+
+</body>
+</html>

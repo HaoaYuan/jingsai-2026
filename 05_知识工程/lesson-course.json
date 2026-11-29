@@ -1,0 +1,1768 @@
+{
+  "schemaVersion": "1.0",
+  "title": "知识工程备赛课",
+  "grade": "七年级",
+  "duration": "2 × 90 分钟 + 一节课冲刺 40 分钟",
+  "modules": [
+    {
+      "id": "start",
+      "day": 1,
+      "minutes": 8,
+      "title": "从一句话找信息",
+      "goal": "圈出对象和关系，区分事实与规则。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "先读三句话",
+          "text": "① 雨量计位于气象站。\n② 七（2）班设计了巡线车。\n③ 如果温度超过 30 ℃，则开启风扇。"
+        },
+        {
+          "type": "concept-example",
+          "title": "原文说了什么",
+          "text": "① 和 ② 提供了可以直接记录的事实。③ 给出条件和动作，是一条规则。从 ③ 可以读出什么情况下要开风扇，要判断现在该不该开，还需要当前温度。"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "start-q",
+          "question": "哪句话给出了一条规则？",
+          "options": [
+            {
+              "text": "活动室里有投影仪。",
+              "correct": false
+            },
+            {
+              "text": "只要天色变暗，就开启路灯。",
+              "correct": true
+            },
+            {
+              "text": "科学社团有七名成员。",
+              "correct": false
+            }
+          ],
+          "explanation": "「天色变暗」是触发条件，「开启路灯」是动作。"
+        },
+        {
+          "type": "worksheet",
+          "id": "start-a",
+          "fields": [
+            {
+              "id": "start-a",
+              "exportLabel": "事实与规则",
+              "prompt": "写一句校园事实，再写一句带触发条件的规则。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frames",
+      "day": 1,
+      "minutes": 12,
+      "title": "用框架整理一个对象",
+      "goal": "能区分槽、侧面和值，遇到材料缺失时保留未知。",
+      "components": [
+        {
+          "type": "frame-table",
+          "title": "例题 · 雨量计设备卡",
+          "object": "雨量计 G1",
+          "columns": [
+            "槽",
+            "侧面",
+            "值"
+          ],
+          "rows": [
+            [
+              "测量值",
+              "单位：毫米",
+              "12"
+            ],
+            [
+              "设备编号",
+              "格式：字母与数字",
+              "G1"
+            ]
+          ],
+          "text": "框架对象是雨量计 G1。槽是要记录的属性，如「测量值」。值是这个属性的具体内容，如 12。侧面补充属性的单位、范围或限制，如「单位为毫米」。"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "frames-q",
+          "question": "登记表记录了巡线车的电池数量，重量一栏没有资料。重量值应该怎样填？",
+          "options": [
+            {
+              "text": "填 0。",
+              "correct": false
+            },
+            {
+              "text": "填和另一辆车相同的重量。",
+              "correct": false
+            },
+            {
+              "text": "标记未知，等测量后补填。",
+              "correct": true
+            }
+          ],
+          "explanation": "材料缺少重量事实。填 0 会把暂时未知误记为已经测得的数值。"
+        },
+        {
+          "type": "worksheet",
+          "id": "frames-a",
+          "fields": [
+            {
+              "id": "frames-a",
+              "exportLabel": "巡线车设备卡",
+              "prompt": "给「巡线车 T2，电池 2 节，重量未测」建卡。写出两个槽、各自的值，以及一个可以确定的侧面。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "day": 1,
+      "minutes": 16,
+      "title": "用语义网络画关系",
+      "goal": "改变语序或边名后，仍能画出准确方向。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "把两个对象连起来",
+          "text": "语义网络用节点表示对象或类别，用带名称的箭头表示关系。读图时，沿箭头念「起点＋关系名＋终点」。\n雨量计 → 位于 → 气象站\n巡线车 → 属于 → 机器人\n车轮 → 是……的一部分 → 巡线车"
+        },
+        {
+          "type": "relation-lab",
+          "title": "改写同一句话"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "network-q",
+          "question": "「车轮是巡线车的一部分」应画哪条边？",
+          "options": [
+            {
+              "text": "车轮 → 是……的一部分 → 巡线车",
+              "correct": true
+            },
+            {
+              "text": "车轮 → 属于类别 → 巡线车",
+              "correct": false
+            },
+            {
+              "text": "巡线车 → 是……的一部分 → 车轮",
+              "correct": false
+            }
+          ],
+          "explanation": "顺箭头读回原句。组成关系描述部件与整体，类别关系描述某个对象属于哪一类。"
+        },
+        {
+          "type": "worksheet",
+          "id": "network-a",
+          "fields": [
+            {
+              "id": "network-a",
+              "exportLabel": "校园作品关系图",
+              "prompt": "美术社制作了校园海报，海报位于一楼展板，海报是一种宣传材料。用三条带关系名的箭头表示，可在纸上画。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predicates",
+      "day": 1,
+      "minutes": 14,
+      "title": "用谓词写事实",
+      "goal": "数清参数，用读回原句的方法检查参数顺序。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "谓词名和括号里的对象",
+          "text": "`机器人(小巡)` 表示「小巡是机器人」。一个参数，叫一元谓词。\n`设计(七二班, 小巡)` 表示「七二班设计了小巡」。两个参数，叫二元谓词。\n`位于(雨量计, 气象站)` 可还原为「雨量计 → 位于 → 气象站」。"
+        },
+        {
+          "type": "concept-example",
+          "title": "交换参数再读一次",
+          "text": "地图上的「相邻」在本题中是双向关系，`相邻(A, B)` 和 `相邻(B, A)` 同时成立。`借给(A, B)` 中第一个参数是出借者，第二个是借入者，调换后表达另一件事。"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "predicates-q",
+          "question": "谓词 `保管(x, y)` 表示「x 保管 y」。哪项表示「话筒由广播员保管」？",
+          "options": [
+            {
+              "text": "保管(话筒, 广播员)",
+              "correct": false
+            },
+            {
+              "text": "保管(广播员, 话筒)",
+              "correct": true
+            },
+            {
+              "text": "话筒(保管, 广播员)",
+              "correct": false
+            }
+          ],
+          "explanation": "先确定关系名「保管」，再依序填保管者和被保管的对象。"
+        },
+        {
+          "type": "worksheet",
+          "id": "predicates-a",
+          "fields": [
+            {
+              "id": "predicates-a",
+              "exportLabel": "图与谓词互译",
+              "prompt": "把 `饲养(小林, 金鱼)` 画成一条边。再把「金鱼是一种动物」和「金鱼位于水族箱」分别写成谓词。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "break-one",
+      "day": 1,
+      "minutes": 5,
+      "title": "离屏休息",
+      "goal": "起身活动，5 分钟后继续。",
+      "components": []
+    },
+    {
+      "id": "quantifiers",
+      "day": 1,
+      "minutes": 14,
+      "title": "判断「所有」与「至少一个」",
+      "goal": "能选用 ∀ 或 ∃，能用一个反例推翻全称判断。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "先找证据，再写符号",
+          "text": "设备清单包含三台传感器。T1 有编号且能测温，H1 有编号且能测湿，L1 无编号且能测光。要推翻「所有传感器都有编号」，找出 L1 即可。要证实「至少一台传感器能测温」，找出 T1 即可。"
+        },
+        {
+          "type": "concept-example",
+          "title": "两种公式的读法",
+          "text": "`∀x (传感器(x) → 有编号(x))` 读作「对任何 x，如果 x 是传感器，那么 x 有编号」。\n`∃x (传感器(x) ∧ 能测温(x))` 读作「至少有一个 x，它是传感器，而且它能测温」。\n`∀` 表示所有，`∃` 表示至少一个，`→` 读作如果……那么……，`∧` 读作并且，`¬` 读作并非。"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "quant-q",
+          "question": "看到一名社员会编程，现有记录支持哪项判断？",
+          "options": [
+            {
+              "text": "至少有一名社员会编程。",
+              "correct": true
+            },
+            {
+              "text": "所有社员都会编程。",
+              "correct": false
+            },
+            {
+              "text": "恰好只有一名社员会编程。",
+              "correct": false
+            }
+          ],
+          "explanation": "一个符合条件的例子就支持「至少一个」。要判断其他社员的能力，需要更多资料。"
+        },
+        {
+          "type": "worksheet",
+          "id": "quant-a",
+          "fields": [
+            {
+              "id": "quant-a",
+              "exportLabel": "社团量词练习",
+              "prompt": "分别表示「所有合唱团成员都参加彩排」「至少一名合唱团成员会弹琴」。再写出一个能推翻第一句话的反例。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "day": 1,
+      "minutes": 13,
+      "title": "写规则，逐项查条件",
+      "goal": "能判断一条规则是否触发，并区分边界和缺失信息。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "风扇启动规则",
+          "text": "`IF 温度 > 30 ℃ AND 有人在场 THEN 开启风扇`\nIF 后是条件，THEN 后是结论或动作，AND 表示两个条件都要满足。这是一条产生式规则。测试时只判断这一条规则。"
+        },
+        {
+          "type": "rule-lab",
+          "title": "改变温度和在场信息"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "rules-q",
+          "question": "器材室规定「有预约且有管理员在场，才触发开门规则」。已预约，管理员是否在场未记录。怎样判断这条规则？",
+          "options": [
+            {
+              "text": "触发，因为已预约。",
+              "correct": false
+            },
+            {
+              "text": "确定管理员不在。",
+              "correct": false
+            },
+            {
+              "text": "是否触发还缺管理员在场的信息。",
+              "correct": true
+            }
+          ],
+          "explanation": "「已预约」只满足一个条件。需要管理员在场的事实，才能用这条规则开门。"
+        },
+        {
+          "type": "worksheet",
+          "id": "rules-a",
+          "fields": [
+            {
+              "id": "rules-a",
+              "exportLabel": "改变规则的边界",
+              "prompt": "把风扇规则的温度条件改为「达到 30 ℃」。30 ℃ 且有人在场时，两版规则分别怎样判断？用 > 和 ≥ 写出区别。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day-one-check",
+      "day": 1,
+      "minutes": 8,
+      "title": "在广播站选用表示法",
+      "goal": "独立匹配属性、关系与规则，再说明理由。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "广播站材料",
+          "text": "话筒 M2 的工作频率为 640 MHz，保管员是小林。每天开播前，如果设备通过检查且有人值班，就允许开播。"
+        },
+        {
+          "type": "worksheet",
+          "id": "station-a",
+          "fields": [
+            {
+              "id": "station-a",
+              "exportLabel": "广播站过关",
+              "prompt": "写一行框架（槽、侧面、值），画一条保管关系边并写成二元谓词，再写出开播规则。有余力时，说明为什么三种写法各适合一种信息。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deduction",
+      "day": 2,
+      "minutes": 12,
+      "title": "沿规则推出新事实",
+      "goal": "把一段演绎写成可检查的推理链。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "三段论与两步推理",
+          "text": "大前提是一般规则，小前提是具体事实。所有校队成员都参加集训。小岚是校队成员。所以小岚参加集训。\n反过来推要小心。只知道「小宇参加集训」，不能确定他是校队成员，因为体验组也可能参加集训。\n但规则一定执行时，可以排除条件：小岚没有参加集训，所以小岚不是校队成员。这叫否逆推法：结论没出现，条件就没成立。"
+        },
+        {
+          "type": "concept-example",
+          "title": "把上一步的结论接到下一步",
+          "text": "事实库记录 `读数异常(气压计)`。规则库的 R1 是「如果读数异常，则设备需要复检」，R2 是「如果设备需要复检，则加入复检清单」。先用 R1 得到 `需要复检(气压计)`，再用 R2 得到 `加入清单(气压计)`。"
+        },
+        {
+          "type": "inference-drawing",
+          "title": "画出推理链",
+          "scenarios": [
+            {
+              "id": "exhibit",
+              "title": "展板检查 · 两步相接",
+              "facts": [
+                "展板松动"
+              ],
+              "rules": [
+                {
+                  "id": "R1",
+                  "inputs": [
+                    "展板松动"
+                  ],
+                  "output": "需要加固"
+                },
+                {
+                  "id": "R2",
+                  "inputs": [
+                    "需要加固"
+                  ],
+                  "output": "暂停展示"
+                }
+              ],
+              "goal": "暂停展示"
+            },
+            {
+              "id": "greenhouse",
+              "title": "温室监测 · 两项条件缺一项",
+              "facts": [
+                "土壤偏干",
+                "控制器在线"
+              ],
+              "evidence": "设备检测合格",
+              "rules": [
+                {
+                  "id": "R1",
+                  "inputs": [
+                    "土壤偏干"
+                  ],
+                  "output": "需要补水"
+                },
+                {
+                  "id": "R2",
+                  "inputs": [
+                    "需要补水",
+                    "设备检测合格"
+                  ],
+                  "output": "允许自动补水"
+                }
+              ],
+              "goal": "允许自动补水"
+            },
+            {
+              "id": "radio",
+              "title": "广播站 · 挑出和目标有关的事实",
+              "facts": [
+                "电池装好",
+                "话筒完成配对",
+                "海报已张贴"
+              ],
+              "rules": [
+                {
+                  "id": "R1",
+                  "inputs": [
+                    "海报已张贴"
+                  ],
+                  "output": "公告已发布"
+                },
+                {
+                  "id": "R2",
+                  "inputs": [
+                    "话筒完成配对",
+                    "电池装好"
+                  ],
+                  "output": "话筒可使用"
+                },
+                {
+                  "id": "R3",
+                  "inputs": [
+                    "话筒可使用"
+                  ],
+                  "output": "可以开始录音"
+                }
+              ],
+              "goal": "可以开始录音"
+            }
+          ]
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "deduction-q",
+          "question": "「所有通过预检的展品都能入场」。展品甲能入场。根据这一条规则，关于展品甲通过预检能判断什么？",
+          "options": [
+            {
+              "text": "一定通过。",
+              "correct": false
+            },
+            {
+              "text": "目前无法确定。",
+              "correct": true
+            },
+            {
+              "text": "一定没通过。",
+              "correct": false
+            }
+          ],
+          "explanation": "只能从「通过预检」推出「能入场」。题面没有给出从入场反推预检的依据。"
+        },
+        {
+          "type": "worksheet",
+          "id": "deduction-a",
+          "fields": [
+            {
+              "id": "deduction-a",
+              "exportLabel": "水族箱 · 把已知结论接到下一步",
+              "prompt": "已知「过滤泵停转」和「备用泵可用」。R1「过滤泵停转 → 需要处理」，R2「需要处理且备用泵可用 → 启动备用泵」。写出两步推理。若改为「备用泵状态未知」，哪一步还能画，哪一步需要补证据？"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "induction",
+      "day": 2,
+      "minutes": 8,
+      "title": "从事例提出猜想",
+      "goal": "能判断记录是支持、反例还是无关证据。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "三次观察后的猜想",
+          "text": "周一、周二和周三，观察到有阳光时 A 花坛的花都开着。可提出猜想「A 花坛有阳光时，花会开放」。归纳是从具体事例提出一般判断。记录可以支持猜想，光照是否造成开花还需要比较温度、时间等因素。"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "induction-q",
+          "question": "哪条新记录直接推翻「A 花坛有阳光时花会开」？",
+          "options": [
+            {
+              "text": "B 花坛没阳光，花没开。",
+              "correct": false
+            },
+            {
+              "text": "A 花坛有阳光，花开了。",
+              "correct": false
+            },
+            {
+              "text": "A 花坛有阳光，花没开。",
+              "correct": true
+            }
+          ],
+          "explanation": "A 花坛和有阳光都满足猜想的条件，「花没开」与猜想的结果相反。"
+        },
+        {
+          "type": "worksheet",
+          "id": "induction-a",
+          "fields": [
+            {
+              "id": "induction-a",
+              "exportLabel": "修改归纳结论",
+              "prompt": "已知三台同型号设备的续航都超过 6 小时，后来发现第四台只有 4 小时。写一句符合这四次观察的结论，再写一种可以继续调查的因素。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conflict",
+      "day": 2,
+      "minutes": 8,
+      "title": "两条规则同时命中",
+      "goal": "先找出命中的规则，再查题面如何确定优先级。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "活动室预约",
+          "text": "事实库：来访者是社团成员，活动室正在检修。\nR1：社团成员可预约。\nR2：活动室检修期间暂停预约。\n题面规定，检修规则 R2 优先于 R1。两条规则都命中且结论冲突，因此按 R2 暂停预约。"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "conflict-q",
+          "question": "改用另一套系统，题面只有 R1、R2 和上述事实。要得到唯一结论，还需什么信息？",
+          "options": [
+            {
+              "text": "冲突规则的优先级或其他裁决规则。",
+              "correct": true
+            },
+            {
+              "text": "随便选择先读到的一条规则。",
+              "correct": false
+            },
+            {
+              "text": "把两个冲突结论都作为最终决定。",
+              "correct": false
+            }
+          ],
+          "explanation": "发现冲突之后，需要明确的裁决依据。题目有时会直接规定特定规则优先于一般规则。"
+        },
+        {
+          "type": "worksheet",
+          "id": "conflict-a",
+          "fields": [
+            {
+              "id": "conflict-a",
+              "exportLabel": "迁移到借用规则",
+              "prompt": "规则 R1「有效预约允许领设备」，R2「设备标为维修时禁止领取」，并规定 R2 优先。设备甲有有效预约且标为维修。写出命中的规则、采用哪条规则和最终决定。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "day": 2,
+      "minutes": 15,
+      "title": "用两种方法搜索路线",
+      "goal": "区分访问顺序、搜索树和最后走到目标的路线。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "先约定怎样记录",
+          "text": "节点代表一个状态，例如「人在校门」。路代表允许的移动。搜索树从起点出发，每个新节点记下第一次发现它的父节点。题目给了候选顺序时，DFS 和 BFS 都按该顺序考虑邻居。"
+        },
+        {
+          "type": "concept-example",
+          "title": "DFS 与 BFS",
+          "text": "深度优先（DFS）先沿一条分支向下，走不通就退到最近有未检查分支的位置。宽度优先（BFS）先检查离起点一步的节点，再检查两步的节点。两种搜索都可以按父节点回溯出路线。"
+        },
+        {
+          "type": "search-lab",
+          "title": "先猜下一站，再点击验证"
+        },
+        {
+          "type": "search-drawing",
+          "title": "自己画一棵搜索树",
+          "scenarios": [
+            {
+              "id": "gallery",
+              "title": "展馆通路 · 两条路都能到目标",
+              "goal": "G",
+              "edges": {
+                "A": [
+                  "B",
+                  "C"
+                ],
+                "B": [
+                  "D"
+                ],
+                "C": [
+                  "G"
+                ],
+                "D": [
+                  "G"
+                ],
+                "G": []
+              },
+              "positions": {
+                "A": [
+                  220,
+                  24
+                ],
+                "B": [
+                  104,
+                  76
+                ],
+                "C": [
+                  330,
+                  91
+                ],
+                "D": [
+                  104,
+                  137
+                ],
+                "G": [
+                  220,
+                  190
+                ]
+              }
+            },
+            {
+              "id": "gallery-closure",
+              "title": "展馆通路 · 从 C 到 G 的通路关闭",
+              "goal": "G",
+              "edges": {
+                "A": [
+                  "B",
+                  "C"
+                ],
+                "B": [
+                  "D"
+                ],
+                "C": [],
+                "D": [
+                  "G"
+                ],
+                "G": []
+              },
+              "positions": {
+                "A": [
+                  220,
+                  24
+                ],
+                "B": [
+                  104,
+                  76
+                ],
+                "C": [
+                  330,
+                  91
+                ],
+                "D": [
+                  104,
+                  137
+                ],
+                "G": [
+                  220,
+                  190
+                ]
+              }
+            },
+            {
+              "id": "delivery",
+              "title": "机器人送货 · 回路与岔路",
+              "goal": "G",
+              "edges": {
+                "A": [
+                  "B",
+                  "C"
+                ],
+                "B": [
+                  "D",
+                  "E"
+                ],
+                "C": [
+                  "E"
+                ],
+                "D": [
+                  "A"
+                ],
+                "E": [
+                  "G"
+                ],
+                "G": []
+              },
+              "positions": {
+                "A": [
+                  220,
+                  24
+                ],
+                "B": [
+                  116,
+                  77
+                ],
+                "C": [
+                  324,
+                  77
+                ],
+                "D": [
+                  28,
+                  126
+                ],
+                "E": [
+                  220,
+                  132
+                ],
+                "G": [
+                  220,
+                  190
+                ]
+              }
+            },
+            {
+              "id": "menu",
+              "title": "文件菜单 · 两条分支深浅不同",
+              "goal": "G",
+              "edges": {
+                "A": [
+                  "B",
+                  "C"
+                ],
+                "B": [
+                  "D"
+                ],
+                "C": [
+                  "E",
+                  "F"
+                ],
+                "D": [],
+                "E": [
+                  "G"
+                ],
+                "F": [],
+                "G": []
+              },
+              "positions": {
+                "A": [
+                  220,
+                  18
+                ],
+                "B": [
+                  96,
+                  68
+                ],
+                "C": [
+                  344,
+                  68
+                ],
+                "D": [
+                  34,
+                  120
+                ],
+                "E": [
+                  296,
+                  122
+                ],
+                "F": [
+                  416,
+                  122
+                ],
+                "G": [
+                  296,
+                  200
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "worksheet",
+          "id": "search-a",
+          "fields": [
+            {
+              "id": "search-a",
+              "exportLabel": "访问顺序与路线",
+              "prompt": "在上面的「自己画一棵搜索树」里切换到「文件菜单」。从 A 开始，用 DFS 与 BFS 分别找 G。写出两个访问顺序，再写出目标路线，并画出任一策略在到达 G 时已发现的搜索树。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "break-two",
+      "day": 2,
+      "minutes": 5,
+      "title": "离屏休息",
+      "goal": "离开屏幕，看向远处，5 分钟后继续。",
+      "components": []
+    },
+    {
+      "id": "ethics",
+      "day": 2,
+      "minutes": 9,
+      "title": "检查规则的数据与影响",
+      "goal": "指出具体数据或规则、受影响的人和可以执行的修改。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "偏见 · 用提交次数衡量努力程度",
+          "text": "线上提交次数只记录部分学习行为。只看这个数，可能低估常做纸笔练习、共用一台电脑或网络不便的学生。可以加入课堂作品和教师观察，并允许学生补充证据。"
+        },
+        {
+          "type": "concept-example",
+          "title": "隐私 · 失物招领屏",
+          "text": "大屏公开完整手机号，经过的人就可能看到并保存。可以在屏幕上显示物品编号和认领地点，由值班老师核验后联系失主。"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "ethics-q",
+          "question": "图书馆只想统计每天进馆人次，哪种记录能满足目标并减少隐私暴露？",
+          "options": [
+            {
+              "text": "保存所有人的姓名、照片和进馆时间。",
+              "correct": false
+            },
+            {
+              "text": "把每人的借阅记录公开。",
+              "correct": false
+            },
+            {
+              "text": "由计数器累计每日进馆次数。",
+              "correct": true
+            }
+          ],
+          "explanation": "若统计目标是进馆人次，每日总计即可。若要数不同访客，需要另外约定去重方式和数据保存范围。"
+        },
+        {
+          "type": "worksheet",
+          "id": "ethics-a",
+          "fields": [
+            {
+              "id": "ethics-a",
+              "exportLabel": "改写校园系统规则",
+              "prompt": "「智能作业榜按上传次数评努力程度，并展示每人完整手机号」。找出一项偏见风险和一项隐私风险，各写出受影响者和一个具体改法。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mock",
+      "day": 2,
+      "minutes": 26,
+      "title": "综合模拟",
+      "goal": "完成 10 道单选和 3 道问答。问答写清步骤，图可以画在纸上。",
+      "components": [
+        {
+          "type": "mock-exam",
+          "title": "校园科技节"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "day": 2,
+      "minutes": 7,
+      "title": "找出错因，再做一个变式",
+      "goal": "把一道错题订正到具体步骤，尝试条件变化后的同类题。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "选择一项检查",
+          "text": "表示题：箭头和谓词参数按定义读得通吗？\n推理题：每一步能找到事实或规则作依据吗？\n搜索题：能分别写出检查过的节点、父节点和到达目标的路线吗？\n伦理题：能说清受影响的人和可行的改法吗？"
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "review-q",
+          "question": "系统规定「语音分贝达到 60 时发出提示」。实测恰好 60 分贝，规则怎样处理？",
+          "options": [
+            {
+              "text": "触发，达到包含等于。",
+              "correct": true
+            },
+            {
+              "text": "不触发，必须超过 60。",
+              "correct": false
+            },
+            {
+              "text": "一定是传感器坏了。",
+              "correct": false
+            }
+          ],
+          "explanation": "「达到」包含等于，可用 ≥ 表示。「超过」对应 >。"
+        },
+        {
+          "type": "worksheet",
+          "id": "review-a",
+          "fields": [
+            {
+              "id": "review-a",
+              "exportLabel": "错因订正",
+              "prompt": "记录题号、错在何处、改写后的完整答案，以及条件改变后你会怎样判断。"
+            }
+          ]
+        },
+        {
+          "type": "export-record",
+          "title": "下载学习记录"
+        }
+      ]
+    },
+    {
+      "id": "sprint-start",
+      "day": 3,
+      "minutes": 2,
+      "title": "一节课怎么用",
+      "goal": "知道比赛怎样考，知道今天在课上做什么、课后补什么。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "比赛怎样考",
+          "text": "初中组：10 道单选共 40 分，3 道问答共 60 分。\n问答要写出步骤和依据，图可以画在纸上。"
+        },
+        {
+          "type": "concept-example",
+          "title": "今天 40 分钟",
+          "text": "只练比赛最常考的判断点：表示法、规则、推理、搜索、伦理。\n每一步先看例子，再动手做一次。练题放到课后，见本页最后一步。"
+        }
+      ]
+    },
+    {
+      "id": "sprint-represent",
+      "day": 3,
+      "minutes": 6,
+      "title": "表示法一页看懂",
+      "goal": "认得框架、箭头、谓词、量词四种写法，能互相对应。",
+      "components": [
+        {
+          "type": "frame-table",
+          "title": "框架 · 一行例子",
+          "object": "实验箱 K2",
+          "columns": [
+            "槽",
+            "侧面",
+            "值"
+          ],
+          "rows": [
+            [
+              "质量",
+              "单位：千克",
+              "2.5"
+            ],
+            [
+              "保管人",
+              "格式：姓名",
+              "周老师"
+            ]
+          ],
+          "text": "框架记录一个对象的属性：对象＋槽（属性名）＋侧面（单位、范围）＋值。材料没给的值标「未知」，不要填 0。"
+        },
+        {
+          "type": "concept-example",
+          "title": "箭头与谓词是同一件事",
+          "text": "箭头沿方向读：「起点 → 关系名 → 终点」。\n谓词把这句话写成「关系名(起点, 终点)」。\n实验箱 K2 → 保管 → 周老师 ←→ `保管(实验箱 K2, 周老师)`\n注意「由……保管」会调换语序，先确定谁是保管者，再定起点。"
+        },
+        {
+          "type": "relation-lab",
+          "title": "动手 · 30 秒核对一次方向"
+        },
+        {
+          "type": "concept-example",
+          "title": "所有与至少一个",
+          "text": "「所有」写 ∀：要每个都符合，一个反例就能推翻。\n「至少一个」写 ∃：找到一个例子就能证实。\n反例必须落在判断的范围里。"
+        },
+        {
+          "type": "ref-quiz",
+          "ref": "network-q"
+        },
+        {
+          "type": "ref-quiz",
+          "ref": "predicates-q"
+        },
+        {
+          "type": "ref-quiz",
+          "ref": "quant-q"
+        }
+      ]
+    },
+    {
+      "id": "sprint-rules",
+      "day": 3,
+      "minutes": 5,
+      "title": "规则：逐项查条件",
+      "goal": "能判断一条规则触发、不触发，还是缺信息。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "四句话记住产生式",
+          "text": "`IF 条件 THEN 动作`。用「且」连接：每一项都要成立。\n缺一项记录 = 信息不足，不能当作不成立。\n「达到」含等于（≥），「超过」不含等于（>）。"
+        },
+        {
+          "type": "rule-lab",
+          "title": "动手 · 试三种结果"
+        },
+        {
+          "type": "ref-quiz",
+          "ref": "rules-q"
+        }
+      ]
+    },
+    {
+      "id": "sprint-deduction",
+      "day": 3,
+      "minutes": 7,
+      "title": "推理链：一步接一步",
+      "goal": "每一步都找到依据，知道哪种反推不能做。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "三种推理方向",
+          "text": "顺推：所有校队成员都参加集训，小岚是校队成员，所以小岚参加集训。\n反推要小心：小宇参加集训，不能确定他是校队成员。\n可以排除：规则一定执行时，小岚没参加集训，所以小岚不是校队成员。"
+        },
+        {
+          "type": "inference-drawing",
+          "title": "动手 · 先做展板，再做广播站",
+          "scenarios": [
+            {
+              "id": "sprint-board",
+              "title": "展板检查 · 两步相接",
+              "facts": [
+                "展板松动"
+              ],
+              "rules": [
+                {
+                  "id": "R1",
+                  "inputs": [
+                    "展板松动"
+                  ],
+                  "output": "需要加固"
+                },
+                {
+                  "id": "R2",
+                  "inputs": [
+                    "需要加固"
+                  ],
+                  "output": "暂停展示"
+                }
+              ],
+              "goal": "暂停展示"
+            },
+            {
+              "id": "sprint-radio",
+              "title": "广播站 · 挑出和目标有关的事实",
+              "facts": [
+                "电池装好",
+                "话筒完成配对",
+                "海报已张贴"
+              ],
+              "rules": [
+                {
+                  "id": "R1",
+                  "inputs": [
+                    "海报已张贴"
+                  ],
+                  "output": "公告已发布"
+                },
+                {
+                  "id": "R2",
+                  "inputs": [
+                    "话筒完成配对",
+                    "电池装好"
+                  ],
+                  "output": "话筒可使用"
+                },
+                {
+                  "id": "R3",
+                  "inputs": [
+                    "话筒可使用"
+                  ],
+                  "output": "可以开始录音"
+                }
+              ],
+              "goal": "可以开始录音"
+            }
+          ]
+        },
+        {
+          "type": "ref-quiz",
+          "ref": "deduction-q"
+        }
+      ]
+    },
+    {
+      "id": "sprint-induct",
+      "day": 3,
+      "minutes": 4,
+      "title": "归纳与冲突",
+      "goal": "用一个反例推翻猜想，按优先级裁决冲突。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "归纳看反例，冲突看优先级",
+          "text": "归纳：从几个例子提出猜想，结论不能超出观察范围。\n推翻猜想：找一个满足条件、结果却相反的例子。\n冲突：先找出命中的规则，再按题面给的优先级；优先的例外规则也要先满足自己的条件。"
+        },
+        {
+          "type": "ref-quiz",
+          "ref": "induction-q"
+        },
+        {
+          "type": "ref-quiz",
+          "ref": "conflict-q"
+        }
+      ]
+    },
+    {
+      "id": "sprint-search",
+      "day": 3,
+      "minutes": 8,
+      "title": "搜索：DFS 与 BFS",
+      "goal": "按邻居顺序写出访问顺序、搜索树和路线。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "搜索三件事",
+          "text": "BFS 逐层：先访问离起点一步的，再两步的。\nDFS 到底：沿一条分支走到底，走不通再退回。\n每个节点只记第一次发现它的父节点，已发现的节点直接跳过。路线从目标沿父节点退回。"
+        },
+        {
+          "type": "search-drawing",
+          "title": "动手 · 只做「文件菜单」的 BFS",
+          "scenarios": [
+            {
+              "id": "sprint-menu",
+              "title": "文件菜单 · 两条分支深浅不同",
+              "goal": "G",
+              "edges": {
+                "A": [
+                  "B",
+                  "C"
+                ],
+                "B": [
+                  "D"
+                ],
+                "C": [
+                  "E",
+                  "F"
+                ],
+                "D": [],
+                "E": [
+                  "G"
+                ],
+                "F": [],
+                "G": []
+              },
+              "positions": {
+                "A": [
+                  220,
+                  18
+                ],
+                "B": [
+                  96,
+                  68
+                ],
+                "C": [
+                  344,
+                  68
+                ],
+                "D": [
+                  34,
+                  120
+                ],
+                "E": [
+                  296,
+                  122
+                ],
+                "F": [
+                  416,
+                  122
+                ],
+                "G": [
+                  296,
+                  200
+                ]
+              }
+            },
+            {
+              "id": "sprint-gallery",
+              "title": "展馆通路 · 两条路都能到目标",
+              "goal": "G",
+              "edges": {
+                "A": [
+                  "B",
+                  "C"
+                ],
+                "B": [
+                  "D"
+                ],
+                "C": [
+                  "G"
+                ],
+                "D": [
+                  "G"
+                ],
+                "G": []
+              },
+              "positions": {
+                "A": [
+                  220,
+                  24
+                ],
+                "B": [
+                  104,
+                  76
+                ],
+                "C": [
+                  330,
+                  91
+                ],
+                "D": [
+                  104,
+                  137
+                ],
+                "G": [
+                  220,
+                  190
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "ref-quiz",
+          "ref": "extension-q"
+        }
+      ]
+    },
+    {
+      "id": "sprint-ethics",
+      "day": 3,
+      "minutes": 3,
+      "title": "伦理：数据与影响",
+      "goal": "答题时说得出数据、受影响的人和改法。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "三句话答伦理题",
+          "text": "数据：只收集够用的，目标只是计数就不要姓名和照片。\n偏见：单一指标会漏掉一部分人，补上其他证据。\n写法：指出受影响的人，再给一个可以执行的改法。"
+        },
+        {
+          "type": "ref-quiz",
+          "ref": "ethics-q"
+        }
+      ]
+    },
+    {
+      "id": "sprint-check",
+      "day": 3,
+      "minutes": 5,
+      "title": "当堂五问与课后安排",
+      "goal": "五道快问确认今天的判断点，再按清单课后补练。",
+      "components": [
+        {
+          "type": "mcq-quiz",
+          "id": "sprint-q1",
+          "question": "「显微镜由实验室保管」要画成箭头，哪一条正确？",
+          "explanation": "「由……保管」调换了语序。「保管」的起点是保管者。",
+          "options": [
+            {
+              "text": "显微镜 → 保管 → 实验室",
+              "correct": false
+            },
+            {
+              "text": "实验室 → 保管 → 显微镜",
+              "correct": true
+            },
+            {
+              "text": "显微镜 → 属于 → 实验室",
+              "correct": false
+            },
+            {
+              "text": "实验室 → 位于 → 显微镜",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "sprint-q2",
+          "question": "规则「写完作业且经家长确认，才可用平板」。作业已写完，家长是否确认没有记录。怎样判断？",
+          "explanation": "「且」的每一项都要有依据。未知不能当作不成立，也不能当作成立。",
+          "options": [
+            {
+              "text": "可用平板，作业写完就够了。",
+              "correct": false
+            },
+            {
+              "text": "不可用，家长一定没确认。",
+              "correct": false
+            },
+            {
+              "text": "还缺家长确认的信息，暂时不能判断。",
+              "correct": true
+            },
+            {
+              "text": "规则一定不会触发。",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "sprint-q3",
+          "question": "所有值日生都要扫地。小安不是值日生。能得出什么？",
+          "explanation": "规则只说明值日生的情况。不是值日生的人，不在这条规则的范围内。",
+          "options": [
+            {
+              "text": "小安不扫地。",
+              "correct": false
+            },
+            {
+              "text": "无法确定小安是否扫地。",
+              "correct": true
+            },
+            {
+              "text": "小安是值日生。",
+              "correct": false
+            },
+            {
+              "text": "这条规则无效。",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "sprint-q4",
+          "question": "从 A 出发找 G：A → B、C，C → G，B 无后续节点。按 BFS 找到 G 后沿父节点回溯，路线是？",
+          "explanation": "B 没有后续节点，G 由 C 首次发现，父节点是 C。",
+          "options": [
+            {
+              "text": "A → C → G",
+              "correct": true
+            },
+            {
+              "text": "A → B → C → G",
+              "correct": false
+            },
+            {
+              "text": "A → B → G",
+              "correct": false
+            },
+            {
+              "text": "C → G",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "sprint-q5",
+          "question": "班级想评选「最热心的同学」，只统计「在校门口值岗的次数」。最需要补充的是什么？",
+          "explanation": "只看一种活动会低估用其他方式助人的同学，要补充其他类型的记录。",
+          "options": [
+            {
+              "text": "同学的身高数据。",
+              "correct": false
+            },
+            {
+              "text": "其他类型的助人记录，例如帮助同学、参与劳动。",
+              "correct": true
+            },
+            {
+              "text": "把值岗次数乘以二。",
+              "correct": false
+            },
+            {
+              "text": "只调查参加过值岗的同学。",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "type": "concept-example",
+          "title": "课后安排 · 按顺序做",
+          "text": "① 专项题库「第一天」五个主题，每个主题先做 6 道单选。\n② 专项题库「第二天」五个主题，每个主题先做 6 道单选。\n③ 综合模拟：10 道单选 + 3 道问答，26 分钟，问答写在纸上。\n④ 有余力再做各主题的开放题和「选练与考前速查」。\n课内两天的完整讲解都保留在「第一天」「第二天」里，哪里不清楚就回去看哪一步。"
+        },
+        {
+          "type": "export-record",
+          "title": "下载学习记录"
+        }
+      ]
+    },
+    {
+      "id": "extensions",
+      "day": 0,
+      "minutes": 0,
+      "title": "选练与考前速查",
+      "goal": "换对象、换关系、换条件后重新判断。",
+      "components": [
+        {
+          "type": "concept-example",
+          "title": "表示法速查",
+          "text": "属性适合整理成框架；对象间关系适合用语义网络画图；谓词适合表达性质、关系与量词；产生式适合表达条件和结论。一个场景可以同时用几种方式表示。"
+        },
+        {
+          "type": "concept-example",
+          "title": "选练 · 规则的「或」",
+          "text": "规则「学生证有效，或教师在场授权，则允许进入」。如果证件无效但有教师授权，规则仍触发。若改成「且」，结论就会改变。"
+        },
+        {
+          "type": "worksheet",
+          "id": "transfer-worksheet",
+          "fields": [
+            {
+              "id": "transfer-lost-property",
+              "exportLabel": "失物招领 · 换一种表示",
+              "prompt": "保温杯 L3 由小周拾到，暂存于值班室，容量为 350 毫升。用一行框架记录容量。用「拾到」和「拾得者是」分别画出关系边，再写一组含义相同的二元谓词。"
+            },
+            {
+              "id": "transfer-quantifier",
+              "exportLabel": "运动会 · 证据能说明什么",
+              "prompt": "3 个小组中，甲组和乙组已提交名单，丙组的提交情况未知。分别判断「有小组提交了名单」「所有小组都提交了名单」。怎样一条新记录能推翻第二句？"
+            },
+            {
+              "id": "transfer-classification",
+              "exportLabel": "标本系统 · 改推理方向",
+              "prompt": "R1「是松树标本 → 属于植物标本」，R2「蜡质模型 → 属于教学材料」，R3「植物标本 → 可参加自然展」。已知甲是松树标本，乙是蜡质模型。画出与甲能否参展有关的推理链。若只知道「乙可参展」，能确定乙属于植物标本吗？说明依据。"
+            },
+            {
+              "id": "transfer-route",
+              "exportLabel": "社区导览 · 路线与隐私",
+              "prompt": "回到第二天「用两种方法搜索路线」一页的「自己画一棵搜索树」。在「展馆通路」分别画 DFS 和 BFS 的搜索树。切换到「从 C 到 G 的通路关闭」，重新画 BFS 搜索树，比较两次找到的路线。导览系统只需统计各路线的使用次数，应保存哪些数据？"
+            }
+          ]
+        },
+        {
+          "type": "mcq-quiz",
+          "id": "extension-q",
+          "question": "如果同一张有环的地图可多次回到同一节点，怎样避免搜索一直绕圈？",
+          "options": [
+            {
+              "text": "不断把已发现节点加入候选。",
+              "correct": false
+            },
+            {
+              "text": "记录已发现的节点，遇到时跳过。",
+              "correct": true
+            },
+            {
+              "text": "每到岔路就忘掉已经走过的路线。",
+              "correct": false
+            }
+          ],
+          "explanation": "把已发现节点记下来，可以避免重复加入候选。每个节点保留第一次发现时的父节点。"
+        },
+        {
+          "type": "worksheet",
+          "id": "extensions-a",
+          "fields": [
+            {
+              "id": "extensions-a",
+              "exportLabel": "五道选练",
+              "prompt": "①「天文望远镜由周老师保管」用两种不同关系名画出等价方向。② 否定「所有社团都有指导教师」。③ 写出一条 AND 规则，并设计一个恰在边界的例子。④ 给搜索实验加上回路，比较访问记录。⑤ 系统改为只统计每周预约人次，列出够用的字段。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice-bank",
+      "day": 0,
+      "minutes": 0,
+      "title": "生活情境专项题库",
+      "goal": "每天 5 个主题、50 道题。先选日期，再选主题。选择题即时反馈，开放题可在网页写草稿或在纸上画图。",
+      "components": [
+        {
+          "type": "practice-bank"
+        },
+        {
+          "type": "export-record",
+          "title": "下载学习记录"
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "questions": [
+      {
+        "type": "mcq-quiz",
+        "id": "mock-01",
+        "question": "展品 E1 的质量实测为 3 千克。关于框架中的槽、侧面和值，哪一项正确？",
+        "options": [
+          {
+            "text": "槽是 E1，值是质量。",
+            "correct": false
+          },
+          {
+            "text": "槽是质量，值是 3，侧面可记录单位为千克。",
+            "correct": true
+          },
+          {
+            "text": "侧面是 3，值是质量。",
+            "correct": false
+          },
+          {
+            "text": "槽是千克，侧面是 E1。",
+            "correct": false
+          }
+        ],
+        "explanation": "槽描述属性，值给出具体结果，侧面可补充该属性的单位。"
+      },
+      {
+        "type": "mcq-quiz",
+        "id": "mock-02",
+        "question": "「模型由科学社制作」。若边名用「制作」，哪条语义网络边正确？",
+        "options": [
+          {
+            "text": "模型 → 制作 → 科学社",
+            "correct": false
+          },
+          {
+            "text": "模型 → 位于 → 科学社",
+            "correct": false
+          },
+          {
+            "text": "科学社 → 属于 → 模型",
+            "correct": false
+          },
+          {
+            "text": "科学社 → 制作 → 模型",
+            "correct": true
+          }
+        ],
+        "explanation": "「由……制作」改变了语序。按「制作」的含义，起点是制作者。"
+      },
+      {
+        "type": "mcq-quiz",
+        "id": "mock-03",
+        "question": "`展示(x, y)` 表示「x 展示 y」。哪项写出了「小宇展示机械臂」？",
+        "options": [
+          {
+            "text": "展示(小宇, 机械臂)",
+            "correct": true
+          },
+          {
+            "text": "展示(机械臂, 小宇)",
+            "correct": false
+          },
+          {
+            "text": "机械臂(小宇)",
+            "correct": false
+          },
+          {
+            "text": "小宇(展示, 机械臂)",
+            "correct": false
+          }
+        ],
+        "explanation": "根据定义在首位填展示者，第二位填被展示的对象。"
+      },
+      {
+        "type": "mcq-quiz",
+        "id": "mock-04",
+        "question": "要证实「至少有一个展品可以互动」，哪个证据足够？",
+        "options": [
+          {
+            "text": "一件展品不可互动。",
+            "correct": false
+          },
+          {
+            "text": "有一件展品缺少说明牌。",
+            "correct": false
+          },
+          {
+            "text": "找到一件可以互动的展品。",
+            "correct": true
+          },
+          {
+            "text": "随机查看一件展品但未记结果。",
+            "correct": false
+          }
+        ],
+        "explanation": "存在量词只需要一个符合所有条件的实例。"
+      },
+      {
+        "type": "mcq-quiz",
+        "id": "mock-05",
+        "question": "规则「完成检查且通过审核，才触发发证规则」。某队完成了检查，审核状态未知。现在怎样判断？",
+        "options": [
+          {
+            "text": "规则触发。",
+            "correct": false
+          },
+          {
+            "text": "审核明确未通过。",
+            "correct": false
+          },
+          {
+            "text": "还缺审核结果，是否触发待定。",
+            "correct": true
+          },
+          {
+            "text": "检查与审核任一条件满足就触发。",
+            "correct": false
+          }
+        ],
+        "explanation": "「且」连接的两个条件都需要依据。未知状态不能当作明确失败。"
+      },
+      {
+        "type": "mcq-quiz",
+        "id": "mock-06",
+        "question": "所有志愿者都接受培训。小安接受了培训。能确定小安是志愿者吗？",
+        "options": [
+          {
+            "text": "能，培训与志愿者身份等价。",
+            "correct": false
+          },
+          {
+            "text": "能，所有受训者都是志愿者。",
+            "correct": false
+          },
+          {
+            "text": "能确定小安一定不在志愿者名单中。",
+            "correct": false
+          },
+          {
+            "text": "目前无法确定，其他人也可能受训。",
+            "correct": true
+          }
+        ],
+        "explanation": "规则给出「志愿者 → 受训」，没有给出反向规则。"
+      },
+      {
+        "type": "mcq-quiz",
+        "id": "mock-07",
+        "question": "三种展品的观众都喜欢扫码介绍。以下哪种归纳表述更合适？",
+        "options": [
+          {
+            "text": "这三次观察支持扫码介绍受欢迎的猜想，还可以调查其他展品。",
+            "correct": true
+          },
+          {
+            "text": "所有观众必然最喜欢扫码。",
+            "correct": false
+          },
+          {
+            "text": "扫码一定是展品受欢迎的原因。",
+            "correct": false
+          },
+          {
+            "text": "换任何场合结论都必然成立。",
+            "correct": false
+          }
+        ],
+        "explanation": "观察可以支持猜想，结论的适用范围还需要更多证据。"
+      },
+      {
+        "type": "mcq-quiz",
+        "id": "mock-08",
+        "question": "普通区域开放参观。检修区域禁止进入，且检修规则优先。某普通展区正在检修，怎样判断？",
+        "options": [
+          {
+            "text": "开放，普通区域规则先出现。",
+            "correct": false
+          },
+          {
+            "text": "禁止进入，按命中的高优先级规则判断。",
+            "correct": true
+          },
+          {
+            "text": "只根据编号判断。",
+            "correct": false
+          },
+          {
+            "text": "同时作出开放和禁止进入两个决定。",
+            "correct": false
+          }
+        ],
+        "explanation": "两条规则都命中时，依据题目规定的优先级采用检修规则。"
+      },
+      {
+        "type": "mcq-quiz",
+        "id": "mock-09",
+        "question": "从 A 出发，A 的邻居依次是 B、C，B 的子节点是 D。按 BFS，访问 B 之后先访问谁？",
+        "options": [
+          {
+            "text": "D",
+            "correct": false
+          },
+          {
+            "text": "无法确定，要先看 B 还有无未访问的邻居",
+            "correct": false
+          },
+          {
+            "text": "C",
+            "correct": true
+          },
+          {
+            "text": "B",
+            "correct": false
+          }
+        ],
+        "explanation": "B、C 与 A 的距离都是一步，D 在下一层。"
+      },
+      {
+        "type": "mcq-quiz",
+        "id": "mock-10",
+        "question": "系统只需统计各展区每天接待人次，哪种数据最合适？",
+        "options": [
+          {
+            "text": "每个展区的日期与当日总人次。",
+            "correct": true
+          },
+          {
+            "text": "每名参观者的手机号。",
+            "correct": false
+          },
+          {
+            "text": "逐个保存参观者的照片。",
+            "correct": false
+          },
+          {
+            "text": "公开展示每个人去过的展区。",
+            "correct": false
+          }
+        ],
+        "explanation": "日期、展区和总人次已能支持统计，其他选项增加了不必要的个人信息。"
+      }
+    ],
+    "written": [
+      {
+        "id": "mock-w1",
+        "title": "11. 表示与转换",
+        "points": 20,
+        "prompt": "八年级科技社制作了水质检测仪 W1。W1 位于实验展区，测量周期为 5 秒。规则是「观众佩戴体验牌且有工作人员陪同，就允许操作 W1」。\n① 画「制作」和「位于」两条关系边，并各写一个二元谓词。\n② 把测量周期写成包含槽、侧面和值的一行框架。\n③ 用 IF…THEN…写出操作规则。"
+      },
+      {
+        "id": "mock-w2",
+        "title": "12. 演绎与冲突",
+        "points": 20,
+        "prompt": "事实：展品 T 完成登记、通过安全检查、正在检修。R1「完成登记且通过检查 → 满足展示条件」，R2「满足展示条件 → 允许展示」，R3「正在检修 → 禁止展示」。R3 优先于 R2。\n① 写出先后命中的规则及中间结论。\n② 按优先级给出最终决定和依据。\n③ 只撤去「正在检修」这条记录。说明系统能用哪些规则得出什么，以及为什么仍需核实检修状态。"
+      },
+      {
+        "id": "mock-w3",
+        "title": "13. 搜索与伦理",
+        "points": 20,
+        "prompt": "场馆通路按以下顺序展开：A → B、C，B → D，C → E、F，D/E/F 无后续节点。每次取出一个节点时检查是不是目标，访问到目标 F 即停。\n① 从 A 做 BFS，写出访问顺序并画已发现的搜索树。\n② 根据树写一条 A 到 F 的路线。\n③ 系统用手机扫码进馆记录评定志愿服务积极性，并在大屏显示完整手机号。分别写出一项偏见、一项隐私问题，并为两者各提出一种改法。"
+      }
+    ]
+  }
+}

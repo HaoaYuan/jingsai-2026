@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大数分解赛前模拟 · 教师核对</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f5ec; color: #192e26; font: 16px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .wrap { width: min(900px, 100% - 36px); margin: 0 auto; }
+    header { padding: 32px 0 28px; background: #123d30; border-top: 7px solid #f5d986; color: #fffdf1; }
+    h1, h2 { margin: 0; font-family: "Noto Serif SC", "Songti SC", SimSun, serif; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
+    h2 { margin-top: 20px; font-size: 1.4rem; }
+    header p { margin: 8px 0 0; }
+    main { padding: 20px 0 40px; }
+    ol { margin: 0; padding: 0; list-style: none; }
+    li { padding: 11px 16px; border-bottom: 1px solid #c7d0c6; background: #fffdf7; }
+    li p { margin: 4px 0 0; }
+    code { font: .95em Consolas, monospace; }
+    ul { padding-left: 1.5em; }
+    main p { margin: 7px 0; }
+    @media print {
+      .wrap { width: 100%; }
+      body, header, li { background: #fff; color: #000; }
+      header { padding: 12px 0; }
+      li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>大数分解赛前模拟 · 教师核对</h1>
+      <p>先用换题复测核对指数的用法，再观察因数间距如何影响分解策略。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <h2>任务一　补平方与平方因数</h2>
+    <p>质因数 <code>p</code> 的指数为 <code>e</code> 时，若 <code>e</code> 是奇数，最小乘数中要补一个 <code>p</code>。平方因数只能选偶数指数，每个 <code>p</code> 有 <code>e // 2 + 1</code> 种取法，把各项的取法数相乘。</p>
+    <p>单测一组时，第一行输入 <code>1</code>，第二行输入对应的 <code>n</code>。以下四组也可合在同一次运行，此时第一行输入 <code>4</code>。</p>
+    <ol>
+      <li>
+        <p><strong><code>n = 1</code></strong>，输出 <code>1 1</code>。检查没有质因数时的初始值。</p>
+      </li>
+      <li>
+        <p><strong><code>n = 263</code></strong>，输出 <code>263 1</code>。检查试除结束后剩下的质因数。</p>
+      </li>
+      <li>
+        <p><strong><code>n = 7776</code></strong>，输出 <code>6 9</code>。<code>7776 = 2⁵ × 3⁵</code>，两个奇指数都要补。若学生完成选做，核对 <code>1、4、9、16、36、81、144、324、1296</code>。</p>
+      </li>
+      <li>
+        <p><strong><code>n = 1000000000000</code></strong>，输出 <code>1 49</code>。输入取上界，<code>n = 2¹² × 5¹²</code>，两个质因数各有 <code>7</code> 种偶数指数取法。</p>
+      </li>
+    </ol>
+
+    <h2>任务二　核对因数对与检查次数</h2>
+    <ul>
+      <li><code>100160063 = 10007 × 10009</code>。A 检查 <code>5003</code> 次，B 检查 <code>1</code> 次找到。</li>
+      <li><code>20000999 = 4001 × 4999</code>。A 检查 <code>2000</code> 次，B 检查 <code>28</code> 次找到。</li>
+      <li><code>10100303 = 101 × 100003</code>。A 检查 <code>50</code> 次，B 检查 <code>200</code> 次后未找到。</li>
+      <li><code>1018081 = 1009 × 1009</code>。A 检查 <code>504</code> 次，B 检查 <code>1</code> 次找到。此时 <code>b = 0</code>。</li>
+    </ul>
+    <p>卡边界时另测 <code>93421 = 103 × 907</code> 和 <code>93833 = 103 × 911</code>。A 都检查 <code>51</code> 次。B 对前者恰好在第 <code>200</code> 次找到，对后者的正确记录是 <code>200</code> 次后未找到。</p>
+    <p>耗时按学生实测填写。先核对结果，再检查同机、同输入、同重复次数，以及 B 的计时是否只覆盖限步查找。</p>
+
+    <h2>任务三　陈述追问</h2>
+    <p>「为什么 <code>100160063</code> 更适合平方差法，而 <code>10100303</code> 用试除很快就找到因数？如果平方差法在上限内找不到，流程接下来走哪一步？」</p>
+    <p>让学生用表中的数据解释两种情况。因数接近时，<code>(p + q) // 2</code> 靠近平方差查找的起点。最小因数很小时，跳偶试除很快就能遇到它。核对图表单位，并确认已标出平方差未找到的输入。</p>
+  </main>
+</body>
+</html>

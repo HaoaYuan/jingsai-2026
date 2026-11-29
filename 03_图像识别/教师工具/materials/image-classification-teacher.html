@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图像识别第三段 · 用行宽判断形状</title>
+  <style>
+    :root { color-scheme: light; --paper: #f7f5ec; --ink: #182c25; --green: #216149; --line: #cdd8ca; --weak: #4c6257; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Microsoft YaHei UI", "PingFang SC", sans-serif; }
+    .wrap { width: calc(100% - 36px); max-width: 1080px; margin: auto; }
+    header { border-bottom: 4px solid #a5c976; background: #183b2e; color: #fffdf0; padding: 25px 0; }
+    h1, h2, p { margin: 0; }
+    h1 { margin: 4px 0 8px; font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1.22; }
+    h2 { font-size: 1.06rem; margin-bottom: 8px; color: var(--green); }
+    .lesson { font-size: .88rem; color: #cfebaa; }
+    main { padding: 20px 0 34px; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .bar + .bar { margin-top: 9px; }
+    .bar-label, .step { color: var(--weak); font-size: .9rem; font-weight: bold; }
+    button { font: inherit; border: 1px solid var(--green); border-radius: 5px; background: #fffefa; color: var(--green); padding: 5px 12px; cursor: pointer; }
+    button[aria-pressed="true"], #next { background: var(--green); color: #fff; }
+    button[aria-disabled="true"] { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #3d8055; outline-offset: 3px; }
+    .explanation { margin: 14px 0; min-height: 5em; background: #edf4e6; border-left: 4px solid #78a858; padding: 9px 12px; }
+    .explanation strong { color: var(--green); margin-right: 8px; }
+    .explanation p + p { margin-top: 3px; }
+    .panels { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; }
+    .panel { min-width: 0; background: #fffefa; border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+    code, pre { font-family: Consolas, "Microsoft YaHei UI", monospace; }
+    pre { margin: 0; padding: 10px 12px; border-radius: 5px; background: #1e352d; color: #f3f8e9; line-height: 1.5; overflow: auto; font-size: .88rem; }
+    .comment { color: #b6d4be; }
+    pre [aria-current="step"] { background: #c4e68c; color: var(--ink); outline: 2px solid #c4e68c; }
+    .width-list { overflow-wrap: anywhere; }
+    .rows { list-style: none; margin: 8px 0 10px; padding: 0; }
+    .rows li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr) 2rem; gap: 6px; align-items: center; min-height: 31px; border-left: 3px solid transparent; padding: 4px 6px; }
+    .rows .current { background: #edf4e6; border-left-color: #577d36; }
+    .rows .length { font-family: Consolas, monospace; text-align: right; }
+    .pixels { display: flex; gap: 2px; }
+    .pixel { flex: 1; max-width: 14px; height: 14px; background: #d9e2d4; border-radius: 2px; }
+    .on { background: #608745; }
+    .comparison { display: block; min-height: 2.3em; padding: 6px 8px; color: var(--ink); background: #edf4e6; border-radius: 4px; overflow-wrap: anywhere; }
+    .result { margin-top: 8px; }
+    .result strong { color: var(--green); }
+    .note { margin-top: 12px; font-size: .9rem; color: var(--weak); }
+    @media (max-width: 720px) {
+      .panels { grid-template-columns: 1fr; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="lesson">图像识别 · 教师投影</p>
+      <h1>第三段代码 · 用行宽判断形状</h1>
+      <p>把上一段得到的 <code>widths</code> 交给 <code>classify()</code>，跟着程序看它会在哪一行返回结果。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar" role="group" aria-label="选择演示样例">
+      <span class="bar-label">样例</span>
+      <button type="button" data-example="0" aria-pressed="true">A</button>
+      <button type="button" data-example="1" aria-pressed="false">B</button>
+      <button type="button" data-example="2" aria-pressed="false">C</button>
+    </div>
+    <div class="bar" role="group" aria-label="控制演示">
+      <button type="button" id="previous" aria-disabled="true">上一步</button>
+      <button type="button" id="next">下一步</button>
+      <button type="button" id="reset" aria-disabled="true">重来</button>
+      <span class="step" id="step"></span>
+    </div>
+    <div class="explanation" role="status" aria-atomic="true">
+      <p><strong>这一步做什么</strong><span id="action"></span></p>
+      <p><strong>为什么这么写</strong><span id="reason"></span></p>
+    </div>
+
+    <div class="panels">
+      <section class="panel" aria-labelledby="code-title">
+        <h2 id="code-title">带注释的 Python 代码</h2>
+        <pre><code><span class="comment"># widths 按从上到下的顺序记录行宽</span>
+<span id="code-input">def classify(widths):</span>
+<span class="comment">    # 先检查图形顶行是否至少有 10 格宽</span>
+<span id="code-top">    if widths[0] >= 10:</span>
+<span class="comment">        # 一旦命中，返回结果并结束函数</span>
+<span id="code-pentagon">        return "正五边形"</span>
+
+<span class="comment">    # i 最多到倒数第二项，下一项 i + 1 才存在</span>
+<span id="code-loop">    for i in range(len(widths) - 1):</span>
+<span class="comment">        # 比较当前行和下一行，检查是否变窄</span>
+<span id="code-compare">        if widths[i] > widths[i + 1]:</span>
+<span class="comment">            # 找到一次变窄就返回圆形</span>
+<span id="code-circle">            return "圆形"</span>
+
+<span class="comment">    # 全部相邻行比较完，宽度一直没有变窄</span>
+<span id="code-triangle">    return "等腰三角形"</span></code></pre>
+        <p class="note">接到上一段后，调用 <code>print(classify(widths))</code>。</p>
+      </section>
+
+      <section class="panel" aria-labelledby="sample-title">
+        <h2 id="sample-title">比较行宽</h2>
+        <p class="width-list"><code id="values"></code></p>
+        <ol class="rows" id="rows" aria-label="从上往下的行宽"></ol>
+        <p><code class="comparison" id="comparison"></code></p>
+        <p class="result">返回结果 <strong id="result">待判断</strong></p>
+      </section>
+    </div>
+    <p class="note">阈值 10 来自这套练习的分类规则。它适用于这里约定的三类正向实心图形，传入的行宽列表至少要有一项。演示中的三组数值是用于观察分支的简化样例。</p>
+  </main>
+  <script>
+    'use strict';
+
+    const examples = [[10, 12, 11, 8], [2, 4, 4, 3, 1], [1, 2, 2, 4, 5]];
+    const exampleButtons = document.querySelectorAll('[data-example]');
+    const codeLines = document.querySelectorAll('pre [id]');
+    const rows = document.getElementById('rows');
+    const values = document.getElementById('values');
+    const action = document.getElementById('action');
+    const reason = document.getElementById('reason');
+    const comparison = document.getElementById('comparison');
+    const result = document.getElementById('result');
+    const stepLabel = document.getElementById('step');
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const reset = document.getElementById('reset');
+    let frames = [];
+    let index = 0;
+
+    function traceClassification(widths) {
+      const trace = [
+        {
+          line: 'input', rows: [], action: '把上一段的行宽列表传入函数。',
+          why: 'widths[0] 是删去顶部背景行后的第一个行宽，可以把它看成图形顶行。'
+        },
+        {
+          line: 'top', rows: [0], comparison: widths[0] + ' >= 10 → ' + (widths[0] >= 10 ? '成立' : '不成立'),
+          action: '先检查图形顶行是不是至少有 10 格宽。',
+          why: '这组训练中，正五边形顶部有平边，顶行较宽。优先检查顶行，避免把后面也会变窄的五边形判成圆。'
+        }
+      ];
+      if (widths[0] >= 10) {
+        trace.push({
+          line: 'pentagon', rows: [0], result: '正五边形', action: '返回正五边形，函数结束。',
+          why: 'return 会立即结束函数。这个样例后面虽然也会变窄，程序已经在顶行判断处返回。'
+        });
+        return trace;
+      }
+
+      trace.push({
+        line: 'loop', rows: [0, 1], action: '用 i 依次取相邻两行的起始下标。',
+        why: '比较时会访问 i + 1，因此最后一对从倒数第二项开始。range() 的右端点需要写成 len(widths) - 1。'
+      });
+      for (let i = 0; i < widths.length - 1; i++) {
+        const decreased = widths[i] > widths[i + 1];
+        trace.push({
+          line: 'compare', rows: [i, i + 1],
+          comparison: widths[i] + ' > ' + widths[i + 1] + ' → ' + (decreased ? '成立' : '不成立'),
+          action: '比较下标 ' + i + ' 和 ' + (i + 1) + ' 的行宽。',
+          why: decreased ? '下一行更窄，找到了圆形从较宽处收回去的证据。'
+            : '用严格大于判断变窄。宽度相等或变大时，程序会继续检查下一对。'
+        });
+        if (decreased) {
+          trace.push({
+            line: 'circle', rows: [i, i + 1], result: '圆形', action: '找到第一次变窄，返回圆形。',
+            why: '顶行规则没命中，出现一次相邻行宽下降就满足这一条分类规则。'
+          });
+          return trace;
+        }
+      }
+      trace.push({
+        line: 'triangle', rows: [], result: '等腰三角形', action: '相邻行比较完，返回等腰三角形。',
+        why: '在这三类图形里，顶行较窄且往下逐行保持或变宽，对应从顶尖往底边展开的三角形。'
+      });
+      return trace;
+    }
+
+    function showStep(position) {
+      if (position < 0 || position >= frames.length) return;
+      index = position;
+      const frame = frames[index];
+      codeLines.forEach(function (line) { line.removeAttribute('aria-current'); });
+      document.getElementById('code-' + frame.line).setAttribute('aria-current', 'step');
+      Array.from(rows.children).forEach(function (row, rowIndex) {
+        row.classList.toggle('current', frame.rows.includes(rowIndex));
+      });
+      action.textContent = frame.action;
+      reason.textContent = frame.why;
+      comparison.textContent = frame.comparison || ' ';
+      result.textContent = frame.result || '待判断';
+      stepLabel.textContent = '第 ' + (index + 1) + ' / ' + frames.length + ' 步';
+      previous.setAttribute('aria-disabled', String(index === 0));
+      reset.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === frames.length - 1));
+    }
+
+    function showExample(exampleIndex) {
+      const widths = examples[exampleIndex];
+      exampleButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.example) === exampleIndex));
+      });
+      values.textContent = 'widths = [' + widths.join(', ') + ']';
+      rows.textContent = '';
+      widths.forEach(function (width, rowIndex) {
+        const row = document.createElement('li');
+        const label = document.createElement('code');
+        const pixels = document.createElement('span');
+        const length = document.createElement('span');
+        label.textContent = 'widths[' + rowIndex + ']';
+        pixels.className = 'pixels';
+        pixels.setAttribute('aria-hidden', 'true');
+        for (let column = 0; column < 12; column++) {
+          const pixel = document.createElement('span');
+          pixel.className = column < width ? 'pixel on' : 'pixel';
+          pixels.appendChild(pixel);
+        }
+        length.className = 'length';
+        length.textContent = width;
+        row.appendChild(label);
+        row.appendChild(pixels);
+        row.appendChild(length);
+        rows.appendChild(row);
+      });
+      frames = traceClassification(widths);
+      showStep(0);
+    }
+
+    exampleButtons.forEach(function (button) {
+      button.addEventListener('click', function () { showExample(Number(button.dataset.example)); });
+    });
+    previous.addEventListener('click', function () { showStep(index - 1); });
+    next.addEventListener('click', function () { showStep(index + 1); });
+    reset.addEventListener('click', function () { if (index) showStep(0); });
+    showExample(0);
+  </script>
+</body>
+</html>

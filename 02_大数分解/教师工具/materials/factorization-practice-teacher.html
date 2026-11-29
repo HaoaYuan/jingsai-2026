@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大数分解训练 · 教师核对</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f5ec; color: #192e26; font: 16px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .wrap { width: min(900px, 100% - 36px); margin: 0 auto; }
+    header { padding: 32px 0 28px; background: #123d30; border-top: 7px solid #f5d986; color: #fffdf1; }
+    h1, h2 { margin: 0; font-family: "Noto Serif SC", "Songti SC", SimSun, serif; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
+    h2 { margin-top: 20px; font-size: 1.4rem; }
+    header p { margin: 8px 0 0; }
+    main { padding: 20px 0 40px; }
+    ol { margin: 0; padding: 0; list-style: none; }
+    li { padding: 11px 16px; border-bottom: 1px solid #c7d0c6; background: #fffdf7; }
+    h3 { margin: 0; color: #123d30; font-size: 1.03rem; }
+    li p { margin: 4px 0 0; }
+    code { font: .95em Consolas, monospace; }
+    .line { display: flex; align-items: baseline; gap: 12px; margin: 10px 0; }
+    .line span { flex: 1; border-bottom: 1px solid #7c8e82; }
+    @media print {
+      .wrap { width: 100%; }
+      body, header, li { background: #fff; color: #000; }
+      header { padding: 12px 0; }
+      li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>大数分解训练 · 教师核对</h1>
+      <p>每次只追问一个卡点。提示后换一个输入，让学生独立完成并说明理由。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <ol aria-label="复测答案与追问">
+      <li>
+        <h3>01 质因数分解</h3>
+        <p><code>125 → 5 5 5</code>，<code>169 → 13 13</code>，<code>97 → 97</code>。</p>
+        <p>追问「除掉一个 <code>5</code> 后，为什么还要试 <code>5</code>？」用 <code>169</code> 检查平方根边界，用 <code>97</code> 检查是否记录最后的质因子。</p>
+      </li>
+      <li>
+        <h3>02 统计偶因数</h3>
+        <p><code>45 → 0</code>，<code>16 → 4</code>。</p>
+        <p>请学生列出 <code>16</code> 的偶因数 <code>2、4、8、16</code>。如果用因数配对，追问「为什么 <code>4</code> 只算一次？」</p>
+      </li>
+      <li>
+        <h3>03 筛选指定范围内的质因子</h3>
+        <p><code>169 13</code> 输出「无」，<code>49 8</code> 输出 <code>7</code>。</p>
+        <p>用前一组检查是否排除等于 <code>k</code> 的质因子，用后一组检查是否去重。</p>
+      </li>
+      <li>
+        <h3>04 双算法实测</h3>
+        <p><code>1048576 = 2²⁰</code>，<code>994009 = 997²</code>，<code>999983</code> 是质数。</p>
+        <p>先核对两版结果，再检查是否同机、同输入、同重复次数。耗时按学生本人的实测记录。</p>
+      </li>
+      <li>
+        <h3>05 60 秒陈述</h3>
+        <p>请学生指着图解释哪一步省去了哪些试除，并用第 4 题的记录核对陈述中引用的数据。</p>
+      </li>
+    </ol>
+    <h2>下一次辅导从哪里开始</h2>
+    <p class="line">学生已能独立完成<span></span></p>
+    <p class="line">目前卡在<span></span></p>
+    <p class="line">下次复测题目<span></span></p>
+  </main>
+</body>
+</html>

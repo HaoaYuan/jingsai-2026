@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大数分解算法手册</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18372e; --muted: #51665b; --green: #1d5b45;
+      --paper: #f5f4ec; --card: #fffef9; --line: #c6d4c8; --gold: #f4d991;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .wrap { width: min(960px, calc(100% - 48px)); margin: 0 auto; }
+    header { padding: 35px 0 27px; border-top: 6px solid var(--gold); background: #153e32; color: #fffdf1; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; line-height: 1.25; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
+    h2 { margin-bottom: 7px; font-size: 1.6rem; }
+    h3 { font-size: 1.12rem; }
+    header p { margin-top: 10px; color: #e3eee7; }
+    nav { display: flex; gap: 12px 18px; flex-wrap: wrap; margin-top: 13px; }
+    nav a { color: var(--gold); }
+    a { color: var(--green); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid #a3620e; outline-offset: 3px; }
+    header a:focus-visible { outline-color: var(--gold); }
+    main { padding: 28px 0 55px; }
+    section + section { margin-top: 27px; }
+    section, article { scroll-margin-top: 12px; }
+    .table-wrap { overflow: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); font-size: .94rem; }
+    td, th { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #e6eee5; }
+    tbody th { width: 26%; }
+    .method {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--green);
+      background: var(--card);
+    }
+    .method p, section > p + p { margin-top: 5px; }
+    .note { color: var(--muted); font-size: .91rem; }
+    details { margin-top: 8px; }
+    summary { color: var(--green); font-weight: 700; cursor: pointer; }
+    .code-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; margin-top: 7px; }
+    button { min-height: 38px; padding: 4px 10px; border: 1px solid var(--green); border-radius: 4px; background: var(--card); color: var(--green); font: inherit; cursor: pointer; }
+    button:hover { background: #e6eee5; }
+    .copy-status { min-height: 1.3em; color: var(--muted); font-size: .85rem; }
+    pre, code { font-family: Consolas, "Courier New", monospace; }
+    pre { overflow: auto; margin: 6px 0 0; padding: 10px 12px; background: #edf2ea; font-size: .86rem; line-height: 1.5; }
+    @media (max-width: 580px) {
+      .wrap { width: calc(100% - 28px); }
+      header { padding: 24px 0 19px; }
+      td, th { padding: 5px 7px; }
+      tbody th { width: 33%; }
+      .method { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>大数分解算法手册</h1>
+      <p>用同一个整数读懂四种试除法，再看批量分解和平方差法。</p>
+      <nav aria-label="页内导航">
+        <a href="#choose">选算法</a><a href="#trial">基础试除</a><a href="#batch">批量分解</a><a href="#difference">平方差法</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="choose" aria-labelledby="choose-title">
+      <h2 id="choose-title">按数据选算法</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">输入特点</th><th scope="col">适合先试的方法</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">单个或少量整数</th><td><a href="#sqrt">平方根试除</a>容易写对。熟练后可用<a href="#odd">跳偶试除</a>或 <a href="#wheel">6k±1</a> 减少候选。</td></tr>
+            <tr><th scope="row">一批整数共用上界</th><td><a href="#sieve">先筛素数再试除</a>。同一份素数表可供整批数据使用。</td></tr>
+            <tr><th scope="row">反复查询较小范围</th><td><a href="#spf">最小质因数表</a>。先为范围内每个数建表，分解时直接查表。</td></tr>
+            <tr><th scope="row">想找接近的奇因数对</th><td><a href="#difference">限步平方差</a>。达到上限后，交给通用试除法继续处理。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">每段代码可单独复制运行。分解示例的输入为正整数，结果按从小到大排列，重复因数逐个保留。1 的质因数列表为空。</p>
+    </section>
+
+    <section id="trial" aria-labelledby="trial-title">
+      <h2 id="trial-title">基础 · 四种试除法</h2>
+      <p>先用 756 读懂短除。每次整除就记录因数，再用商继续检查同一个因数。</p>
+
+      <article class="method" id="naive">
+        <h3>逐个试除</h3>
+        <p>从 2 开始找除数。除不尽时才换下一个数，直到剩余数变成 1。</p>
+        <p class="note">适合手算跟踪。遇到大质数时需要检查很多候选。</p>
+        <details open>
+          <summary>Python 代码</summary>
+          <pre tabindex="0"><code class="python">def factorize(n):
+    factors = []
+    d = 2
+    while n &gt; 1:
+        if n % d == 0:
+            factors.append(d)
+            n //= d
+        else:
+            d += 1
+    return factors
+
+
+print(factorize(756))  # [2, 2, 3, 3, 3, 7]</code></pre>
+        </details>
+      </article>
+
+      <article class="method" id="sqrt">
+        <h3>平方根试除</h3>
+        <p>合数一定有一个不超过平方根的质因数。若 <code>d * d &gt; n</code>，说明能试的小因数已查完，剩余数大于 1 时直接记下。</p>
+        <p class="note">这里的 n 是每次除完后的剩余数，停止条件会随它变小。等号要保留，才能检查到质数的平方。</p>
+        <details>
+          <summary>Python 代码</summary>
+          <pre tabindex="0"><code class="python">def factorize(n):
+    factors = []
+    d = 2
+    while d * d &lt;= n:
+        while n % d == 0:
+            factors.append(d)
+            n //= d
+        d += 1
+
+    if n &gt; 1:
+        factors.append(n)
+    return factors
+
+
+print(factorize(756))  # [2, 2, 3, 3, 3, 7]</code></pre>
+        </details>
+      </article>
+
+      <article class="method" id="odd">
+        <h3>跳偶试除</h3>
+        <p>先除尽 2。剩余数为奇数，之后只试 3、5、7、9 等奇数。</p>
+        <p class="note">停止条件仍是试除数的平方超过剩余数。</p>
+        <details>
+          <summary>Python 代码</summary>
+          <pre tabindex="0"><code class="python">def factorize(n):
+    factors = []
+    while n &gt; 1 and n % 2 == 0:
+        factors.append(2)
+        n //= 2
+
+    d = 3
+    while d * d &lt;= n:
+        while n % d == 0:
+            factors.append(d)
+            n //= d
+        d += 2
+
+    if n &gt; 1:
+        factors.append(n)
+    return factors
+
+
+print(factorize(756))  # [2, 2, 3, 3, 3, 7]</code></pre>
+        </details>
+      </article>
+
+      <article class="method" id="wheel">
+        <h3>6k±1 试除</h3>
+        <p>先除尽 2 和 3。剩下的质因数只能在 6 的倍数两侧，试除顺序是 5、7 → 11、13 → 17、19。</p>
+        <p class="note">每轮检查两个位置，再加 6 跳到下一对。候选中也可能有合数，例如 25。</p>
+        <details>
+          <summary>Python 代码</summary>
+          <pre tabindex="0"><code class="python">def factorize(n):
+    factors = []
+    for d in (2, 3):
+        while n &gt; 1 and n % d == 0:
+            factors.append(d)
+            n //= d
+
+    first = 5
+    while first * first &lt;= n:
+        for d in (first, first + 2):
+            while n % d == 0:
+                factors.append(d)
+                n //= d
+        first += 6
+
+    if n &gt; 1:
+        factors.append(n)
+    return factors
+
+
+print(factorize(756))  # [2, 2, 3, 3, 3, 7]</code></pre>
+        </details>
+      </article>
+    </section>
+
+    <section id="batch" aria-labelledby="batch-title">
+      <h2 id="batch-title">进阶 · 先建表，再分解</h2>
+      <p>把重复的准备工作集中做一次，然后处理整批数据。</p>
+
+      <article class="method" id="sieve">
+        <h3>埃氏筛后只试素数</h3>
+        <p>函数接收一组正整数的列表，设其中的最大值为 M。先筛出不超过 √M 的素数，分解每个数时只用表中的素数试除。</p>
+        <p class="note">例如最大输入是 1000000，素数表只需筛到 1000。</p>
+        <details>
+          <summary>Python 代码</summary>
+          <pre tabindex="0"><code class="python">from math import isqrt
+
+
+def build_primes(limit):
+    if limit &lt; 2:
+        return []
+    flags = [True] * (limit + 1)
+    flags[0] = flags[1] = False
+    for p in range(2, isqrt(limit) + 1):
+        if flags[p]:
+            for multiple in range(p * p, limit + 1, p):
+                flags[multiple] = False
+    return [p for p in range(2, limit + 1) if flags[p]]
+
+
+def factorize_batch(numbers):
+    primes = build_primes(isqrt(max(numbers, default=1)))
+    results = []
+    for n in numbers:
+        factors = []
+        for p in primes:
+            if p * p &gt; n:
+                break
+            while n % p == 0:
+                factors.append(p)
+                n //= p
+        if n &gt; 1:
+            factors.append(n)
+        results.append(factors)
+    return results
+
+
+print(factorize_batch([84, 91, 97]))  # [[2, 2, 3, 7], [7, 13], [97]]</code></pre>
+        </details>
+      </article>
+
+      <article class="method" id="spf">
+        <h3>最小质因数表</h3>
+        <p>为每个数记录最小质因数。分解 84 时查到 2，剩 42；再查到 2，剩 21；接着查到 3 和 7。</p>
+        <p class="note">表要从 0 记到最大输入 M，占用 M + 1 个位置。输入范围太大时，先筛到 √M 的素数表更省空间。</p>
+        <details>
+          <summary>Python 代码</summary>
+          <pre tabindex="0"><code class="python">from math import isqrt
+
+
+def build_spf(limit):
+    spf = list(range(limit + 1))
+    for p in range(2, isqrt(limit) + 1):
+        if spf[p] == p:
+            for multiple in range(p * p, limit + 1, p):
+                if spf[multiple] == multiple:
+                    spf[multiple] = p
+    return spf
+
+
+def factorize_from_table(n, spf):
+    factors = []
+    while n &gt; 1:
+        p = spf[n]
+        factors.append(p)
+        n //= p
+    return factors
+
+
+numbers = [84, 91, 97]
+spf = build_spf(max(numbers))
+for n in numbers:
+    print(factorize_from_table(n, spf))
+# [2, 2, 3, 7]
+# [7, 13]
+# [97]</code></pre>
+        </details>
+      </article>
+    </section>
+
+    <section id="difference" aria-labelledby="difference-title">
+      <h2 id="difference-title">选学 · 限步平方差</h2>
+      <article class="method">
+        <h3>从平方差里找一对因数</h3>
+        <p>输入为奇数时，从不小于 √n 的最小整数 a 开始找。若 a² − n 恰好等于 b²，就得到因数对 <code>(a - b, a + b)</code>。</p>
+        <p class="note">两个因数接近时容易很快命中。返回 <code>None</code> 表示在指定步数内未找到。若要完整分解，因数对里的合数仍需继续分解。</p>
+        <details>
+          <summary>Python 代码</summary>
+          <pre tabindex="0"><code class="python">from math import isqrt
+
+
+def find_factor_pair(n, limit=200):
+    if n &lt; 3 or n % 2 == 0:
+        return None
+
+    a = isqrt(n)
+    if a * a &lt; n:
+        a += 1
+    for _ in range(limit):
+        difference = a * a - n
+        b = isqrt(difference)
+        if b * b == difference and a - b &gt; 1:
+            return a - b, a + b
+        a += 1
+    return None
+
+
+print(find_factor_pair(10403))     # (101, 103)
+print(find_factor_pair(10100303))  # None，200 次后交给试除法</code></pre>
+        </details>
+      </article>
+    </section>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+      document.querySelectorAll("pre > .python").forEach(function (code) {
+        var tools = document.createElement("div");
+        tools.className = "code-tools";
+        var button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "复制代码";
+        var status = document.createElement("span");
+        status.className = "copy-status";
+        status.setAttribute("role", "status");
+        function selectCode() {
+          var selection = window.getSelection();
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = "已选中代码，请按 Ctrl+C。";
+        }
+        button.addEventListener("click", function () {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            selectCode();
+            return;
+          }
+          navigator.clipboard.writeText(code.textContent).then(function () {
+            status.textContent = "代码已复制。";
+          }, selectCode);
+        });
+        tools.appendChild(button);
+        tools.appendChild(status);
+        code.parentNode.before(tools);
+      });
+    }());
+  </script>
+</body>
+</html>

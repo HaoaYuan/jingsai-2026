@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识工程 · 全考点纸笔练习</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2ed;color:#182e30;font:1rem/1.6 "Instrument Sans","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+header{background:#113237;color:#fff;padding:1.35rem 0;border-bottom:4px solid #dcb959}
+.wrap{width:min(840px,calc(100% - 1.5rem));margin:auto}
+h1,h2,h3,p{margin:0 0 .55rem} h1{font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.22}
+h2{font-size:1.32rem} h3{font-size:1.03rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:.85rem 0}
+nav a{color:#155847} button{background:#155847;color:#fff;border:0;border-radius:.3rem;font:inherit;padding:.32rem .7rem;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #a1551a;outline-offset:3px}
+.sheet{background:white;border:1px solid #ced9d1;border-radius:.5rem;margin:1rem 0;padding:clamp(.8rem,3.5vw,1.8rem);overflow-wrap:anywhere}
+.sheet-title{display:flex;gap:.6rem;justify-content:space-between;align-items:baseline;border-bottom:2px solid #2e6b5f;margin-bottom:.55rem}
+.sheet-title span{flex:none;color:#385751;font-size:.86rem}
+.note{background:#edf5ef;border-left:3px solid #2e6b5f;padding:.65rem .9rem;margin:.7rem 0}
+.note p:last-child{margin-bottom:0} .question{margin:.8rem 0} .question p{margin-bottom:.25rem}
+.answer{list-style:none;padding:0;margin:0 0 .65rem} .answer li{height:1.8rem;border-bottom:1px solid #92a6a2}
+.drawing{height:var(--drawing-height);border:1px solid #92a6a2;margin:.35rem 0 .65rem}
+code{font-family:Consolas,"Microsoft YaHei UI",monospace}
+.meta{font-size:.9rem;color:#385751} footer{font-size:.9rem;padding-bottom:1rem}
+@page{size:A4;margin:13mm 15mm}
+@media print{
+ body{background:#fff;color:#111;font-size:10.5pt;line-height:1.48}
+ header,nav,footer{display:none!important}
+ .wrap{width:auto;max-width:none}
+ .sheet{border:0;border-radius:0;padding:0;margin:0;break-after:page}
+ .sheet:last-child{break-after:auto}
+ .sheet-title{border-color:#333}
+ .sheet-title span,.meta{color:#333}
+ .note{background:none;border:1px solid #777;padding:.4rem .65rem}
+ .question{break-inside:avoid;margin:3.2mm 0}
+ .answer li{height:7mm;border-color:#888}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>知识工程 · 全考点纸笔练习</h1><p>七年级备赛 · 32 题 · 8 页 A4</p></div></header>
+<main class="wrap">
+<nav aria-label="练习目录">
+<button type="button" id="print">打印练习</button>
+<a href="#rules">产生式</a><a href="#priority">冲突与证据</a><a href="#quantifiers">所有与存在</a><a href="#counterexample">反例与否定</a>
+<a href="#representation">框架与语义网络</a><a href="#reasoning">演绎与归纳</a><a href="#search">DFS 与 BFS</a><a href="#ethics">偏见与隐私</a>
+</nav>
+<section class="sheet" id="rules">
+<div class="sheet-title"><h2>产生式 · 从题干写出规则</h2><span>1 / 8</span></div>
+<p class="meta">知识工程纸笔专项　班级 __________　姓名 __________</p>
+<div class="note"><h3>先分清三个部分</h3><p><b>事实库</b>记录当前状态，<b>规则库</b>保存 IF…THEN… 规则，<b>控制系统</b>匹配条件、处理冲突，再执行选定动作。</p><p>路口课堂模型中，事实为「绿灯、有行人横穿车辆行进区域」。R1 为「有行人横穿 → 停车让行」，优先级高。R2 为「绿灯 → 允许通行」，优先级低。两条均匹配，最终执行 R1。若改写 R2 为「绿灯且已确认行进区域无人 → 允许通行」，当前只有 R1 匹配。</p></div>
+<article class="question" id="q1"><h3>1. 区分事实、规则和动作</h3><p>校门口模拟系统记录「此刻为绿灯」「有行人横穿车辆行进区域」。它预设「如果有行人横穿，就停车让行」，最终发出停车指令。分别写出事实库的两条记录、规则库中的一条规则、控制系统执行的动作。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q2"><h3>2. 把「且」写完整</h3><p>机房规定，预约有效且指导教师已到场时，才触发开放实验台的规则。甲组预约有效，教师已到场。乙组预约有效，教师是否到场未记录。写出规则，并说明它对两组是否能触发。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q3"><h3>3. 「或」遇到未知</h3><p>活动改到室内的规则是「操场积水或收到雷雨预警，就转入室内」。当前已确认操场积水，预警状态未知。用 IF…THEN… 写出规则，写明本次动作及依据。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q4"><h3>4. 找出恰好到阈值的情况</h3><p>自习室原规则为「人数超过 30 人且备用教室可用，就开放备用教室」。现有 30 人，备用教室可用。写出本次匹配结果。若要求 30 人时也触发，应怎样改写人数条件？</p><ul class="answer" aria-hidden="true"><li></li><li></li></ul></article>
+</section>
+<section class="sheet" id="priority">
+<div class="sheet-title"><h2>产生式 · 冲突与证据</h2><span>2 / 8</span></div>
+<p class="meta">知识工程纸笔专项</p>
+<div class="note"><h3>纸笔答题顺序</h3><p>逐条核对事实 → 写出匹配的规则编号 → 判断动作是否冲突 → 按题给优先级选择动作。条件未确认时，先标记「未知」。</p></div>
+<article class="question" id="q5"><h3>5. 绿灯遇到遮挡</h3><p>路口模型有三条规则。R1「有行人横穿 → 停车让行」，R2「绿灯且已确认行进区域无人 → 允许通行」，R3「行进区域情况未知 → 停车等待核实」。当前为绿灯，因视线受遮挡，行进区域情况未知。哪些规则可确认匹配？逐条说明，并写出最后的动作。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li><li></li></ul></article>
+<article class="question" id="q6"><h3>6. 优先级已经给出</h3><p>体育馆 R1「班级已预约 → 开放场地」，R2「场地正在维护 → 暂停使用」，R2 优先。已知七（1）班已预约，场地正在维护。列出匹配的规则和冲突动作，给出最终决定。若题目删去优先级，又缺少什么信息？</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li><li></li></ul></article>
+<article class="question" id="q7"><h3>7. 两条规则可以同时执行</h3><p>科学社 R1「实验结束 → 记录观察结果」，R2「实验结束且桌面有废纸 → 清理桌面」。现已结束且有废纸。两条规则是否都匹配？动作是否冲突？写出可执行的动作。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q8"><h3>8. 补上例外条件</h3><p>借还系统的 R1 是「借用登记通过 → 发放设备」，R2 是「设备已标记故障 → 禁止发放」。请改写 R1，使已知故障和故障状态未知时都无法匹配 R1。用三组事实测试改写后的 R1。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li><li></li></ul></article>
+</section>
+<section class="sheet" id="quantifiers">
+<div class="sheet-title"><h2>谓词逻辑 · 所有与存在</h2><span>3 / 8</span></div>
+<p class="meta">知识工程纸笔专项</p>
+<div class="note"><h3>先圈对象范围，再找它的性质</h3><p>本页以题目情境中的所有对象为范围。<code>∀x (A(x) → B(x))</code> 表示「所有 A 都是 B」。<code>∃x (A(x) ∧ B(x))</code> 表示「至少有一个对象既是 A 又是 B」。<code>¬</code> 表示「不」，<code>→</code> 表示「如果……那么……」，<code>∧</code> 表示「且」。</p></div>
+<article class="question" id="q9"><h3>9. 中文写成公式</h3><p>把下列两句话分别写成谓词公式，并说明符号的意思。可用「是值日生」「带抹布」「是科学组成员」「会用显微镜」作谓词。① 所有值日生都带了抹布。② 至少有一名科学组成员会用显微镜。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li><li></li></ul></article>
+<article class="question" id="q10"><h3>10. 公式读成中文</h3><p>令 S(x) 表示「x 是校队成员」，T(x) 表示「x 参加了测试」。分别用一句中文描述：① ∀x (S(x) → T(x))。② ∃x (S(x) ∧ ¬T(x))。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q11"><h3>11. 改正量词后的连接词</h3><p>小陈用 ∀x (参赛作品(x) ∧ 有编号(x)) 表示「所有参赛作品都有编号」。情境中的对象还包括老师和展台。改正公式，并解释原式会把老师也说成什么。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q12"><h3>12. 区分一个与仅一个</h3><p>甲、乙两位同学都完成了阅读记录，丙没有完成。判断「至少有一位完成」「恰好有一位完成」「所有三位都完成」分别是否成立，各给一条依据。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+</section>
+<section class="sheet" id="counterexample">
+<div class="sheet-title"><h2>谓词逻辑 · 反例、否定与关系</h2><span>4 / 8</span></div>
+<p class="meta">知识工程纸笔专项</p>
+<div class="note"><h3>用证据检验句子</h3><p>一个满足条件的实例就能支持「至少一个」。一个<strong>属于题目范围、却不满足性质</strong>的实例就能推翻「所有」。判断两个条件时，圈出它们说的是不是同一个对象。</p></div>
+<article class="question" id="q13"><h3>13. 给「所有」找反例</h3><p>甲、乙、丙都是志愿者。甲、乙确认已签到，丙的签到情况未知。① 判断「至少一名志愿者已签到」「所有志愿者都已签到」。② 要推翻第二句，关于丙应补充什么事实？</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q14"><h3>14. 写出一句话的否定</h3><p>把「所有小组都上传了实验报告」写成公式。再用「至少有一个……」写出它的否定，并把否定也写成公式。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li><li></li></ul></article>
+<article class="question" id="q15"><h3>15. 两份证据能不能拼成一个人</h3><p>已知林同学会画海报但不会剪视频，周同学会剪视频但不会画海报。班里只有这两名委员。分别判断「有委员能画海报，也有委员能剪视频」和「有委员既能画海报又能剪视频」，说明理由。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q16"><h3>16. 挑战 · 二元谓词与量词顺序</h3><p>本题只看两个小组甲、乙和两件作品模型、海报。甲提交模型，乙提交海报，各组均无其他提交。规定 T(x,y) 表示「小组 x 提交作品 y」，x 只取小组，y 只取作品。写出两条具体事实，再判断并翻译 ∀x∃y T(x,y) 和 ∃y∀x T(x,y)。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li><li></li></ul></article>
+</section>
+<section class="sheet" id="representation">
+<div class="sheet-title"><h2>框架与语义网络</h2><span>5 / 8</span></div>
+<p class="meta">知识工程纸笔专项</p>
+<div class="note"><p>框架按对象写槽、侧面和值。语义网络用节点表示对象或类别，用带名称的箭头表示关系。画完后沿箭头读回原句。</p></div>
+<article class="question" id="q17"><h3>17. 为校园设备做登记</h3><p>科技角有一台投影仪 P2。额定功率是 180 瓦，镜头防尘罩是否完好尚未检查。为 P2 选两个槽，分别填写值，并给功率槽写一个表示单位的侧面。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q18"><h3>18. 区分类别和组成</h3><p>风力模型是一种展品，叶片是风力模型的一部分，风力模型摆在走廊展台。画出三条关系边，边名分别体现类别、部件和位置。</p><div class="drawing" style="--drawing-height:32mm" aria-hidden="true"></div></article>
+<article class="question" id="q19"><h3>19. 用两种关系名说明同一件事</h3><p>「校园广播稿由七（2）班编辑。」分别以「编辑」和「编辑者是」作边名画图，再任选一条边写成二元谓词。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q20"><h3>20. 根据网络判断能否推出传递关系</h3><p>两条已知边是「显微镜 → 放在 → 器材柜」和「器材柜 → 位于 → 实验室」。题面另有规则「物品放在某个柜中，且柜位于某房间，则物品位于该房间」。写出新边。若只有图、没有规则，你会把新边标为直接记录还是待验证？</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+</section>
+<section class="sheet" id="reasoning">
+<div class="sheet-title"><h2>演绎、归纳与推理依据</h2><span>6 / 8</span></div>
+<p class="meta">知识工程纸笔专项</p>
+<div class="note"><p>演绎时写清「已知事实 → 规则 → 结论」。归纳时写清观察范围，用新证据检验猜想。</p></div>
+<article class="question" id="q21"><h3>21. 写出大前提、小前提和结论</h3><p>研学活动规定「所有安全培训合格者都领取蓝色标记」。小俞培训合格。用三段论写出结论。若只看见小乐有蓝色标记，能确定小乐培训合格吗？说明理由。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q22"><h3>22. 把中间结论接到下一步</h3><p>美术室记录「展柜玻璃松动」「值班老师在场」。R1「展柜玻璃松动 → 标记待修」，R2「标记待修且值班老师在场 → 通知老师检查」。写出两步推理。把「值班老师在场」改为「在场情况未知」，指出哪一步还能完成。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li><li></li></ul></article>
+<article class="question" id="q23"><h3>23. 从观察提出猜想</h3><p>班级在窗边的 3 个花盆里各播下一粒同种植物的种子，分别在第 4、5、4 天发芽。用一句话概括这三条记录，再写一个可用新样本检验的猜想。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q24"><h3>24. 用反例修改说法</h3><p>同学根据前三轮记录猜想「雨天体育课都在教室上」。第四轮也是雨天，但体育课在室内体育馆上。说明这条记录为什么是反例，并改写成符合四轮记录的描述。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+</section>
+<section class="sheet" id="search">
+<div class="sheet-title"><h2>深度优先与宽度优先搜索</h2><span>7 / 8</span></div>
+<p class="meta">知识工程纸笔专项</p>
+<div class="note"><p>从 A 开始，邻居按题面顺序考虑。遇到已发现的节点就跳过。检查到目标时停止，目标路线从搜索树的父节点回溯得到。</p></div>
+<article class="question" id="q25"><h3>25. 画一棵 DFS 搜索树</h3><p>校园路线依次为 A→B、C，B→D，C→G，D→G，G 无后续。用 DFS 找 G，写出访问顺序和目标路线，并画出停止时的搜索树。</p><div class="drawing" style="--drawing-height:35mm" aria-hidden="true"></div></article>
+<article class="question" id="q26"><h3>26. 改用 BFS 比较路线</h3><p>通路为 A→B、C，B→D，C→G，D→G，G 无后续。用 BFS 找 G，写出访问顺序和目标路线，并画出停止时的搜索树。</p><div class="drawing" style="--drawing-height:35mm" aria-hidden="true"></div></article>
+<article class="question" id="q27"><h3>27. 带回路时怎么办</h3><p>导览图 A→B，B→C，C→A、G，G 无后续。用 DFS 找 G。写出访问顺序，说明在 C 处遇到 A 时怎么处理。</p><ul class="answer" aria-hidden="true"><li></li><li></li></ul></article>
+<article class="question" id="q28"><h3>28. 两边都能发现同一个节点</h3><p>图中 A→B、C，B→D，C→D。BFS 把节点首次加入队列时就记录父节点。D 应连在谁下面？若 A 的邻居顺序改为 C、B，D 的父节点怎样变？</p><ul class="answer" aria-hidden="true"><li></li><li></li></ul></article>
+</section>
+<section class="sheet" id="ethics">
+<div class="sheet-title"><h2>偏见、隐私与规则改进</h2><span>8 / 8</span></div>
+<p class="meta">知识工程纸笔专项</p>
+<div class="note"><p>写出「用了什么信息或规则、可能影响谁、怎么改」。判断是否需要一项数据时，先看系统要完成的任务。</p></div>
+<article class="question" id="q29"><h3>29. 找出规则忽略了谁</h3><p>班级用「在平板上提交练习的次数」推荐学习互助员。谁可能被这条规则低估？写出一种会被遗漏的学习或协作表现，再提出一项规则改进。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q30"><h3>30. 只收集完成任务所需的数据</h3><p>活动签到系统只需统计每场活动的到场人次。有人建议保存姓名、照片和手机号。你会保留哪些字段来完成统计？说明为什么选这些字段。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q31"><h3>31. 把信息展示限制在合适的范围</h3><p>借阅提醒网页公开展示借阅人的姓名和未归还书目。指出一个具体的隐私问题，再写一种改法，使本人仍能收到归还提醒。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li></ul></article>
+<article class="question" id="q32"><h3>32. 综合 · 改写筛选规则</h3><p>学校想选出两名协助布置科技展的志愿者。旧规则是「只推荐上过机器人社团课的学生」，报名表还要求填写家庭住址。指出一项公平问题和一项数据问题，分别改写推荐规则和报名表。</p><ul class="answer" aria-hidden="true"><li></li><li></li><li></li><li></li></ul></article>
+</section>
+</main>
+<footer class="wrap">打印时可按模块选页。产生式选第 1～2 页，量词选第 3～4 页，其他模块各占一页。</footer>
+<script>document.getElementById('print').addEventListener('click',function(){window.print();});</script>
+</body>
+</html>

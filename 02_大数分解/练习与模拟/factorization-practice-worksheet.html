@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大数分解训练</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f5ec;
+      --card: #fffdf7;
+      --ink: #192e26;
+      --muted: #4f6459;
+      --line: #c7d0c6;
+      --green: #123d30;
+      --yellow: #f5d986;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
+    header { color: #fffdf1; background: var(--green); border-top: 7px solid var(--yellow); }
+    .hero { position: relative; padding: 46px 0 39px; }
+    .hero p { max-width: 38rem; margin: 13px 0 0; color: #e0ebe1; }
+    h1, h2 { margin: 0; line-height: 1.22; font-family: "Noto Serif SC", "Songti SC", SimSun, serif; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1rem; margin: 17px 0 8px; }
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 22px; }
+    button { cursor: pointer; padding: 9px 16px; color: var(--green); background: var(--yellow); font: inherit; font-weight: 700; border: 1px solid transparent; border-radius: 5px; }
+    button:hover { background: #ffeba6; }
+    :focus-visible { outline: 3px solid #b45b27; outline-offset: 3px; }
+    header :focus-visible { outline-color: #fffdf1; }
+    .status { margin: 0; font-size: .875rem; }
+    .layout { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.55fr); gap: 38px; padding-top: 35px; padding-bottom: 55px; }
+    aside { align-self: start; position: sticky; top: 24px; padding: 13px 0; }
+    .nav-title { margin: 0 0 10px; color: var(--muted); font-size: .875rem; font-weight: 700; }
+    nav ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    nav a { display: block; padding: 9px 2px; border-bottom: 1px solid var(--line); color: var(--green); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    nav a span { display: inline-block; min-width: 1.7em; color: var(--muted); font-family: Consolas, monospace; }
+    section { scroll-margin-top: 20px; margin: 0 0 20px; padding: 23px 24px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--green); }
+    .part { color: var(--muted); font-family: Consolas, monospace; font-size: .8em; margin-right: .36em; }
+    section p { margin: 10px 0; }
+    .example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 14px 0; background: var(--line); border: 1px solid var(--line); }
+    .example div { background: #edf2e9; padding: 7px 11px; }
+    .example dt { font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .example dd { margin: 0; }
+    code { font: .94em Consolas, monospace; overflow-wrap: anywhere; }
+    .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    label { display: block; font-size: .88rem; font-weight: 700; }
+    input, textarea, select { width: 100%; padding: 7px 9px; border: 1px solid #8b9b8f; border-radius: 4px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; }
+    label > input, label > textarea { display: block; margin-top: 4px; }
+    textarea { resize: vertical; min-height: 62px; }
+    .note { color: var(--muted); font-size: .875rem; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: .88rem; }
+    caption { text-align: left; font-weight: 700; margin-bottom: 6px; }
+    td, th { padding: 8px; border: 1px solid var(--line); text-align: left; }
+    thead th { background: #edf2e9; }
+    td input, td select { min-width: 100px; }
+    .stack label + label { margin-top: 12px; }
+    @media (max-width: 780px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero { padding: 30px 0; }
+      .layout { display: block; padding-top: 16px; }
+      aside { position: static; margin-bottom: 16px; }
+      nav ol { display: flex; flex-wrap: wrap; border: 0; gap: 8px; }
+      nav a { border: 1px solid var(--line); padding: 4px 9px; font-size: .875rem; }
+      section { padding: 16px; }
+    }
+    @media print {
+      .wrap { width: 100%; }
+      body, header, section { background: #fff; color: #000; }
+      .hero { padding: 12px 0; }
+      .hero p { color: #000; }
+      .layout { display: block; padding: 12px 0 0; }
+      aside, .tools { display: none; }
+      section { break-inside: avoid; }
+      table { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <h1>大数分解训练</h1>
+      <p>用 Python IDLE 编写并运行程序。先完成第 1、2 题，再换一个输入独立复测。把运行结果和解释记录在这里。</p>
+      <div class="tools">
+        <button type="button" id="export">导出练习记录</button>
+        <span class="status" id="status" role="status">填写内容保存在当前浏览器。</span>
+      </div>
+    </div>
+  </header>
+  <div class="wrap layout">
+    <aside>
+      <p class="nav-title">练习目录</p>
+      <nav aria-label="练习目录">
+        <ol>
+          <li><a href="#factor"><span>1</span>质因数分解</a></li>
+          <li><a href="#even"><span>2</span>统计偶因数</a></li>
+          <li><a href="#filter"><span>3</span>筛选质因子</a></li>
+          <li><a href="#timing"><span>4</span>双算法实测</a></li>
+          <li><a href="#explain"><span>5</span>60 秒陈述</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <main id="worksheet">
+      <section id="factor" aria-labelledby="factor-title">
+        <h2 id="factor-title"><span class="part">01</span>质因数分解</h2>
+        <p>输入整数 <code>n</code>（<code>2 ≤ n ≤ 10⁹</code>），从小到大输出全部质因子，用空格分隔。同一个质因子出现几次，就输出几次。</p>
+        <dl class="example">
+          <div><dt>样例输入</dt><dd><code>108</code></dd></div>
+          <div><dt>样例输出</dt><dd><code>2 2 3 3 3</code></dd></div>
+        </dl>
+        <h3>独立复测</h3>
+        <div class="answers">
+          <label>输入 125<input id="factor-125" data-record="输入 125" type="text" spellcheck="false"></label>
+          <label>输入 169<input id="factor-169" data-record="输入 169" type="text" spellcheck="false"></label>
+          <label>输入 97<input id="factor-97" data-record="输入 97" type="text" spellcheck="false"></label>
+        </div>
+      </section>
+      <section id="even" aria-labelledby="even-title">
+        <h2 id="even-title"><span class="part">02</span>统计偶因数</h2>
+        <p>输入整数 <code>n</code>（<code>2 ≤ n ≤ 10⁶</code>），输出它的全部正因数中有多少个偶数。每个因数只计一次。</p>
+        <dl class="example">
+          <div><dt>样例输入</dt><dd><code>180</code></dd></div>
+          <div><dt>样例输出</dt><dd><code>12</code></dd></div>
+        </dl>
+        <h3>独立复测</h3>
+        <div class="answers">
+          <label>输入 45<input id="even-45" data-record="输入 45" type="text" inputmode="numeric"></label>
+          <label>输入 16<input id="even-16" data-record="输入 16" type="text" inputmode="numeric"></label>
+        </div>
+        <p class="note"><strong>进阶练习</strong>　试试按乘积配对找因数。遇到 <code>4 × 4 = 16</code> 时，<code>4</code> 只计一次。</p>
+      </section>
+      <section id="filter" aria-labelledby="filter-title">
+        <h2 id="filter-title"><span class="part">03</span>筛选指定范围内的质因子</h2>
+        <p>一行输入两个整数 <code>n</code> 和 <code>k</code>（<code>2 ≤ n ≤ 10⁹</code>，<code>k ≥ 2</code>）。从小到大输出 <code>n</code> 中<strong>严格小于 <code>k</code> 的不同质因子</strong>，用空格分隔。没有符合条件的质因子时输出「无」。</p>
+        <dl class="example">
+          <div><dt>样例输入</dt><dd><code>13860 7</code></dd></div>
+          <div><dt>样例输出</dt><dd><code>2 3 5</code></dd></div>
+        </dl>
+        <h3>独立复测</h3>
+        <div class="answers">
+          <label>输入 169 13<input id="filter-169" data-record="输入 169 13" type="text" spellcheck="false"></label>
+          <label>输入 49 8<input id="filter-49" data-record="输入 49 8" type="text" spellcheck="false"></label>
+        </div>
+      </section>
+      <section id="timing" aria-labelledby="timing-title">
+        <h2 id="timing-title"><span class="part">04</span>双算法实测</h2>
+        <p>为第 1 题写两个函数。第一版从 <code>2</code> 开始逐个试除，第二版先除尽 <code>2</code>，再只试奇数。两版都利用平方根条件停止。</p>
+        <p>先核对两版的输出，再在同一台电脑上用 <code>time.perf_counter()</code> 测量每版分解同一个数 <strong>200 次的总耗时</strong>。计时期间不打印。</p>
+        <div class="table-wrap">
+          <table>
+            <caption>实测记录</caption>
+            <thead><tr><th scope="col">输入</th><th scope="col">两版输出一致？</th><th scope="col">逐个试除（秒）</th><th scope="col">跳偶试除（秒）</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>1048576</code></th>
+                <td><select id="match-1048576" data-record="1048576 两版输出" aria-label="1048576 两版输出"><option value="">待核对</option><option>一致</option><option>不一致</option></select></td>
+                <td><input id="all-1048576" data-record="1048576 逐个试除（秒）" aria-label="1048576 逐个试除耗时（秒）" inputmode="decimal" type="text"></td>
+                <td><input id="odd-1048576" data-record="1048576 跳偶试除（秒）" aria-label="1048576 跳偶试除耗时（秒）" inputmode="decimal" type="text"></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>994009</code></th>
+                <td><select id="match-994009" data-record="994009 两版输出" aria-label="994009 两版输出"><option value="">待核对</option><option>一致</option><option>不一致</option></select></td>
+                <td><input id="all-994009" data-record="994009 逐个试除（秒）" aria-label="994009 逐个试除耗时（秒）" inputmode="decimal" type="text"></td>
+                <td><input id="odd-994009" data-record="994009 跳偶试除（秒）" aria-label="994009 跳偶试除耗时（秒）" inputmode="decimal" type="text"></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>999983</code></th>
+                <td><select id="match-999983" data-record="999983 两版输出" aria-label="999983 两版输出"><option value="">待核对</option><option>一致</option><option>不一致</option></select></td>
+                <td><input id="all-999983" data-record="999983 逐个试除（秒）" aria-label="999983 逐个试除耗时（秒）" inputmode="decimal" type="text"></td>
+                <td><input id="odd-999983" data-record="999983 跳偶试除（秒）" aria-label="999983 跳偶试除耗时（秒）" inputmode="decimal" type="text"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <label>哪组输入的差异最明显？为什么？<textarea id="timing-note" data-record="计时结果与原因" rows="2"></textarea></label>
+      </section>
+      <section id="explain" class="stack" aria-labelledby="explain-title">
+        <h2 id="explain-title"><span class="part">05</span>60 秒陈述</h2>
+        <p>根据第 4 题画一张耗时对比图，标出输入、算法和时间单位。再用 60 秒回答下面三个问题。</p>
+        <label>两种方法完成了什么任务？你怎样确认结果正确？<textarea id="goal-note" data-record="任务与结果核对" rows="2"></textarea></label>
+        <label>为什么可以跳过偶数？<textarea id="odd-note" data-record="跳偶的理由" rows="2"></textarea></label>
+        <label>哪组输入的差异最明显？你的实测数据是多少？<textarea id="result-note" data-record="差异最大的输入与数据" rows="2"></textarea></label>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      "use strict";
+
+      var key = "ds_factorization_worksheet_v1";
+      var worksheet = document.getElementById("worksheet");
+      var status = document.getElementById("status");
+      var fields = worksheet.querySelectorAll("[data-record]");
+
+      try {
+        var saved = JSON.parse(localStorage.getItem(key) || "{}") || {};
+        fields.forEach(function (field) {
+          if (typeof saved[field.id] === "string") field.value = saved[field.id];
+        });
+      } catch (error) {
+        status.textContent = "无法恢复本地草稿，可以手动导出记录。";
+      }
+
+      function save() {
+        var data = {};
+        fields.forEach(function (field) { data[field.id] = field.value; });
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+          status.textContent = "已保存到当前浏览器。";
+        } catch (error) {
+          status.textContent = "当前浏览器无法保存，请导出记录。";
+        }
+      }
+
+      worksheet.addEventListener("input", save);
+      worksheet.addEventListener("change", save);
+
+      document.getElementById("export").addEventListener("click", function () {
+        var lines = ["大数分解训练"];
+        worksheet.querySelectorAll("section").forEach(function (section) {
+          lines.push("", section.querySelector("h2").textContent.trim());
+          section.querySelectorAll("[data-record]").forEach(function (field) {
+            var value = field.value.trim().replace(/\r\n|\r|\n/g, "\r\n  ");
+            lines.push(field.getAttribute("data-record") + "：" + (value || "未填写"));
+          });
+        });
+        var file = new Blob(["\ufeff", lines.join("\r\n"), "\r\n"], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(file);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "factorization-practice-record.txt";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+    }());
+  </script>
+</body>
+</html>

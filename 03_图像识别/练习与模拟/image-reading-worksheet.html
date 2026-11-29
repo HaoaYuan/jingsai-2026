@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 Python 读取图形文件 · 课堂练习</title>
+  <style>
+    :root { color-scheme: light; --paper: #f7f5ec; --ink: #182c25; --green: #216149; --line: #ccd6c6; --muted: #4d6257; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Microsoft YaHei UI", "PingFang SC", sans-serif; }
+    .wrap { width:  calc(100% - 40px); max-width: 880px; margin: auto; }
+    header { background: #183b2e; color: #fffdf0; border-bottom: 5px solid #a5c976; }
+    .hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 42px 0; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font: bold clamp(1.8rem, 5vw, 3.1rem)/1.2 "Microsoft YaHei", sans-serif; margin: 7px 0 12px; }
+    .kicker { color: #cfebaa; font-size: .9rem; }
+    .pixels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; flex: 0 0 126px; }
+    .pixels span { aspect-ratio: 1; border: 1px solid #6e927d; border-radius: 2px; }
+    .pixels .on { background: #c4e68c; border-color: #c4e68c; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    nav a { color: var(--green); text-underline-offset: 3px; }
+    #draft-status { margin-left: auto; font-size: .85rem; color: var(--muted); }
+    main { padding-bottom: 50px; }
+    section { margin-top: 32px; scroll-margin-top: 16px; }
+    h2 { font-size: 1.37rem; color: var(--green); margin-bottom: 13px; }
+    h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .setup, article { background: #fffefa; border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; }
+    article + article { margin-top: 12px; }
+    .files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    button { border: 1px solid var(--green); border-radius: 5px; background: #e9f2df; color: #164732; padding: 7px 12px; font: inherit; cursor: pointer; }
+    button:hover { background: #d8ebc8; }
+    :focus-visible { outline: 3px solid #3d8055; outline-offset: 3px; }
+    pre { margin: 12px 0; background: #1e352d; color: #f3f8e9; border-radius: 5px; padding: 13px 16px; overflow: auto; line-height: 1.5; tab-size: 4; }
+    code, .program { font-family: Consolas, "Microsoft YaHei UI", monospace; }
+    label { display: block; margin-top: 12px; font-size: .9rem; font-weight: bold; }
+    textarea { display: block; width: 100%; min-height: 74px; margin-top: 4px; border: 1px solid #9eafa2; border-radius: 5px; background: #fff; color: var(--ink); padding: 9px 10px; resize: vertical; font: inherit; }
+    textarea.program { font-family: Consolas, "Microsoft YaHei UI", monospace; }
+    .trace { background: #fffefa; border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; }
+    .trace-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+    .trace-controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
+    #trace-next { background: var(--green); color: #fff; }
+    #trace-progress { color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+    .trace-explanation { border-left: 4px solid #78a858; background: #edf4e6; padding: 10px 14px; }
+    .trace-explanation p + p { margin-top: 4px; }
+    .trace-explanation strong { color: var(--green); margin-right: 8px; }
+    .trace-panels { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; margin-top: 16px; }
+    .trace-code { margin: 0; padding: 12px 14px; font-size: .88rem; }
+    .trace-code .comment { color: #b6d4be; }
+    .trace-code [aria-current="step"] { background: #c4e68c; color: #182c25; outline: 2px solid #c4e68c; }
+    .trace-state { display: grid; gap: 12px; align-content: start; }
+    .trace-file { margin: 0; padding: 4px 0; list-style: none; border: 1px solid var(--line); border-radius: 5px; }
+    .trace-file li { display: flex; gap: 10px; align-items: baseline; padding: 2px 10px; }
+    .trace-file [aria-current="true"] { background: #e1edce; box-shadow: inset 3px 0 #688a36; }
+    .trace-file small { color: var(--muted); }
+    .trace-vars { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+    .trace-vars dd { margin: 0; overflow-wrap: anywhere; }
+    #trace-output { margin: 6px 0 0; min-height: 4.5em; padding-block: 8px; }
+    .width-controls button[aria-pressed="true"] { background: var(--green); color: #fff; }
+    .width-grid { border-collapse: separate; border-spacing: 3px; text-align: center; }
+    .width-grid th, .width-grid td { padding: 3px; }
+    .width-grid th { font-size: .84rem; font-weight: normal; color: var(--muted); }
+    .width-grid td { font-family: Consolas, monospace; }
+    .width-grid .pixel { min-width: 1.7rem; background: #edf1e9; border-radius: 3px; }
+    .width-grid .filled { background: #c4e68c; color: #182c25; }
+    .width-grid .included th, .width-grid .included td:last-child { background: #edf4e6; color: var(--ink); font-weight: bold; }
+    .width-note { font-size: .9rem; color: var(--muted); margin-top: 12px; }
+    @media (max-width: 680px) {
+      .trace-panels { grid-template-columns: minmax(0, 1fr); }
+      .trace-code { white-space: pre-wrap; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero { padding: 27px 0; gap: 10px; }
+      .pixels { flex-basis: 66px; gap: 3px; }
+      .setup, article { padding: 14px; }
+      .trace { padding: 14px; }
+      #draft-status { flex-basis: 100%; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <p class="kicker">图像识别 · 第 9 讲</p>
+        <h1>用 Python 读取图形文件</h1>
+        <p>先读出第一行，再把整张图存进列表。</p>
+      </div>
+      <div class="pixels" aria-hidden="true">
+        <span></span><span></span><span class="on"></span><span></span><span></span>
+        <span></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+        <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="练习目录">
+      <a href="#setup">材料</a>
+      <a href="#read-demo">原理演示</a>
+      <a href="#row-widths">提取行宽</a>
+      <a href="#basics">基础题</a>
+      <a href="#practice">上机题</a>
+      <a href="#optional">选做题</a>
+      <span id="draft-status" role="status"></span>
+    </nav>
+
+    <section id="setup" class="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">准备练习文件</h2>
+      <p>下载两个文本文件，把它们和 Python 脚本放在同一文件夹。用 IDLE 或命令行在这个文件夹中运行脚本。</p>
+      <div class="files">
+        <button type="button" data-file="small.txt">下载 small.txt</button>
+        <button type="button" data-file="图形1.txt">下载 图形1.txt</button>
+      </div>
+      <pre><code>00100
+
+01110
+11111</code></pre>
+      <p><code>small.txt</code> 的第 2 行是空行。</p>
+    </section>
+
+    <section id="read-demo" class="trace" aria-labelledby="read-demo-title">
+      <h2 id="read-demo-title">逐行读完整张图</h2>
+      <p>点「下一步」，对照高亮的代码，观察文件里的每一行怎样进入 <code>grid</code>。</p>
+      <div class="trace-controls" role="group" aria-label="演示控制">
+        <button type="button" id="trace-prev" aria-disabled="true">上一步</button>
+        <button type="button" id="trace-next">下一步</button>
+        <button type="button" id="trace-reset" aria-disabled="true">重来</button>
+        <span id="trace-progress">待开始</span>
+      </div>
+      <div class="trace-explanation" role="status" aria-atomic="true">
+        <p><strong>这一步做什么</strong><span id="trace-message">先看小图形文件。第 2 行只有一个换行符。</span></p>
+        <p><strong>为什么这么写</strong><span id="trace-why">文件里的换行用于分隔行。读进 Python 后，换行符也会出现在字符串里。</span></p>
+      </div>
+      <div class="trace-panels">
+        <div>
+          <h3>带注释的 Python 代码</h3>
+          <pre class="trace-code" aria-label="逐行读取代码"><code><span class="comment"># 先准备一个空列表</span>
+<span data-why="需要把多行数据按顺序存起来。把列表放在循环前创建，循环每走一轮就能接着往同一个列表里添加。">grid = []</span>
+
+<span class="comment"># 用 UTF-8 打开文本，离开 with 时自动关闭</span>
+<span data-why="encoding 指定用 UTF-8 把文件内容读成文本。with 负责在读取结束后关闭文件。">with open("demo.txt", encoding="utf-8") as file:</span>
+<span class="comment">    # 每轮从文件取出一行</span>
+<span data-why="点阵文件里一行对应图形的一行。用 for 可以从第一行处理到文件末尾，无需事先知道总行数。">    for line in file:</span>
+<span class="comment">        # 去掉两端空白，包括行尾换行符</span>
+<span data-why="换行符用于分隔文本行。如果把它留在像素字符串里，数列时就会多算一个字符。">        row = line.strip()</span>
+<span class="comment">        # 清理后还有字符，才执行下一行</span>
+<span data-why="只含换行符的行读进来是 &quot;\n&quot;。先用 strip() 得到 &quot;&quot;，再用 if row 判断，空行才会被跳过。">        if row:</span>
+<span class="comment">            # 把这行像素加到列表末尾</span>
+<span data-why="append() 按读取顺序逐行添加。整行字符串只占列表的一项，所以一个列表元素对应一行像素。">            grid.append(row)</span>
+
+<span class="comment"># 输出第一行，列表从下标 0 开始</span>
+<span data-why="循环结束后可以查看读取结果。Python 列表从下标 0 开始，所以 grid[0] 取出第一行有效数据。">print(grid[0])</span>
+<span class="comment"># 数列表的元素个数，也就是行数</span>
+<span data-why="grid 的每个元素是一整行。len(grid) 数的是存进列表的有效行，空行已经跳过。">print(len(grid))</span>
+<span class="comment"># 数第一行的字符个数，也就是列数</span>
+<span data-why="grid[0] 是第一行的字符串。每个 0 或 1 对应一列，这个示例有有效行且每行等宽，因此数第一行就能得到图形的列数。">print(len(grid[0]))</span></code></pre>
+        </div>
+        <div class="trace-state">
+          <div>
+            <h3>文件 <code>demo.txt</code></h3>
+            <ol class="trace-file" id="trace-file"></ol>
+          </div>
+          <dl class="trace-vars" aria-label="变量的值">
+            <dt><code>line</code></dt><dd><code id="trace-line">尚未读取</code></dd>
+            <dt><code>row</code></dt><dd><code id="trace-row">尚未清理</code></dd>
+            <dt><code>grid</code></dt><dd><code id="trace-grid">尚未创建</code></dd>
+          </dl>
+          <div>
+            <h3>程序输出</h3>
+            <pre id="trace-output">尚无输出</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="row-widths" class="trace" aria-labelledby="row-widths-title">
+      <h2 id="row-widths-title">第二段代码 · 提取图形的行宽</h2>
+      <p>接着用昨天读出的 <code>grid</code>。每一行的行宽，就是这一行里 <code>1</code> 的个数。</p>
+      <div class="trace-controls width-controls" role="group" aria-label="行宽演示步骤">
+        <button type="button" data-width-step="0" aria-pressed="true">1. 找含 1 的行</button>
+        <button type="button" data-width-step="1" aria-pressed="false">2. 逐行数 1</button>
+        <button type="button" data-width-step="2" aria-pressed="false">3. 返回行宽</button>
+      </div>
+      <div class="trace-explanation" role="status" aria-atomic="true">
+        <p><strong>这一步做什么</strong><span id="width-action"></span></p>
+        <p><strong>为什么这么写</strong><span id="width-why"></span></p>
+      </div>
+      <div class="trace-panels">
+        <div>
+          <h3>带注释的 Python 代码</h3>
+          <pre class="trace-code"><code><span class="comment"># g 是读入的点阵，每项是一行像素</span>
+def row_widths(g):
+<span class="comment">    # 准备列表，存放含 1 的行下标</span>
+<span data-width-stage="0">    rows = []</span>
+<span class="comment">    # 遍历每个行下标</span>
+<span data-width-stage="0">    for r in range(len(g)):</span>
+<span class="comment">        # 判断这一行有没有图形像素</span>
+<span data-width-stage="0">        if "1" in g[r]:</span>
+<span class="comment">            # 记下含 1 的行的下标</span>
+<span data-width-stage="0">            rows.append(r)</span>
+
+<span class="comment">    # 准备列表，存放各行宽度</span>
+<span data-width-stage="1">    widths = []</span>
+<span class="comment">    # 从图形的第一行到最后一行</span>
+<span data-width-stage="1">    for r in range(rows[0], rows[-1] + 1):</span>
+<span class="comment">        # 数这一行的 1，并保存结果</span>
+<span data-width-stage="1">        widths.append(g[r].count("1"))</span>
+
+<span class="comment">    # 返回从上到下的行宽列表</span>
+<span data-width-stage="2">    return widths</span>
+
+<span class="comment"># grid 是昨天读出来的点阵</span>
+<span data-width-stage="2">print(row_widths(grid))</span></code></pre>
+        </div>
+        <div class="trace-state">
+          <div>
+            <h3>示例点阵</h3>
+            <table class="width-grid" aria-label="按行展示示例点阵">
+              <colgroup span="1"></colgroup><colgroup span="5"></colgroup><colgroup span="1"></colgroup>
+              <thead><tr><th scope="col">下标</th><th scope="colgroup" colspan="5">像素</th><th scope="col">行宽</th></tr></thead>
+              <tbody id="width-grid"></tbody>
+            </table>
+          </div>
+          <dl class="trace-vars" aria-label="行宽演示的变量">
+            <dt><code>rows</code></dt><dd><code id="width-rows"></code></dd>
+            <dt><code>widths</code></dt><dd><code id="width-values"></code></dd>
+          </dl>
+        </div>
+      </div>
+      <p class="width-note">这段比赛代码以图形至少有一个 <code>1</code> 为前提。像素行 <code>"00000"</code> 仍然是昨天读进来的有效文本，只是这一行没有图形像素。</p>
+    </section>
+
+    <section id="basics" aria-labelledby="basics-title">
+      <h2 id="basics-title">一、基础题</h2>
+      <article>
+        <h3>1. 预测输出</h3>
+        <p>先写下两行输出，再运行程序检查。</p>
+        <pre><code>with open("small.txt", encoding="utf-8") as file:
+    first_row = file.readline().strip()
+
+print(first_row)
+print(len(first_row))</code></pre>
+        <label for="q1">两行输出</label>
+        <textarea id="q1" rows="2"></textarea>
+      </article>
+      <article>
+        <h3>2. 对比两次结果</h3>
+        <p>去掉第 1 题代码里的 <code>.strip()</code>，再运行一次。第二个 <code>print()</code> 显示多少？多出来的是什么字符？</p>
+        <label for="q2">数字和多出来的字符</label>
+        <textarea id="q2" rows="2"></textarea>
+      </article>
+      <article>
+        <h3>3. 读懂代码</h3>
+        <p>用自己的话说一说，每一行代码做了什么。</p>
+        <pre><code>for line in file:
+    row = line.strip()</code></pre>
+        <label for="q3">逐行解释</label>
+        <textarea id="q3" rows="2"></textarea>
+      </article>
+    </section>
+
+    <section id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">二、上机题</h2>
+      <article>
+        <h3>4. 读取整张小图</h3>
+        <p>复制下面的代码到 Python 编辑器。补全三个空，把每一行有效数据存进 <code>grid</code>，跳过空行。</p>
+        <pre><code>grid = []
+
+with open("small.txt", encoding="utf-8") as file:
+    for line in file:
+        row = __________
+        if __________:
+            __________
+
+print(grid[0])
+print(len(grid))
+print(len(grid[0]))</code></pre>
+        <label for="q4">运行后的三行输出</label>
+        <textarea id="q4" rows="3"></textarea>
+      </article>
+      <article>
+        <h3>5. 观察空行的影响</h3>
+        <p>删掉第 4 题中的 <code>if</code> 那一行，把 <code>grid.append(row)</code> 向左移动一级，与 <code>row =</code> 那一行对齐。重新运行，记录 <code>len(grid)</code> 的值，再指出多存入的是文件中的哪一行。</p>
+        <label for="q5">新的行数和多存入的行</label>
+        <textarea id="q5" rows="2"></textarea>
+      </article>
+      <article>
+        <h3>6. 读取比赛文件</h3>
+        <p>恢复第 4 题中跳过空行的代码，把文件名换成「图形1.txt」。运行后记录第一行的前 10 个字符、总行数和第一行的列数。再把 <code>print(grid[0])</code> 改成打印图形的第二行。</p>
+        <label for="q6">运行结果和改动后的代码</label>
+        <textarea id="q6" rows="4"></textarea>
+      </article>
+    </section>
+
+    <section id="optional" aria-labelledby="optional-title">
+      <h2 id="optional-title">三、选做题</h2>
+      <article>
+        <h3>7. 数一数有几个 1</h3>
+        <p>换回 <code>small.txt</code>，用 <code>print(grid[0].count("1"))</code> 输出第一行里 1 的个数。再改这一行代码，输出最后一行里 1 的个数。</p>
+        <label for="q7">两个计数结果和改动后的代码</label>
+        <textarea id="q7" rows="3"></textarea>
+      </article>
+    </section>
+  </main>
+  <script type="text/plain" id="match-data">MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTExMTExMTExMTExMTExMTEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0KMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMA0K</script>
+  <script>
+    'use strict';
+
+    const traceFile = ['010\n', '\n', '111\n'];
+    const tracePanel = document.getElementById('read-demo');
+    const traceCodeLines = tracePanel.querySelectorAll('[data-why]');
+    const traceFileRows = traceFile.map(function (raw, index) {
+      const item = document.createElement('li');
+      const number = document.createElement('small');
+      const content = document.createElement('code');
+      number.textContent = '第 ' + (index + 1) + ' 行';
+      content.textContent = JSON.stringify(raw);
+      item.appendChild(number);
+      item.appendChild(content);
+      document.getElementById('trace-file').appendChild(item);
+      return item;
+    });
+    const traceMessage = document.getElementById('trace-message');
+    const traceWhy = document.getElementById('trace-why');
+    const initialWhy = traceWhy.textContent;
+    const traceProgress = document.getElementById('trace-progress');
+    const traceLine = document.getElementById('trace-line');
+    const traceRow = document.getElementById('trace-row');
+    const traceGrid = document.getElementById('trace-grid');
+    const traceOutput = document.getElementById('trace-output');
+    const tracePrev = document.getElementById('trace-prev');
+    const traceNext = document.getElementById('trace-next');
+    const traceReset = document.getElementById('trace-reset');
+    const traceFrames = [];
+    const traceValues = {fileIndex: -1, line: null, row: null, grid: null, output: []};
+
+    function recordStep(codeIndex, message) {
+      traceFrames.push({
+        codeIndex: codeIndex,
+        message: message,
+        fileIndex: traceValues.fileIndex,
+        line: traceValues.line,
+        row: traceValues.row,
+        grid: traceValues.grid === null ? null : traceValues.grid.slice(),
+        output: traceValues.output.slice()
+      });
+    }
+
+    recordStep(-1, '先看小图形文件。第 2 行只有一个换行符，写成 \\n。');
+    traceValues.grid = [];
+    recordStep(0, '创建空列表 grid，准备存放读出来的像素行。');
+    recordStep(1, '打开 demo.txt。缩进的读取过程结束后，with 会自动关闭文件。');
+
+    traceFile.forEach(function (raw, index) {
+      traceValues.fileIndex = index;
+      traceValues.line = raw;
+      recordStep(2, 'for 取出第 ' + (index + 1) + ' 行，只更新 line。行尾的换行符也被读进来了。');
+      traceValues.row = raw.trim();
+      recordStep(3, traceValues.row
+        ? 'strip() 去掉行尾的换行符，把剩下的像素字符存入 row。'
+        : '这一行只有换行符。strip() 去掉它后，row 变成空字符串 ""。');
+      recordStep(4, traceValues.row
+        ? 'row 有内容，if 条件成立，接下来会执行 append()。'
+        : 'row 是空字符串，if 条件不成立。跳过 append()，grid 保持原样。');
+      if (traceValues.row) {
+        traceValues.grid.push(traceValues.row);
+        recordStep(5, 'append() 把清理后的这一行加到 grid 末尾。');
+      }
+    });
+
+    traceValues.fileIndex = -1;
+    recordStep(2, '文件已经读完，for 循环结束。离开 with 后，文件自动关闭。');
+    traceValues.output.push(traceValues.grid[0]);
+    recordStep(6, 'grid[0] 取出列表的第一项，print() 把它显示出来。');
+    traceValues.output.push(traceValues.grid.length);
+    recordStep(7, 'len(grid) 数列表里有几项，得到存进去的像素行数。');
+    traceValues.output.push(traceValues.grid[0].length);
+    recordStep(8, 'len(grid[0]) 数第一项里有几个字符，得到第一行的列数。');
+
+    let traceIndex = 0;
+
+    function showStep(index) {
+      if (index < 0 || index >= traceFrames.length) return;
+      traceIndex = index;
+      const frame = traceFrames[index];
+      traceCodeLines.forEach(function (line, lineIndex) {
+        if (lineIndex === frame.codeIndex) line.setAttribute('aria-current', 'step');
+        else line.removeAttribute('aria-current');
+      });
+      traceFileRows.forEach(function (row, rowIndex) {
+        if (rowIndex === frame.fileIndex) row.setAttribute('aria-current', 'true');
+        else row.removeAttribute('aria-current');
+      });
+      traceLine.textContent = frame.line === null ? '尚未读取' : JSON.stringify(frame.line);
+      traceRow.textContent = frame.row === null ? '尚未清理' : JSON.stringify(frame.row);
+      traceGrid.textContent = frame.grid === null ? '尚未创建' : '[' + frame.grid.map(function (row) {
+        return JSON.stringify(row);
+      }).join(', ') + ']';
+      traceOutput.textContent = frame.output.length ? frame.output.join('\n') : '尚无输出';
+      const stepCount = traceFrames.length - 1;
+      traceProgress.textContent = index === 0 ? '共 ' + stepCount + ' 步' : '第 ' + index + ' / ' + stepCount + ' 步';
+      tracePrev.setAttribute('aria-disabled', String(index === 0));
+      traceReset.setAttribute('aria-disabled', String(index === 0));
+      traceNext.setAttribute('aria-disabled', String(index === traceFrames.length - 1));
+      traceMessage.textContent = frame.message;
+      traceWhy.textContent = frame.codeIndex < 0 ? initialWhy : traceCodeLines[frame.codeIndex].dataset.why;
+    }
+
+    tracePrev.addEventListener('click', function () { showStep(traceIndex - 1); });
+    traceNext.addEventListener('click', function () { showStep(traceIndex + 1); });
+    traceReset.addEventListener('click', function () { if (traceIndex) showStep(0); });
+    showStep(0);
+
+    const widthSample = ['00000', '00100', '01110', '11111', '00000'];
+    const shapeRows = [];
+    widthSample.forEach(function (row, index) {
+      if (row.includes('1')) shapeRows.push(index);
+    });
+    const firstShapeRow = shapeRows[0];
+    const lastShapeRow = shapeRows[shapeRows.length - 1];
+    const widthValues = widthSample.slice(firstShapeRow, lastShapeRow + 1).map(function (row) {
+      return row.split('1').length - 1;
+    });
+    const widthSteps = [
+      {
+        action: '检查每一行有没有 1，把有 1 的行下标加到 rows。',
+        why: '1 表示图形像素。找到最上面和最下面的图形像素，就能略过图形上方和下方全是 0 的背景行。'
+      },
+      {
+        action: '从 rows[0] 到 rows[-1] 逐行数 1，把每行的结果加到 widths。',
+        why: 'range() 不包含右端点，写 rows[-1] + 1 才会数到最后一行。示例中的 range(1, 4) 取下标 1、2、3。'
+      },
+      {
+        action: 'return 把 widths 交回调用处。print() 显示结果。',
+        why: '列表按从上到下的顺序保存各行宽度，后续可以根据行宽的变化来判断形状。'
+      }
+    ];
+    const widthDemo = document.getElementById('row-widths');
+    const widthButtons = widthDemo.querySelectorAll('[data-width-step]');
+    const widthCode = widthDemo.querySelectorAll('[data-width-stage]');
+    const widthTable = document.getElementById('width-grid');
+    const widthCells = widthSample.map(function (row, index) {
+      const tableRow = document.createElement('tr');
+      const label = document.createElement('th');
+      label.scope = 'row';
+      label.textContent = index;
+      tableRow.appendChild(label);
+      row.split('').forEach(function (digit) {
+        const cell = tableRow.insertCell();
+        cell.className = digit === '1' ? 'pixel filled' : 'pixel';
+        cell.textContent = digit;
+      });
+      const count = tableRow.insertCell();
+      widthTable.appendChild(tableRow);
+      return count;
+    });
+
+    function showWidthStep(index) {
+      widthButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.widthStep) === index));
+      });
+      widthCode.forEach(function (line) {
+        if (Number(line.dataset.widthStage) === index) line.setAttribute('aria-current', 'step');
+        else line.removeAttribute('aria-current');
+      });
+      widthCells.forEach(function (cell, rowIndex) {
+        const inside = rowIndex >= firstShapeRow && rowIndex <= lastShapeRow;
+        cell.parentElement.classList.toggle('included', index === 0 ? shapeRows.includes(rowIndex) : inside);
+        cell.textContent = index === 0 ? '' : (inside ? widthValues[rowIndex - firstShapeRow] : '略过');
+      });
+      document.getElementById('width-rows').textContent = '[' + shapeRows.join(', ') + ']';
+      document.getElementById('width-values').textContent = index === 0 ? '待统计' : '[' + widthValues.join(', ') + ']';
+      document.getElementById('width-action').textContent = widthSteps[index].action;
+      document.getElementById('width-why').textContent = widthSteps[index].why;
+    }
+
+    widthButtons.forEach(function (button) {
+      button.addEventListener('click', function () { showWidthStep(Number(button.dataset.widthStep)); });
+    });
+    showWidthStep(0);
+
+    const status = document.getElementById('draft-status');
+    const storagePrefix = 'imgrec_reading_worksheet_v1_';
+    const answers = document.querySelectorAll('textarea');
+    const files = document.querySelectorAll('button[data-file]');
+
+    answers.forEach(function (answer) {
+      answer.addEventListener('input', function () {
+        try {
+          localStorage.setItem(storagePrefix + answer.id, answer.value);
+          status.textContent = '已保存到此浏览器';
+        } catch (error) {
+          status.textContent = '此浏览器无法保存，关闭前请复制作答';
+        }
+      });
+    });
+
+    try {
+      answers.forEach(function (answer) {
+        answer.value = localStorage.getItem(storagePrefix + answer.id) || '';
+      });
+      status.textContent = '作答保存在此浏览器';
+    } catch (error) {
+      status.textContent = '此浏览器无法保存，关闭前请复制作答';
+    }
+
+    files.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const name = button.dataset.file;
+        const content = name === 'small.txt'
+          ? '00100\r\n\r\n01110\r\n11111\r\n'
+          : atob(document.getElementById('match-data').textContent.trim());
+        const url = URL.createObjectURL(new Blob([content], {type: 'text/plain'}));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>

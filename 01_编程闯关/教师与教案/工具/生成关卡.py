@@ -398,7 +398,516 @@ FIN = {
 # 赛前加练卷（2026-11-16 新增）：不限时练习卷，随时可练；obj 不与各关重复
 # ---------------------------------------------------------------------------
 
+LIST_LESSON = """  <section class="card" aria-labelledby="list-lesson-title">
+    <h2 id="list-lesson-title">先学列表，再做题</h2>
+    <p>列表把多个值按顺序存放起来。先读入数据，再决定是统计整组数据、筛出符合条件的元素，还是比较相邻两个元素。</p>
+    <details open>
+      <summary><strong>创建列表与按下标取值</strong></summary>
+      <p>方括号 <code>[]</code> 表示空列表。下标从 <code>0</code> 开始，取最后一项也可以用 <code>-1</code>。取值前先确认列表里有这一项。</p>
+      <pre class="starter">samples = [12, 18, 15]
+print(samples[0])   # 12
+print(samples[-1])  # 15
+print(len(samples)) # 3</pre>
+    </details>
+    <details>
+      <summary><strong>把一行输入变成整数列表</strong></summary>
+      <p><code>split()</code> 按空白拆开输入，拆出来的每一项仍是字符串。用 <code>int()</code> 转成整数，再用 <code>append()</code> 加到列表末尾。</p>
+      <pre class="starter"># 输入：2 5 4
+numbers = []
+for item in input().split():
+    numbers.append(int(item))
+print(numbers)  # [2, 5, 4]</pre>
+    </details>
+    <details>
+      <summary><strong>整组统计与按条件筛选</strong></summary>
+      <p><code>len()</code> 数元素，<code>sum()</code> 求和，<code>max()</code> 找最大值。空列表可以计数和求和，使用 <code>max()</code> 前要确认列表非空。</p>
+      <p>筛选时先准备一个空列表。遍历原列表，遇到符合条件的元素就加进去。<code>print(*列表)</code> 会用空格分隔元素，不带方括号。</p>
+      <pre class="starter">numbers = [2, 5, 4, 2]
+small = []
+for value in numbers:
+    if value &lt; 5:
+        small.append(value)
+print(*small)  # 2 4 2</pre>
+    </details>
+    <details>
+      <summary><strong>比较相邻两个元素</strong></summary>
+      <p>从下标 <code>1</code> 开始，<code>samples[i]</code> 是当前值，<code>samples[i - 1]</code> 是上一个值。题目若要求从 <code>1</code> 开始编号，就把下标 <code>i</code> 加 <code>1</code>。</p>
+      <pre class="starter">samples = [12, 18, 15]
+for i in range(1, len(samples)):
+    print(samples[i - 1], samples[i])
+# 依次输出两行：12 18 和 18 15</pre>
+    </details>
+  </section>
+"""
+
 DRILLS = [
+    {
+        "id": "BASE1", "file": "basic-drill01.html", "title": "基础练习 · 第 1 套",
+        "topic": "8 道单选 + 2 道必做编程题 + 1 道循环选做题。先练输入输出和简单判断。",
+        "drill": True,
+        "obj": [
+            {"t": "single", "q": "运行 print(\"书签\", 2)，输出什么？",
+             "opts": ["书签2", "2 书签", "书签 2", "\"书签\" 2"], "a": 2,
+             "why": "print 用逗号隔开两项时，默认在两项之间加一个空格，文字两侧的引号不会输出。"},
+            {"t": "single", "q": "运行下面的程序，输出什么？\ncount = 4\ncount = count + 2\nprint(count)",
+             "opts": ["6", "4", "2", "42"], "a": 0,
+             "why": "先用旧值 4 加 2，再把结果 6 存回 count。"},
+            {"t": "single", "q": "运行下面的程序并输入 6，输出什么？\nn = int(input())\nprint(n * 2)",
+             "opts": ["66", "6", "8", "12"], "a": 3,
+             "why": "int 把输入转换为整数，6 乘以 2 得到 12。"},
+            {"t": "single", "q": "给出 24、25、26 三个温度值，哪些值满足 temp >= 25？",
+             "opts": ["只有 26", "25 和 26", "只有 25", "三个值都满足"], "a": 1,
+             "why": ">= 表示大于或等于，25 自己也满足条件。"},
+            {"t": "single", "q": "运行下面的程序，输出什么？\ncups = 3\nif cups < 4:\n    print(\"补充\")\nelse:\n    print(\"够用\")",
+             "opts": ["补充", "够用", "先输出补充，再输出够用", "没有输出"], "a": 0,
+             "why": "3 小于 4，执行 if 下面的语句，这次不会执行 else。"},
+            {"t": "single", "q": "运行 print(22 % 6)，输出什么？",
+             "opts": ["3", "6", "18", "4"], "a": 3,
+             "why": "22 = 6 × 3 + 4，% 得到除法的余数 4。"},
+            {"t": "single", "q": "执行 for i in range(3) 时，i 依次取哪些值？",
+             "opts": ["1、2、3", "0、1、2、3", "0、1、2", "只有 3"], "a": 2,
+             "why": "range(3) 从 0 开始，到 3 之前结束。"},
+            {"t": "single", "q": "运行下面的程序，最后输出什么？\ntotal = 0\nfor i in range(1, 3):\n    total = total + i\nprint(total)",
+             "opts": ["2", "3", "6", "0"], "a": 1,
+             "why": "循环把 1、2 依次加进 total。print 在循环外，只输出最后的结果 3。"},
+        ],
+        "tasks": [
+            {"id": "TA", "title": "贴纸总数", "input": "3", "optional": False,
+             "desc": "每包有 4 张贴纸。输入一个非负整数，表示买了多少包，只输出贴纸的总张数。\n样例：输入 3，输出 12。\n自测：输入 0 时，输出 0。",
+             "starter": "bags = int(input())\n# 算出总张数并输出\n",
+             "expect": "12",
+             "hints": ["思路：一包有 4 张，包数增加一包，总数就多 4 张。",
+                       "步骤：先读包数，再乘以每包的张数，最后输出总数。",
+                       "局部代码：total = bags * 4"]},
+            {"id": "TB", "title": "阅览室座位提醒", "input": "0", "optional": False,
+             "desc": "输入一个非负整数，表示空座数量。空座数量为 0 时，输出「满座」，否则输出「有座」。输出时不带引号。\n样例：输入 0，输出 满座。\n自测：输入 1 时，输出 有座。",
+             "starter": "seats = int(input())\n# 用 if 和 else 分别处理两种情况\n",
+             "expect": "满座",
+             "hints": ["思路：只需要判断空座数量是不是 0。",
+                       "步骤：等于 0 就输出「满座」，另一种情况交给 else。",
+                       "局部代码：if seats == 0:"]},
+            {"id": "TC", "title": "逐行打印取号单", "input": "3", "optional": True,
+             "desc": "输入取号单的张数 n（1 到 20）。依次输出从 1 到 n 的编号，每行一个。\n样例：输入 3，应依次在三行输出 1、2、3。\n自测：输入 1 时，只输出一行 1。",
+             "starter": "n = int(input())\n# 用 for 循环逐行输出编号\n",
+             "expect": "1\n2\n3",
+             "hints": ["思路：让循环变量从 1 开始，每轮输出一个编号。",
+                       "步骤：range 的结束值不包含在结果中，想输出到 n，结束值要比 n 大 1。",
+                       "局部代码：for number in range(1, n + 1):"]},
+        ],
+    },
+    {
+        "id": "BASE2", "file": "basic-drill02.html", "title": "基础练习 · 第 2 套",
+        "topic": "8 道单选 + 2 道必做编程题 + 1 道循环选做题。先练两次输入和判断等号边界。",
+        "drill": True,
+        "obj": [
+            {"t": "single", "q": "依次运行两条语句，输出是什么样的？\nprint(\"开始\")\nprint(\"结束\")",
+             "opts": ["在同一行输出「开始结束」", "第一行输出「开始」，第二行输出「结束」",
+                      "只输出「结束」", "第一行输出「结束」，第二行输出「开始」"], "a": 1,
+             "why": "两条语句按顺序执行，print 默认在每次输出后换行。"},
+            {"t": "single", "q": "执行下面三行代码，输出什么？\npoints = 9\nused = 3\nprint(points - used)",
+             "opts": ["12", "9", "3", "6"], "a": 3,
+             "why": "points 的值是 9，used 的值是 3，9 减 3 得到 6。"},
+            {"t": "single", "q": "运行下面的程序，输入「小雨」（不带引号），屏幕上输出什么？\nname = input()\nprint(\"你好\", name)",
+             "opts": ["你好 name", "小雨 你好", "你好 小雨", "你好小雨"], "a": 2,
+             "why": "输入的文字会存到 name，print 用逗号隔开两项时会在中间加一个空格。"},
+            {"t": "single", "q": "运行 print(19 // 4)，屏幕上输出什么？",
+             "opts": ["4", "3", "4.75", "5"], "a": 0,
+             "why": "19 = 4 × 4 + 3。对本题的正整数，// 取整数商 4。"},
+            {"t": "single", "q": "运行 print(7 % 2 == 1)，屏幕上输出什么？",
+             "opts": ["1", "False", "报错", "True"], "a": 3,
+             "why": "先算余数，7 除以 2 余 1。余数等于 1，因此条件为 True。"},
+            {"t": "single", "q": "读下面的代码，哪一句会被打印？\nreading = 12\nif reading <= 12:\n    print(\"正常\")\nelse:\n    print(\"超出\")",
+             "opts": ["超出", "正常", "两句都打印", "两句都不打印"], "a": 1,
+             "why": "<= 包含等于，reading 恰好是 12，执行 if 分支。"},
+            {"t": "single", "q": "执行 for step in range(2, 5) 时，step 依次取哪些值？",
+             "opts": ["2、3、4、5", "1、2、3、4", "2、3、4", "3、4、5"], "a": 2,
+             "why": "range(2, 5) 从 2 开始，到 5 之前结束。"},
+            {"t": "single", "q": "下面的程序会打印几次「完成」？\nfor k in range(2):\n    print(\"完成\")",
+             "opts": ["2 次", "1 次", "3 次", "0 次"], "a": 0,
+             "why": "range(2) 依次给出 0 和 1，循环体执行两次。"},
+        ],
+        "tasks": [
+            {"id": "TA", "title": "合计归还的图书", "input": "8\n5", "optional": False,
+             "desc": "第一行输入上午归还的图书册数，第二行输入下午归还的图书册数。两个数都是非负整数。只输出当天共归还了多少册。\n样例：分两行输入 8 和 5，输出 13。\n自测：分两行输入 0 和 6，输出 6。",
+             "starter": "morning = int(input())\n# 继续读入下午的册数，再输出总数\n",
+             "expect": "13",
+             "hints": ["思路：把上午和下午的册数加起来。",
+                       "步骤：第二行也用 int(input())，将结果存到另一个变量。",
+                       "局部代码：total = morning + afternoon"]},
+            {"id": "TB", "title": "跳绳达标提醒", "input": "60", "optional": False,
+             "desc": "输入一个非负整数，表示一次跳绳的次数。达到 60 次就输出「达标」，少于 60 次输出「继续练习」。输出不带引号。\n样例：输入 60，输出 达标。\n自测：输入 59，输出 继续练习。",
+             "starter": "jumps = int(input())\n# 判断是否达到 60 次\n",
+             "expect": "达标",
+             "hints": ["思路：刚好 60 次也算达标。",
+                       "步骤：用 if 处理达到 60 次的情况，else 处理其余情况。",
+                       "局部代码：if jumps >= 60:"]},
+            {"id": "TC", "title": "活动欢迎语", "input": "2", "optional": True,
+             "desc": "输入一个整数 n（1 到 10），表示参加活动的人数。每人一条欢迎语，输出 n 行「欢迎参加」，每行只写一次，不带引号。\n样例：输入 2，输出两行「欢迎参加」。\n自测：输入 1，只输出一行。",
+             "starter": "n = int(input())\n# 用 for 重复输出欢迎语\n",
+             "expect": "欢迎参加\n欢迎参加",
+             "hints": ["思路：每次循环输出一行相同的文字。",
+                       "步骤：让循环体执行 n 次，把 print 写在循环体内。",
+                       "局部代码：for i in range(n):"]},
+        ],
+    },
+    {
+        "id": "LIST1", "file": "list-practice01.html", "title": "列表专题 · 从读入到筛选",
+        "topic": "先学列表操作，再做 6 道选择题和 3 道编程题。编程第 3 题选做。",
+        "drill": True, "lesson": LIST_LESSON,
+        "obj": [
+            {"t": "single", "q": "values = [8, 11, 14]。values[1] 的值是多少？",
+             "opts": ["8", "11", "14", "报错"], "a": 1,
+             "why": "下标从 0 开始，values[1] 取第二项。"},
+            {"t": "single", "q": "输入一行 7 9 11，执行 parts = input().split() 后，parts[0] 是什么？",
+             "opts": ["整数 7", "字符串 \"7 9 11\"", "整数 0", "字符串 \"7\""], "a": 3,
+             "why": "split() 拆出字符串列表，第一项是字符串 \"7\"。"},
+            {"t": "single", "q": "运行下面的程序，输出什么？\npoints = [4, 6]\npoints.append(4)\nprint(len(points))",
+             "opts": ["3", "2", "10", "14"], "a": 0,
+             "why": "append 把新的 4 加到末尾，列表变成 [4, 6, 4]，一共有 3 项。"},
+            {"t": "single", "q": "heights = [5, 2, 7, 3]。执行 print(sum(heights), max(heights)) 输出什么？",
+             "opts": ["7 17", "4 7", "17 7", "17 3"], "a": 2,
+             "why": "sum 求和得到 17，max 找最大值 7。"},
+            {"t": "single", "q": "下面的代码最终留下哪些值？\nselected = []\nfor value in [9, 5, 8, 5]:\n    if value <= 5:\n        selected.append(value)",
+             "opts": ["[5]", "[5, 5]", "[9, 8]", "[]"], "a": 1,
+             "why": "条件 <= 5 包含等于 5。两个 5 都会按遇到的顺序加入列表。"},
+            {"t": "single", "q": "values = [6, 8, 8, 5]。比较相邻元素时，循环 range(1, len(values)) 最后一轮检查的是哪两个值？",
+             "opts": ["8 和 5", "6 和 8", "8 和 8", "5 和 6"], "a": 0,
+             "why": "最后一个下标 i 是 3，上一项的下标是 2，所以最后检查 8 和 5。"},
+        ],
+        "tasks": [
+            {"id": "TA", "title": "统计运动记录", "input": "12 8 15 10", "optional": False,
+             "desc": "输入一行空格分隔的非负整数，表示多次运动的分钟数，至少有一个数。把这些数读入同一个整数列表。\n按顺序输出记录条数、总分钟数、单次最长分钟数，三个值用空格分隔。\n样例输入 12 8 15 10，输出 4 45 15。\n复测输入 7，输出 1 7 7。",
+             "starter": "minutes = []\n# 拆分输入，转成整数并加入列表\n# 按题目顺序输出三个统计值\n",
+             "expect": "4 45 15",
+             "hints": ["思路：先得到整数列表，再对同一列表统计。",
+                       "步骤：用 for 逐个转换，再使用 len、sum 和 max。",
+                       "局部代码：minutes.append(int(item))"]},
+            {"id": "TB", "title": "筛选达标成绩", "input": "59 60 88 60 42\n60", "optional": False,
+             "desc": "第一行输入一组空格分隔的整数成绩，至少一个。第二行输入整数达标线。\n第一行输出达到或超过达标线的人数。第二行按输入顺序输出所有达标成绩，用空格分隔，相同分数照常保留。无人达标时第二行输出「无」，不带引号。\n样例输出分两行，第一行是 3，第二行是 60 88 60。\n复测：第一行输入 48 56，第二行输入 60，输出两行 0 和 无。",
+             "starter": "scores = []\n# 读入第一行并建立整数列表，再读入达标线\npassed = []\n# 筛选、计数，按要求输出\n",
+             "expect": "3\n60 88 60",
+             "hints": ["思路：遍历成绩，达到达标线的成绩放进一个新列表。",
+                       "步骤：条件用 >=，筛完后先输出新列表长度，再根据是否为空输出。",
+                       "局部代码：print(*passed)"]},
+            {"id": "TC", "title": "标出读数回落的位置", "input": "10 14 11 11 9", "optional": True,
+             "desc": "输入一行空格分隔的整数，表示至少一次测量的读数，第一个数是第 1 次。若某次读数严格小于前一次，记录这一轮的编号。\n按从小到大的顺序在一行输出所有发生回落的测量编号，用空格分隔。没有回落时输出「无」。\n样例输入 10 14 11 11 9，输出 3 5。\n复测输入 6，输出 无。相邻值相等时也不算回落。",
+             "starter": "readings = []\n# 把一行输入转成整数列表\npositions = []\n# 从第二项开始，与前一项比较\n",
+             "expect": "3 5",
+             "hints": ["思路：只有从第二次测量开始，才有前一次的读数可比较。",
+                       "步骤：循环下标从 1 开始。若当前值更小，就在结果列表中记录测量编号。",
+                       "局部代码：positions.append(i + 1)"]},
+        ],
+    },
+    {
+        "id": "LIST2", "file": "list-practice02.html", "title": "列表专题 · 第 2 套",
+        "topic": "6 道单选 + 2 道必做编程题 + 1 道选做。练习按位置修改、逐项比较和处理并列。",
+        "drill": True,
+        "lesson": """  <section class="card">
+    <h2>做题前先回忆</h2>
+    <ul>
+      <li>列表下标从 <code>0</code> 开始。题目中的第 <code>k</code> 项对应下标 <code>k - 1</code>。</li>
+      <li><code>a[i] = x</code> 替换已有位置的值，列表长度保持原样。<code>a.append(x)</code> 在末尾增加一项。</li>
+      <li>两份记录长度相同时，用 <code>range(len(a))</code> 生成下标，再比较同一位置上的 <code>a[i]</code> 和 <code>b[i]</code>。</li>
+    </ul>
+  </section>
+""",
+        "obj": [
+            {"t": "single", "q": "运行下面的代码，更新后的 values 是什么？\nvalues = [4, 9, 2]\nvalues[1] = 5",
+             "opts": ["[5, 9, 2]", "[4, 9, 5]", "[4, 5, 2]", "[4, 9, 2, 5]"], "a": 2,
+             "why": "下标 1 对应第二项，原来的 9 被换成 5。"},
+            {"t": "single", "q": "运行下面的代码，输出什么？\nvalues = [3, 1]\nvalues.append(7)\nprint(values[-1])",
+             "opts": ["7", "3", "1", "报错"], "a": 0,
+             "why": "append 把 7 加到末尾，下标 -1 取最后一项。"},
+            {"t": "single", "q": "运行下面的代码并输入 12 5 9，输出什么？\nparts = input().split()\nprint(int(parts[1]) + int(parts[2]))",
+             "opts": ["59", "17", "21", "14"], "a": 3,
+             "why": "下标 1、2 对应字符串 \"5\"、\"9\"。转成整数后相加，得到 14。"},
+            {"t": "single", "q": "两份记录都有 4 项。要把它们逐项比较，哪个表达式可以依次生成下标 0、1、2、3？",
+             "opts": ["range(1, 4)", "range(4)", "range(1, 5)", "range(5)"], "a": 1,
+             "why": "range(4) 从 0 开始，到 4 之前结束。"},
+            {"t": "single", "q": "下面这段代码输出什么？\na = [4, 7, 2]\nb = [3, 7, 5]\ncount = 0\nfor i in range(len(a)):\n    if b[i] < a[i]:\n        count = count + 1\nprint(count)",
+             "opts": ["1", "2", "3", "0"], "a": 0,
+             "why": "只有第一对满足条件：3 小于 4。相等的一对和 5、2 这一对都不会计入。"},
+            {"t": "single", "q": "依次检查 [10, 3, 6, 10]，最大值出现在哪些位置？位置从 1 开始编号。",
+             "opts": ["1 和 2", "只有 4", "1 和 4", "3 和 4"], "a": 2,
+             "why": "最大值是 10，出现在下标 0、3，对应第 1、4 个位置。"},
+        ],
+        "tasks": [
+            {"id": "TA", "title": "更正借阅记录", "input": "4 9 2 6\n2 5", "optional": False,
+             "desc": "第一行输入至少一个非负整数，表示各时段的借阅册数。第二行输入位置 k 和正确册数 x，二者用空格隔开。位置从 1 开始，保证在列表范围内，x 为非负整数。\n更正第 k 项。第一行按原顺序输出更正后的册数，用空格分隔；第二行输出更正后的总册数。\n样例输出两行：第一行为 4 5 2 6，第二行为 17。\n复测：第一行输入 7，第二行输入 1 0，应输出两行 0。",
+             "starter": "counts = []\n# 读入第一行，再读入位置和正确册数\n# 更正记录并按要求输出\n",
+             "expect": "4 5 2 6\n17",
+             "hints": ["思路：只改已有列表的一个位置。",
+                       "步骤：把输入的第 k 项转换成下标，再替换并对更正后的列表求和。",
+                       "局部代码：counts[k - 1] = corrected"]},
+            {"id": "TB", "title": "比对计划与实际", "input": "6 8 4 8 5\n4 8 6 6 5", "optional": False,
+             "desc": "第一行输入各组计划完成的件数，第二行输入各组实际完成的件数。两行都由空格分隔的非负整数组成，项数相同且至少一项。实际件数严格小于计划件数，该组记为未完成。\n第一行输出未完成的组数。第二行按从小到大的顺序输出这些组的编号，用空格分隔，编号从 1 开始。全部完成时，第二行输出「无」。\n样例输出两行：第一行为 2，第二行为 1 4。\n复测：依次输入 3 5 和 3 6，输出 0 和 无，各占一行。",
+             "starter": "planned = []\nactual = []\n# 分别读入两行数据\nunfinished = []\n# 比较同一位置的数据，记录未完成的组号\n",
+             "expect": "2\n1 4",
+             "hints": ["思路：同一个下标对应同一组。",
+                       "步骤：遍历下标。如果实际值小于计划值，就把从 1 开始的组号加到结果列表。",
+                       "局部代码：if actual[i] < planned[i]:"]},
+            {"id": "TC", "title": "记录并列最高读数", "input": "6 12 9 12 8", "optional": True,
+             "desc": "输入一行空格分隔的整数，至少有一个，可以是负数。输出三个整数，依次为最大值、最大值首次出现的位置以及最大值出现的次数。位置从 1 开始，三个整数用空格分隔。\n样例输出 12 2 2。\n复测输入 -4 -2 -2，输出 -2 2 2。",
+             "starter": "values = []\n# 读入列表，找到最大值，再统计它的位置和次数\n",
+             "expect": "12 2 2",
+             "hints": ["思路：先找出最大值，再逐项检查哪些值等于它。",
+                       "步骤：每次找到最大值都增加计数，只有第一次找到时才记录位置。",
+                       "局部代码：if values[i] == best:"]},
+        ],
+    },
+    {
+        "id": "LOOP1", "file": "nested-loop-practice01.html", "title": "循环嵌套 · 入门练习",
+        "topic": "先用小例子跟着两层循环走一遍，再做 4 道单选和 2 道编程题。",
+        "drill": True,
+        "lesson": """  <section class="card" aria-labelledby="nested-loop-title">
+    <h2 id="nested-loop-title">外层走一步，内层走一遍</h2>
+    <p>训练有 2 天，每天有 3 轮。外层循环选第几天，内层循环数当天的轮次。</p>
+    <pre class="starter">for day in range(1, 3):
+    for turn in range(1, 4):
+        print(day, turn)</pre>
+    <ul>
+      <li>第 1 天依次输出 <code>1 1</code>、<code>1 2</code>、<code>1 3</code>，每组占一行。</li>
+      <li>进入第 2 天，内层从第 1 轮重新开始，依次输出 <code>2 1</code>、<code>2 2</code>、<code>2 3</code>。</li>
+      <li>这里每次外层循环都执行 3 次内层循环，最里面的 <code>print()</code> 一共执行 <code>2 × 3 = 6</code> 次。</li>
+    </ul>
+    <details>
+      <summary><strong>把一行的字符连起来，什么时候换行？</strong></summary>
+      <p><code>print("A", end="")</code> 输出 A 后继续留在同一行。单独执行 <code>print()</code> 会换行。画一排字符时，可以把输出字符放在内层，把换行放在内层结束后。</p>
+      <pre class="starter">for item in range(3):
+    print("A", end="")
+print()
+# 输出一行：AAA</pre>
+    </details>
+  </section>
+""",
+        "obj": [
+            {"t": "single", "q": "下面的代码一共输出几行？\nfor row in range(3):\n    for col in range(2):\n        print(col)",
+             "opts": ["3 行", "6 行", "2 行", "5 行"], "a": 1,
+             "why": "外层执行 3 次，每次都把内层完整执行 2 次，因此最里面的 print 一共执行 6 次。"},
+            {"t": "single", "q": "下面的代码输出 4 行。第 3 行是什么？\nfor group in range(1, 3):\n    for turn in range(1, 3):\n        print(group, turn)",
+             "opts": ["1 1", "1 2", "2 2", "2 1"], "a": 3,
+             "why": "前两行属于第 1 组。进入第 2 组时，内层重新从第 1 轮开始，所以第 3 行是 2 1。"},
+            {"t": "single", "q": "注意最后一行的缩进。下面的代码一共输出几次「训练结束」？\nfor day in range(3):\n    for turn in range(2):\n        print(\"训练中\")\n    print(\"训练结束\")",
+             "opts": ["3 次", "6 次", "2 次", "1 次"], "a": 0,
+             "why": "最后一条 print 在外层循环内、内层循环外。每完成一天的两轮训练，就输出一次「训练结束」。"},
+            {"t": "single", "q": "下面的代码会怎样输出？\nfor col in range(3):\n    print(\"#\", end=\"\")\nprint()",
+             "opts": ["输出 3 行，每行一个 #", "输出一行 # # #，中间有空格",
+                      "输出一行 ###，然后换行", "只输出一个 #"], "a": 2,
+             "why": "end=\"\" 让每次输出后不换行，也不补空格。三个 # 连起来，最后的 print() 负责换行。"},
+        ],
+        "tasks": [
+            {"id": "TA", "title": "输出训练签到表", "input": "2\n2", "optional": False,
+             "desc": "第一行输入训练天数，第二行输入每天的轮数，两个数均为 1 到 5。按天输出当天的所有轮次。每行输出两个整数，先写天数编号，再写轮次编号，中间用一个空格隔开。两个编号都从 1 开始。\n样例输出四行，依次为 1 1、1 2、2 1、2 2。\n复测：输入 1 和 3，应输出三行，依次为 1 1、1 2、1 3。",
+             "starter": "days = int(input())\nturns = int(input())\n# 外层遍历天数，内层遍历当天的轮次\n",
+             "expect": "1 1\n1 2\n2 1\n2 2",
+             "hints": ["思路：每进入新的一天，轮次都从 1 开始。",
+                       "步骤：外层从 1 遍历到 days，内层从 1 遍历到 turns。",
+                       "局部代码：for day in range(1, days + 1):"]},
+            {"id": "TB", "title": "打印方格墙", "input": "2\n4", "optional": False,
+             "desc": "第一行输入行数，第二行输入每行的方格数，两个数均为 1 到 5。用 # 打印方格墙，每行的 # 紧挨着。\n样例输出两行，每行都是 ####。\n复测：输入 3 和 1，应输出三行，每行一个 #。",
+             "starter": "rows = int(input())\ncols = int(input())\n# 内层输出字符，每行结束时换行\n",
+             "expect": "####\n####",
+             "hints": ["思路：外层控制行数，内层控制每行有几个 #。",
+                       "步骤：内层结束后换行。换行语句与内层 for 对齐。",
+                       "局部代码：print(\"#\", end=\"\")"]},
+        ],
+    },
+    {
+        "id": "LOOP2", "file": "nested-loop-practice02.html", "title": "循环嵌套 · 巩固练习",
+        "topic": "4 段例题讲解、8 道单选、2 道必做和 2 道选做。重点练缩进、变化的内层范围和计数。",
+        "drill": True,
+        "lesson": """  <section class="card" aria-labelledby="nested-loop-review">
+    <h2 id="nested-loop-review">跟着四个小例子读代码</h2>
+    <p>先猜输出，再逐行核对。基础部分安排 40 分钟，可用 10 分钟读例题、10 分钟做单选、20 分钟完成两道必做题。</p>
+    <details open>
+      <summary><strong>同一个 print，缩进不同就会执行不同次数</strong></summary>
+      <pre class="starter">for day in range(2):
+    for turn in range(3):
+        print("练习")
+    print("今天结束")
+print("全部结束")</pre>
+      <ul>
+        <li>在内层循环里，每轮打印一次「练习」，共 6 次。</li>
+        <li>在外层里、内层外，每天打印一次「今天结束」，共 2 次。</li>
+        <li>在两层循环外，最后打印一次「全部结束」。</li>
+      </ul>
+    </details>
+    <details>
+      <summary><strong>外层的值可以决定内层执行几次</strong></summary>
+      <pre class="starter">for group in range(1, 4):
+    for seat in range(1, group + 1):
+        print(group, seat)</pre>
+      <p>第 1 组只输出 <code>1 1</code>，第 2 组输出 <code>2 1</code>、<code>2 2</code>，第 3 组再多一轮。每组内层次数分别是 1、2、3，总次数是 <code>1 + 2 + 3 = 6</code>。</p>
+    </details>
+    <details>
+      <summary><strong>每组单独统计，还是所有组合一起统计</strong></summary>
+      <pre class="starter">total = 0
+for group in range(2):
+    subtotal = 0
+    for turn in range(3):
+        subtotal = subtotal + 1
+        total = total + 1
+    print(subtotal)
+print(total)
+# 依次输出 3、3、6，每个数占一行</pre>
+      <p><code>subtotal</code> 在外层里，每换一组就清零。<code>total</code> 在两层循环前设为 0，接着一直累加到全部结束。</p>
+    </details>
+    <details>
+      <summary><strong>遍历每个组合，再用 if 挑出需要的组合</strong></summary>
+      <pre class="starter">for row in range(1, 3):
+    for col in range(1, 4):
+        if row + col &gt;= 4:
+            print(row, col)</pre>
+      <p>先从第 1 行检查到第 2 行，每行再检查 3 列。符合条件的组合依次是 <code>1 3</code>、<code>2 2</code>、<code>2 3</code>。</p>
+    </details>
+  </section>
+""",
+        "obj": [
+            {"t": "single", "q": "最里面的 print(i, j) 会执行几次？\nfor i in range(2):\n    for j in range(4):\n        print(i, j)",
+             "opts": ["4 次", "6 次", "8 次", "2 次"], "a": 2,
+             "why": "外层走两次，每次都把内层的四轮走完，所以共执行 8 次。"},
+            {"t": "single", "q": "下面的代码会打印多少个 *？\nfor row in range(1, 4):\n    for col in range(row):\n        print(\"*\")",
+             "opts": ["9 个", "6 个", "3 个", "4 个"], "a": 1,
+             "why": "row 依次是 1、2、3，内层次数分别为 1、2、3，总共 6 次。"},
+            {"t": "single", "q": "下面的代码中，「收工」会出现几次？\nfor group in range(2):\n    for person in range(3):\n        print(\"登记\")\nprint(\"收工\")",
+             "opts": ["6 次", "3 次", "2 次", "1 次"], "a": 3,
+             "why": "最后一句和第一个 for 对齐，在两个循环都结束后只执行一次。"},
+            {"t": "single", "q": "运行下面的代码，输出什么？\ncount = 0\nfor row in range(2):\n    for col in range(2):\n        count = count + 1\nprint(count)",
+             "opts": ["4", "2", "1", "0"], "a": 0,
+             "why": "每走完一个组合，count 加 1。两行各有两列，最终累计为 4。"},
+            {"t": "single", "q": "下面的代码输出哪两个数？\nfor group in range(2):\n    count = 0\n    for person in range(3):\n        count = count + 1\n    print(count)",
+             "opts": ["3、6", "3、3", "1、2", "2、3"], "a": 1,
+             "why": "每进入一组，count 都先清零，再累计这一组的 3 次。"},
+            {"t": "single", "q": "下面的代码输出两行，分别是什么？\nfor row in range(1, 3):\n    for col in range(row):\n        print(row, end=\"\")\n    print()",
+             "opts": ["第 1 行是 11，第 2 行是 22", "第 1 行是 1，第 2 行是 2",
+                      "第 1 行是 12，第 2 行是 2", "第 1 行是 1，第 2 行是 22"], "a": 3,
+             "why": "第 1 行内层执行一次，输出 1。第 2 行内层执行两次，两次都输出 2。"},
+            {"t": "single", "q": "运行下面的代码，会输出哪些组合？\nfor row in range(1, 4):\n    for col in range(1, 3):\n        if row == col:\n            print(row, col)",
+             "opts": ["1 1 和 2 2", "1 1、2 2 和 3 3", "1 2 和 2 1", "只有 1 1"], "a": 0,
+             "why": "列号只有 1 和 2，行列相等的组合是 1 1 和 2 2。"},
+            {"t": "single", "q": "用双层循环打印 2 行字符，每行 3 个 #。内层用 print(\"#\", end=\"\") 输出字符。哪处该放一个 print() 来换行？",
+             "opts": ["紧接在输出字符的那一句后，同属内层", "两层循环全部结束后",
+                      "每次内层结束后，仍在外层循环里", "进入两层循环之前"], "a": 2,
+             "why": "一排字符都打印完，再换行。换行语句和内层的 for 对齐。"},
+        ],
+        "tasks": [
+            {"id": "TA", "title": "计算各组训练积分", "input": "2\n3", "optional": False,
+             "desc": "第一行输入组数 g，第二行输入每组的轮数 t，两个数均为 1 到 5。组号、轮次都从 1 开始。第 i 组第 j 轮得到 i × j 分。\n用双层循环逐组统计。按组号顺序输出每组的总分，每组一行。\n样例输出两行：6、12。\n复测：输入 3 和 1，输出三行 1、2、3。",
+             "starter": "groups = int(input())\nturns = int(input())\n# 每换一组重新统计这组的积分\n",
+             "expect": "6\n12",
+             "hints": ["思路：外层选组号，内层算这一组的每轮积分。",
+                       "步骤：每组先把 subtotal 设为 0，内层累加，内层结束后输出。",
+                       "局部代码：subtotal = subtotal + group * turn"]},
+            {"id": "TB", "title": "打印编号阶梯", "input": "3", "optional": False,
+             "desc": "输入一个整数 n，范围为 1 到 5。用双层循环输出 n 行，第 r 行从 1 打印到 r，数字紧挨着。\n样例输出三行：1、12、123。\n复测：输入 1，只输出一行 1。",
+             "starter": "n = int(input())\n# 每行的打印次数由行号决定\n",
+             "expect": "1\n12\n123",
+             "hints": ["思路：行号是 1 时打印 1 个数，行号是 2 时打印 2 个数。",
+                       "步骤：内层从 1 到 row，输出数字后留在同一行。内层结束后换行。",
+                       "局部代码：for number in range(1, row + 1):"]},
+            {"id": "TC", "title": "标出对角线座位", "input": "3", "optional": True,
+             "desc": "输入一个整数 n，范围为 1 到 5，表示方阵每边的座位数。依次检查每个座位，行号等于列号时打印 #，其余位置打印英文句点 .。每行共 n 个字符，字符紧挨着。\n样例输出三行：#..、.#.、..#。\n复测：输入 1，输出一行 #。",
+             "starter": "n = int(input())\n# 遍历每一行、每一列，根据行列号打印标记\n",
+             "expect": "#..\n.#.\n..#",
+             "hints": ["思路：方阵的每个位置都有一对行列号。",
+                       "步骤：先在内层根据行列号选字符，再在每行结束时换行。",
+                       "局部代码：if row == col:"]},
+            {"id": "TD", "title": "统计指定乘积", "input": "3\n4\n6", "optional": True,
+             "desc": "依次输入三行整数 a、b、target。a、b 范围为 1 到 5，target 范围为 1 到 25。对于 1 到 a 的每个 i，配对 1 到 b 的每个 j。统计有多少对满足 i × j = target，只输出个数。不同顺序的组合按各自的位置计数。\n样例中 2 × 3 和 3 × 2 都符合，输出 2。\n复测：输入 2、2、5，输出 0。",
+             "starter": "a = int(input())\nb = int(input())\ntarget = int(input())\ncount = 0\n# 遍历所有组合，命中时给计数器加 1\n",
+             "expect": "2",
+             "hints": ["思路：外层选 i，内层选 j，逐对检查。",
+                       "步骤：每命中一组就加 1，两层循环结束后输出总数。",
+                       "局部代码：if i * j == target:"]},
+        ],
+    },
+    {
+        "id": "ARR1", "file": "array-practice01.html", "title": "数组专题 · 从一维到二维",
+        "topic": "用 Python 列表表示数组，练习按行列取值、行统计和列汇总。含 6 道单选、2 道必做及 1 道选做。",
+        "drill": True,
+        "lesson": """  <section class="card" aria-labelledby="array-lesson-title">
+    <h2 id="array-lesson-title">先学数组，再做题</h2>
+    <details open>
+      <summary><strong>一维数组和二维数组怎么取值</strong></summary>
+      <p>本专题用 Python 列表存整数。一维数组是一排数，写作 <code>scores[i]</code>。二维数组由多行组成，每一行也是一个列表，写作 <code>grid[r][c]</code>，先选行，再选列。</p>
+      <pre class="starter">scores = [8, 5, 6]
+grid = [[8, 5, 6],
+        [4, 9, 2]]
+print(scores[0])   # 8
+print(grid[1][0])  # 4，第 2 行第 1 列
+print(len(grid))   # 2 行
+print(len(grid[0]))  # 3 列</pre>
+      <p>程序下标从 <code>0</code> 开始。题目若要求第 <code>r + 1</code> 行、第 <code>c + 1</code> 列，对应代码中的 <code>grid[r][c]</code>。</p>
+    </details>
+    <details>
+      <summary><strong>把多行输入读成二维列表</strong></summary>
+      <p>比如先输入 <code>2 3</code>，表示 2 行、每行 3 个数，接着输入 <code>8 5 6</code> 和 <code>4 9 2</code>。每读一行就新建一个空列表，装好这一行的整数，再把整行加入 <code>grid</code>。</p>
+      <pre class="starter">size = input().split()
+rows = int(size[0])
+cols = int(size[1])
+grid = []
+for r in range(rows):
+    row = []
+    for item in input().split():
+        row.append(int(item))
+    grid.append(row)
+print(grid[rows - 1][cols - 1])  # 2，最后一行的最后一项</pre>
+    </details>
+    <details>
+      <summary><strong>固定一行，还是固定一列</strong></summary>
+      <p>取一行时，行下标固定。下面的 <code>grid[0]</code> 就是完整的第 1 行。取一列时，列下标固定，让行下标依次变化。</p>
+      <pre class="starter">grid = [[8, 5, 6], [4, 9, 2]]
+print(grid[0])  # 第 1 行：[8, 5, 6]
+for r in range(len(grid)):
+    print(grid[r][1])
+# 依次打印第 2 列的 5 和 9</pre>
+    </details>
+  </section>
+""",
+        "obj": [
+            {"t": "single", "q": "points = [3, 7, 11, 9]。要取第 3 个数，应该写哪个表达式？",
+             "opts": ["points[3]", "points[1]", "points[2]", "points[4]"], "a": 2,
+             "why": "第 3 个数对应下标 2，因此用 points[2] 取到 11。"},
+            {"t": "single", "q": "grid = [[2, 5, 7], [6, 3, 4]]。这个二维列表有几行、几列？",
+             "opts": ["2 行 3 列", "3 行 2 列", "1 行 6 列", "2 行 2 列"], "a": 0,
+             "why": "外层列表包含两项，每项是一行，各有三个数。"},
+            {"t": "single", "q": "grid = [[7, 3], [5, 9], [4, 6]]。grid[2][0] 取到哪个数？",
+             "opts": ["7", "3", "6", "4"], "a": 3,
+             "why": "先用下标 2 选第 3 行 [4, 6]，再用下标 0 选这一行的第一项。"},
+            {"t": "single", "q": "运行下面的代码，输出是什么？\ngrid = [[3, 1, 2], [5, 0, 4]]\nprint(sum(grid[1]))",
+             "opts": ["6", "9", "15", "3"], "a": 1,
+             "why": "grid[1] 是第二行 [5, 0, 4]，这一行的总和为 9。"},
+            {"t": "single", "q": "运行下面的代码，输出什么？\ngrid = [[2, 6, 1], [5, 4, 3]]\nprint(grid[0][1] + grid[1][1])",
+             "opts": ["7", "8", "10", "6"], "a": 2,
+             "why": "两个表达式的列下标都是 1，取的是第 2 列的 6 和 4，相加得到 10。"},
+            {"t": "single", "q": "下面的循环有几次执行 print(value)？\nfor row in [[2, 5], [4, 7], [8, 1]]:\n    for value in row:\n        print(value)",
+             "opts": ["6 次", "3 次", "2 次", "5 次"], "a": 0,
+             "why": "外层遍历 3 行，每行内层执行 2 次，一共执行 6 次。"},
+        ],
+        "tasks": [
+            {"id": "TA", "title": "统计每排已占座位", "input": "3 4\n1 0 1 0\n1 1 1 0\n0 0 0 0", "optional": False,
+             "desc": "第一行输入两个正整数 r、c，表示排数和每排的座位数。接下来输入 r 行，每行 c 个数，用空格分隔。1 表示已占用，0 表示空闲。\n按排的顺序输出每排已占用的座位数，所有结果写在一行，用空格分隔。\n样例输出 2 3 0。\n复测：第一行输入 1 3，第二行输入 0 0 0，输出 0。",
+             "starter": "size = input().split()\nrows = int(size[0])\n# 逐行读入并统计\n",
+             "expect": "2 3 0",
+             "hints": ["思路：每排求一次和。",
+                       "步骤：把每排的输入转成整数，再把这一排的合计加入结果列表。",
+                       "局部代码：print(*totals)"]},
+            {"id": "TB", "title": "按列统计各类图书", "input": "2 3\n5 0 4\n2 3 1", "optional": False,
+             "desc": "每行是一间阅览室，每列是一类图书。第一行输入两个正整数 r、c，表示阅览室数量和图书类别数量。接下来输入 r 行，每行 c 个非负整数，表示这一间阅览室里各类图书的册数，用空格分隔。\n从左向右输出每类图书在所有阅览室的合计册数，所有结果写在一行，用空格分隔。\n样例输出 7 3 5。\n复测：依次输入三行 2 1、6、4，输出 10。",
+             "starter": "size = input().split()\nrows = int(size[0])\ncols = int(size[1])\ngrid = []\n# 读入二维列表，再逐列汇总\n",
+             "expect": "7 3 5",
+             "hints": ["思路：同一类图书的列下标固定，只改变行下标。",
+                       "步骤：外层先选列，内层遍历所有行。每换一列，就把该列的合计重新设为 0。",
+                       "局部代码：total = total + grid[r][c]"]},
+            {"id": "TC", "title": "找最早出现的最高温", "input": "2 3\n-8 -2 -5\n-2 -4 -6", "optional": True,
+             "desc": "第一行输入两个正整数 r、c，表示行数和列数。接下来输入 r 行，每行 c 个整数，表示对应位置的温度，允许负数，用空格分隔。\n按从上到下、同一行从左到右的顺序检查。输出最高温度及其第一次出现的行号和列号，三个整数用空格分隔，行列编号均从 1 开始。\n样例输出 -2 1 2。\n复测：第一行输入 1 1，第二行输入 -7，输出 -7 1 1。",
+             "starter": "grid = []\n# 先读入行数、列数和每行温度\n# 从左上角开始检查温度和位置\n",
+             "expect": "-2 1 2",
+             "hints": ["思路：先把左上角当作当前最高温，负数也可以作为初始值。",
+                       "步骤：按行从上到下，每行从左到右遍历。只在遇到更高温度时同时更新最高温和位置。",
+                       "局部代码：if grid[r][c] > best:"]},
+        ],
+    },
     {
         "id": "DRA", "file": "drillA.html", "title": "加练 A · 基础巩固卷", "topic": "覆盖 L1–L5：print、变量、运算、输入、判断", "drill": True,
         "obj": [
@@ -764,6 +1273,88 @@ DRILLS = [
 # ---------------------------------------------------------------------------
 
 REF = {
+    "LOOP2_TA": ("groups = int(input())\nturns = int(input())\n"
+                 "for group in range(1, groups + 1):\n    subtotal = 0\n"
+                 "    for turn in range(1, turns + 1):\n        subtotal = subtotal + group * turn\n"
+                 "    print(subtotal)\n"),
+    "LOOP2_TB": ("n = int(input())\nfor row in range(1, n + 1):\n"
+                 "    for number in range(1, row + 1):\n        print(number, end=\"\")\n"
+                 "    print()\n"),
+    "LOOP2_TC": ("n = int(input())\nfor row in range(n):\n    for col in range(n):\n"
+                 "        if row == col:\n            print(\"#\", end=\"\")\n"
+                 "        else:\n            print(\".\", end=\"\")\n    print()\n"),
+    "LOOP2_TD": ("a = int(input())\nb = int(input())\ntarget = int(input())\ncount = 0\n"
+                 "for i in range(1, a + 1):\n    for j in range(1, b + 1):\n"
+                 "        if i * j == target:\n            count = count + 1\nprint(count)\n"),
+    "LOOP1_TA": ("days = int(input())\nturns = int(input())\n"
+                 "for day in range(1, days + 1):\n"
+                 "    for turn in range(1, turns + 1):\n        print(day, turn)\n"),
+    "LOOP1_TB": ("rows = int(input())\ncols = int(input())\n"
+                 "for row in range(rows):\n    for col in range(cols):\n"
+                 "        print(\"#\", end=\"\")\n    print()\n"),
+    "ARR1_TA": ("size = input().split()\nrows = int(size[0])\n"
+                "totals = []\nfor r in range(rows):\n"
+                "    row = []\n    for item in input().split():\n        row.append(int(item))\n"
+                "    totals.append(sum(row))\nprint(*totals)\n"),
+    "ARR1_TB": ("size = input().split()\nrows = int(size[0])\ncols = int(size[1])\n"
+                "grid = []\nfor r in range(rows):\n"
+                "    row = []\n    for item in input().split():\n        row.append(int(item))\n"
+                "    grid.append(row)\n"
+                "totals = []\nfor c in range(cols):\n"
+                "    total = 0\n    for r in range(rows):\n        total = total + grid[r][c]\n"
+                "    totals.append(total)\nprint(*totals)\n"),
+    "ARR1_TC": ("size = input().split()\nrows = int(size[0])\ncols = int(size[1])\n"
+                "grid = []\nfor r in range(rows):\n"
+                "    row = []\n    for item in input().split():\n        row.append(int(item))\n"
+                "    grid.append(row)\n"
+                "best = grid[0][0]\nbest_row = 0\nbest_col = 0\n"
+                "for r in range(rows):\n    for c in range(cols):\n"
+                "        if grid[r][c] > best:\n            best = grid[r][c]\n"
+                "            best_row = r\n            best_col = c\n"
+                "print(best, best_row + 1, best_col + 1)\n"),
+    "BASE1_TA": "bags = int(input())\nprint(bags * 4)\n",
+    "BASE1_TB": "seats = int(input())\nif seats == 0:\n    print(\"满座\")\nelse:\n    print(\"有座\")\n",
+    "BASE1_TC": "n = int(input())\nfor number in range(1, n + 1):\n    print(number)\n",
+    "BASE2_TA": "morning = int(input())\nafternoon = int(input())\nprint(morning + afternoon)\n",
+    "BASE2_TB": "jumps = int(input())\nif jumps >= 60:\n    print(\"达标\")\nelse:\n    print(\"继续练习\")\n",
+    "BASE2_TC": "n = int(input())\nfor i in range(n):\n    print(\"欢迎参加\")\n",
+    "LIST1_TA": ("minutes = []\n"
+                 "for item in input().split():\n    minutes.append(int(item))\n"
+                 "print(len(minutes), sum(minutes), max(minutes))\n"),
+    "LIST1_TB": ("scores = []\n"
+                 "for item in input().split():\n    scores.append(int(item))\n"
+                 "line = int(input())\n"
+                 "passed = []\n"
+                 "for score in scores:\n    if score >= line:\n        passed.append(score)\n"
+                 "print(len(passed))\n"
+                 "if passed:\n    print(*passed)\nelse:\n    print(\"无\")\n"),
+    "LIST1_TC": ("readings = []\n"
+                 "for item in input().split():\n    readings.append(int(item))\n"
+                 "positions = []\n"
+                 "for i in range(1, len(readings)):\n"
+                 "    if readings[i] < readings[i - 1]:\n        positions.append(i + 1)\n"
+                 "if positions:\n    print(*positions)\nelse:\n    print(\"无\")\n"),
+    "LIST2_TA": ("counts = []\n"
+                 "for item in input().split():\n    counts.append(int(item))\n"
+                 "change = input().split()\n"
+                 "k = int(change[0])\ncorrected = int(change[1])\n"
+                 "counts[k - 1] = corrected\n"
+                 "print(*counts)\nprint(sum(counts))\n"),
+    "LIST2_TB": ("planned = []\n"
+                 "for item in input().split():\n    planned.append(int(item))\n"
+                 "actual = []\n"
+                 "for item in input().split():\n    actual.append(int(item))\n"
+                 "unfinished = []\n"
+                 "for i in range(len(planned)):\n"
+                 "    if actual[i] < planned[i]:\n        unfinished.append(i + 1)\n"
+                 "print(len(unfinished))\n"
+                 "if unfinished:\n    print(*unfinished)\nelse:\n    print(\"无\")\n"),
+    "LIST2_TC": ("values = []\n"
+                 "for item in input().split():\n    values.append(int(item))\n"
+                 "best = max(values)\nfirst = 0\ncount = 0\n"
+                 "for i in range(len(values)):\n    if values[i] == best:\n"
+                 "        if count == 0:\n            first = i + 1\n        count += 1\n"
+                 "print(best, first, count)\n"),
     "L01_T1": "print(\"你好，我是闯关新手\")\nprint(\"这是我的第一个程序\")\nprint(\"闯关开始\")\n",
     "L02_T1": "name = \"Python\"\nhobby = \"闯关\"\nprint(\"我在学\", name)\nprint(\"我的爱好是\", hobby)\n",
     "L03_T1": "pixels = 17\nper = 5\nprint(\"能摆满\", pixels // per, \"行\")\nprint(\"还剩\", pixels % per, \"个\")\n",
@@ -1517,7 +2108,7 @@ LEVEL_PAGE_HEAD = r'''<!DOCTYPE html>
   <div class="banner" id="storeBanner">进度无法保存（浏览器禁用了本地存储），本页功能仍可用，但刷新后记录会丢失。</div>
   <div class="hintbox" id="timeup" style="display:none;">时间到！输入已锁定，点下面「查看全部解析」对照自查；刷新不会解除锁定，想再练一轮点「开始新一轮模拟」。</div>
   <div class="row"><button class="btn ghost" id="revealBtn" style="display:none;" onclick="revealWhy()">查看全部解析</button><button class="btn ghost" id="newRoundBtn" style="display:none;" onclick="newRound()">开始新一轮模拟</button></div>
-  <section class="card">
+__LESSON__  <section class="card">
     <h2>第一部分 · 客观题</h2>
     <p class="hintline">全部作答后点「提交判分」，全对是盖章条件之一；做错会显示解析，可重做。</p>
     <div id="objHost"></div>
@@ -1573,6 +2164,8 @@ def render_page(level):
         lines.append('</div>')
         obj_host.append("\n".join(lines))
 
+    data = dict(level)
+    lesson = data.pop("lesson", "")
     html = (LEVEL_PAGE_HEAD
             .replace("__CSS__", PAGE_CSS)
             .replace("__ID__", level["id"])
@@ -1580,7 +2173,8 @@ def render_page(level):
             .replace("__BADGE__", badge_of(level))
             .replace("__TOPIC__", level["topic"])
             .replace("__JS__", PAGE_JS)
-            .replace("__DATA__", json.dumps(level, ensure_ascii=False).replace("</", "<\\/")))
+            .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+            .replace("__LESSON__", lesson))
     # 客观题 HTML 由 Python 直接生成（静态），插在占位 div 前
     html = html.replace('<div id="objHost"></div>', '<div id="objHost">\n' + "\n".join(obj_host) + '\n</div>')
     # 判断题答案存为布尔：把 judge 的 radio value 换成 true/false 由 JS 端归一化处理
@@ -1602,7 +2196,7 @@ INDEX_HEAD = r'''<!DOCTYPE html>
 <body>
 <header class="top">
   <div class="wrap">
-    <p style="margin:0 0 8px;"><a href="../index.html" style="color:rgba(255,255,255,.88);text-decoration:none;font-size:13.5px;">← 返回三大赛项总入口</a></p>
+    <p style="margin:0 0 8px;"><a href="../index.html" style="color:rgba(255,255,255,.88);text-decoration:none;font-size:13.5px;">← 返回备赛总工作台</a></p>
     <p class="kicker">2026 人工智能素养提升实践活动 · 备赛训练</p>
     <h1>01 编程闯关 · 闯关地图</h1>
     <p class="sub">每关一个知识点：客观题全对 + 编程核对通过就盖章，解锁下一关</p>
@@ -1863,7 +2457,7 @@ __CSS__
     <div class="side-top">
       <a href="index.html">← 返回闯关地图</a> · <a href="../index.html">总入口</a>
       <h2>01 编程闯关全课程</h2>
-      <p>8 关教学 + 终极模拟 + 2 加练 + 2 模拟 + 1 拓展</p>
+      <p>教学关卡、基础练习、模拟与拓展</p>
     </div>
     <div id="sideNav"></div>
   </aside>
@@ -1877,6 +2471,7 @@ __CSS__
     </header>
     <main class="wrap">
       <div class="banner" id="storeBanner">进度无法保存（浏览器禁用了本地存储），本页功能仍可用。</div>
+      <div id="lessonHost"></div>
       <section class="card">
         <h2>第一部分 · 客观题</h2>
         <p class="hintline">全部作答后点「提交判分」，全对是盖章条件之一；做错会显示解析，可重做。</p>
@@ -1963,6 +2558,7 @@ var ALL_LEVELS = __ALL_DATA__;
     $('allBadge').textContent = LV.badge;
     $('allTitle').textContent = LV.title;
     $('allTopic').textContent = LV.topic;
+    $('lessonHost').innerHTML = LV.lesson || '';
     var objHost = $('objHost');
     objHost.innerHTML = '';
     for (var qi = 0; qi < LV.obj.length; qi++) {
