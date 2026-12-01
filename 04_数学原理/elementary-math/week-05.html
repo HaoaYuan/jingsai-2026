@@ -122,7 +122,48 @@ label.done input{width:16px;height:16px;margin:0;accent-color:var(--green);curso
 .pager a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1e293b;text-decoration:none;font-size:14.5px;}
 .pager a:hover{border-color:var(--blue);color:var(--blue);}
 .pager a.hub{color:var(--blue);border-color:var(--blue);}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 16px;}
+.stage{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-decoration:none;color:var(--ink);transition:border-color .15s;}
+.stage:hover{border-color:var(--blue);}
+.stage.on{border:2px solid var(--blue);background:#f4f8ff;}
+.stage.fulldone{border-color:#86efac;background:#f0fdf4;}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.stage-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#e0ecff;color:#0b4fcf;}
+.stage.on .stage-tag{background:var(--blue);color:#fff;}
+.stage-prog{font-size:12px;color:var(--mut);white-space:nowrap;}
+.stage b{font-size:15px;color:#0f2b5c;line-height:1.35;}
+.stage span.stage-who{font-size:12.5px;color:var(--teal);font-weight:600;}
+.stage span.stage-desc{font-size:12.5px;color:var(--mut);line-height:1.45;}
+.ladder-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px;font-size:13.5px;color:var(--mut);}
+.ladder-bar a{text-decoration:none;font-weight:700;}
+.lab-box{margin:12px 0 16px;padding:12px 16px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;}
+.lab-box legend{font-weight:700;color:#0f2b5c;padding:0 6px;font-size:15px;}
+.lab-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;}
+.bit-btn,.lab-btn{border:1px solid #94a3b8;background:#fff;color:#0f2b5c;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;}
+.bit-btn:hover,.lab-btn:hover{border-color:var(--blue);color:var(--blue);}
+.bit-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.bit-btn small{display:block;font-weight:400;font-size:11.5px;opacity:.85;}
+.lamp{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;font-weight:800;color:#475569;}
+.lamp.on{border-color:#f59e0b;background:#fef3c7;color:#b45309;box-shadow:0 0 0 3px rgba(245,158,11,.2);}
+.grid-lab{border-collapse:separate;border-spacing:6px;width:auto;margin:8px 0;}
+.grid-lab td{border:0;padding:0;}
+.gcell{min-width:68px;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;text-align:center;font-weight:700;color:#0f2b5c;cursor:pointer;}
+.gcell.edge{background:#f1f5f9;cursor:default;}
+.gcell.blocked{background:#fee2e2;border-color:#ef4444;color:#b91c1c;}
+.gcell.goal{background:#dcfce7;border-color:#16a34a;color:#15803d;}
+.gcell small{display:block;font-weight:400;font-size:11.5px;color:var(--mut);}
+.diag-q{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;}
+.diag-q p{margin:0 0 6px;font-weight:700;color:#0f2b5c;}
+.diag-q label{display:block;margin:4px 0;cursor:pointer;font-size:14.5px;}
+.diag-res{margin-top:12px;padding:12px 14px;border-radius:10px;background:#eef5ff;border:1px solid #bfdbfe;display:none;}
+.diag-res.show{display:block;}
+.track-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:10px 0 6px;}
+.track-box{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+.track-box h4{margin:0 0 6px;color:#0f2b5c;font-size:16px;}
+.track-box ul{margin:0;padding-left:1.3em;font-size:14px;}
 @media (max-width:900px){
+ .ladder{grid-template-columns:repeat(2,1fr);}
+ .track-grid{grid-template-columns:1fr;}
  .side{display:none;}
  .menu{display:inline-block;}
  .side.open{display:block;position:fixed;z-index:50;top:0;left:0;box-shadow:0 0 30px rgba(0,0,0,.2);}
@@ -142,7 +183,7 @@ label.done input{width:16px;height:16px;margin:0;accent-color:var(--green);curso
 </style>
 </head>
 <body>
-<div class="layout one"><main class="main"><header class="topbar"><div class="crumbs"><a href="../../index.html">总入口</a><span>/</span><a href="../index.html">数学课程总览</a></div><div class="links"></div><span class="prog" data-progress></span></header><section class="panel on" id="e5" data-item="e5" data-pids="e5-1 e5-2 e5-3 e5-4"><div class="wk-head"><p class="kicker">第 5 周 · 从还原到分组</p><h2>用加减法倒推</h2></div><div class="tabs"><button type="button" class="tab on" data-tab="tue">周二 · 学原理<small></small></button><button type="button" class="tab" data-tab="wed">周三 · 变式<small></small></button><button type="button" class="tab" data-tab="thu">周四 · 迁移<small></small></button><button type="button" class="tab" data-tab="ext">周末 · 选做<small></small></button></div><div class="pane" data-pane="tue"><p>往盒里放进 4 张卡片后共有 13 张，放之前有几张？</p><h4 class="lbl">原理</h4><p>加和减可以互相撤销。知道变化后的数，沿相反的方向走，就能找回起点。</p><h4 class="lbl">动笔验证</h4><p>画一条箭头，从空框向右走 4 到 13。反着走 4 得到 9，再从 9 走回 13 检查。</p><h4 class="lbl">编程实现</h4><div class="codebox"><div class="codebar"><span class="lang">Python</span><button type="button" class="copy">复制代码</button></div><pre><code>before = <i class=nm>13</i> - <i class=nm>4</i>
+<div class="layout one"><main class="main"><header class="topbar"><div class="crumbs"><a href="../../index.html">总入口</a><span>/</span><a href="../index.html">本阶总览</a></div><div class="links"><a href="../roadmap.html">四阶路线图</a></div><span class="prog" data-progress></span></header><section class="panel on" id="e5" data-item="e5" data-pids="e5-1 e5-2 e5-3 e5-4"><div class="wk-head"><p class="kicker">第 5 周 · 从还原到分组</p><h2>用加减法倒推</h2></div><div class="tabs"><button type="button" class="tab on" data-tab="tue">周二 · 学原理<small></small></button><button type="button" class="tab" data-tab="wed">周三 · 变式<small></small></button><button type="button" class="tab" data-tab="thu">周四 · 迁移<small></small></button><button type="button" class="tab" data-tab="ext">周末 · 选做<small></small></button></div><div class="pane" data-pane="tue"><p>往盒里放进 4 张卡片后共有 13 张，放之前有几张？</p><h4 class="lbl">原理</h4><p>加和减可以互相撤销。知道变化后的数，沿相反的方向走，就能找回起点。</p><h4 class="lbl">动笔验证</h4><p>画一条箭头，从空框向右走 4 到 13。反着走 4 得到 9，再从 9 走回 13 检查。</p><h4 class="lbl">编程实现</h4><div class="codebox"><div class="codebar"><span class="lang">Python</span><button type="button" class="copy">复制代码</button></div><pre><code>before = <i class=nm>13</i> - <i class=nm>4</i>
 print(before + <i class=nm>4</i>)  <i class=cm># =&gt; 13</i></code></pre></div><h4 class="lbl">练习</h4><p>把最后的 13 张换成 15 张，分别打印开始数和复原后的总数。</p><h4 class="lbl">程序应用</h4><p>做一个可以撤销加分的小例子。先记下加分后的分数，倒推出加分前的数，再顺着算一遍检验。</p></div><div class="pane" data-pane="wed" style="display:none"><p class="daytip">先用题目中的数字写出预期结果，再运行程序核对。每题独立完成。</p><article class="prob" id="p-e5-1"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="e5-1">完成</label><h5>题 1 添进书签 <span class="tag k-变条件">变条件</span><span class="stars" title="难度">★</span></h5></div><p class="q">题目：放进 3 枚书签后有 11 枚，原有几枚？</p><p class="hint">思路：倒着撤销“添进”。</p><details><summary>核对预期输出</summary><pre>8</pre></details></article><article class="prob" id="p-e5-2"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="e5-2">完成</label><h5>题 2 取走卡片 <span class="tag k-变条件">变条件</span><span class="stars" title="难度">★★</span></h5></div><p class="q">题目：取走 5 张还剩 7 张，原有几张？</p><p class="hint">思路：把取走的放回去。</p><details><summary>核对预期输出</summary><pre>12</pre></details></article></div><div class="pane" data-pane="thu" style="display:none"><p class="daytip">先用题目中的数字写出预期结果，再运行程序核对。每题独立完成。</p><article class="prob" id="p-e5-3"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="e5-3">完成</label><h5>题 3 还原步数 <span class="tag k-换情境">换情境</span><span class="stars" title="难度">★</span></h5></div><p class="q">题目：棋子向前走 6 格停在第 14 格，出发时在第几格？</p><p class="hint">思路：在数轴上回走相同步数。</p><details><summary>核对预期输出</summary><pre>8</pre></details></article><article class="prob" id="p-e5-4"><div class="prob-head"><label class="done"><input type="checkbox" data-pid="e5-4">完成</label><h5>题 4 找初始金币 <span class="tag k-换情境">换情境</span><span class="stars" title="难度">★★</span></h5></div><p class="q">题目：买道具花掉 8 枚后还剩 0 枚，开始有几枚？</p><p class="hint">思路：把花掉的数量加回余额。</p><details><summary>核对预期输出</summary><pre>8</pre></details></article></div><div class="pane" data-pane="ext" style="display:none"><h4 class="lbl">挑战任务</h4><p>自己编一道“拿走后还剩”的题，让同桌用相反的运算还原起点。</p></div></section><nav class="pager"><a class="prev" href="week-04.html">← 第 4 周 相差多少</a><a class="hub" href="../index.html">全部周次</a><a class="next" href="week-06.html">第 6 周 一样多的几组 →</a></nav></main></div>
 <script>
 var PROGRESS_KEY="mp_progress_v1", SETTINGS_KEY="mp_settings_v1";
@@ -263,6 +304,24 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     var badge=document.querySelector('[data-progress]');
     if(badge){ badge.textContent='已完成 '+fin+' / '+total+' 题'; }
+    var stages=document.querySelectorAll('[data-stage-pids]');
+    var stTotal=0, stFin=0;
+    for(var s=0;s<stages.length;s++){
+      var sRaw=stages[s].getAttribute('data-stage-pids')||'';
+      var sIds=sRaw===''?[]:sRaw.split(' ');
+      var sN=count(sIds), sp=stages[s].querySelector('.stage-prog');
+      stTotal+=sIds.length; stFin+=sN;
+      if(sp && sIds.length){ sp.textContent=sN+'/'+sIds.length+' 题'; }
+      var sc=stages[s].className.replace(' fulldone','');
+      stages[s].className = (sIds.length && sN===sIds.length) ? sc+' fulldone' : sc;
+    }
+    var allBar=document.getElementById('allStagesBar'), allTxt=document.getElementById('allStagesText');
+    if(allBar && allTxt){
+      var spct=stTotal ? Math.round(stFin/stTotal*100) : 0;
+      allBar.style.width=spct+'%';
+      allTxt.textContent='四阶累计已完成 '+stFin+' / '+stTotal+' 题（'+spct+'%）';
+      if(badge && !total){ badge.textContent='四阶累计 '+stFin+' / '+stTotal+' 题'; }
+    }
   }
   function activate(){
     var parts=(location.hash||'').replace('#','').split('-');

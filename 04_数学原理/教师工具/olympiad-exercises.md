@@ -708,14 +708,16 @@ print(1)  # => 1
 思路：中心填 0，其余位置按两路相加填写。
 
 ```python
-ways = [1, 1, 1]
+row = [1, 1, 1]
 for y in range(1, 3):
+    next_row = [1]
     for x in range(1, 3):
         if x == 1 and y == 1:
-            ways[x] = 0
+            next_row.append(0)
         else:
-            ways[x] = ways[x - 1] + ways[x]
-print(ways[2])  # => 2
+            next_row.append(next_row[x - 1] + row[x])
+    row = next_row
+print(row[2])  # => 2
 ```
 
 **题 4 转置地图（换情境 ★★）**
