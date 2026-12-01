@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大数分解 · 三天冲刺模拟卷</title>
+<style>
+  :root { color-scheme: light; --paper: #f7f4e9; --white: #fffdf6; --ink: #172e2c; --muted: #425955; --deep: #173833; --line: #c9d1c4; --accent: #9b391b; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 18px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.67 "Microsoft YaHei", "PingFang SC", sans-serif; }
+  a { color: #195649; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  h1, h2, h3, p, ol, ul { margin: 0; }
+  .wrap { width: min(890px, calc(100% - 64px)); margin-inline: auto; }
+  header { background: var(--deep); color: #fff; border-bottom: 6px solid #d6a650; padding-block: 23px 30px; }
+  header a { color: #e7f5ec; font-size: .88em; }
+  header a:focus-visible { outline-color: #ffe0a1; }
+  header h1 { margin-block: 12px 6px; font-size: clamp(2.15rem, 6vw, 4.5rem); line-height: 1.12; letter-spacing: -.045em; }
+  header h1 span { display: inline-block; color: #ffe0a1; }
+  header p { color: #e2eee7; }
+  nav { display: flex; gap: 6px 18px; flex-wrap: wrap; padding-block: 12px; border-bottom: 1px solid var(--line); }
+  nav a { font-weight: 700; }
+  section { margin-block: 20px; padding: 16px 20px; background: var(--white); border: 1px solid var(--line); }
+  h2 { font-size: clamp(1.4rem, 4.3vw, 2rem); letter-spacing: -.035em; line-height: 1.25; margin-bottom: 8px; }
+  h3 { font-size: 1.04em; margin-block: 13px 3px; }
+  ul, ol { padding-left: 1.2em; }
+  li + li { margin-top: 3px; }
+  code, pre { font-family: Consolas, "Cascadia Mono", monospace; overflow-wrap: anywhere; }
+  pre { margin: 0; white-space: pre-wrap; background: #e8ede3; padding: 6px 9px; }
+  .samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+  .tempo { color: var(--accent); font-size: .78em; margin-left: .25em; white-space: nowrap; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin-block: 10px 8px; font-size: .9em; }
+  th, td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: 5px 7px; }
+  th { background: #e9eee2; }
+  td { min-width: 5em; }
+  .deliver { margin-top: 10px; color: var(--muted); }
+  .last { margin-bottom: 28px; }
+  @media (max-width: 620px) {
+    .wrap { width: calc(100% - 32px); }
+    section { padding: 13px 12px; }
+    header h1 span { display: block; margin-top: 4px; }
+  }
+  @media print {
+    body { background: white; color: #111; font-size: 10.5pt; }
+    .wrap { width: 100%; }
+    header { padding: 0 0 10px; border-bottom: 1px solid #555; background: white; color: #111; }
+    header a, nav { display: none; }
+    header h1 { font-size: 26pt; }
+    header h1 span, header p { color: #111; }
+    section { margin-block: 12px; padding: 10px 12px; }
+    h2 { font-size: 16pt; break-after: avoid; }
+    .samples, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="../../practice.html#factorization">学生练习目录</a>
+    <h1>大数分解 <span>冲刺模拟卷</span></h1>
+    <p>初中组 · 120 分钟。使用 Python 3.10 或以上版本及标准内置库，断网独立完成，禁用 AI 和违规辅助程序。</p>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="模拟卷目录">
+    <a href="#read">读题</a><a href="#task-a">分解与统计</a><a href="#task-b">效率实验</a><a href="#task-c">报告</a><a href="#submit">提交</a>
+  </nav>
+
+  <section id="read" aria-labelledby="read-title">
+    <h2 id="read-title">读题与建模 <span class="tempo">10 分钟</span></h2>
+    <p>先写下输入、分解规则、数据范围、统计口径、输出格式和边界条件。画一张主算法流程草图，标出循环怎样停止。</p>
+  </section>
+
+  <section id="task-a" aria-labelledby="task-a-title">
+    <h2 id="task-a-title">任务 A · 分解与统计 <span class="tempo">35 分钟</span></h2>
+    <p>输入一行，一个整数 <code>n</code>，满足 <code>2 ≤ n ≤ 1000000</code>。按下面顺序输出四行。每行只输出题目所要求的数字。</p>
+    <ol>
+      <li>从小到大输出 <code>n</code> 的所有质因子，用一个空格隔开。重复出现的质因子都保留。</li>
+      <li>输出 <code>n</code> 的偶因数个数。</li>
+      <li>输出 <code>n</code> 的奇因数之和。</li>
+      <li>输出 <code>n</code> 的最大质因子。</li>
+    </ol>
+    <p>统计时，每个正因数只算一次。<code>1</code> 和 <code>n</code> 都属于 <code>n</code> 的正因数。</p>
+    <div class="samples">
+      <div><h3>样例输入</h3><pre id="sample-input">72</pre></div>
+      <div><h3>样例输出</h3><pre id="sample-output">2 2 2 3 3
+9
+13
+3</pre></div>
+    </div>
+    <p class="deliver">提交 <code>task_a.py</code>。</p>
+  </section>
+
+  <section id="task-b" aria-labelledby="task-b-title">
+    <h2 id="task-b-title">任务 B · 双算法效率实验 <span class="tempo">35 分钟</span></h2>
+    <p>为同一个分解任务写两个函数。两版都利用平方根条件结束候选检查。A 从 2 开始逐个试，B 先除尽 2，接着只试奇数候选。</p>
+    <ul>
+      <li>实测 <code>262144</code>、<code>982081</code>、<code>999979</code> 三个输入，先核对两版质因子列表是否完全一致。</li>
+      <li>用同一台电脑，每个输入分别让两版各分解 200 次。用 <code>time.perf_counter()</code> 测每版的总耗时，计时结束后再输出。</li>
+      <li>记录一致性、重复次数和两版的实测总秒数。如果需要调整次数，两版一起调整，并写明实际次数。</li>
+    </ul>
+    <div class="table-scroll" role="region" tabindex="0" aria-label="实测记录表样式">
+      <table>
+        <thead><tr><th scope="col">输入</th><th scope="col">结果一致</th><th scope="col">次数</th><th scope="col">A 总秒数</th><th scope="col">B 总秒数</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">262144</th><td>&nbsp;</td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">982081</th><td>&nbsp;</td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">999979</th><td>&nbsp;</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="deliver">提交 <code>experiment.py</code> 和 <code>timing.txt</code>。记录可在本机文本编辑器中填写。</p>
+  </section>
+
+  <section id="task-c" aria-labelledby="task-c-title">
+    <h2 id="task-c-title">任务 C · 做四页报告 <span class="tempo">30 分钟</span></h2>
+    <ol>
+      <li><strong>问题与设计思路。</strong>用自己的话说明任务怎样拆成分解、统计和对比。</li>
+      <li><strong>算法原理。</strong>用一张流程图讲清判断整除、候选变化和停止条件。</li>
+      <li><strong>运行结果。</strong>给出一组程序输出和一次复测依据，说明如何确认结果正确。</li>
+      <li><strong>效率与改进。</strong>制作一张有单位的耗时对比图，写清实测结论、时间和空间复杂度、优化原理及一项实际改进或反思。</li>
+    </ol>
+    <p>图表和结论使用自己本次运行的数据。出现超时或差异很小时，如实记录。</p>
+    <p class="deliver">提交 <code>report.pptx</code>。</p>
+  </section>
+
+  <section id="submit" class="last" aria-labelledby="submit-title">
+    <h2 id="submit-title">提交与分享 <span class="tempo">10 分钟</span></h2>
+    <p>用 5 分钟核对四个文件都能打开、程序能运行、图表单位与记录一致。最后 5 分钟演练陈述，说明「我做了什么、怎么测、结果怎样、为什么」。</p>
+  </section>
+</main>
+</body>
+</html>
