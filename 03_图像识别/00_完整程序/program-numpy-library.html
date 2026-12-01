@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B 方案完整代码 · NumPy 特征编码与字典图库检索匹配（2026 新规版）</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --ink: #162638;
+    --muted: #56687d;
+    --line: #dce5f0;
+    --brand: #155eef;
+    --brand-dark: #0e46b8;
+    --brand-soft: #eef4ff;
+    --green: #0f7b4c;
+    --green-soft: #e9f8f0;
+    --amber: #8f5300;
+    --amber-soft: #fff7e6;
+    --code-bg: #111b2a;
+    --code-ink: #e8effa;
+    --code-dim: #7f94b0;
+    --code-accent: #7cc4ff;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.72 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+  header.hero {
+    background: linear-gradient(135deg, #0d3a6e 0%, #155eef 72%, #2984ff 100%);
+    color: #fff;
+    padding: 32px 0 28px;
+  }
+  .crumb { font-size: 13.5px; margin-bottom: 10px; }
+  .crumb a { color: rgba(255, 255, 255, 0.92); text-decoration: none; }
+  .crumb a:hover { text-decoration: underline; }
+  .kicker {
+    font-size: 12.5px;
+    letter-spacing: 1.5px;
+    opacity: 0.9;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(23px, 3.4vw, 31px); line-height: 1.28; }
+  .lead { margin: 0; max-width: 820px; font-size: 15px; opacity: 0.94; }
+
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+  }
+  @media (max-width: 780px) { .pipeline { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .pipeline { grid-template-columns: 1fr; } }
+  .pipe-step {
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .pipe-step b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+  .pipe-step span { font-size: 12.5px; opacity: 0.92; }
+
+  .toc-bar {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 18px 0 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .toc-links { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13.5px; }
+  .toc-links a { color: var(--brand-dark); text-decoration: none; font-weight: 600; }
+  .toc-links a:hover { text-decoration: underline; }
+  .toc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  button.btn, a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-sub { background: #f2f6fb; color: var(--ink); border-color: #d2deed; }
+  .btn-sub:hover { background: #e5eef9; }
+  .btn-ok { background: var(--green-soft); color: var(--green); border-color: #b7e4cd; }
+
+  section.panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin: 18px 0;
+  }
+  @media (max-width: 600px) { section.panel { padding: 16px 15px; } }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: #0f2c59;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  h3 { margin: 18px 0 8px; font-size: 16.5px; color: #12335e; }
+  p { margin: 0 0 10px; }
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+  }
+  .pill-green { background: var(--green-soft); color: var(--green); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+
+  /* 代码切换栏 */
+  .code-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .seg-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg-btn {
+    border: 1px solid var(--line);
+    background: #f7f9fd;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .seg-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  .code-wrap {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e2d44;
+  }
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #182538;
+    border-bottom: 1px solid #243650;
+    font-size: 12.5px;
+    color: #b7c8df;
+  }
+  pre.code-pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font: 13.5px/1.62 Consolas, "Courier New", monospace;
+    tab-size: 4;
+  }
+  .code-line { display: block; padding: 0 4px; border-radius: 3px; }
+  .code-line:hover { background: rgba(124, 196, 255, 0.08); }
+  .ln {
+    display: inline-block;
+    width: 34px;
+    margin-right: 12px;
+    text-align: right;
+    color: var(--code-dim);
+    user-select: none;
+  }
+  .blank-token {
+    display: inline-block;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: rgba(124, 196, 255, 0.16);
+    color: #93d5ff;
+    transition: background 0.15s, color 0.15s;
+  }
+  .cloze-on .blank-token {
+    background: #f59e0b;
+    color: transparent;
+    cursor: pointer;
+    min-width: 68px;
+    text-align: center;
+  }
+  .cloze-on .blank-token.revealed {
+    background: rgba(52, 211, 153, 0.25);
+    color: #a7f3d0;
+  }
+  .copy-status { font-size: 13px; color: var(--green); font-weight: 600; min-height: 20px; }
+
+  .callout {
+    border-left: 4px solid var(--brand);
+    background: var(--brand-soft);
+    border-radius: 0 8px 8px 0;
+    padding: 11px 14px;
+    margin: 12px 0 4px;
+    font-size: 13.8px;
+    color: #193763;
+  }
+  .callout-amber {
+    border-left-color: #d97706;
+    background: var(--amber-soft);
+    color: #6b3f00;
+  }
+
+  /* 四段解析卡片 */
+  .stage-card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 14px 0;
+    background: #fbfdff;
+  }
+  .stage-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .stage-no {
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    flex: 0 0 auto;
+  }
+  .stage-head h3 { margin: 0; font-size: 16.5px; }
+  .stage-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .stage-grid > * { min-width: 0; }
+  @media (max-width: 820px) { .stage-grid { grid-template-columns: 1fr; } }
+
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.explain-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: #fff;
+    border: 1px solid var(--line);
+    word-break: break-word;
+  }
+  table.explain-table th, table.explain-table td {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.explain-table th {
+    background: #f0f5fc;
+    color: #163254;
+    font-weight: 700;
+  }
+  table.explain-table code {
+    background: #eff4fa;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12.8px;
+    color: #0e3a78;
+  }
+
+  /* 交互式距离实验室 */
+  .sample-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+  .sample-btn {
+    border: 1px solid var(--line);
+    background: #f6f9fe;
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13.8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sample-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+  .lab-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 680px) { .lab-summary { grid-template-columns: 1fr; } }
+  .stat-box {
+    background: #f8fbff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat-box small { display: block; color: var(--muted); font-size: 12.5px; }
+  .stat-box strong { display: block; font-size: 17px; color: #0f2c59; margin-top: 2px; }
+  .stat-box.winner { background: var(--green-soft); border-color: #a9dfc2; }
+  .stat-box.winner strong { color: var(--green); }
+
+  .dist-table tr.winner-row td { background: var(--green-soft); font-weight: 700; color: #0b5d39; }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: #e7eef7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--brand);
+    border-radius: 999px;
+  }
+  .winner-row .bar-fill { background: var(--green); }
+
+  /* 示意图 */
+  .svg-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+    overflow-x: auto;
+  }
+  .svg-box svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+  /* 易错清单 */
+  .pitfalls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (max-width: 720px) { .pitfalls { grid-template-columns: 1fr; } }
+  .pitfall {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fbfdff;
+    font-size: 13.8px;
+  }
+  .pitfall b { display: block; color: #0f2c59; margin-bottom: 4px; }
+
+  footer {
+    text-align: center;
+    padding: 26px 0 36px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    header.hero { background: #0f2c59 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 18px 0; }
+    .toc-bar, .code-toolbar, .sample-tabs, .copy-status { display: none !important; }
+    section.panel, .stage-card { box-shadow: none; break-inside: avoid; margin: 10px 0; }
+    .code-wrap { break-inside: avoid; }
+    pre.code-pre { font-size: 11px; line-height: 1.48; white-space: pre-wrap; word-break: break-word; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">
+      <a href="../index.html">← 返回图像识别总导航</a> ·
+      <a href="README.md">00_完整程序说明</a> ·
+      <a href="program_numpy_library.py">打开 .py 源文件</a>
+    </div>
+    <div class="kicker">2026 图像识别赛项 · 路线 B 完整程序教学与背诵页</div>
+    <h1>B 方案：NumPy 特征量化编码 + 字典图库检索匹配</h1>
+    <p class="lead">紧扣 2026 官方新规则「表示 -- 推理 -- 搜索」三大评审维度，完整呈现可运行 Python 源码、四段逐行解析、三项比例几何原理与真实点阵距离比对实验。</p>
+
+    <div class="pipeline" aria-label="2026 规则四步流程">
+      <div class="pipe-step">
+        <b>1. 信息获取 · read_grid</b>
+        <span>读取 0/1 点阵文本，构建 NumPy 二维整型数组</span>
+      </div>
+      <div class="pipe-step">
+        <b>2. 特征表示 · features</b>
+        <span>量化为 3 个尺度不变比例，形成特征向量</span>
+      </div>
+      <div class="pipe-step">
+        <b>3. 推理与搜索 · identify</b>
+        <span>遍历字典图库，计算曼哈顿距离择优匹配</span>
+      </div>
+      <div class="pipe-step">
+        <b>4. 结果展示 · main</b>
+        <span>输出原始尺寸、像素数、编码、距离与类别</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toc-bar">
+    <nav class="toc-links" aria-label="页内目录">
+      <a href="#sec-code">一、完整代码（双版本）</a>
+      <a href="#sec-explain">二、四段逐行解析</a>
+      <a href="#sec-lab">三、实测数据比对</a>
+      <a href="#sec-check">四、考场易错点与无 NumPy 方案</a>
+    </nav>
+    <div class="toc-actions">
+      <button type="button" class="btn btn-primary" id="copyBtn">复制当前代码</button>
+      <button type="button" class="btn btn-sub" id="clozeBtn" aria-pressed="false">开启挖空默写</button>
+      <button type="button" class="btn btn-sub" id="printBtn">打印 / 导出 PDF</button>
+    </div>
+  </div>
+
+  <!-- 一、完整代码 -->
+  <section class="panel" id="sec-code">
+    <h2>一、B 方案完整可运行代码 <span class="pill pill-green">已实测通过</span></h2>
+    <p>默认展示与 <a href="program_numpy_library.py">program_numpy_library.py</a> 逐字一致的完整版；切换到「考场精简背诵版」可得到约 52 行核心骨架，方便学生在限时赛场直接脱稿默写。点击上方「开启挖空默写」可隐藏关键语句，点击橙色色块逐个核对。</p>
+
+    <div class="code-toolbar">
+      <div class="seg-tabs" role="tablist" aria-label="选择代码版本">
+        <button type="button" class="seg-btn active" data-ver="full" role="tab" aria-selected="true">完整运行版（对应 .py 原文件）</button>
+        <button type="button" class="seg-btn" data-ver="exam" role="tab" aria-selected="false">考场精简背诵版（约 52 行）</button>
+      </div>
+      <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="code-wrap" id="codeWrap">
+      <div class="code-head">
+        <span id="codeFileName">program_numpy_library.py（完整运行版）</span>
+        <span>运行目录：03_图像识别/00_完整程序/ · 命令：python program_numpy_library.py</span>
+      </div>
+      <pre class="code-pre"><code id="codeDisplay"></code></pre>
+    </div>
+
+    <div class="callout callout-amber">
+      <strong>2026 赛场环境重要提醒：</strong>官方规则写明「全程禁止调用 OpenCV、PIL 等第三方图像处理库，仅可使用 Python 基础内置语法与基础模块」。若赛场机房未安装或禁用 <code>numpy</code>，只需对本程序做 <strong>3 处极简替换</strong> 即可零依赖运行：删去 <code>import numpy as np</code>，把 <code>np.array(grid, dtype=int)</code> 改为 <code>grid</code>，把 <code>np.count_nonzero(row)</code> 改为 <code>row.count(1)</code>（整图前景数改为 <code>sum(r.count(1) for r in grid)</code>）。
+    </div>
+  </section>
+
+  <!-- 二、四段逐行解析 -->
+  <section class="panel" id="sec-explain">
+    <h2>二、四段逐行解析与数学原理 <span class="pill">对应 2026 评分表 35 分核心项</span></h2>
+    <p>将 B 方案拆成四个职责单一的函数模块，既便于学生分段背诵，也完全符合 2026 评分表「代码编写规范（10 分）：点阵数据处理、特征提取编码、推理匹配模块划分明确」的要求。</p>
+
+    <!-- 第 1 段 -->
+    <div class="stage-card">
+      <div class="stage-head">
+        <span class="stage-no">1</span>
+        <h3>信息获取：<code>read_grid(path)</code> -- 把文本点阵变成二维整型数组</h3>
+      </div>
+      <div class="stage-grid">
+        <div class="code-wrap">
+          <div class="code-head"><span>第 1 段 · 读取与转换</span><span>9 行</span></div>
+          <pre class="code-pre"><code>def read_grid(path):
+    grid = []
+    with open(path, "r", encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if line:
+                row = [int(pixel) for pixel in line]
+                grid.append(row)
+    return np.array(grid, dtype=int)</code></pre>
+        </div>
+        <table class="explain-table">
+          <thead><tr><th style="width:36%;">关键语句</th><th>作用与原理</th></tr></thead>
+          <tbody>
+            <tr><td><code>with open(..., encoding="utf-8")</code></td><td>安全打开点阵文件，读取完毕自动关闭，避免编码错乱。</td></tr>
+            <tr><td><code>line = line.strip()</code></td><td>去掉行末换行符 <code>\r\n</code> 和两端空白，不影响中间的 <code>"0"</code> 和 <code>"1"</code>。</td></tr>
+            <tr><td><code>if line:</code></td><td>跳过文件末尾可能存在的空行，防止产生长度为 0 的异常行。</td></tr>
+            <tr><td><code>[int(pixel) for pixel in line]</code></td><td>把字符串 <code>"010"</code> 转为整数列表 <code>[0, 1, 0]</code>。</td></tr>
+            <tr><td><code>np.array(grid, dtype=int)</code></td><td>生成二维 NumPy 整型数组，可用 <code>grid.shape</code> 直接查看尺寸。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第 2 段 -->
+    <div class="stage-card">
+      <div class="stage-head">
+        <span class="stage-no">2</span>
+        <h3>特征表示：<code>features(grid)</code> -- 三个尺度不变比例编码</h3>
+      </div>
+      <div class="stage-grid">
+        <div class="code-wrap">
+          <div class="code-head"><span>第 2 段 · 特征提取与量化编码</span><span>19 行</span></div>
+          <pre class="code-pre"><code>def features(grid):
+    widths = []
+    for row in grid:
+        width = int(np.count_nonzero(row))
+        if width &gt; 0:
+            widths.append(width)
+    if not widths:
+        return None
+
+    widest = max(widths)
+    drops = 0
+    for i in range(1, len(widths)):
+        if widths[i] &lt; widths[i - 1]:
+            drops += 1
+
+    top_ratio = widths[0] / widest
+    average_ratio = sum(widths) / (len(widths) * widest)
+    drop_ratio = drops / max(1, len(widths) - 1)
+    return [top_ratio, average_ratio, drop_ratio]</code></pre>
+        </div>
+        <table class="explain-table">
+          <thead><tr><th style="width:36%;">特征编码项</th><th>数学含义与区分能力</th></tr></thead>
+          <tbody>
+            <tr><td><code>widths</code> 过滤 <code>width &gt; 0</code></td><td>只保留有前景像素的有效行，天然消除图形上下平移的影响。</td></tr>
+            <tr><td><code>top_ratio</code><br>顶行宽度比</td><td><code>widths[0] / widest</code>：顶部平底（如正五边形上平边）比值显著大（约 0.64），尖顶（圆、三角）接近 0.01。</td></tr>
+            <tr><td><code>average_ratio</code><br>平均宽度比</td><td><code>sum(widths) / (len(widths) * widest)</code>：衡量饱满度。等腰三角形面积约占外接矩形一半（约 0.50），圆形最饱满（约 0.76）。</td></tr>
+            <tr><td><code>drop_ratio</code><br>变窄行比例</td><td><code>drops / max(1, len(widths) - 1)</code>：从上到下逐行变窄的比例。正立等腰三角形一路变宽，变窄比例为 0；圆形与五边形下半段收窄，约为 0.30–0.52。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="svg-box" aria-label="三类图形行宽与三维特征编码对比示意图">
+        <svg viewBox="0 0 860 190" role="img" aria-label="圆形、等腰三角形与正五边形的行宽变化与三维比例编码对比">
+          <rect x="0" y="0" width="860" height="190" fill="#ffffff"/>
+          <!-- 圆形 -->
+          <rect x="14" y="14" width="264" height="162" rx="10" fill="#f7faff" stroke="#d5e2f3"/>
+          <text x="28" y="38" font-size="14" font-weight="700" fill="#0f2c59">模板 1：圆形（data/图形1）</text>
+          <rect x="122" y="52" width="12" height="10" rx="2" fill="#155eef"/>
+          <rect x="92" y="66" width="72" height="10" rx="2" fill="#155eef"/>
+          <rect x="74" y="80" width="108" height="10" rx="2" fill="#155eef"/>
+          <rect x="92" y="94" width="72" height="10" rx="2" fill="#f59e0b"/>
+          <rect x="122" y="108" width="12" height="10" rx="2" fill="#f59e0b"/>
+          <text x="28" y="140" font-size="12" fill="#475569">顶行窄 · 整体饱满 · 下半段变窄</text>
+          <text x="28" y="160" font-size="12.5" font-weight="700" fill="#155eef">编码：[0.0141, 0.7643, 0.3000]</text>
+
+          <!-- 等腰三角形 -->
+          <rect x="298" y="14" width="264" height="162" rx="10" fill="#f7fdf9" stroke="#cde8d8"/>
+          <text x="312" y="38" font-size="14" font-weight="700" fill="#0f5132">模板 2：等腰三角形（data/图形2）</text>
+          <rect x="424" y="52" width="12" height="10" rx="2" fill="#0f7b4c"/>
+          <rect x="412" y="66" width="36" height="10" rx="2" fill="#0f7b4c"/>
+          <rect x="398" y="80" width="64" height="10" rx="2" fill="#0f7b4c"/>
+          <rect x="384" y="94" width="92" height="10" rx="2" fill="#0f7b4c"/>
+          <rect x="370" y="108" width="120" height="10" rx="2" fill="#0f7b4c"/>
+          <text x="312" y="140" font-size="12" fill="#475569">顶行尖 · 平均宽约一半 · 全程不变窄</text>
+          <text x="312" y="160" font-size="12.5" font-weight="700" fill="#0f7b4c">编码：[0.0127, 0.5009, 0.0000]</text>
+
+          <!-- 正五边形 -->
+          <rect x="582" y="14" width="264" height="162" rx="10" fill="#fffaf3" stroke="#f0dbb8"/>
+          <text x="596" y="38" font-size="14" font-weight="700" fill="#7c4700">模板 3：正五边形（data/图形3）</text>
+          <rect x="676" y="52" width="76" height="10" rx="2" fill="#d97706"/>
+          <rect x="664" y="66" width="100" height="10" rx="2" fill="#d97706"/>
+          <rect x="654" y="80" width="120" height="10" rx="2" fill="#d97706"/>
+          <rect x="674" y="94" width="80" height="10" rx="2" fill="#b45309"/>
+          <rect x="702" y="108" width="24" height="10" rx="2" fill="#b45309"/>
+          <text x="596" y="140" font-size="12" fill="#475569">顶行平宽 · 先扩后收 · 下半段明显变窄</text>
+          <text x="596" y="160" font-size="12.5" font-weight="700" fill="#9a5b00">编码：[0.6418, 0.7067, 0.3710]</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 第 3 段 -->
+    <div class="stage-card">
+      <div class="stage-head">
+        <span class="stage-no">3</span>
+        <h3>逻辑推理与图库搜索：<code>identify(grid, library)</code> -- 曼哈顿距离择优匹配</h3>
+      </div>
+      <div class="stage-grid">
+        <div class="code-wrap">
+          <div class="code-head"><span>第 3 段 · 字典图库检索匹配</span><span>21 行</span></div>
+          <pre class="code-pre"><code>def identify(grid, library):
+    target = features(grid)
+    if target is None:
+        return "无法识别", None, {}
+
+    best_name = "无法识别"
+    best_distance = float("inf")
+    distances = {}
+
+    for name in library:
+        sample = features(library[name])
+        if sample is None:
+            continue
+
+        distance = 0.0
+        for i in range(len(target)):
+            distance += abs(target[i] - sample[i])
+        distances[name] = distance
+
+        if distance &lt; best_distance:
+            best_distance = distance
+            best_name = name
+
+    return best_name, target, distances</code></pre>
+        </div>
+        <table class="explain-table">
+          <thead><tr><th style="width:36%;">关键语句</th><th>作用与原理</th></tr></thead>
+          <tbody>
+            <tr><td><code>best_distance = float("inf")</code></td><td>初始最小距离设为正无穷，保证第一个有效模板一定能刷新记录。</td></tr>
+            <tr><td><code>for name in library:</code></td><td>顺序遍历标准图形库字典中的每一个模板名称。</td></tr>
+            <tr><td><code>abs(target[i] - sample[i])</code></td><td>计算三维特征逐项绝对差并求和（曼哈顿距离 L1），差值越小越相似。</td></tr>
+            <tr><td><code>distances[name] = distance</code></td><td>记录待测图与每个模板的具体距离，作为 2026 规则要求的「匹配依据」输出。</td></tr>
+            <tr><td><code>if distance &lt; best_distance:</code></td><td>打擂台更新当前最优距离与对应类别名，全部遍历完返回最终结论。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第 4 段 -->
+    <div class="stage-card">
+      <div class="stage-head">
+        <span class="stage-no">4</span>
+        <h3>主程序与结果展示：<code>main()</code> -- 建字典图库并输出完整依据</h3>
+      </div>
+      <div class="stage-grid">
+        <div class="code-wrap">
+          <div class="code-head"><span>第 4 段 · 主流程与全套信息输出</span><span>17 行核心</span></div>
+          <pre class="code-pre"><code>library = {
+    "圆形": read_grid(lib_dir / "图形1.txt"),
+    "等腰三角形": read_grid(lib_dir / "图形2.txt"),
+    "正五边形": read_grid(lib_dir / "图形3.txt"),
+}
+
+for i in range(1, 4):
+    file_name = f"图形{i}.txt"
+    grid = read_grid(test_dir / file_name)
+    label, target, distances = identify(grid, library)
+    fg_count = int(np.count_nonzero(grid))
+    detail = " | ".join(f"{k}:{v:.4f}" for k, v in distances.items())
+    print(f"{file_name}  识别为: {label}")
+    print(f"  原始数据: 尺寸={grid.shape}, 前景像素={fg_count}")
+    print(f"  特征编码: {format_vec(target)}")
+    print(f"  匹配距离: {detail}")</code></pre>
+        </div>
+        <table class="explain-table">
+          <thead><tr><th style="width:36%;">输出要素</th><th>对应 2026 规则要求</th></tr></thead>
+          <tbody>
+            <tr><td>字典 <code>library</code></td><td>直接契合规则「采用二维二值点阵列表、字典格式给出标准图库」的素材规范。</td></tr>
+            <tr><td>尺寸与前景像素数</td><td>体现预处理阶段的数据校验与像素统计。</td></tr>
+            <tr><td>三维特征编码</td><td>直观展示「知识表示」环节的量化结果，便于路演答辩讲解。</td></tr>
+            <tr><td>各模板匹配距离</td><td>完整呈现「图库搜索」与相似度判定依据，不是黑盒输出。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、实测数据与交互比对 -->
+  <section class="panel" id="sec-lab">
+    <h2>三、真实点阵实跑结果与距离比对演示 <span class="pill pill-green">data 图库 × data_mock2 待测</span></h2>
+    <p>以下数据全部来自 <code>python program_numpy_library.py</code> 在真实 100×100 点阵上的实测输出。点击下方按钮切换 3 份待测点阵，实时查看它与 3 个标准模板的逐项差值与最小距离命中情况。</p>
+
+    <div class="sample-tabs" id="sampleTabs" role="tablist" aria-label="选择待测点阵">
+      <button type="button" class="sample-btn active" data-idx="0">待测 1：data_mock2/图形1.txt</button>
+      <button type="button" class="sample-btn" data-idx="1">待测 2：data_mock2/图形2.txt</button>
+      <button type="button" class="sample-btn" data-idx="2">待测 3：data_mock2/图形3.txt</button>
+    </div>
+
+    <div class="lab-summary">
+      <div class="stat-box">
+        <small>待测点阵原始信息</small>
+        <strong id="labInfo">--</strong>
+      </div>
+      <div class="stat-box">
+        <small>待测三维特征编码 [顶行, 平均, 变窄]</small>
+        <strong id="labVec">--</strong>
+      </div>
+      <div class="stat-box winner">
+        <small>最小距离命中类别</small>
+        <strong id="labWinner">--</strong>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="explain-table dist-table" aria-label="待测图与标准图库三模板的距离明细">
+        <thead>
+          <tr>
+            <th>标准图库模板</th>
+            <th>模板编码 [顶行, 平均, 变窄]</th>
+            <th>|顶行差|</th>
+            <th>|平均差|</th>
+            <th>|变窄差|</th>
+            <th>曼哈顿总距离</th>
+            <th style="width:18%;">差距条（越短越像）</th>
+          </tr>
+        </thead>
+        <tbody id="distBody"></tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:14px;">
+      <strong>为什么缩放和顺序打乱后依然全部认对？</strong>因为 3 项特征全部是「比值」而非绝对像素数。当图形等比例缩小或放大时，分子与分母同步缩放，比例保持稳定；即使 <code>data_mock2</code> 打乱了文件编号且缩小了图形尺寸，程序仍准确依次识别为 <strong>等腰三角形（0.0088）、正五边形（0.6491）、圆形（0.0217）</strong>。
+    </div>
+  </section>
+
+  <!-- 四、考场易错点与默写清单 -->
+  <section class="panel" id="sec-check">
+    <h2>四、考场易错点与 60 秒自查清单 <span class="pill pill-amber">赛前必看</span></h2>
+    <div class="pitfalls">
+      <div class="pitfall">
+        <b>1. 忘记 <code>if not widths: return None</code></b>
+        如果遇到全 0 空白点阵，直接执行 <code>max(widths)</code> 会触发 <code>ValueError</code> 崩溃。保留空图判断属于 2026 规则「越界与异常校验」加分项。
+      </div>
+      <div class="pitfall">
+        <b>2. 算变窄比例时分母写成 <code>len(widths) - 1</code></b>
+        若图形高度仅有 1 行，分母为 0 会报除零错误。固定写 <code>max(1, len(widths) - 1)</code> 即可一劳永逸避免除零。
+      </div>
+      <div class="pitfall">
+        <b>3. 曼哈顿距离漏写 <code>abs()</code> 绝对值</b>
+        不加绝对值时，正差与负差会互相抵消，导致完全不同的图形算出接近 0 的假距离。每一维差值都必须套 <code>abs()</code>。
+      </div>
+      <div class="pitfall">
+        <b>4. 每次比较新模板前未把 <code>distance = 0.0</code> 清零</b>
+        若把 <code>distance = 0.0</code> 误写在 <code>for name in library:</code> 循环外面，后面模板的距离会不断叠加，导致永远只命中第一个模板。
+      </div>
+      <div class="pitfall">
+        <b>5. 赛场答辩怎么讲清「表示 -- 推理 -- 搜索」</b>
+        一句话口径：用三维比例向量做<strong>知识表示</strong>；用逐项绝对差与最小距离规则做<strong>逻辑推理</strong>；用循环遍历标准字典图库做<strong>图库搜索</strong>。
+      </div>
+      <div class="pitfall">
+        <b>6. 局限性与改进方向（答辩创新加分）</b>
+        若现场出现「旋转后的三角形」或「空心/实心同轮廓图形」，仅靠 3 个行宽比例可能混淆；可在编码中补充第 4 维「空心率 / 顶点数（路线 A 的 <code>zj</code> 转角数）」，即成更强的多维特征向量。
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    2026 年中小学人工智能素养提升实践活动 · 图像识别 B 方案完整代码页<br>
+    源文件：03_图像识别/00_完整程序/program_numpy_library.py · 离线单文件 · 零外链
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var CODE_FULL = [
+    '# -*- coding: utf-8 -*-',
+    '"""',
+    '2026 图像识别赛项 · 完整程序（路线 B：NumPy 特征量化编码 + 字典图库检索匹配版）',
+    '"""',
+    '',
+    'from pathlib import Path',
+    'import numpy as np',
+    '',
+    '',
+    'def read_grid(path):',
+    '    """逐行读取 0/1 点阵文本并转换为 NumPy 二维整型数组。"""',
+    '    grid = []',
+    '    with open(path, "r", encoding="utf-8") as file:',
+    '        for line in file:',
+    '            line = line.strip()',
+    '            if line:',
+    '                row = [int(pixel) for pixel in line]',
+    '                grid.append(row)',
+    '    return np.array(grid, dtype=int)',
+    '',
+    '',
+    'def features(grid):',
+    '    """提取三维尺度不变比例特征编码：[顶行宽度比, 平均宽度比, 变窄比例]。"""',
+    '    widths = []',
+    '    for row in grid:',
+    '        width = int(np.count_nonzero(row))',
+    '        if width > 0:',
+    '            widths.append(width)',
+    '    if not widths:',
+    '        return None',
+    '',
+    '    widest = max(widths)',
+    '    drops = 0',
+    '    for i in range(1, len(widths)):',
+    '        if widths[i] < widths[i - 1]:',
+    '            drops += 1',
+    '',
+    '    # 量化编码：将不同尺寸图形压缩为 [0, 1] 区间内的三维比例向量',
+    '    top_ratio = widths[0] / widest',
+    '    average_ratio = sum(widths) / (len(widths) * widest)',
+    '    drop_ratio = drops / max(1, len(widths) - 1)',
+    '    return [top_ratio, average_ratio, drop_ratio]',
+    '',
+    '',
+    'def identify(grid, library):',
+    '    """遍历字典图库比对特征编码，返回最优匹配类别、待测特征及各模板距离明细。"""',
+    '    target = features(grid)',
+    '    if target is None:',
+    '        return "无法识别", None, {}',
+    '',
+    '    best_name = "无法识别"',
+    '    best_distance = float("inf")',
+    '    distances = {}',
+    '',
+    '    for name in library:',
+    '        sample = features(library[name])',
+    '        if sample is None:',
+    '            continue',
+    '',
+    '        # 曼哈顿距离（L1 距离）：逐项累加绝对差，差值越小越相似',
+    '        distance = 0.0',
+    '        for i in range(len(target)):',
+    '            distance += abs(target[i] - sample[i])',
+    '        distances[name] = distance',
+    '',
+    '        if distance < best_distance:',
+    '            best_distance = distance',
+    '            best_name = name',
+    '',
+    '    return best_name, target, distances',
+    '',
+    '',
+    'def format_vec(vec):',
+    '    """将三维特征向量格式化为保留 4 位小数的字符串。"""',
+    '    return "[" + ", ".join(f"{v:.4f}" for v in vec) + "]"',
+    '',
+    '',
+    'def main():',
+    '    base_dir = Path(__file__).resolve().parent',
+    '    lib_dir = base_dir / "data"',
+    '    test_dir = base_dir / "data_mock2"',
+    '',
+    '    # 1. 构建标准字典图库（模板名称 -> 二维点阵）',
+    '    library = {',
+    '        "圆形": read_grid(lib_dir / "图形1.txt"),',
+    '        "等腰三角形": read_grid(lib_dir / "图形2.txt"),',
+    '        "正五边形": read_grid(lib_dir / "图形3.txt"),',
+    '    }',
+    '',
+    '    print("=== 标准图库特征编码（表示） ===")',
+    '    for name, template in library.items():',
+    '        vec = features(template)',
+    '        fg_count = int(np.count_nonzero(template))',
+    '        print(f"  模板 [{name}]  尺寸={template.shape}  前景像素={fg_count}  编码={format_vec(vec)}")',
+    '',
+    '    print("\\n=== 待测图形检索匹配结果（推理与搜索） ===")',
+    '    for i in range(1, 4):',
+    '        file_name = f"图形{i}.txt"',
+    '        grid = read_grid(test_dir / file_name)',
+    '        label, target, distances = identify(grid, library)',
+    '        fg_count = int(np.count_nonzero(grid))',
+    '        detail = " | ".join(f"{k}:{v:.4f}" for k, v in distances.items())',
+    '        print(f"{file_name}  识别为: {label}")',
+    '        print(f"  原始数据: 尺寸={grid.shape}, 前景像素={fg_count}")',
+    '        print(f"  特征编码: {format_vec(target)}")',
+    '        print(f"  匹配距离: {detail}")',
+    '',
+    '',
+    'if __name__ == "__main__":',
+    '    main()'
+  ].join("\n");
+
+  var CODE_EXAM = [
+    'import numpy as np',
+    '',
+    '',
+    'def read_grid(path):',
+    '    grid = []',
+    '    with open(path, "r", encoding="utf-8") as file:',
+    '        for line in file:',
+    '            line = line.strip()',
+    '            if line:',
+    '                grid.append([int(pixel) for pixel in line])',
+    '    return np.array(grid, dtype=int)',
+    '',
+    '',
+    'def features(grid):',
+    '    widths = []',
+    '    for row in grid:',
+    '        width = int(np.count_nonzero(row))',
+    '        if width > 0:',
+    '            widths.append(width)',
+    '    if not widths:',
+    '        return None',
+    '    widest = max(widths)',
+    '    drops = 0',
+    '    for i in range(1, len(widths)):',
+    '        if widths[i] < widths[i - 1]:',
+    '            drops += 1',
+    '    top_ratio = widths[0] / widest',
+    '    average_ratio = sum(widths) / (len(widths) * widest)',
+    '    drop_ratio = drops / max(1, len(widths) - 1)',
+    '    return [top_ratio, average_ratio, drop_ratio]',
+    '',
+    '',
+    'def identify(grid, library):',
+    '    target = features(grid)',
+    '    if target is None:',
+    '        return "无法识别"',
+    '    best_name = "无法识别"',
+    '    best_distance = float("inf")',
+    '    for name in library:',
+    '        sample = features(library[name])',
+    '        if sample is None:',
+    '            continue',
+    '        distance = 0.0',
+    '        for i in range(len(target)):',
+    '            distance += abs(target[i] - sample[i])',
+    '        if distance < best_distance:',
+    '            best_distance = distance',
+    '            best_name = name',
+    '    return best_name',
+    '',
+    '',
+    'library = {',
+    '    "圆形": read_grid("data/图形1.txt"),',
+    '    "等腰三角形": read_grid("data/图形2.txt"),',
+    '    "正五边形": read_grid("data/图形3.txt"),',
+    '}',
+    '',
+    'for i in range(1, 4):',
+    '    name = f"图形{i}.txt"',
+    '    grid = read_grid("data_mock2/" + name)',
+    '    print(f"{name}  识别为: {identify(grid, library)}")'
+  ].join("\n");
+
+  var CLOZE_PATTERNS = [
+    'np.array(grid, dtype=int)',
+    'int(np.count_nonzero(row))',
+    'widths[0] / widest',
+    'sum(widths) / (len(widths) * widest)',
+    'drops / max(1, len(widths) - 1)',
+    'float("inf")',
+    'abs(target[i] - sample[i])',
+    'distance < best_distance'
+  ];
+
+  var currentVer = "full";
+  var clozeOn = false;
+  var codeDisplay = document.getElementById("codeDisplay");
+  var codeWrap = document.getElementById("codeWrap");
+  var codeFileName = document.getElementById("codeFileName");
+  var copyStatus = document.getElementById("copyStatus");
+  var clozeBtn = document.getElementById("clozeBtn");
+
+  function escHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlightCloze(escapedLine) {
+    var out = escapedLine;
+    for (var i = 0; i < CLOZE_PATTERNS.length; i++) {
+      var pat = escHtml(CLOZE_PATTERNS[i]);
+      if (out.indexOf(pat) !== -1) {
+        out = out.split(pat).join('<span class="blank-token" title="点击显示答案">' + pat + '</span>');
+      }
+    }
+    return out;
+  }
+
+  function getCurrentCode() {
+    return currentVer === "full" ? CODE_FULL : CODE_EXAM;
+  }
+
+  function renderCode() {
+    var lines = getCurrentCode().split("\n");
+    var html = [];
+    for (var i = 0; i < lines.length; i++) {
+      var num = i + 1;
+      var content = highlightCloze(escHtml(lines[i]));
+      html.push('<span class="code-line"><span class="ln">' + num + '</span>' + content + '</span>');
+    }
+    codeDisplay.innerHTML = html.join("\n");
+    codeFileName.textContent = currentVer === "full"
+      ? "program_numpy_library.py（完整运行版 · " + lines.length + " 行）"
+      : "考场精简背诵版（约 " + lines.length + " 行，在 00_完整程序/ 下直接可运行）";
+  }
+
+  var verBtns = document.querySelectorAll(".seg-btn[data-ver]");
+  for (var v = 0; v < verBtns.length; v++) {
+    verBtns[v].addEventListener("click", function () {
+      for (var k = 0; k < verBtns.length; k++) {
+        verBtns[k].classList.remove("active");
+        verBtns[k].setAttribute("aria-selected", "false");
+      }
+      this.classList.add("active");
+      this.setAttribute("aria-selected", "true");
+      currentVer = this.getAttribute("data-ver");
+      renderCode();
+    });
+  }
+
+  clozeBtn.addEventListener("click", function () {
+    clozeOn = !clozeOn;
+    if (clozeOn) {
+      codeWrap.classList.add("cloze-on");
+      clozeBtn.textContent = "关闭挖空（显示全部）";
+      clozeBtn.setAttribute("aria-pressed", "true");
+    } else {
+      codeWrap.classList.remove("cloze-on");
+      clozeBtn.textContent = "开启挖空默写";
+      clozeBtn.setAttribute("aria-pressed", "false");
+      var revealed = codeDisplay.querySelectorAll(".blank-token.revealed");
+      for (var r = 0; r < revealed.length; r++) {
+        revealed[r].classList.remove("revealed");
+      }
+    }
+  });
+
+  codeDisplay.addEventListener("click", function (evt) {
+    if (!clozeOn) return;
+    var target = evt.target;
+    if (target && target.classList && target.classList.contains("blank-token")) {
+      target.classList.toggle("revealed");
+    }
+  });
+
+  function copyFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "readonly");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var text = getCurrentCode();
+    function showDone(ok) {
+      copyStatus.textContent = ok
+        ? "已复制到剪贴板（" + (currentVer === "full" ? "完整运行版" : "考场精简背诵版") + "）"
+        : "当前浏览器禁止自动复制，请选中代码块按 Ctrl+C 复制";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showDone(true);
+      }, function () {
+        showDone(copyFallback(text));
+      });
+    } else {
+      showDone(copyFallback(text));
+    }
+  });
+
+  document.getElementById("printBtn").addEventListener("click", function () {
+    window.print();
+  });
+
+  /* 三、实测数据距离比对实验室（全部来自 program_numpy_library.py 实跑数据） */
+  var LIBRARY_DATA = [
+    { name: "圆形", vec: [0.0140845, 0.7643003, 0.3000000] },
+    { name: "等腰三角形", vec: [0.0126582, 0.5009042, 0.0000000] },
+    { name: "正五边形", vec: [0.6417910, 0.7067046, 0.3709677] }
+  ];
+
+  var SAMPLES = [
+    {
+      file: "data_mock2/图形1.txt",
+      shape: "100 × 100",
+      fg: 1836,
+      vec: [0.0149254, 0.5074627, 0.0000000]
+    },
+    {
+      file: "data_mock2/图形2.txt",
+      shape: "100 × 100",
+      fg: 2003,
+      vec: [0.2835821, 0.5640664, 0.5192308]
+    },
+    {
+      file: "data_mock2/图形3.txt",
+      shape: "100 × 100",
+      fg: 2121,
+      vec: [0.0188679, 0.7550798, 0.3076923]
+    }
+  ];
+
+  function fmt4(num) { return num.toFixed(4); }
+  function fmtVec(vec) { return "[" + fmt4(vec[0]) + ", " + fmt4(vec[1]) + ", " + fmt4(vec[2]) + "]"; }
+
+  function renderSample(idx) {
+    var item = SAMPLES[idx];
+    var results = [];
+    var bestIdx = 0;
+    var bestDist = Infinity;
+    var maxDist = 0.0001;
+
+    for (var i = 0; i < LIBRARY_DATA.length; i++) {
+      var tpl = LIBRARY_DATA[i];
+      var d0 = Math.abs(item.vec[0] - tpl.vec[0]);
+      var d1 = Math.abs(item.vec[1] - tpl.vec[1]);
+      var d2 = Math.abs(item.vec[2] - tpl.vec[2]);
+      var total = d0 + d1 + d2;
+      results.push({ tpl: tpl, d0: d0, d1: d1, d2: d2, total: total });
+      if (total < bestDist) {
+        bestDist = total;
+        bestIdx = i;
+      }
+      if (total > maxDist) {
+        maxDist = total;
+      }
+    }
+
+    document.getElementById("labInfo").textContent = item.file + " · " + item.shape + " · 前景 " + item.fg + " 像素";
+    document.getElementById("labVec").textContent = fmtVec(item.vec);
+    document.getElementById("labWinner").textContent = LIBRARY_DATA[bestIdx].name + "（最小距离 " + fmt4(bestDist) + "）";
+
+    var rowsHtml = [];
+    for (var r = 0; r < results.length; r++) {
+      var rec = results[r];
+      var isWin = r === bestIdx;
+      var pct = Math.max(4, Math.round((rec.total / maxDist) * 100));
+      rowsHtml.push(
+        '<tr class="' + (isWin ? 'winner-row' : '') + '">' +
+          '<td>' + rec.tpl.name + (isWin ? '（命中）' : '') + '</td>' +
+          '<td><code>' + fmtVec(rec.tpl.vec) + '</code></td>' +
+          '<td>' + fmt4(rec.d0) + '</td>' +
+          '<td>' + fmt4(rec.d1) + '</td>' +
+          '<td>' + fmt4(rec.d2) + '</td>' +
+          '<td><strong>' + fmt4(rec.total) + '</strong></td>' +
+          '<td><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div></td>' +
+        '</tr>'
+      );
+    }
+    document.getElementById("distBody").innerHTML = rowsHtml.join("");
+  }
+
+  var sampleBtns = document.querySelectorAll("#sampleTabs .sample-btn");
+  for (var s = 0; s < sampleBtns.length; s++) {
+    sampleBtns[s].addEventListener("click", function () {
+      for (var k = 0; k < sampleBtns.length; k++) {
+        sampleBtns[k].classList.remove("active");
+      }
+      this.classList.add("active");
+      renderSample(parseInt(this.getAttribute("data-idx"), 10));
+    });
+  }
+
+  renderCode();
+  renderSample(0);
+}());
+</script>
+
+</body>
+</html>

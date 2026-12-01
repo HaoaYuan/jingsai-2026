@@ -1,0 +1,2 @@
+# Point grids use CRLF in every checkout.
+/03_图像识别/**/图形*.txt text eol=crlf

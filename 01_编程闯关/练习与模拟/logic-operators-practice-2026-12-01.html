@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>与、或、非 · 学生练习</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f8f5eb; --ink: #112e31; --muted: #425e5c; --dark: #10383a; --accent: #a83d22;
+    --line: #c6cec2; --white: #fffdf6; --success: #185b34; --error: #9b3023;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.62 "Microsoft YaHei", "PingFang SC", sans-serif; }
+  button, select, textarea { font: inherit; }
+  button, select { cursor: pointer; }
+  a { color: inherit; text-underline-offset: .23em; }
+  :focus-visible { outline: 3px solid #b94e24; outline-offset: 4px; }
+  h1, h2, h3, p { margin: 0; }
+  code, pre, textarea { font-family: Consolas, "Cascadia Mono", monospace; }
+  code { overflow-wrap: anywhere; }
+  .shell { width: min(1060px, calc(100% - 68px)); margin-inline: auto; }
+  .hero { background: var(--dark); color: #fff; padding-block: 22px 36px; }
+  .hero a { color: #d9eee2; font-size: .88em; }
+  .hero a:focus-visible { outline-color: #ffcc78; }
+  .hero h1 { margin: 16px 0 5px; font-size: clamp(2.7rem, 7vw, 5.5rem); line-height: 1.07; letter-spacing: -.045em; }
+  .hero h1 span { color: #ffcc78; }
+  .hero h1 small { margin-inline-start: .3em; font-size: .64em; letter-spacing: -.02em; }
+  .hero p { color: #def0e7; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px 22px; border-bottom: 1px solid var(--line); padding-block: 13px; }
+  .jump a { font-weight: 700; }
+  section { padding-block: 28px 36px; border-bottom: 1px solid var(--line); }
+  h2 { color: var(--ink); font-size: clamp(1.75rem, 4.5vw, 2.85rem); line-height: 1.17; margin-bottom: 9px; letter-spacing: -.055em; }
+  h3 { font-size: 1.22rem; line-height: 1.3; margin-bottom: 7px; }
+  .note { color: var(--muted); }
+  .questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 17px; }
+  .questions pre { margin: .15em .4em .5em; font-size: .9em; white-space: pre-wrap; overflow-wrap: anywhere; }
+  fieldset { min-inline-size: 0; margin: 0; padding: 12px; border: 1px solid var(--line); background: var(--white); }
+  fieldset legend { max-width: 100%; font-weight: 700; padding-inline: 6px; }
+  fieldset label { display: flex; min-height: 39px; align-items: center; gap: 10px; padding: 5px 7px; cursor: pointer; }
+  fieldset label:hover { background: #edf0e5; }
+  fieldset input { margin: 0; min-width: 17px; min-height: 17px; accent-color: var(--dark); }
+  fieldset[data-result="wrong"], fieldset[data-result="missing"] { border-color: var(--error); }
+  fieldset[data-result="right"] { border-color: var(--success); }
+  .feedback { margin-top: 6px; padding: 6px 8px; font-size: .91em; background: #f6e7df; color: var(--error); }
+  [data-result="right"] .feedback { background: #e9f3e6; color: var(--success); }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 14px; }
+  .button { padding: 6px 13px; min-height: 42px; background: var(--dark); color: #fff; border: 1px solid var(--dark); font-weight: 700; }
+  .button:hover { background: #215557; }
+  .button.secondary { background: var(--white); color: var(--dark); }
+  .button.secondary:hover { background: #e9eee1; }
+  #quiz-status, #check-status { font-weight: 700; }
+  [data-kind="error"] { color: var(--error); }
+  [data-kind="success"] { color: var(--success); }
+  .problem { margin-block: 17px; border-left: 4px solid var(--accent); padding-left: 14px; }
+  .problem p + p { margin-top: 6px; }
+  .workbench { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .panel { border: 1px solid var(--line); background: var(--white); padding: clamp(13px, 2.2vw, 24px); min-width: 0; }
+  .panel label { display: block; font-weight: 700; margin-bottom: 4px; }
+  textarea, select { width: 100%; border: 1px solid #879f95; border-radius: 0; background: #fff; color: var(--ink); padding: 7px 9px; }
+  textarea { display: block; resize: vertical; line-height: 1.5; }
+  #draft { margin-block: 11px; min-height: 240px; tab-size: 4; }
+  #actual { min-height: 60px; margin-bottom: 10px; }
+  .samples { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 10px 14px; }
+  .sample-caption { margin-bottom: 3px; font-size: .88em; font-weight: 700; color: var(--muted); }
+  .sample pre { margin: 0; min-height: 88px; padding: 7px 10px; background: #e7ede4; line-height: 1.45; white-space: pre-wrap; }
+  #checks-count, #copy-status { font-size: .88em; color: var(--muted); }
+  details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 9px; }
+  summary { cursor: pointer; font-weight: 700; width: fit-content; }
+  details p { margin-top: 6px; }
+  .site-foot { padding-block: 15px 24px; color: var(--muted); font-size: .86em; }
+  @media (max-width: 700px) {
+    .shell { width: calc(100% - 32px); }
+    .questions, .workbench { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding-block: 16px 23px; }
+    #draft { min-height: 185px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <a href="../../practice.html#coding">返回学生练习目录</a>
+    <h1><span>与、或、非</span><small>练习</small></h1>
+    <p>先判断条件的真假，再写程序比较三个数。</p>
+  </div>
+</header>
+<main class="shell">
+  <nav class="jump" aria-label="练习目录"><a href="#quiz-section">选择题</a><a href="#programming">编程测试</a></nav>
+  <p class="note" id="storage-note" role="status" hidden>当前浏览器无法保存作答和草稿，关闭或刷新页面前可以复制代码。</p>
+
+  <section id="quiz-section" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">先判断，再提交</h2>
+    <p class="note">每题选一个答案。做完 6 题后提交，查看得分和解析。</p>
+    <form id="quiz">
+      <div class="questions">
+        <fieldset data-question="and">
+          <legend>1. <code>True and False</code> 的结果是什么？</legend>
+          <label><input type="radio" name="and" value="true"> <code>True</code></label>
+          <label><input type="radio" name="and" value="false"> <code>False</code></label>
+          <label><input type="radio" name="and" value="error"> 报错</label>
+          <p class="feedback" hidden></p>
+        </fieldset>
+        <fieldset data-question="or">
+          <legend>2. 下雨或地面湿滑就改到室内。两个条件都成立时，结果是什么？</legend>
+          <label><input type="radio" name="or" value="false"> 继续在室外上课</label>
+          <label><input type="radio" name="or" value="true"> 改到室内</label>
+          <label><input type="radio" name="or" value="unknown"> 无法判断</label>
+          <p class="feedback" hidden></p>
+        </fieldset>
+        <fieldset data-question="not">
+          <legend>3. <code>not (7 == 3)</code> 的结果是什么？</legend>
+          <label><input type="radio" name="not" value="false"> <code>False</code></label>
+          <label><input type="radio" name="not" value="error"> 报错</label>
+          <label><input type="radio" name="not" value="true"> <code>True</code></label>
+          <p class="feedback" hidden></p>
+        </fieldset>
+        <fieldset data-question="range">
+          <legend>4. 哪个条件表示 <code>x</code> 在 5 到 10 之间，包含 5 和 10？</legend>
+          <label><input type="radio" name="range" value="strict"> <code>x &gt; 5 and x &lt; 10</code></label>
+          <label><input type="radio" name="range" value="or"> <code>x &gt;= 5 or x &lt;= 10</code></label>
+          <label><input type="radio" name="range" value="and"> <code>x &gt;= 5 and x &lt;= 10</code></label>
+          <p class="feedback" hidden></p>
+        </fieldset>
+        <fieldset data-question="branch">
+          <legend>5. <code>score = 75</code>，下面会输出什么？</legend>
+          <pre><code>if score &gt;= 60 and score &lt; 80:
+    print("B")
+else:
+    print("A")</code></pre>
+          <label><input type="radio" name="branch" value="B"> <code>B</code></label>
+          <label><input type="radio" name="branch" value="A"> <code>A</code></label>
+          <label><input type="radio" name="branch" value="both"> 两个都输出</label>
+          <p class="feedback" hidden></p>
+        </fieldset>
+        <fieldset data-question="compare">
+          <legend>6. <code>9 &gt; 4 and 9 &gt; 12</code> 的结果是什么？</legend>
+          <label><input type="radio" name="compare" value="true"> <code>True</code></label>
+          <label><input type="radio" name="compare" value="false"> <code>False</code></label>
+          <label><input type="radio" name="compare" value="error"> 报错</label>
+          <p class="feedback" hidden></p>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <button type="submit" class="button">提交判分</button>
+        <button type="reset" class="button secondary">重做选择题</button>
+        <p id="quiz-status" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="programming" aria-labelledby="programming-title">
+    <h2 id="programming-title">三个数比大小</h2>
+    <div class="problem">
+      <p><strong>必做 · 输出最大值</strong></p>
+      <p>读入 3 个整数，每行 1 个。输出一行，只写最大值。有几个数并列最大时，只输出一次这个值。</p>
+      <p>用比较运算、<code>and</code> 和 <code>if / elif / else</code> 完成判断。输入可以包含负数和重复值。</p>
+    </div>
+    <div class="workbench">
+      <div class="panel">
+        <label for="draft">Python 代码草稿</label>
+        <p class="note">补完代码后复制到 IDLE 的编辑窗口，保存并按 F5 运行。每输一个数，按一次回车。</p>
+        <textarea id="draft" rows="9" spellcheck="false" autocorrect="off" autocapitalize="off">a = int(input())
+b = int(input())
+c = int(input())
+
+# 从这里写判断</textarea>
+        <div class="actions"><button id="copy" class="button secondary" type="button">复制代码</button><p id="copy-status" role="status"></p></div>
+        <details>
+          <summary>查看提示</summary>
+          <p>判断一个数是不是最大值，需要把它分别和另外两个数比较。想一想，比较时要怎样保留相等的情况。</p>
+        </details>
+      </div>
+      <div class="panel">
+        <label for="case">选择测试数据</label>
+        <select id="case">
+          <option value="0">第 1 组 · 第二个数最大</option>
+          <option value="1">第 2 组 · 第一个数最大</option>
+          <option value="2">第 3 组 · 第三个数最大</option>
+          <option value="3">第 4 组 · 有两个并列最大</option>
+          <option value="4">第 5 组 · 三个数相等</option>
+          <option value="5">第 6 组 · 三个数都是负数</option>
+        </select>
+        <div class="samples">
+          <div class="sample"><p class="sample-caption">输入</p><pre id="sample-input">4
+9
+2</pre></div>
+          <div class="sample"><p class="sample-caption">预期输出</p><pre id="sample-output">9</pre></div>
+        </div>
+        <label for="actual">粘贴 IDLE 中的实际输出</label>
+        <textarea id="actual" rows="2" spellcheck="false"></textarea>
+        <div class="actions">
+          <button class="button" id="check" type="button">核对本组输出</button>
+          <p id="checks-count">已核对 0 / 6 组</p>
+        </div>
+        <p id="check-status" role="status"></p>
+      </div>
+    </div>
+    <details>
+      <summary>选做 · 从小到大排序</summary>
+      <p>沿用相同的输入方式。一行输出 3 个数，用一个空格隔开，保留重复值。依次输入 5、2、5，应输出 <code>2 5 5</code>。</p>
+    </details>
+  </section>
+  <footer class="site-foot">离线练习。选择题作答和代码草稿保存在当前浏览器。</footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  function byId(id) { return document.getElementById(id); }
+  function store(action, key, value) {
+    try {
+      if (action === 'read') return localStorage.getItem(key);
+      localStorage.setItem(key, value);
+    } catch (error) {
+      byId('storage-note').hidden = false;
+    }
+    return null;
+  }
+  function status(node, message, kind) {
+    node.textContent = message;
+    node.dataset.kind = kind || '';
+  }
+
+  var quizKey = 'ck_logic_operators_quiz_v1';
+  var draftKey = 'ck_draft_logic_operators_v1';
+  var bank = {
+    and: ['false', 'False。and 要求两个条件都成立。'],
+    or: ['true', '改到室内。or 表示至少一个成立，两个都成立也符合条件。'],
+    not: ['true', 'True。7 == 3 得到 False，not 把它变成 True。'],
+    range: ['and', 'x >= 5 and x <= 10。上下限条件都要成立，等号把边界值也包含进来。'],
+    branch: ['B', 'B。75 大于或等于 60，也小于 80，if 的条件成立。'],
+    compare: ['false', 'False。9 > 4 成立，9 > 12 不成立，and 的结果是 False。']
+  };
+  var quiz = byId('quiz');
+  var quizStatus = byId('quiz-status');
+  var questions = Array.from(quiz.querySelectorAll('[data-question]'));
+  var saved = {};
+  try {
+    saved = JSON.parse(store('read', quizKey)) || {};
+  } catch (error) {
+    saved = {};
+  }
+  questions.forEach(function (field) {
+    var name = field.dataset.question;
+    Array.from(field.querySelectorAll('input')).forEach(function (input) {
+      input.checked = saved[name] === input.value;
+    });
+  });
+  function selected(field) { return field.querySelector('input:checked'); }
+  function clearFeedback(field) {
+    field.removeAttribute('data-result');
+    field.querySelector('.feedback').hidden = true;
+  }
+  quiz.addEventListener('change', function (event) {
+    var answers = {};
+    questions.forEach(function (field) {
+      var input = selected(field);
+      if (input) answers[field.dataset.question] = input.value;
+    });
+    store('write', quizKey, JSON.stringify(answers));
+    clearFeedback(event.target.closest('[data-question]'));
+    status(quizStatus, '', '');
+  });
+  quiz.addEventListener('reset', function () {
+    questions.forEach(clearFeedback);
+    store('write', quizKey, '{}');
+    status(quizStatus, '可以重新作答。', '');
+  });
+  quiz.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var missing = questions.filter(function (field) { return !selected(field); });
+    if (missing.length) {
+      missing.forEach(function (field) { field.dataset.result = 'missing'; });
+      status(quizStatus, '还差 ' + missing.length + ' 题。先完成全部选择题。', 'error');
+      missing[0].querySelector('input').focus();
+      return;
+    }
+    var correct = 0;
+    questions.forEach(function (field) {
+      var item = bank[field.dataset.question];
+      var right = selected(field).value === item[0];
+      var feedback = field.querySelector('.feedback');
+      field.dataset.result = right ? 'right' : 'wrong';
+      feedback.textContent = (right ? '答对了。' : '再想一想。') + item[1];
+      feedback.hidden = false;
+      if (right) correct += 1;
+    });
+    status(quizStatus, '答对 ' + correct + ' / ' + questions.length + ' 题。', correct === questions.length ? 'success' : '');
+  });
+
+  var draft = byId('draft');
+  var draftText = store('read', draftKey);
+  if (draftText !== null) draft.value = draftText;
+  var copyStatus = byId('copy-status');
+  function tryLegacyCopy() {
+    draft.focus();
+    draft.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (error) {}
+    status(copyStatus, copied ? '代码已复制。' : '代码已选中，按 Ctrl+C 复制。');
+  }
+  byId('copy').addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(draft.value).then(function () {
+        status(copyStatus, '代码已复制。');
+      }, tryLegacyCopy);
+    } else {
+      tryLegacyCopy();
+    }
+  });
+
+  var cases = [
+    [[4, 9, 2], '9'], [[9, 4, 2], '9'], [[2, 4, 9], '9'],
+    [[5, 5, 2], '5'], [[6, 6, 6], '6'], [[-7, -2, -10], '-2']
+  ];
+  var passed = new Set();
+  var select = byId('case');
+  var actual = byId('actual');
+  var checkStatus = byId('check-status');
+  function updateCount() {
+    byId('checks-count').textContent = '已核对 ' + passed.size + ' / ' + cases.length + ' 组';
+  }
+  function showCase() {
+    var item = cases[Number(select.value)];
+    byId('sample-input').textContent = item[0].join('\n');
+    byId('sample-output').textContent = item[1];
+    actual.value = '';
+    status(checkStatus, '', '');
+  }
+  select.addEventListener('change', showCase);
+  actual.addEventListener('input', function () { status(checkStatus, '', ''); });
+  draft.addEventListener('input', function () {
+    store('write', draftKey, draft.value);
+    passed.clear();
+    updateCount();
+    actual.value = '';
+    status(copyStatus, '');
+    status(checkStatus, '', '');
+  });
+  byId('check').addEventListener('click', function () {
+    var output = actual.value.trim();
+    if (!output) {
+      status(checkStatus, '先输入或粘贴本组的实际输出。', 'error');
+      actual.focus();
+      return;
+    }
+    var index = Number(select.value);
+    var expected = cases[index][1];
+    if (output === expected) {
+      passed.add(index);
+      status(checkStatus, '本组输出一致。', 'success');
+    } else {
+      passed.delete(index);
+      status(checkStatus, '本组预期输出 ' + expected + '。核对输入顺序，并确认只粘贴了程序输出。', 'error');
+    }
+    updateCount();
+  });
+  showCase();
+}());
+</script>
+</body>
+</html>

@@ -2,6 +2,10 @@
 .tmp/
 **/.tmp/
 
+# Local tool state and locks
+/.mimosa/
+/.video_agent/
+
 # Python bytecode & cache
 __pycache__/
 *.py[cod]

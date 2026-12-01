@@ -2,12 +2,21 @@
 # -*- coding: utf-8 -*-
 """数学原理课程网页生成器（单内容源）。
 
-内容源是本目录下的两份 Markdown：
+小学数学主课：elementary-math-lessons.md 与教师工具/elementary-math-exercises.md。
+  生成 index.html、elementary-math/ 周页和独立教师参考解。
+
+小学奥数思维提高课：olympiad-lessons.md 与教师工具/olympiad-exercises.md。
+  生成 olympiad.html、olympiad/ 周页和独立教师参考解。
+
+通用编程数学拓展：
+  coding-math-lessons.md、教师工具/coding-math-exercises.md
+  生成 general.html、coding-math/week-01.html 至 week-16.html 和教师参考解。
+
+跨赛项拓展归档：
   数学原理与编程实现.md   每周一个数学原理（周二学）
   数学原理泛化练习.md     周三、周四的泛化题（周三周四练）
 
-产出 39 个离线单文件网页（CSS/JS 全部内嵌，零外部请求，JS 兼容 ES2017）：
-  index.html               总览：使用说明、每周入口、总进度
+  archive.html             归档总览：使用说明、每周入口、总进度
   每周一页/第NN周_*.html    每周一个独立网页：周二学原理 / 周三变式 / 周四迁移 / 挑战与整理，共 16 个
   每周一页/补充XX_*.html    每个补充选题一个独立网页，共 20 个
   数学原理与编程实现.html   原理文档全文（左侧目录、代码可复制）
@@ -16,12 +25,14 @@
 进度存储：localStorage 键名 mp_progress_v1（已完成题目）、mp_settings_v1（显示偏好）。
 
 用法：
-  python 04_数学原理/教师工具/生成数学原理网页.py             生成 39 个网页
+  python 04_数学原理/教师工具/生成数学原理网页.py             生成全部 93 个网页
   python 04_数学原理/教师工具/生成数学原理网页.py --selftest  结构、离线、ES2017、链接检查
   python 04_数学原理/教师工具/生成数学原理网页.py --verify    实跑全部代码并核对 # => 预期输出
 
 只依赖 Python 3.9+ 标准库。
 """
+
+from dataclasses import dataclass
 
 import argparse
 import html
@@ -38,7 +49,49 @@ DRILL_MD = TRACK_ROOT / "数学原理泛化练习.md"
 OUT_MAIN = TRACK_ROOT / "数学原理与编程实现.html"
 OUT_DRILL = TRACK_ROOT / "数学原理泛化练习.html"
 OUT_INDEX = TRACK_ROOT / "index.html"
+OUT_ARCHIVE = TRACK_ROOT / "archive.html"
 OUT_WEEKS = TRACK_ROOT / "每周一页"          # 每周一个独立网页（16 周 + 20 个补充选题）
+CODING_MAIN = TRACK_ROOT / "coding-math-lessons.md"
+CODING_DRILL = TRACK_ROOT / "教师工具" / "coding-math-exercises.md"
+CODING_WEEKS = TRACK_ROOT / "coding-math"
+CODING_ANSWERS = TRACK_ROOT / "教师工具" / "coding-math-answers.html"
+CODING_MODULES = ("数量、比例与单位", "条件、集合与周期", "积累、统计与空间", "表示、关系与算法")
+@dataclass(frozen=True)
+class WeeklyCourse:
+    title: str
+    prefix: str
+    hub: pathlib.Path
+    weeks: pathlib.Path
+    answers: pathlib.Path
+    modules: tuple
+    intro: str
+
+
+GENERAL = WeeklyCourse("通用编程数学拓展", "c", TRACK_ROOT / "general.html", CODING_WEEKS,
+                       CODING_ANSWERS, CODING_MODULES, "用数学描述程序中的数量、规则、空间和连接。")
+ELEMENTARY = WeeklyCourse("小学数学原理", "e", OUT_INDEX, TRACK_ROOT / "elementary-math",
+                          TRACK_ROOT / "教师工具" / "elementary-math-answers.html",
+                          ("数的组成与加减", "从还原到分组", "巧算与度量", "图形、分数与平均数"),
+                          "从一捆铅笔开始。每周摆一摆或画一画，说出数量关系，再把它写成一小段 Python 程序。")
+
+
+OLYMPIAD = WeeklyCourse("小学奥数思维与逻辑闯关", "o", TRACK_ROOT / "olympiad.html", TRACK_ROOT / "olympiad",
+                        TRACK_ROOT / "教师工具" / "olympiad-answers.html",
+                        ("配对、剥层与还原", "逻辑运算与真假推理", "假设与计数", "保证、排除与策略"),
+                        "适合会四则运算、能运行短 Python 程序的学生。先用纸笔找到规律，再用代码检验；想从逻辑运算开始，可以直接进入第 5 周。")
+WEEKLY_COURSES = (ELEMENTARY, OLYMPIAD, GENERAL)
+
+
+# 换题的周次使用新的练习编号，原题仍沿用已分发的进度。
+REVISED_WEEKS = {2, 6, 10, 11, 12, 13, 14, 15, 16}
+
+
+def problem_key(week_id, number):
+    prefix = week_id
+    if week_id.startswith("c") and int(week_id[1:]) in REVISED_WEEKS:
+        prefix += "-general"
+    return "%s-%d" % (prefix, number)
+
 
 KINDS = ("变条件", "逆问题", "换情境", "上赛项")
 MAIN_LABELS = ("原理", "动笔验证", "编程实现", "练习", "挑战任务", "对接赛项")
@@ -218,7 +271,7 @@ def split_main(blocks):
             guide.append(("b", b))
             continue
         label = _label_of(b)
-        if label in MAIN_LABELS:
+        if label in MAIN_LABELS or label == "程序应用":
             target["parts"][label] = []
         elif target["parts"]:
             target["parts"][list(target["parts"])[-1]].append(b)
@@ -386,7 +439,7 @@ def render_block(b, collapsible=False):
                 % (head, rows))
     if kind == "code":
         block = code_block(b[2], b[1])
-        if collapsible:
+        if collapsible and b[1] != "text":
             return '<details class="ref"><summary>查看参考代码</summary>%s</details>' % block
         return block
     if kind == "hr":
@@ -790,10 +843,19 @@ document.addEventListener('DOMContentLoaded', function(){
 
 OVERVIEW_JS = r"""
 function openWeekLink(){
-  var match=/^#(w[0-9]+|[AB][0-9]+)(?:-(tue|wed|thu|ext))?$/.exec(location.hash);
+  var match=/^#([oecwAB][0-9]+)(?:-(tue|wed|thu|ext))?$/.exec(location.hash);
   if(!match){ return; }
   var link=document.querySelector('[data-item-link="'+match[1]+'"]');
   if(link){ location.replace(link.href+(match[2] ? location.hash : '')); }
+  else if(document.getElementById('olympiadLink') && match[1].charAt(0)==='o'){
+    location.replace(document.getElementById('olympiadLink').href+location.hash);
+  }
+  else if(document.getElementById('generalLink') && match[1].charAt(0)==='c'){
+    location.replace(document.getElementById('generalLink').href+location.hash);
+  }
+  else if(document.getElementById('archiveLink') && /^[wAB]/.test(match[1])){
+    location.replace(document.getElementById('archiveLink').href+location.hash);
+  }
 }
 window.addEventListener('DOMContentLoaded', openWeekLink);
 window.addEventListener('hashchange', openWeekLink);
@@ -816,7 +878,7 @@ def page(title, body, extra_css="", scripts=()):
 # 文档页：原理全文、练习全文
 # ---------------------------------------------------------------------------
 
-def build_doc(kind, title, guide, weeks, supps, other_href, other_text, with_switch):
+def build_doc(kind, title, guide, weeks, supps, other_href, other_text, with_switch, *, course=None):
     """文档全文页。kind 为 "main"（原理）或 "drill"（练习）。
     guide 里的 ("weeks",)、("supps", 字母) 是位置标记，表示周次、补充选题渲染在这里。"""
     parts, toc, counter = [], [], [0]
@@ -829,7 +891,8 @@ def build_doc(kind, title, guide, weeks, supps, other_href, other_text, with_swi
 
     def render_week(n):
         w = weeks[n]
-        out = [h(3, "第 %d 周 %s" % (n, w["title"]), "w%d" % n), render_blocks(w["intro"])]
+        week_id = (course.prefix if course else "w") + str(n)
+        out = [h(3, "第 %d 周 %s" % (n, w["title"]), week_id), render_blocks(w["intro"])]
         if kind == "main":
             out.append(render_parts(w["parts"]))
             return out
@@ -839,9 +902,10 @@ def build_doc(kind, title, guide, weeks, supps, other_href, other_text, with_swi
         for day in ("周三", "周四"):
             if not w["days"][day]:
                 continue
-            out.append(h(4, "%s（%s）" % (day, "变式" if day == "周三" else "迁移"), "w%d-%s" % (n, "wed" if day == "周三" else "thu")))
+            out.append(h(4, "%s（%s）" % (day, "变式" if day == "周三" else "迁移"),
+                         "%s-%s" % (week_id, "wed" if day == "周三" else "thu")))
             for p in w["days"][day]:
-                out.append(problem_card("w%d-%d" % (n, p["num"]), p["num"], p["title"], p["kind"], p["stars"],
+                out.append(problem_card(problem_key(week_id, p["num"]), p["num"], p["title"], p["kind"], p["stars"],
                                         render_blocks(p["blocks"], collapsible=True)))
         out.append(render_blocks(w["tail"]))
         return out
@@ -878,16 +942,21 @@ def build_doc(kind, title, guide, weeks, supps, other_href, other_text, with_swi
             parts.append(render_block(el[1]))
     switch = ('<label class="switch"><input type="checkbox" id="showCode">默认展开参考代码</label>'
               if with_switch else "")
+    root = "../../index.html" if course else "../index.html"
+    overview = "../" + course.hub.name if course else "archive.html"
+    other = ('<a href="%s">%s</a>' % (other_href, html.escape(other_text))) if other_href else ""
+    if not course:
+        other += '<a href="index.html">小学数学主课</a>'
     topbar = (
         '<header class="topbar"><button type="button" class="menu" id="menuBtn">目录</button>'
-        '<div class="crumbs"><a href="../index.html">总入口</a><span>/</span>'
-        '<a href="index.html">数学原理工作台</a></div>'
-        '<div class="links"><a href="%s">%s</a><a class="solid" href="index.html">按周学习</a></div>'
-        '<span class="prog" data-progress></span>%s</header>' % (other_href, html.escape(other_text), switch)
+        '<div class="crumbs"><a href="%s">总入口</a><span>/</span>'
+        '<a href="%s">数学课程总览</a></div>'
+        '<div class="links">%s</div><span class="prog" data-progress></span>%s</header>'
+        % (root, overview, other, switch)
     )
     note = ('<div class="note" style="margin:0 0 16px;background:#fffbeb;border:1px solid #fde3b5;border-radius:10px;padding:10px 14px;font-size:14px">'
             '代码在仓库根目录运行（例如读取 <code>03_图像识别/…/图形1.txt</code> 的题）。'
-            '周三、周四的题按顺序做：后面的题可以调用前面题目写过的函数。</div>') if with_switch else ""
+            '周三、周四的题按顺序做：后面的题可以调用前面题目写过的函数。</div>') if with_switch and not course else ""
     toc_html = "".join("<a href=\"#%s\" class=\"lvl%d\">%s</a>" % (aid, lvl, html.escape(text))
                        for lvl, text, aid in toc)
     body = (
@@ -943,16 +1012,59 @@ def _panes_html(pairs):
                    for i, (key, body) in enumerate(pairs))
 
 
-def week_content(n, mw, dw):
+# 两个输入只取布尔值。表项为表达式和按（假假、假真、真假、真真）排列的真值。
+LOGIC_LABS = {
+    5: ("有钥匙", "有通行证", (("A and B", "0001"), ("A or B", "0111"), ("not A", "1100"))),
+    6: ("踩左踏板", "踩右踏板", (("A or B", "0111"), ("A != B", "0110"), ("A == B", "1001"))),
+    7: ("已过关", "有徽章", (("出现反例：A and (not B)", "0010"), ("符合规则：(not A) or B", "1101"))),
+}
+
+
+def logic_lab(n):
+    a, b, operations = LOGIC_LABS[n]
+    rows = "".join('<li><code>%s</code>　<strong data-truth="%s"></strong></li>' % (html.escape(expr), values)
+                   for expr, values in operations)
+    return ('<fieldset id="logicLab" class="note"><legend>试一试真值</legend>'
+            '<p>勾选表示真，取消表示假。先预测，再切换一个条件。</p>'
+            '<label><input type="checkbox" id="logicA" checked> A 为真（%s）</label>　'
+            '<label><input type="checkbox" id="logicB"> B 为真（%s）</label>'
+            '<ul aria-live="polite">%s</ul></fieldset>') % (a, b, rows)
+
+
+LOGIC_JS = """
+document.addEventListener('DOMContentLoaded', function(){
+  var lab=document.getElementById('logicLab');
+  function update(){
+    var row=(document.getElementById('logicA').checked ? 2 : 0)+(document.getElementById('logicB').checked ? 1 : 0);
+    var outputs=lab.querySelectorAll('[data-truth]');
+    for(var i=0;i<outputs.length;i++){
+      var truth=outputs[i].getAttribute('data-truth').charAt(row)==='1';
+      outputs[i].textContent=truth ? '真（True）' : '假（False）';
+    }
+  }
+  lab.addEventListener('change', update);
+  update();
+});
+"""
+
+
+def week_content(n, mw, dw, *, course=None):
     """一周的全部内容：周二原理、周三变式、周四迁移、挑战与整理。"""
     _, contest = module_of(n)
-    tue = render_blocks(mw["intro"]) + render_parts(
-        {k: mw["parts"][k] for k in ("原理", "动笔验证", "编程实现") if k in mw["parts"]})
+    week_id = (course.prefix if course else "w") + str(n)
+    tue_labels = ("原理", "动笔验证", "编程实现", "练习", "程序应用") if course else ("原理", "动笔验证", "编程实现")
+    tue = render_blocks(mw["intro"]) + render_parts({k: mw["parts"][k] for k in tue_labels if k in mw["parts"]})
 
+    if course == OLYMPIAD and n in LOGIC_LABS:
+        tue = render_blocks(mw["intro"]) + render_parts({"原理": mw["parts"]["原理"]}) + logic_lab(n) + render_parts(
+            {k: mw["parts"][k] for k in tue_labels if k != "原理"})
     def day_html(day):
         probs = dw["days"][day]
-        tip = '<p class="daytip">%s。本日 %d 题，按顺序做，后面的题可以调用前面题目写过的函数。</p>' % (
+        tip = ('<p class="daytip">先用题目中的数字写出预期结果，再运行程序核对。每题独立完成。</p>'
+               if course else
+               '<p class="daytip">%s。本日 %d 题，按顺序做，后面的题可以调用前面题目写过的函数。</p>' % (
             "变式：原理不变，改条件、改问法" if day == "周三" else "迁移：把原理用到新情境，多数周的最后一题上赛项", len(probs))
+               )
         box = ""
         if dw["toolbox"] is not None:
             box = ('<details class="ref"><summary>本周工具箱（后面各题的代码都接着它写）</summary>%s</details>'
@@ -964,16 +1076,19 @@ def week_content(n, mw, dw):
                         for value in re.findall(r"# => (.*)$", b[2], re.M)]
             sample = ('<details><summary>核对预期输出</summary><pre>%s</pre></details>'
                       % html.escape("\n".join(expected))) if expected else ""
-            out.append(problem_card("w%d-%d" % (n, p["num"]), p["num"], p["title"], p["kind"], p["stars"],
+            out.append(problem_card(problem_key(week_id, p["num"]), p["num"], p["title"], p["kind"], p["stars"],
                                     render_blocks(blocks) + sample))
         return "".join(out)
 
-    ext = render_parts({k: mw["parts"][k] for k in ("练习", "挑战任务", "对接赛项") if k in mw["parts"]}) + render_blocks(dw["tail"])
-    tabs = [("tue", "周二 · 学原理"), ("wed", "周三 · 变式"), ("thu", "周四 · 迁移"), ("ext", "挑战与整理")]
-    return {"id": "w%d" % n, "kicker": "第 %d 周 · 对接%s" % (n, contest), "title": html.escape(mw["title"]),
+    ext = render_parts({k: mw["parts"][k] for k in ("练习", "挑战任务", "对接赛项")
+                        if k in mw["parts"] and k not in tue_labels}) + render_blocks(dw["tail"])
+    tabs = [("tue", "周二 · 学原理"), ("wed", "周三 · 变式"), ("thu", "周四 · 迁移"),
+            ("ext", "周末 · 选做" if course else "挑战与整理")]
+    return {"id": week_id, "kicker": "第 %d 周 · %s" % (n, course.modules[(n - 1) // 4] if course else "对接" + contest),
+            "title": html.escape(mw["title"]),
             "html_title": "第 %d 周 %s" % (n, mw["title"]), "tabs": tabs,
             "panes": [(tabs[0][0], tue), (tabs[1][0], day_html("周三")), (tabs[2][0], day_html("周四")), (tabs[3][0], ext)],
-            "pids": ["w%d-%d" % (n, k) for k in range(1, 7)]}
+            "pids": [problem_key(week_id, p["num"]) for day in ("周三", "周四") for p in dw["days"][day]]}
 
 
 def supp_content(sid, ms, ds):
@@ -993,25 +1108,35 @@ def supp_content(sid, ms, ds):
             "pids": ["%s-wed-0" % sid, "%s-wed-1" % sid, "%s-thu-0" % sid, "%s-thu-1" % sid]}
 
 
-def build_item_page(content, prev, nxt):
+def build_item_page(content, prev, nxt, *, course=None):
     """单周（或单个补充选题）的独立网页。prev、nxt 是 items() 里的相邻条目，首尾为 None。"""
+    overview = "../" + course.hub.name if course else "../archive.html"
     pager = ['<a class="prev" href="%s">← %s</a>' % (prev[1], html.escape(prev[3])) if prev else "<span></span>",
-             '<a class="hub" href="../index.html">全部周次</a>',
-             '<a class="next" href="%s">%s →</a>' % (nxt[1], html.escape(nxt[3])) if nxt else '<a class="next" href="../index.html">回到全部周次 →</a>']
+             '<a class="hub" href="%s">全部周次</a>' % overview,
+             '<a class="next" href="%s">%s →</a>' % (nxt[1], html.escape(nxt[3])) if nxt
+             else '<a class="next" href="%s">回到全部周次 →</a>' % overview]
+    links = ""
+    if not course:
+        links = '<a href="../index.html">小学数学主课</a><a href="../%s#%s">归档原理全文</a><a href="../%s#%s">归档练习与参考解</a>' % (
+            OUT_MAIN.name, content["id"], OUT_DRILL.name, content["id"])
     body = (
         '<div class="layout one"><main class="main">'
         '<header class="topbar"><div class="crumbs"><a href="../../index.html">总入口</a><span>/</span>'
-        '<a href="../index.html">数学原理总览</a></div>'
-        '<div class="links"><a href="../%s#%s">原理全文</a><a href="../%s#%s">练习全文与参考解</a></div>'
+        '<a href="%s">数学课程总览</a></div>'
+        '<div class="links">%s</div>'
         '<span class="prog" data-progress></span></header>'
         '<section class="panel on" id="%s" data-item="%s" data-pids="%s">'
         '<div class="wk-head"><p class="kicker">%s</p><h2>%s</h2></div>%s%s</section>'
         '<nav class="pager">%s</nav></main></div>'
-        % (OUT_MAIN.name, content["id"], OUT_DRILL.name, content["id"], content["id"], content["id"],
+        % (overview, links, content["id"], content["id"],
            " ".join(content["pids"]), content["kicker"],
            content["title"], _tabs_html(content["tabs"]), _panes_html(content["panes"]), "".join(pager))
     )
-    return page(content["html_title"] + " · 数学原理一周一讲", body, "", [INDEX_JS])
+    course_title = course.title if course else "数学原理一周一讲"
+    scripts = [INDEX_JS]
+    if course == OLYMPIAD and content["id"] in {"o%d" % n for n in LOGIC_LABS}:
+        scripts.append(LOGIC_JS)
+    return page(content["html_title"] + " · " + course_title, body, "", scripts)
 
 
 def build_index(mguide, mweeks, msupps):
@@ -1059,18 +1184,63 @@ def build_index(mguide, mweeks, msupps):
         '<h2>选择一周开始</h2>%s</section>' % (guide_cards, "".join(cards))
     )
     body = (
-        '<header class="hero"><div class="in"><h1>数学原理：一周一讲</h1>'
+        '<header class="hero"><div class="in"><h1>跨赛项数学拓展归档</h1>'
         '<p>每周二学一个数学原理，周三、周四各做一组不同的题目把它泛化开。16 周主线每周 6 题，20 个补充选题每个 4 题，每周一个独立网页。</p>'
         '<div class="meta"><span>离线单文件网页，双击即用</span>'
         '<span>代码在仓库根目录用 Python 3.9 + IDLE 运行</span></div></div></header>'
         '<div class="layout one"><main class="main">'
         '<header class="topbar"><div class="crumbs"><a href="../index.html">总入口</a></div>'
-        '<div class="links"><a href="%s">原理全文</a><a href="%s">练习全文</a></div>'
+        '<div class="links"><a href="index.html">小学数学主课</a><a href="%s">归档原理全文</a><a href="%s">归档练习全文</a></div>'
         '<span class="prog" data-progress></span></header>'
         '<div class="bar"><i id="allBar"></i></div><p class="daytip" id="allText" style="margin-top:2px"></p>%s</main></div>'
         % (OUT_MAIN.name, OUT_DRILL.name, overview)
     )
     return page("数学原理一周一讲：每周一个网页", body, "", [INDEX_JS, OVERVIEW_JS])
+
+
+def coding_pages(data, course):
+    """生成独立周课。解析、标签切换、进度与归档页使用同一套逻辑。"""
+    _, lessons, _, _ = data["main"]
+    dguide, drills, _, title = data["drill"]
+    courses = []
+    for n, lesson in sorted(lessons.items()):
+        name = "第 %d 周 %s" % (n, lesson["title"])
+        courses.append((course.prefix + str(n), "week-%02d.html" % n, name, name))
+    outs = {}
+    groups = []
+    for i, (key, filename, name, _) in enumerate(courses):
+        n = i + 1
+        content = week_content(n, lessons[n], drills[n], course=course)
+        prev = courses[i - 1] if i else None
+        nxt = courses[i + 1] if i + 1 < len(courses) else None
+        outs[course.weeks / filename] = build_item_page(content, prev, nxt, course=course)
+        if i % 4 == 0:
+            groups.append('<h2 class="sub">%s</h2><div class="cards">' % course.modules[i // 4])
+        groups.append('<a class="chip" href="%s/%s" data-item-link="%s" data-pids="%s"><b>%s</b><small></small></a>'
+                      % (course.weeks.name, filename, key, " ".join(content["pids"]), html.escape(name)))
+        if i % 4 == 3:
+            groups.append("</div>")
+    course_links = [(ELEMENTARY, "elementaryLink"), (OLYMPIAD, "olympiadLink"), (GENERAL, "generalLink")]
+    navigation = " · ".join('<a href="%s" id="%s">%s</a>' % (other.hub.name, link_id, other.title)
+                            for other, link_id in course_links if other != course)
+    if course != OLYMPIAD:
+        navigation += ' · <a href="olympiad/week-05.html">直接学习逻辑运算</a>'
+    body = (
+        '<header class="hero"><div class="in"><h1>%s</h1>'
+        '<p>%s</p></div></header>'
+        '<div class="layout one"><main class="main"><header class="topbar"><div class="crumbs">'
+        '<a href="../index.html">总入口</a></div>'
+        '<span class="prog" data-progress></span></header>'
+        '<div class="bar"><i id="allBar"></i></div><p class="daytip" id="allText"></p>'
+        '<nav class="links" aria-label="数学课程">%s</nav>'
+        '<section class="card" id="overview"><div class="note">'
+        '周二跟着例子手算和编程，周三做变式，周四换情境，两天各 2 题。周末挑战选做。'
+        '</div>%s</section><p><a href="archive.html" id="archiveLink">跨赛项拓展归档</a></p></main></div>'
+        % (course.title, course.intro, navigation, "".join(groups))
+    )
+    outs[course.hub] = page(course.title + " · 一周一讲", body, "", [INDEX_JS, OVERVIEW_JS])
+    outs[course.answers] = build_doc("drill", title, dguide, drills, {}, "", "", True, course=course)
+    return outs
 
 
 # ---------------------------------------------------------------------------
@@ -1099,14 +1269,15 @@ class Report:
         return self.failed == 0
 
 
-def load():
-    main_blocks = parse_blocks(MAIN_MD.read_text(encoding="utf-8"))
-    drill_blocks = parse_blocks(DRILL_MD.read_text(encoding="utf-8"))
+def read_course(main_path, drill_path):
+    main_blocks = parse_blocks(main_path.read_text(encoding="utf-8"))
+    drill_blocks = parse_blocks(drill_path.read_text(encoding="utf-8"))
     mguide, mweeks, msupps, mtitle, _ = split_main(main_blocks)
     dguide, dweeks, dsupps, dtitle = split_drill(drill_blocks)
     return {
         "main": (mguide, mweeks, msupps, mtitle), "drill": (dguide, dweeks, dsupps, dtitle),
         "main_code": [b for b in main_blocks if b[0] == "code" and b[1] == "python"],
+        "source_blocks": main_blocks + drill_blocks,
     }
 
 
@@ -1117,7 +1288,7 @@ def build_all(data):
     outs = {
         OUT_MAIN: build_doc("main", mtitle, mguide, mweeks, msupps, OUT_DRILL.name, "练习全文", False),
         OUT_DRILL: build_doc("drill", dtitle, dguide, dweeks, dsupps, OUT_MAIN.name, "原理全文", True),
-        OUT_INDEX: build_index(mguide, mweeks, msupps),
+        OUT_ARCHIVE: build_index(mguide, mweeks, msupps),
     }
     lst = items(mweeks, msupps)
     for i, (key, fname, _, _) in enumerate(lst):
@@ -1126,18 +1297,22 @@ def build_all(data):
         else:
             content = supp_content(key, msupps[key], dsupps[key])
         outs[OUT_WEEKS / fname] = build_item_page(content, lst[i - 1] if i else None, lst[i + 1] if i + 1 < len(lst) else None)
+    for course in WEEKLY_COURSES:
+        outs.update(coding_pages(data[course.prefix], course))
     return outs
 
 
 def generate(data):
     outs = build_all(data)
     OUT_WEEKS.mkdir(parents=True, exist_ok=True)
+    for course in WEEKLY_COURSES:
+        course.weeks.mkdir(parents=True, exist_ok=True)
     for path, text in outs.items():
         with path.open("w", encoding="utf-8", newline="\n") as file:
             file.write(text)
     total = sum(p.stat().st_size for p in outs)
     print("生成 %d 个网页，共 %.0f KB" % (len(outs), total / 1024))
-    for path in (OUT_INDEX, OUT_MAIN, OUT_DRILL):
+    for path in (OUT_INDEX, OLYMPIAD.hub, OLYMPIAD.answers, GENERAL.hub, OUT_ARCHIVE):
         print("  %s（%.1f KB）" % (path.relative_to(REPO_ROOT).as_posix(), path.stat().st_size / 1024))
     sizes = [p.stat().st_size for p in outs if p.parent == OUT_WEEKS]
     print("  %s/ 下 %d 个独立网页（%.0f 至 %.0f KB）" % (OUT_WEEKS.name, len(sizes), min(sizes) / 1024, max(sizes) / 1024))
@@ -1147,6 +1322,17 @@ def selftest(data):
     rep = Report()
     mguide, mweeks, msupps, mtitle = data["main"]
     dguide, dweeks, dsupps, dtitle = data["drill"]
+    for course in WEEKLY_COURSES:
+        coding = data[course.prefix]
+        lessons, drills = coding["main"][1], coding["drill"][1]
+        shape_ok = (list(lessons) == list(drills) == list(range(1, 17))
+                    and all(lessons[n]["title"] == drills[n]["title"] and set(lessons[n]["parts"]) == set(MAIN_LABELS[:-1]) | {"程序应用"}
+                            and [p["num"] for p in drills[n]["days"]["周三"]] == [1, 2]
+                            and [p["num"] for p in drills[n]["days"]["周四"]] == [3, 4]
+                            for n in lessons))
+        rep.check(shape_ok, course.title + " 16 周，每周有原理、示例、选做挑战，周三和周四各 2 题")
+        if not shape_ok:
+            return rep.done("--selftest")
     rep.check(sorted(mweeks) == list(range(1, 17)), "原理文档解析出 16 周")
     rep.check(sorted(dweeks) == list(range(1, 17)), "练习文档解析出 16 周")
     rep.check(all(mweeks[n]["title"] == dweeks[n]["title"] for n in mweeks), "两份文档的周标题一致")
@@ -1165,20 +1351,16 @@ def selftest(data):
     rep.check(all(("原理" in v["parts"] and "编程实现" in v["parts"] and "练习" in v["parts"])
                   for v in msupps.values()), "补充选题都有原理、代码、练习")
     rep.check(sum(1 for n in dweeks if dweeks[n]["toolbox"] is not None) == 15, "15 周有工具箱（第 8 周没有）")
-    bad_tables = [b for b in parse_blocks(MAIN_MD.read_text(encoding="utf-8")) + parse_blocks(DRILL_MD.read_text(encoding="utf-8"))
+    all_blocks = list(data["source_blocks"])
+    for course in WEEKLY_COURSES:
+        all_blocks.extend(data[course.prefix]["source_blocks"])
+    bad_tables = [b for b in all_blocks
                   if b[0] == "table" and any(len(r) != len(b[1]) for r in b[2])]
     rep.check(not bad_tables, "表格每行的列数与表头一致")
     try:
-        for b in data["main_code"]:
-            compile(b[2], "<main>", "exec")
-        for n in dweeks:
-            if dweeks[n]["toolbox"] is not None:
-                compile(dweeks[n]["toolbox"], "<toolbox>", "exec")
-            for day in ("周三", "周四"):
-                for p in dweeks[n]["days"][day]:
-                    for b in p["blocks"]:
-                        if b[0] == "code" and b[1] == "python":
-                            compile(b[2], "<problem>", "exec")
+        for b in all_blocks:
+            if b[0] == "code" and b[1] == "python":
+                compile(b[2], "<course>", "exec")
         rep.check(True, "全部 Python 代码块可编译")
     except SyntaxError as e:
         rep.check(False, "全部 Python 代码块可编译", str(e))
@@ -1195,7 +1377,18 @@ def selftest(data):
         elif path == OUT_DRILL:
             blocks = parse_blocks(DRILL_MD.read_text(encoding="utf-8"))
         else:
-            return 0
+            for course in WEEKLY_COURSES:
+                if path == course.answers:
+                    drills = data[course.prefix]["drill"][1]
+                    blocks = [b for w in drills.values() for day in ("周三", "周四")
+                              for p in w["days"][day] for b in p["blocks"]]
+                    break
+                if path.parent == course.weeks:
+                    n = int(path.stem.split("-")[1])
+                    blocks = data[course.prefix]["main"][1][n]["parts"]["编程实现"]
+                    break
+            else:
+                return 0
         return sum(b[2].count("# => ") for b in blocks if b[0] == "code")
 
     fails = {}
@@ -1230,16 +1423,20 @@ def selftest(data):
         want = code_outputs(path)
         if text.count("# =&gt; ") != want:
             f.append("# => 注释数 %d，应为 %d" % (text.count("# =&gt; "), want))
-        extra = 0 if path in week_pages or path == OUT_INDEX else 1
+        extra = int(path in (OUT_MAIN, OUT_DRILL) or any(path == course.answers for course in WEEKLY_COURSES))
         if not (text.count('<article class="prob"') == text.count('<div class="prob-head">')
                 and len(re.findall(r"<article[ >]", text)) == text.count('<article class="prob"') + extra):
             f.append("题目卡片结构")
-    for title, paths in (("三个总页面", (OUT_INDEX, OUT_MAIN, OUT_DRILL)), ("36 个独立页面", week_pages)):
+    page_groups = [("归档 39 页", [OUT_ARCHIVE, OUT_MAIN, OUT_DRILL] + week_pages)]
+    for course in WEEKLY_COURSES:
+        pages = [course.hub, course.answers] + [p for p in outputs if p.parent == course.weeks]
+        page_groups.append((course.title + " 18 页", pages))
+    for title, paths in page_groups:
         bad = {path.name: fails[path] for path in paths if fails[path]}
         rep.check(not bad, "%s零外链、ES2017、键名、链接、id、注释数、卡片结构全部合规" % title,
                   json.dumps(bad, ensure_ascii=False)[:300])
 
-    hub = outputs[OUT_INDEX]
+    hub = outputs[OUT_ARCHIVE]
     links = set(re.findall(r'data-item-link="([A-Za-z0-9]+)"', hub))
     rep.check(links == set("w%d" % n for n in range(1, 17)) | set(msupps), "总览页的卡片覆盖 16 周与 20 个补充选题",
               "缺少：" + "、".join(sorted((set("w%d" % n for n in range(1, 17)) | set(msupps)) - links)))
@@ -1265,18 +1462,41 @@ def selftest(data):
         prev_href = re.search(r'<a class="prev" href="([^"]+)"', text)
         next_href = re.search(r'<a class="next" href="([^"]+)"', text)
         want_prev = lst[i - 1][1] if i else None
-        want_next = lst[i + 1][1] if i + 1 < len(lst) else "../index.html"
+        want_next = lst[i + 1][1] if i + 1 < len(lst) else "../archive.html"
         chain_ok = chain_ok and (prev_href.group(1) if prev_href else None) == want_prev and next_href and next_href.group(1) == want_next
     rep.check(chain_ok, "每个页面的「上一页 / 下一页」首尾相接，最后一页回到总览")
+    for course in WEEKLY_COURSES:
+        coding_weeks = [course.weeks / ("week-%02d.html" % n) for n in range(1, 17)]
+        registered = re.findall(r'data-pids="([^"]+)"', outputs[course.hub])
+        expected_pids = [[problem_key(course.prefix + str(n), p) for p in range(1, 5)] for n in range(1, 17)]
+        course_pids = [re.findall(r'data-pid="([^"]+)"', outputs[path]) for path in coding_weeks]
+        teacher_pids = re.findall(r'data-pid="([^"]+)"', outputs[course.answers])
+        rep.check([group.split() for group in registered] == course_pids == expected_pids
+                  and teacher_pids == [pid for pids in expected_pids for pid in pids],
+                  course.title + "的 64 道题在总览、周页和教师页一致，并使用独立的题目编号")
+        rep.check(all(outputs[p].count("<summary>核对预期输出</summary>") == 4
+                      and "<summary>查看参考代码</summary>" not in outputs[p]
+                      and course.answers.name not in outputs[p] for p in coding_weeks)
+                  and outputs[course.answers].count("<summary>查看参考代码</summary>") == 64,
+                  course.title + "周页只显示题面、提示及预期输出，64 份参考代码在教师页")
     return rep.done("--selftest")
 
 
-def _run(prefix, code):
-    runner = ("import contextlib, io, json, sys\npre, last = json.load(sys.stdin)\nns = {}\n"
+def _run(prefix, code, sample=""):
+    runner = ("import contextlib, io, json, sys\npre, last, sample = json.load(sys.stdin)\n"
+              "sys.stdin = io.StringIO(sample + '\\n' if sample else '')\nns = {}\n"
               "with contextlib.redirect_stdout(io.StringIO()):\n    exec(pre, ns)\nexec(last, ns)\n")
-    p = subprocess.run([sys.executable, "-X", "utf8", "-c", runner], input=json.dumps([prefix, code]),
+    p = subprocess.run([sys.executable, "-X", "utf8", "-c", runner], input=json.dumps([prefix, code, sample]),
                        capture_output=True, text=True, encoding="utf-8", timeout=300, cwd=str(REPO_ROOT))
     return p.returncode, p.stdout.strip().splitlines(), p.stderr
+
+
+def check_output(code, prefix="", sample=""):
+    expected = [m.group(1).rstrip() for m in re.finditer(r"# => (.*)$", code, re.M)]
+    prints = sum(1 for line in code.splitlines() if line.lstrip().startswith("print("))
+    rc, out, err = _run(prefix, code, sample)
+    success = rc == 0 and out == expected and prints == len(expected) and bool(expected)
+    return success, (err or "").strip().splitlines()[-1:] or (expected, out)
 
 
 def verify(data):
@@ -1306,17 +1526,44 @@ def verify(data):
                     if b[0] != "code" or b[1] != "python":
                         continue
                     total += 1
-                    expected = [m.group(1).rstrip() for m in re.finditer(r"# => (.*)$", b[2], re.M)]
-                    prints = sum(1 for line in b[2].splitlines() if line.lstrip().startswith("print("))
-                    rc, out, err = _run(prefix, b[2])
-                    if rc == 0 and out == expected and prints == len(expected):
+                    success, detail = check_output(b[2], prefix)
+                    if success:
                         ok += 1
                     else:
                         print("第 %d 周 %s 题 %d 不一致：%s" % (
-                            n, day, p["num"], (err or "").strip().splitlines()[-1:] or (expected, out)))
+                            n, day, p["num"], detail))
                     prefix = prefix + "\n\n" + b[2]
     rep.check(ok == total and total == 96, "泛化练习 96 段参考代码实跑通过，输出与 # => 一致",
               "通过 %d / %d" % (ok, total))
+    for course in WEEKLY_COURSES:
+        coding = data[course.prefix]
+        examples = coding["main_code"]
+        ok = 0
+        for i, b in enumerate(examples, 1):
+            success, detail = check_output(b[2])
+            if success:
+                ok += 1
+            else:
+                print(course.title + "原理第 %d 段示例：%s" % (i, detail))
+        rep.check(ok == len(examples) == 16, course.title + "线 16 段课内示例输出正确", "通过 %d" % ok)
+        ok = total = 0
+        for n, week in coding["drill"][1].items():
+            for day in ("周三", "周四"):
+                for problem in week["days"][day]:
+                    blocks = problem["blocks"]
+                    codes = [b[2] for b in blocks if b[:2] == ("code", "python")]
+                    samples = [b[2] for b in blocks if b[:2] == ("code", "text")]
+                    total += 1
+                    if len(codes) != 1 or len(samples) > 1:
+                        print(course.title + "第 %d 周题 %d 缺少唯一代码或给出了多组样例输入" % (n, problem["num"]))
+                        continue
+                    success, detail = check_output(codes[0], sample=samples[0] if samples else "")
+                    if success:
+                        ok += 1
+                    else:
+                        print(course.title + "第 %d 周题 %d：%s" % (n, problem["num"], detail))
+        rep.check(ok == total == 64, course.title + "线 64 段参考代码均可独立运行，输出与样例一致",
+                  "通过 %d / %d" % (ok, total))
     return rep.done("--verify")
 
 
@@ -1325,14 +1572,19 @@ def main():
     ap.add_argument("--selftest", action="store_true", help="只做结构与合规检查，不写文件")
     ap.add_argument("--verify", action="store_true", help="实跑全部代码并核对预期输出，不写文件")
     args = ap.parse_args()
-    data = load()
+    data = read_course(MAIN_MD, DRILL_MD)
+    data[OLYMPIAD.prefix] = read_course(TRACK_ROOT / "olympiad-lessons.md",
+                                       TRACK_ROOT / "教师工具" / "olympiad-exercises.md")
+    data[GENERAL.prefix] = read_course(CODING_MAIN, CODING_DRILL)
+    data[ELEMENTARY.prefix] = read_course(TRACK_ROOT / "elementary-math-lessons.md",
+                                          TRACK_ROOT / "教师工具" / "elementary-math-exercises.md")
     if args.selftest:
         sys.exit(0 if selftest(data) else 1)
     if args.verify:
         sys.exit(0 if verify(data) else 1)
+    if not selftest(data):
+        sys.exit(1)
     generate(data)
-    ok = selftest(data)
-    sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":

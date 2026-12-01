@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 里的与、或、非 · 投影讲义</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f8f5eb; --ink: #112e31; --muted: #425e5c; --dark: #10383a;
+    --line: #c9d0c4; --accent: #a83d22; --gold: #ffcc78; --mint: #bfeec8;
+    --shell: min(1380px, calc(100% - 80px));
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 19px/1.56 "Microsoft YaHei", "PingFang SC", sans-serif; }
+  a { color: inherit; text-underline-offset: .23em; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid #b94e24; outline-offset: 4px; }
+  button:disabled { cursor: default; }
+  code, pre, .mono { font-family: Consolas, "Cascadia Mono", monospace; }
+  pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .shell { width: var(--shell); margin-inline: auto; }
+  .bar { background: var(--dark); color: #fff; }
+  .bar .shell { min-height: 66px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 24px; padding-block: 8px; }
+  .bar a { font-weight: 700; }
+  .bar button { color: inherit; border: 1px solid #89a7a1; background: transparent; padding: 4px 14px; }
+  .bar :focus-visible, .board :focus-visible { outline-color: var(--gold); }
+  .stage-nav { display: flex; flex-wrap: wrap; gap: 5px; border-bottom: 1px solid var(--line); padding-block: 12px; }
+  .stage-nav a { text-decoration: none; padding: 4px 11px; font-size: .82em; font-weight: 700; color: var(--muted); }
+  .stage-nav a[aria-current="step"] { background: var(--dark); color: white; }
+  .stage-nav a:hover:not([aria-current]) { background: #e7eade; }
+  .slide { padding-block: clamp(25px, 4.4vw, 64px); }
+  .spread { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 88px); align-items: start; }
+  .spread > div, .spread > figure { min-width: 0; }
+  h1, h2, p, figure { margin: 0; }
+  h1, h2 { line-height: 1.12; letter-spacing: -.055em; font-size: clamp(2.55rem, 6.4vw, 6.3rem); margin: 0 0 23px; overflow-wrap: anywhere; }
+  h1 span { display: block; color: var(--accent); margin-top: .12em; }
+  h2 code { color: var(--accent); letter-spacing: -.09em; font-size: .86em; margin-left: .14em; }
+  .compact-title { font-size: clamp(2.4rem, 5.05vw, 5.15rem); }
+  .rule { color: var(--muted); font-size: clamp(1.04rem, 1.85vw, 1.55rem); }
+  .prompt { border-left: 4px solid var(--accent); padding: 5px 0 5px 16px; margin-top: 24px; font-weight: 700; font-size: clamp(1.02rem, 1.5vw, 1.27rem); }
+  .gloss { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; align-items: baseline; margin: 23px 0 0; }
+  .gloss dt { font-family: Consolas, monospace; font-weight: 700; }
+  .gloss dd { margin: 0; color: var(--muted); }
+  .gloss span { font-family: Consolas, monospace; }
+  .board { background: var(--dark); color: white; padding: clamp(19px, 3.5vw, 46px); box-shadow: 7px 7px 0 #dce2d4; }
+  .board figcaption, .board-label { font-weight: 700; font-size: .94em; color: #c8e0d7; margin-bottom: 12px; }
+  .switches, .choices { display: flex; gap: 9px; flex-wrap: wrap; }
+  .switches { flex-direction: column; }
+  .switches button, .choices button { border: 1px solid #83a59d; padding: 8px 12px; background: #173f40; color: #fff; text-align: left; }
+  .switches button { display: flex; justify-content: space-between; gap: 8px 13px; align-items: baseline; flex-wrap: wrap; }
+  .switches button[aria-pressed="true"], .choices button[aria-pressed="true"] { background: var(--mint); color: #122f32; border-color: var(--mint); }
+  .switches button:hover:not([aria-pressed="true"]), .choices button:hover:not([aria-pressed="true"]) { background: #245556; }
+  .switches .mono { font-weight: 700; font-size: .9em; }
+  .code-live { color: #f2f9ef; background: #082a2b; border-left: 3px solid #8ecda0; margin-top: 15px; padding: 12px 14px; font-size: clamp(.88rem, 1.65vw, 1.32rem); line-height: 1.55; }
+  .result { margin-top: 17px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; border-top: 1px solid #6e933f80; padding-top: 10px; }
+  .result strong { color: var(--mint); font: 700 clamp(1.85rem, 4.15vw, 3.8rem)/1 Consolas, monospace; }
+  .result strong[data-truth="false"] { color: var(--gold); }
+  .result strong[data-truth="pending"] { color: #e3eee7; font: 700 clamp(1.2rem, 2.5vw, 2rem)/1.15 "Microsoft YaHei", sans-serif; }
+  .reveal { background: var(--gold); border: 1px solid var(--gold); color: #34230a; padding: 4px 13px; font-weight: 700; }
+  .explanation { min-height: 1.6em; color: #d6e7df; margin-top: 7px; font-size: .87em; }
+  .truth-table { width: 100%; border-collapse: collapse; margin-top: 8px; font: 700 clamp(.77rem, 1.55vw, 1.2rem)/1.4 Consolas, monospace; }
+  .truth-table th, .truth-table td { border-bottom: 1px solid #587a75; padding: 12px 4px; text-align: center; }
+  .truth-table th { color: var(--mint); }
+  .truth-table caption { text-align: left; color: #c8e0d7; font: 700 .9rem "Microsoft YaHei", sans-serif; margin-bottom: 9px; }
+  .branch { padding-inline: 8px; font-size: clamp(.79rem, 1.28vw, 1.12rem); white-space: normal; }
+  .branch span { display: block; padding-inline: 6px; white-space: pre-wrap; }
+  .branch .active { background: var(--mint); color: var(--dark); }
+  .code-inline { background: #e8eadc; padding: 1px 4px; }
+  .lesson-foot { display: flex; gap: 12px 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: 14px 20px; border-top: 1px solid var(--line); }
+  .lesson-foot p { color: var(--muted); font-size: .82em; }
+  .buttons { display: flex; gap: 9px; }
+  .buttons button, .next-link { border: 1px solid var(--dark); background: var(--dark); color: white; text-decoration: none; padding: 6px 15px; font-weight: 700; }
+  .buttons button:disabled { color: var(--muted); background: transparent; border-color: var(--line); }
+  .next-link { display: inline-block; margin-top: 19px; }
+  @media (min-width: 761px) and (max-height: 780px) {
+    .bar .shell { min-height: 54px; }
+    .stage-nav { padding-block: 8px; }
+    .slide { padding-block: 30px; }
+    .board { padding: 24px; }
+    .lesson-foot { padding-block: 10px 12px; }
+  }
+  @media (max-width: 760px) {
+    :root { --shell: calc(100% - 32px); }
+    body { font-size: 17px; }
+    .spread { grid-template-columns: minmax(0, 1fr); }
+    h1, h2 { margin-bottom: 13px; }
+    .prompt { margin-top: 16px; }
+  }
+  @media print {
+    :root { --shell: 100%; }
+    .bar, .stage-nav, .lesson-foot, .next-link { display: none; }
+    body { font: 12pt/1.45 "Microsoft YaHei", sans-serif; background: white; }
+    .slide[hidden] { display: block !important; }
+    .slide { break-inside: avoid; padding-block: 18px; border-bottom: 1px solid #ccc; }
+    .spread { gap: 20px; }
+    h1, h2, .compact-title { font-size: 27pt; }
+    .board { padding: 12px; box-shadow: none; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="shell">
+    <a href="../../../teacher-practice.html#coding">教师资料目录</a>
+    <button id="fullscreen" type="button" hidden>全屏投影</button>
+  </div>
+</header>
+<main class="shell">
+  <nav class="stage-nav" aria-label="讲义章节">
+    <a href="#condition">比较与真假</a><a href="#and">与</a><a href="#or">或</a><a href="#not">非</a>
+    <a href="#truth-table">真值表</a><a href="#branch">分支示例</a><a href="#compare">三个数比大小</a>
+  </nav>
+
+  <section id="condition" class="slide" aria-labelledby="condition-title">
+    <div class="spread">
+      <div>
+        <h1 id="condition-title" tabindex="-1">Python 里的<span>与、或、非</span></h1>
+        <p class="rule">程序可以先判断条件，再决定做什么。一个比较式的结果是成立或不成立。</p>
+        <dl class="gloss">
+          <dt>True</dt><dd>条件成立</dd>
+          <dt>False</dt><dd>条件不成立</dd>
+          <dt>==</dt><dd>比较两个值是否相等。<span>=</span> 用来赋值。</dd>
+        </dl>
+      </div>
+      <figure class="board">
+        <figcaption>先猜，再揭晓</figcaption>
+        <div class="choices" role="group" aria-label="选择比较式">
+          <button type="button" aria-pressed="true"><code>7 &gt; 3</code></button>
+          <button type="button" aria-pressed="false"><code>7 == 3</code></button>
+          <button type="button" aria-pressed="false"><code>7 &gt;= 7</code></button>
+        </div>
+        <pre class="code-live"><code id="intro-code">print(7 &gt; 3)</code></pre>
+        <div class="result"><button class="reveal" id="reveal" type="button">显示结果</button><strong id="intro-result" data-truth="pending" aria-live="polite">待揭晓</strong></div>
+        <p class="explanation" id="intro-explanation">先说出你的判断。</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="and" class="slide" aria-labelledby="and-title">
+    <div class="spread">
+      <div>
+        <h2 id="and-title" tabindex="-1">与 <code>and</code></h2>
+        <p class="rule">两个条件都成立，结果才是 <code>True</code>。</p>
+        <p class="prompt">机器人电量至少有 30%，而且前方畅通，才可以出发。电量够但前面有障碍，结果会怎样？</p>
+        <p class="gloss"><code>&gt;=</code><span>大于或等于，包含边界值。</span></p>
+      </div>
+      <figure class="board logic-board" data-operation="and">
+        <figcaption>机器人能出发吗？点击切换条件。</figcaption>
+        <div class="switches" role="group" aria-label="出发条件">
+          <button type="button" aria-pressed="true"><span>电量至少 30%</span><span class="mono">True</span></button>
+          <button type="button" aria-pressed="false"><span>前方畅通</span><span class="mono">False</span></button>
+        </div>
+        <pre class="code-live"><code>print(True and False)</code></pre>
+        <div class="result"><span>允许出发</span><strong data-truth="false" aria-live="polite">False</strong></div>
+        <p class="explanation">前方不畅通，两个条件未能同时成立。</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="or" class="slide" aria-labelledby="or-title">
+    <div class="spread">
+      <div>
+        <h2 id="or-title" tabindex="-1">或 <code>or</code></h2>
+        <p class="rule">至少一个条件成立，结果就是 <code>True</code>。</p>
+        <p class="prompt">下雨或地面湿滑，体育课就改到室内。两个条件同时成立，体育课在哪里上？</p>
+      </div>
+      <figure class="board logic-board" data-operation="or">
+        <figcaption>体育课要改到室内吗？点击切换条件。</figcaption>
+        <div class="switches" role="group" aria-label="改到室内的条件">
+          <button type="button" aria-pressed="false"><span>正在下雨</span><span class="mono">False</span></button>
+          <button type="button" aria-pressed="true"><span>地面湿滑</span><span class="mono">True</span></button>
+        </div>
+        <pre class="code-live"><code>print(False or True)</code></pre>
+        <div class="result"><span>改到室内</span><strong data-truth="true" aria-live="polite">True</strong></div>
+        <p class="explanation">地面湿滑，一个条件成立就足够。</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="not" class="slide" aria-labelledby="not-title">
+    <div class="spread">
+      <div>
+        <h2 id="not-title" tabindex="-1">非 <code>not</code></h2>
+        <p class="rule">把条件的真假反过来。</p>
+        <p class="prompt">设备已经锁定时，「允许操作」是 <code>True</code> 还是 <code>False</code>？解锁后再看一次。</p>
+      </div>
+      <figure class="board logic-board" data-operation="not">
+        <figcaption>设备可以操作吗？点击切换锁定状态。</figcaption>
+        <div class="switches" role="group" aria-label="设备状态">
+          <button type="button" aria-pressed="true"><span>设备锁定</span><span class="mono">True</span></button>
+        </div>
+        <pre class="code-live"><code>print(not True)</code></pre>
+        <div class="result"><span>允许操作</span><strong data-truth="false" aria-live="polite">False</strong></div>
+        <p class="explanation">设备已锁定，取反得到 False。</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="truth-table" class="slide" aria-labelledby="truth-title">
+    <div class="spread">
+      <div>
+        <h2 class="compact-title" id="truth-title" tabindex="-1">把四种情况列出来</h2>
+        <p class="rule">A 和 B 各有两种可能。真值表把每种输入对应的结果列在一行。</p>
+        <p class="prompt">哪一行里 <code>and</code> 和 <code>or</code> 都是 <code>True</code>？哪两行的结果不同？</p>
+        <p class="gloss"><code>not A</code><span>只看 A 的值。</span></p>
+      </div>
+      <div class="board">
+        <table class="truth-table">
+          <caption>真值表</caption>
+          <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A and B</th><th scope="col">A or B</th><th scope="col">not A</th></tr></thead>
+          <tbody>
+            <tr><td>True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr>
+            <tr><td>True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr>
+            <tr><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr>
+            <tr><td>False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="branch" class="slide" aria-labelledby="branch-title">
+    <div class="spread">
+      <div>
+        <h2 class="compact-title" id="branch-title" tabindex="-1">把条件写进 <code>if</code></h2>
+        <p class="rule">机器人只能设置 0 到 100 的速度。0 到 40 属于低速，41 到 100 属于正常。</p>
+        <p class="prompt">速度是 40 或 41 时，会执行哪条 <code>print()</code>？</p>
+        <p class="gloss"><code>if</code><span>先判断这个条件。</span><code>elif</code><span>前面的条件不成立，再判断这个。</span><code>else</code><span>前面的条件都不成立时执行。</span></p>
+        <p class="rule" style="margin-top:16px;font-size:1em">分支行末用英文冒号，分支内的代码缩进 4 个空格。</p>
+      </div>
+      <figure class="board">
+        <figcaption>选择速度，观察执行的分支</figcaption>
+        <div class="choices mono" role="group" aria-label="速度样例">
+          <button type="button" aria-pressed="false">-1</button><button type="button" aria-pressed="false">0</button>
+          <button type="button" aria-pressed="true">40</button><button type="button" aria-pressed="false">41</button>
+          <button type="button" aria-pressed="false">100</button><button type="button" aria-pressed="false">101</button>
+        </div>
+        <pre class="code-live branch"><code><span id="speed-line">speed = 40</span>
+<span>if speed &lt; 0 or speed &gt; 100:</span>
+<span id="invalid-line">    print("超出范围")</span>
+<span>elif speed &gt;= 0 and speed &lt;= 40:</span>
+<span id="low-line" class="active">    print("低速")</span>
+<span>else:</span>
+<span id="normal-line">    print("正常")</span></code></pre>
+        <div class="result"><span>程序输出</span><strong id="speed-result" aria-live="polite">低速</strong></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="compare" class="slide" aria-labelledby="compare-title">
+    <div class="spread">
+      <div>
+        <h2 class="compact-title" id="compare-title" tabindex="-1">三个数比大小</h2>
+        <p class="rule">把第一个数和另外两个数分别比较。如果两次都大于或等于对方，第一个数就是最大值之一。</p>
+        <p class="prompt">在 8、8、3 中，把 <code>&gt;=</code> 改成 <code>&gt;</code> 后，哪次比较的结果变了？</p>
+        <a class="next-link" href="../../练习与模拟/logic-operators-practice-2026-12-01.html#programming">进入编程测试</a>
+      </div>
+      <figure class="board">
+        <figcaption>第一个数是最大值吗？</figcaption>
+        <div class="choices mono" role="group" aria-label="选择三个数">
+          <button type="button" aria-pressed="true">8、8、3</button>
+          <button type="button" aria-pressed="false">3、8、5</button>
+          <button type="button" aria-pressed="false">-2、-7、-10</button>
+        </div>
+        <pre class="code-live"><code id="compare-code">8 &gt;= 8 and 8 &gt;= 3</code></pre>
+        <p class="explanation mono" id="compare-steps">True and True</p>
+        <div class="result"><span>组合条件</span><strong id="compare-result" data-truth="true" aria-live="polite">True</strong></div>
+      </figure>
+    </div>
+  </section>
+  <footer class="lesson-foot">
+    <p><span id="page-count" aria-live="polite"></span>　用 ← / → 翻页</p>
+    <div class="buttons"><button id="prev" type="button" disabled>上一幕</button><button id="next" type="button">下一幕</button></div>
+  </footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  function byId(id) { return document.getElementById(id); }
+  function array(node, selector) { return Array.from(node.querySelectorAll(selector)); }
+  function python(value) { return value ? 'True' : 'False'; }
+  function truth(node, value) {
+    node.textContent = python(value);
+    node.dataset.truth = String(value);
+  }
+  function choose(parent, callback) {
+    var buttons = array(parent, 'button');
+    buttons.forEach(function (button, index) {
+      button.addEventListener('click', function () {
+        buttons.forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
+        callback(index);
+      });
+    });
+  }
+
+  var nav = array(document, '.stage-nav a');
+  var slides = array(document, '.slide');
+  var active = 0;
+  function showSlide(moveFocus) {
+    active = slides.findIndex(function (slide) { return '#' + slide.id === location.hash; });
+    if (active < 0) active = 0;
+    slides.forEach(function (slide, index) {
+      slide.hidden = index !== active;
+      if (index === active) nav[index].setAttribute('aria-current', 'step');
+      else nav[index].removeAttribute('aria-current');
+    });
+    byId('prev').disabled = active === 0;
+    byId('next').disabled = active === slides.length - 1;
+    byId('page-count').textContent = '第 ' + (active + 1) + ' / ' + slides.length + ' 幕';
+    if (moveFocus) {
+      slides[active].querySelector('h1, h2').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }
+  function step(offset) {
+    var target = slides[active + offset];
+    if (target) location.hash = target.id;
+  }
+  byId('prev').addEventListener('click', function () { step(-1); });
+  byId('next').addEventListener('click', function () { step(1); });
+  window.addEventListener('hashchange', function () { showSlide(true); });
+  document.addEventListener('keydown', function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  showSlide(false);
+
+  var full = byId('fullscreen');
+  if (document.fullscreenEnabled) {
+    full.hidden = false;
+    full.addEventListener('click', function () {
+      var action = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      action.catch(function () { full.textContent = '可按 F11 切换全屏'; });
+    });
+    document.addEventListener('fullscreenchange', function () {
+      full.textContent = document.fullscreenElement ? '退出全屏' : '全屏投影';
+    });
+  }
+
+  var expressions = ['7 > 3', '7 == 3', '7 >= 7'];
+  var results = [7 > 3, 7 === 3, 7 >= 7];
+  var reasons = ['7 大于 3。', '7 和 3 不相等。', '等号成立，7 大于或等于 7。'];
+  var introIndex = 0;
+  var introResult = byId('intro-result');
+  var reveal = byId('reveal');
+  choose(document.querySelector('#condition .choices'), function (index) {
+    introIndex = index;
+    byId('intro-code').textContent = 'print(' + expressions[index] + ')';
+    introResult.textContent = '待揭晓';
+    introResult.dataset.truth = 'pending';
+    byId('intro-explanation').textContent = '先说出你的判断。';
+  });
+  reveal.addEventListener('click', function () {
+    truth(introResult, results[introIndex]);
+    byId('intro-explanation').textContent = reasons[introIndex];
+  });
+
+  var rules = {
+    and: function (a, b) { return { value: a && b, expression: python(a) + ' and ' + python(b),
+      reason: a && b ? '电量达标，前方也畅通。' : '至少一个条件不成立，不能出发。' }; },
+    or: function (a, b) { return { value: a || b, expression: python(a) + ' or ' + python(b),
+      reason: a && b ? '两个条件都成立，也符合「至少一个」。' : a || b ? '一个条件成立就足够。' : '两个条件都不成立。' }; },
+    not: function (a) { return { value: !a, expression: 'not ' + python(a),
+      reason: a ? '设备已锁定，取反得到 False。' : '设备未锁定，取反得到 True。' }; }
+  };
+  array(document, '.logic-board').forEach(function (board) {
+    var buttons = array(board, '.switches button');
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var enabled = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(enabled));
+        button.querySelector('.mono').textContent = python(enabled);
+        var states = buttons.map(function (item) { return item.getAttribute('aria-pressed') === 'true'; });
+        var result = rules[board.dataset.operation].apply(null, states);
+        board.querySelector('code').textContent = 'print(' + result.expression + ')';
+        board.querySelector('.explanation').textContent = result.reason;
+        truth(board.querySelector('strong'), result.value);
+      });
+    });
+  });
+
+  var speeds = [-1, 0, 40, 41, 100, 101];
+  var lines = ['invalid-line', 'low-line', 'normal-line'].map(byId);
+  var labels = ['超出范围', '低速', '正常'];
+  choose(document.querySelector('#branch .choices'), function (index) {
+    var speed = speeds[index];
+    var result = speed < 0 || speed > 100 ? 0 : speed <= 40 ? 1 : 2;
+    byId('speed-line').textContent = 'speed = ' + speed;
+    lines.forEach(function (line, i) { line.classList.toggle('active', result === i); });
+    byId('speed-result').textContent = labels[result];
+  });
+
+  var triples = [[8, 8, 3], [3, 8, 5], [-2, -7, -10]];
+  choose(document.querySelector('#compare .choices'), function (index) {
+    var numbers = triples[index];
+    var a = numbers[0], b = numbers[1], c = numbers[2];
+    byId('compare-code').textContent = a + ' >= ' + b + ' and ' + a + ' >= ' + c;
+    byId('compare-steps').textContent = python(a >= b) + ' and ' + python(a >= c);
+    truth(byId('compare-result'), a >= b && a >= c);
+  });
+}());
+</script>
+</body>
+</html>
