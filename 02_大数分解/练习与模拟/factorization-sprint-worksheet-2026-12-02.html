@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大数分解 · 学生学习单</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fbfcff;
+    --surface-container: #edf2f9;
+    --surface-high: #e6edf8;
+    --on-surface: #1c2638;
+    --on-surface-muted: #465671;
+    --primary: #1f4d87;
+    --primary-container: #dbe8fc;
+    --on-primary-container: #143461;
+    --outline: #6b7b94;
+    --outline-light: #c8d4e5;
+    --activity: #fff1d6;
+    --on-activity: #573b10;
+    --code-surface: #19273d;
+    --on-code: #f1f6ff;
+    --font-body: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    --font-code: Consolas, "Cascadia Mono", monospace;
+    --type-display: clamp(2.25rem, 4.85vw, 4.35rem);
+    --type-headline: clamp(1.55rem, 3.25vw, 2.35rem);
+    --type-title: 1.16rem;
+    --type-label: .875rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--surface); color: var(--on-surface); font: 17px/1.76 var(--font-body); }
+  .wrap { width: min(1176px, calc(100% - 64px)); margin-inline: auto; }
+  a { color: var(--primary); text-underline-offset: .2em; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, .scroll:focus-visible, pre:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+  header { padding-block: 7px 0; }
+  .breadcrumb { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; font-size: var(--type-label); font-weight: 700; }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(22px, 4vw, 48px);
+    border-radius: 28px;
+    color: var(--on-primary-container);
+    background: linear-gradient(110deg, #e9f1ff, #dae7fb);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -110px -30px auto auto;
+    width: 290px;
+    height: 290px;
+    border: 26px solid rgb(99 147 211 / 15%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 25px rgb(99 147 211 / 9%);
+  }
+  h1 { font-size: var(--type-display); line-height: 1.12; letter-spacing: -.045em; margin-bottom: 10px; }
+  h1 span { display: inline-block; margin-inline-start: .35em; font-size: .73em; color: var(--primary); }
+  .hero p { max-width: 36em; }
+  .hero-action { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 14px; padding: 4px 15px; border-radius: 999px; background: var(--primary); color: white; font-weight: 700; text-decoration: none; }
+  .hero-action:hover { background: var(--on-primary-container); }
+  .layout { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: clamp(22px, 4vw, 54px); align-items: start; padding: 26px 0 12px; }
+  .outline { position: sticky; top: 16px; background: var(--surface-container); padding: 12px; border-radius: 20px; }
+  .outline p { padding: 2px 11px 6px; font-size: var(--type-label); font-weight: 700; color: var(--on-surface-muted); }
+  .outline a { min-height: 48px; display: flex; align-items: center; padding: 5px 11px; border-radius: 12px; font-size: .93rem; font-weight: 700; text-decoration: none; }
+  .outline a:hover { background: var(--primary-container); }
+  .lesson { min-width: 0; }
+  section { padding-block: 27px 38px; border-bottom: 1px solid var(--outline-light); }
+  section:first-child { padding-top: 4px; }
+  section:target > h2 { color: var(--primary); }
+  h2 { font-size: var(--type-headline); line-height: 1.26; margin-bottom: 12px; letter-spacing: -.027em; }
+  h3 { font-size: var(--type-title); line-height: 1.45; margin-block: 22px 7px; }
+  p + p { margin-top: 8px; }
+  ul, ol { padding-left: 1.27em; }
+  li + li { margin-top: 4px; }
+  code, pre { font-family: var(--font-code); }
+  code { overflow-wrap: anywhere; }
+  p code, li code { white-space: nowrap; }
+  pre { background: var(--code-surface); color: var(--on-code); margin: 9px 0 12px; padding: 15px 17px; border-radius: 14px; font-size: .89rem; line-height: 1.64; overflow-x: auto; white-space: pre; tab-size: 4; }
+  pre code { overflow-wrap: normal; }
+  .quiet { color: var(--on-surface-muted); }
+  .work { color: var(--on-activity); border-left: 4px solid #af741f; background: var(--activity); border-radius: 4px 14px 14px 4px; padding: 12px 16px; margin: 15px 0; }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-block: 15px; }
+  .split > * { min-width: 0; }
+  .panel { background: var(--surface-container); padding: 15px 16px; border-radius: 16px; }
+  .panel h3 { margin-top: 0; }
+  .remainders { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; margin: 14px 0; text-align: center; }
+  .remainders div { background: var(--surface-container); padding: 8px 3px; border-radius: 12px; }
+  .remainders dt { font: 700 1.45rem var(--font-code); }
+  .remainders dd { font-size: .81rem; }
+  .remainders .keep { background: var(--primary-container); color: var(--on-primary-container); box-shadow: inset 0 -3px 0 var(--primary); }
+  .scroll { overflow-x: auto; margin-block: 12px; border: 1px solid var(--outline-light); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; background: white; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding: 8px 11px; }
+  th, td { padding: 8px 11px; text-align: left; vertical-align: top; }
+  tr + tr > *, thead + tbody tr:first-child > * { border-top: 1px solid var(--outline-light); }
+  thead th { background: var(--surface-high); font-size: var(--type-label); }
+  tbody tr:nth-child(even) { background: #f4f7fc; }
+  .nowrap { white-space: nowrap; }
+  .trace { min-width: 465px; }
+  .measurements { min-width: 520px; }
+  .steps { list-style: none; padding: 0; }
+  .steps li { display: grid; grid-template-columns: minmax(8em, max-content) minmax(0, 1fr); gap: 4px 16px; border-bottom: 1px solid var(--outline-light); padding: 8px 0; margin: 0; }
+  .steps li strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+  .talk-timing li { border-bottom: 0; border-left: 2px solid var(--outline-light); padding-inline-start: 14px; }
+  label { display: block; font-weight: 700; margin: 12px 0 4px; }
+  textarea, input { width: 100%; min-width: 0; min-height: 48px; color: var(--on-surface); background: white; border: 1px solid var(--outline); border-radius: 9px; font: inherit; padding: 7px 9px; }
+  textarea { min-height: 71px; display: block; resize: vertical; }
+  details { background: var(--surface-container); border-radius: 14px; padding: 0 13px; margin-block: 13px; }
+  summary { min-height: 48px; padding-block: 9px; cursor: pointer; font-weight: 700; }
+  details[open] { padding-bottom: 8px; }
+  details p { margin: 6px 0; }
+  .switch { display: flex; flex-wrap: wrap; gap: 7px; }
+  button { font: 700 .94rem var(--font-body); cursor: pointer; border: 1px solid var(--outline); border-radius: 999px; background: white; color: var(--primary); padding: 5px 11px; min-height: 48px; min-width: 48px; }
+  button:hover { background: var(--primary-container); }
+  button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: white; }
+  .remainder { margin-block: 9px; font-weight: 700; }
+  .remainder code { color: var(--primary); }
+  .flow { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; list-style: none; padding: 0; margin-block: 10px; }
+  .flow li { margin: 0; padding: 4px 9px; background: var(--primary-container); color: var(--on-primary-container); border-radius: 9px; }
+  .pill { font-size: .94em; margin-top: 14px; }
+  .exercise { margin-top: 13px; padding: 14px 16px; background: white; border: 1px solid var(--outline-light); border-radius: 15px; }
+  .exercise h3 { margin-top: 0; }
+  .exercise label { font-size: .94rem; }
+  .exercise-code { font-family: var(--font-code); }
+  .exercise-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+  .exercise-samples pre { margin: 3px 0 0; }
+  footer { padding-block: 15px 24px; font-size: var(--type-label); color: var(--on-surface-muted); }
+  @media (max-width: 900px) {
+    .layout { display: block; padding-top: 16px; }
+    .outline { position: static; display: flex; flex-wrap: wrap; gap: 2px 5px; margin-bottom: 22px; padding: 6px; border-radius: 15px; }
+    .outline p { display: none; }
+  }
+  @media screen and (max-width: 680px) {
+    body { font-size: 16px; }
+    .wrap { width: calc(100% - 30px); }
+    .hero { border-radius: 19px; }
+    .hero::after { inset: -116px -150px auto auto; }
+    h1 span { display: block; margin: 5px 0 0; }
+    p code, li code { white-space: normal; }
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .remainders { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps li { grid-template-columns: minmax(0, 1fr); }
+    .trace { min-width: 0; }
+    .trace .nowrap { white-space: normal; }
+    .trace th, .trace td { padding: 6px 5px; }
+    .trace th { overflow-wrap: anywhere; }
+    .measurements, .measurements caption, .measurements tbody { display: block; min-width: 0; }
+    .measurements thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .measurements tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 9px; padding: 10px 9px; }
+    .measurements tr + tr { border-top: 1px solid var(--outline-light); }
+    .measurements tr > *, .measurements tbody tr:first-child > * { border-top: 0; padding: 0; }
+    .measurements tbody th { grid-column: 1 / -1; }
+    .measurements td::before { content: attr(data-label); display: block; font-size: var(--type-label); color: var(--on-surface-muted); }
+  }
+  @media print {
+    body { color: #111; background: #fff; font-size: 10.5pt; }
+    .wrap { width: 100%; }
+    .layout { display: block; padding-top: 12px; }
+    header { padding: 0 0 10px; border-bottom: 1px solid #555; }
+    .hero { padding: 0; border-radius: 0; background: white; color: #111; }
+    .hero::after, header a, .hero-action, .outline, .switch, #draft-status { display: none; }
+    h1 { font-size: 25pt; }
+    h1 span { color: #111; }
+    section { padding-block: 12px 16px; }
+    .scroll { overflow: visible; }
+    pre, table, .panel, .exercise { break-inside: avoid; }
+    pre { background: white; color: #111; border: 1px solid #bbb; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+    .remainders .keep { background: #e5e5e5; color: #111; box-shadow: inset 0 -2px 0 #333; }
+    .trace, .measurements { min-width: 0; }
+    input, textarea { min-height: 24px; }
+    h2, h3, label { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="breadcrumb" href="../../practice.html#factorization"><span aria-hidden="true">←</span>学生练习目录</a>
+    <div class="hero">
+      <h1>大数分解<span>学生学习单</span></h1>
+      <p>把质因数分解写对，用两种方法做一次实测，再把程序和数据讲清楚。</p>
+      <a class="hero-action" href="#practice">开始做题 <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</header>
+<main class="wrap layout">
+  <nav class="outline" aria-label="学习单章节">
+    <p>本页目录</p>
+    <a href="#basics">试除基础</a><a href="#six">6k±1</a><a href="#fermat">费马小定理</a>
+    <a href="#experiment">计时实验</a><a href="#report">PPT 与汇报</a><a href="#practice">独立练习</a><a href="#submit">提交自查</a>
+  </nav>
+
+  <div class="lesson">
+  <section id="basics" aria-labelledby="basics-title">
+    <h2 id="basics-title">先分解，再按题目统计</h2>
+    <p>遇到新题，先圈出<strong>输入、范围、分解规则、统计口径、输出格式、边界</strong>。比如「输出 72 的质因数和偶因数个数」要分别做两件事。</p>
+    <div class="split">
+      <div class="panel">
+        <h3>质因数分解</h3>
+        <p><code>72 = 2 × 2 × 2 × 3 × 3</code>。题目要全部质因子，就按顺序输出 <code>2 2 2 3 3</code>。重复因子要保留。</p>
+      </div>
+      <div class="panel">
+        <h3>统计正因数</h3>
+        <p>通过 <code>d × (n // d) = n</code> 找成对的正因数，再按题意筛选。比如 <code>16 = 4 × 4</code>，因数 4 在这对中只记录一次。</p>
+      </div>
+    </div>
+    <h3>为什么在平方根处停止？</h3>
+    <p>例如 <code>35 = 5 × 7</code>。如果两个因数都比 √35 大，乘积就超过 35，所以至少有一个因数不超过 √35。检查条件写成 <code>d * d &lt;= n</code>，用等号才能检查到 <code>49 = 7 × 7</code> 这样的情况。</p>
+    <p>试除时，<code>n</code> 表示<strong>还没有分完的数</strong>。每找到一个因子就执行 <code>n //= d</code>，同一个 <code>d</code> 要除到不能再除。循环结束时，小因子都检查过了。剩下的 <code>n &gt; 1</code> 时，它就是最后一个质因子。</p>
+    <details>
+      <summary>展开基础代码 · 跳偶试除（实验用 A 版）</summary>
+      <p>先除尽 2。剩下的是奇数，候选就从 3 开始，每次加 2。把下面整个函数保存，后面的实验需要调用它。</p>
+      <pre tabindex="0"><code id="odd-code">def factor_odd(n):
+    factors = []
+    if n &lt; 2:
+        return factors
+    while n % 2 == 0:
+        factors.append(2)
+        n //= 2
+
+    d = 3
+    while d * d &lt;= n:
+        while n % d == 0:
+            factors.append(d)
+            n //= d
+        d += 2
+
+    if n &gt; 1:
+        factors.append(n)
+    return factors</code></pre>
+    </details>
+    <label for="basic-answer">动手写一写。用 <code>49</code>、<code>97</code> 各测一次，记录输出，并说说两组分别在检验什么。</label>
+    <textarea id="basic-answer" rows="2" data-draft></textarea>
+  </section>
+
+  <section id="six" aria-labelledby="six-title">
+    <h2 id="six-title">6k±1 试除 · 每轮试两个候选</h2>
+    <p><code>6k±1</code> 表示 6 的倍数前后各一个整数，<code>k = 1, 2, 3, …</code>。把所有整数按除以 6 的余数分组，再看哪些数会被 2 或 3 整除。</p>
+    <dl class="remainders" aria-label="除以 6 的六种余数">
+      <div><dt>0</dt><dd>2、3 的倍数</dd></div>
+      <div class="keep"><dt>1</dt><dd>保留 · 6k+1</dd></div>
+      <div><dt>2</dt><dd>2 的倍数</dd></div>
+      <div><dt>3</dt><dd>3 的倍数</dd></div>
+      <div><dt>4</dt><dd>2 的倍数</dd></div>
+      <div class="keep"><dt>5</dt><dd>保留 · 6k−1</dd></div>
+    </dl>
+    <p>先除尽 2 和 3，之后只检查 <strong>5、7 → 11、13 → 17、19 → …</strong>。保留的是可能有用的候选。比如 25 在这个数列里，仍能分解成 <code>5 × 5</code>。</p>
+    <h3>跟着程序分解 385</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="385 的分解跟踪表">
+      <table class="trace">
+        <thead><tr><th scope="col">试谁</th><th scope="col">做什么</th><th scope="col" class="nowrap">剩余数</th><th scope="col">质因子列表</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2、3</th><td>都除不尽，进入候选循环。</td><td>385</td><td><code>[]</code></td></tr>
+          <tr><th scope="row">5</th><td><code>385 // 5 = 77</code>，记录 5。</td><td>77</td><td><code>[5]</code></td></tr>
+          <tr><th scope="row">7</th><td><code>77 // 7 = 11</code>，记录 7。</td><td>11</td><td><code>[5, 7]</code></td></tr>
+          <tr><th scope="row">下一轮从 11 开始</th><td><code>11 * 11 &gt; 11</code>，停止候选检查，收尾记录剩余的 11。</td><td>11</td><td><code>[5, 7, 11]</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>运行 B 版，再指着代码讲四步</h3>
+    <p>在 IDLE 里新建文件，粘贴整段代码，保存后按 F5 运行。做下面的练习时，改最后一行的输入数字。</p>
+    <pre tabindex="0"><code id="six-code">def factor_6k(n):
+    factors = []
+    if n &lt; 2:
+        return factors
+
+    for d in (2, 3):               # ① 先除尽 2、3
+        while n % d == 0:
+            factors.append(d)
+            n //= d
+
+    first = 5
+    while first * first &lt;= n:      # ② 先看本轮第一个候选
+        for d in (first, first + 2):
+            while n % d == 0:      # ③ 能除就一直除
+                factors.append(d)
+                n //= d
+        first += 6                 # 下一组从 11、17……开始
+
+    if n &gt; 1:                      # ④ 收下最后一个质因子
+        factors.append(n)
+    return factors
+
+
+print(factor_6k(385))              # [5, 7, 11]</code></pre>
+    <p class="quiet">代码按对检查，轮内第二个候选偶尔会超过当前剩余数的平方根。这次额外检查仍会得到正确因子，下一轮使用更新后的 <code>n</code> 决定何时停止。</p>
+    <div class="work">
+      <strong>合上代码，自己跟算。</strong>输入 <code>756</code>，先写下除完 2 和 3 后剩下什么，再写完整质因子列表。然后独立分解 <code>539</code>，检查同一个质因子能否正确记录多次。
+    </div>
+    <label for="six-answer">记下 756、539 的分解过程，再解释 <code>first += 6</code>。</label>
+    <textarea id="six-answer" rows="3" data-draft></textarea>
+    <p class="pill"><a href="factorization-6k-practice.html#trace">继续练习 · 跟踪每一步并做客观题</a></p>
+  </section>
+
+  <section id="fermat" aria-labelledby="fermat-title">
+    <h2 id="fermat-title">费马小定理 · 先发现一部分合数</h2>
+    <p>如果 <code>p</code> 是质数，<code>a</code> 不能被 <code>p</code> 整除，那么 <code>a</code> 的 <code>p - 1</code> 次方除以 <code>p</code>，余数一定是 <code>1</code>。例如 <code>p = 7</code>、<code>a = 2</code>，<code>2**6 = 64</code>，<code>64 % 7 = 1</code>。</p>
+    <div class="work">
+      <p>用它检查整数 <code>n ≥ 3</code> 时，先选一个 <code>1 &lt; a &lt; n</code> 的整数。用 <code>pow(a, n - 1, n)</code> 直接算余数，程序在运算过程中取模。</p>
+      <p><strong>余数不等于 1</strong>，这个 <code>n</code> 一定是合数。<strong>余数等于 1</strong>，只能说这个 <code>n</code> 通过了这一轮检查，再用平方根试除确认。</p>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <h3>切换三个数，观察底数 2 的结果</h3>
+        <div class="switch" role="group" aria-label="切换费马测试数字">
+          <button type="button" data-fermat="7" aria-pressed="true">7</button>
+          <button type="button" data-fermat="15" aria-pressed="false">15</button>
+          <button type="button" data-fermat="341" aria-pressed="false">341</button>
+        </div>
+        <p class="remainder" aria-live="polite"><code id="fermat-formula">pow(2, 6, 7) = 1</code></p>
+        <p id="fermat-note">7 是质数，所以它通过了这一轮检查。</p>
+      </div>
+      <div class="panel">
+        <h3>记住 341 这个例子</h3>
+        <p><code>341 = 11 × 31</code>，是合数。<code>2**10 = 1024</code>，除以 341 余 1。因为 <code>340 = 10 × 34</code>，所以 <code>2**340</code> 除以 341 也余 1。</p>
+        <p>正式题目要求确定素性时，可以用试除法验证。题目要求输出质因子时，继续使用分解算法。</p>
+      </div>
+    </div>
+    <pre tabindex="0"><code id="fermat-code">for n in (7, 15, 341):
+    remainder = pow(2, n - 1, n)
+    if remainder != 1:
+        print(n, remainder, "合数")
+    else:
+        print(n, remainder, "本轮通过，再用试除确认")</code></pre>
+    <label for="fermat-answer">换底数 <code>a = 3</code> 检查 <code>341</code>。填入余数，并写一句这个结果能说明什么。</label>
+    <textarea id="fermat-answer" rows="2" data-draft></textarea>
+  </section>
+
+  <section id="experiment" aria-labelledby="experiment-title">
+    <h2 id="experiment-title">把两个版本放在同一台电脑上测</h2>
+    <ol>
+      <li>把跳偶版 <code>factor_odd</code> 和 <code>6k±1</code> 版 <code>factor_6k</code> 放进同一个 Python 文件。</li>
+      <li>先对照两版质因子列表，确认顺序、重复次数和乘积都正确。</li>
+      <li>对同一个输入，两版各跑 200 次。用 <code>perf_counter()</code> 记录总秒数，计时结束再输出。</li>
+      <li>把实测值填进表里。若差异很小，可以让两版同时增加重复次数，并写下实际次数。</li>
+    </ol>
+    <details>
+      <summary>展开计时代码 · 接在两个分解函数后</summary>
+      <pre tabindex="0"><code id="timing-code">from time import perf_counter
+
+
+def measure(function, n, count):
+    start = perf_counter()
+    for _ in range(count):
+        function(n)
+    return perf_counter() - start
+
+
+for n in (1048576, 994009, 999983):
+    if factor_odd(n) != factor_6k(n):
+        print(n, "结果不一致，先检查代码")
+        continue
+    a = measure(factor_odd, n, 200)
+    b = measure(factor_6k, n, 200)
+    print(n, f"{a:.6f}", f"{b:.6f}")</code></pre>
+      <p>每行依次是输入、跳偶版总秒数、6k±1 版总秒数。删掉或注释 B 版示例中打印 385 的一行，就能只看到计时输出。</p>
+    </details>
+    <div class="scroll" tabindex="0" role="region" aria-label="填写实测记录表">
+      <table class="measurements">
+        <caption>只填你的实测数据</caption>
+        <thead><tr><th scope="col">输入与类型</th><th scope="col">输出一致？</th><th scope="col">重复次数</th><th scope="col">跳偶总秒数</th><th scope="col">6k±1 总秒数</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">1048576 · 2 的幂</th>
+            <td data-label="输出一致？"><input id="match-1" aria-label="1048576 输出一致？" data-draft></td>
+            <td data-label="重复次数"><input id="count-1" aria-label="1048576 重复次数" inputmode="numeric" data-draft></td>
+            <td data-label="跳偶总秒数"><input id="odd-1" aria-label="1048576 跳偶总秒数" inputmode="decimal" data-draft></td>
+            <td data-label="6k±1 总秒数"><input id="six-1" aria-label="1048576 的 6k±1 总秒数" inputmode="decimal" data-draft></td>
+          </tr>
+          <tr>
+            <th scope="row">994009 · 完全平方数</th>
+            <td data-label="输出一致？"><input id="match-2" aria-label="994009 输出一致？" data-draft></td>
+            <td data-label="重复次数"><input id="count-2" aria-label="994009 重复次数" inputmode="numeric" data-draft></td>
+            <td data-label="跳偶总秒数"><input id="odd-2" aria-label="994009 跳偶总秒数" inputmode="decimal" data-draft></td>
+            <td data-label="6k±1 总秒数"><input id="six-2" aria-label="994009 的 6k±1 总秒数" inputmode="decimal" data-draft></td>
+          </tr>
+          <tr>
+            <th scope="row">999983 · 质数</th>
+            <td data-label="输出一致？"><input id="match-3" aria-label="999983 输出一致？" data-draft></td>
+            <td data-label="重复次数"><input id="count-3" aria-label="999983 重复次数" inputmode="numeric" data-draft></td>
+            <td data-label="跳偶总秒数"><input id="odd-3" aria-label="999983 跳偶总秒数" inputmode="decimal" data-draft></td>
+            <td data-label="6k±1 总秒数"><input id="six-3" aria-label="999983 的 6k±1 总秒数" inputmode="decimal" data-draft></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>先写条件，再写数据，最后写原因</h3>
+    <p>横轴放三个输入，每组画 A、B 两根柱。如果三组的重复次数相同，纵轴写「总耗时（秒）」。如果各组次数不同，先用总秒数除以次数，纵轴写「平均每次耗时（秒）」。</p>
+    <p>若两版很接近，可以直接陈述差异小。两版在最坏情况下都是 <code>O(√n)</code>，<code>6k±1</code> 主要减少了候选数量。除返回的因子列表外，两版额外空间都是 <code>O(1)</code>。</p>
+    <label for="conclusion">在同一台电脑上，对 ____ 各分解 ____ 次，A 用 ____ 秒，B 用 ____ 秒。我观察到 ____，可能的原因是 ____。</label>
+    <textarea id="conclusion" rows="3" data-draft></textarea>
+  </section>
+
+  <section id="report" aria-labelledby="report-title">
+    <h2 id="report-title">从实测记录到 5 分钟汇报</h2>
+    <p>先打开程序输出和记录表，选一组能说明问题的输入。照着自己的代码画流程，插入实测图，再写结论和反思。</p>
+    <h3>四页 PPT 按这个顺序做</h3>
+    <ol class="steps">
+      <li><strong>第 1 页 · 任务与设计</strong><span>用一句话写清输入、输出、要统计什么。再交代为什么先分解、再统计、最后比较两版速度。</span></li>
+      <li><strong>第 2 页 · 算法原理</strong><span>画流程图，写出为什么只试到平方根，以及跳偶版和 <code>6k±1</code> 版各跳过了哪些候选。</span></li>
+      <li><strong>第 3 页 · 运行结果</strong><span>放一组实际输出。指出你如何核对因子乘积、排序和重复次数，并补充一组边界复测。</span></li>
+      <li><strong>第 4 页 · 对比与改进</strong><span>放同轴耗时图。写明两版的复杂度、实测结论、优化原因和一项来自自己实验的改进或反思。</span></li>
+    </ol>
+    <h3>流程图可以从这条线开始画</h3>
+    <ol class="flow" aria-label="试除流程">
+      <li>读入 <code>n</code></li><li>除尽 2 和 3</li><li>判断候选是否超过平方根</li><li>整除就记录并缩小 <code>n</code></li><li>继续检查后续候选</li><li>收尾并输出</li>
+    </ol>
+    <p>把「整除吗」和「候选还在范围内吗」画成判断框，箭头标清「是」「否」。对着代码核对每一条回到循环的箭头。</p>
+    <h3>一边翻页，一边按表练讲</h3>
+    <ol class="steps talk-timing">
+      <li><strong>0:00--0:30</strong><span>说任务与方案。「我们要处理的是 ____，用 ____ 分解，再完成 ____。」</span></li>
+      <li><strong>0:30--2:00</strong><span>指流程图，把 <code>d * d &lt;= n</code> 和候选跳过的理由讲明白。</span></li>
+      <li><strong>2:00--3:00</strong><span>指实际输出。「我们用 ____ 检查正确性，还用 ____ 检验边界。」</span></li>
+      <li><strong>3:00--4:30</strong><span>指图表，讲同机同数同次数，报一组实测数据，解释差异为什么会出现。</span></li>
+      <li><strong>4:30--5:00</strong><span>收尾。「这次有效的改进是 ____。下一轮我想重新检查 ____。」正式时间以现场要求为准。</span></li>
+    </ol>
+    <div class="work">
+      <strong>两人一组练一次问答。</strong>一人讲，另一人计时并任选两问。交换角色再练。单人队可以用计时器自测。
+      <ul>
+        <li>为什么保留 <code>d * d == n</code> 的这一轮？</li>
+        <li>25 在 <code>6k±1</code> 的候选里，程序如何处理它？</li>
+        <li>两版复杂度一样，为什么实测时间可能不同？</li>
+        <li>费马测试余数为 1 时，你下一步怎么核验？</li>
+      </ul>
+    </div>
+    <label for="speech">写下你的 60 秒短讲。按「任务 → 方法 → 数据 → 原因」讲四句，再扩充成完整汇报。</label>
+    <textarea id="speech" rows="4" data-draft></textarea>
+  </section>
+
+  <section id="practice" aria-labelledby="practice-title">
+    <h2 id="practice-title">独立练习 · 共 6 题</h2>
+    <p>先做第 1 至 4 题，再上机写第 5 题。第 6 题用自己的实验数据完成。</p>
+
+    <article class="exercise" aria-labelledby="exercise-1-title">
+      <h3 id="exercise-1-title">第 1 题 · 找出试除候选</h3>
+      <p>某个数已经除尽 2 和 3，你要选下一批试除候选。把 <code>14、17、24、31、35、37、55、57</code> 中符合 <code>6k±1</code> 形式的数从小到大写出来。再从中挑一个合数，写出它的两个大于 1 的因数。</p>
+      <label for="exercise-1">候选数和我找到的合数</label>
+      <textarea id="exercise-1" rows="2" data-draft></textarea>
+    </article>
+
+    <article class="exercise" aria-labelledby="exercise-2-title">
+      <h3 id="exercise-2-title">第 2 题 · 手算分解 1001</h3>
+      <p>用 <code>6k±1</code> 试除法分解 <code>1001</code>。依次记录试到的候选、每次整除后的剩余数和最终质因子列表。说明程序在哪一步停止继续试除。</p>
+      <label for="exercise-2">试过谁、剩多少、何时停止</label>
+      <textarea id="exercise-2" rows="3" data-draft></textarea>
+    </article>
+
+    <article class="exercise" aria-labelledby="exercise-3-title">
+      <h3 id="exercise-3-title">第 3 题 · 找出平方数的漏洞</h3>
+      <p>有人把 B 版的循环条件改成了 <code>first * first &lt; n</code>，其余代码照旧。输入 <code>121</code> 时，改过的程序会返回什么列表？请指出是在哪一轮漏掉了检查，并写出正确的循环条件。</p>
+      <label for="exercise-3">错误输出、出错原因和改法</label>
+      <textarea id="exercise-3" rows="3" data-draft></textarea>
+    </article>
+
+    <article class="exercise" aria-labelledby="exercise-4-title">
+      <h3 id="exercise-4-title">第 4 题 · 同一个数，换两个底数</h3>
+      <p>分别运行 <code>pow(2, 90, 91)</code> 和 <code>pow(3, 90, 91)</code>。记录两个余数。哪一次检查足以判断 91 是合数？另一轮的结果能说明什么？</p>
+      <label for="exercise-4">两个余数和我能得出的结论</label>
+      <textarea id="exercise-4" rows="3" data-draft></textarea>
+    </article>
+
+    <article class="exercise" aria-labelledby="exercise-5-title">
+      <h3 id="exercise-5-title">第 5 题 · 编程统计重复质因子</h3>
+      <p>输入一行整数 <code>n</code>，满足 <code>2 ≤ n ≤ 10⁹</code>。用 <code>6k±1</code> 法分解 <code>n</code>，找出所有出现至少两次的质因子，按从小到大的顺序逐行输出。每行写「质因子 次数」，中间恰好一个空格。没有符合条件的质因子时，输出一行 <code>NONE</code>。</p>
+      <div class="exercise-samples" aria-label="第 5 题样例">
+        <div><strong>样例输入</strong><pre id="exercise-5-input">360</pre></div>
+        <div><strong>样例输出</strong><pre id="exercise-5-output">2 3
+3 2</pre></div>
+      </div>
+      <p>在 IDLE 中通过样例后，再用 <code>49</code>、<code>97</code> 和 <code>30</code> 复测。</p>
+      <label for="exercise-5">Python 代码和复测结果</label>
+      <textarea class="exercise-code" id="exercise-5" rows="7" spellcheck="false" data-draft></textarea>
+    </article>
+
+    <article class="exercise" aria-labelledby="exercise-6-title">
+      <h3 id="exercise-6-title">第 6 题 · 实测后做一次 60 秒汇报</h3>
+      <p>在同一台电脑上对 <code>59049</code> 和 <code>99991</code> 各做一组双算法对比。两版每组各运行 200 次，计时前先核对因子列表。选一组你能解释的数据，画出两根带单位的柱子，再用 60 秒说清任务、方法、实测结果和原因。</p>
+      <label for="exercise-6">两组实测记录和我的四句汇报词</label>
+      <textarea id="exercise-6" rows="5" data-draft></textarea>
+    </article>
+  </section>
+
+  <section id="submit" aria-labelledby="submit-title">
+    <h2 id="submit-title">交卷前自己核对</h2>
+    <ul>
+      <li>程序在本机 Python 中能运行，输出顺序、行数和空格与题面一致。</li>
+      <li>两版先核对正确性，再计时。记录表写有输入、次数、单位和实际数据。</li>
+      <li>PPT 有流程图和耗时图。能够说清算法选择、实验条件和一个真实结论。</li>
+      <li>保存程序、记录表和 PPT。移动计算机后，重新试开提交文件。</li>
+    </ul>
+    <p class="pill"><a href="factorization-sprint-mock-2026-12-01.html">进入三天冲刺模拟卷</a></p>
+  </section>
+  <footer id="draft-status" role="status">学习单可断网使用。填写内容只保存在当前浏览器。</footer>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var examples = {
+    7: ['pow(2, 6, 7) = 1', '7 是质数，所以它通过了这一轮检查。'],
+    15: ['pow(2, 14, 15) = 4', '余数不等于 1，可以确定 15 是合数。'],
+    341: ['pow(2, 340, 341) = 1', '341 通过了这一轮，但 341 = 11 × 31，是合数。']
+  };
+  var buttons = Array.from(document.querySelectorAll('[data-fermat]'));
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var example = examples[button.dataset.fermat];
+      buttons.forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
+      document.getElementById('fermat-formula').textContent = example[0];
+      document.getElementById('fermat-note').textContent = example[1];
+    });
+  });
+
+  var key = 'ds_factorization_sprint_worksheet_20261202_v1';
+  var saveStatus = document.getElementById('draft-status');
+  var fields = Array.from(document.querySelectorAll('[data-draft]'));
+  var answers = {};
+  try {
+    var saved = JSON.parse(localStorage.getItem(key));
+    if (saved && typeof saved === 'object') answers = saved;
+  } catch (error) {
+    saveStatus.textContent = '当前浏览器无法读取草稿。重要记录请另存到本机文件。';
+  }
+  fields.forEach(function (field) {
+    if (typeof answers[field.id] === 'string') field.value = answers[field.id];
+    field.addEventListener('input', function () {
+      answers[field.id] = field.value;
+      try {
+        localStorage.setItem(key, JSON.stringify(answers));
+        saveStatus.textContent = '草稿已保存到当前浏览器。';
+      } catch (error) {
+        saveStatus.textContent = '当前浏览器无法保存草稿。刷新前请把记录另存到本机文件。';
+      }
+    });
+  });
+}());
+</script>
+</body>
+</html>
