@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
 <title>午间学习单 01 · 抽屉原理 · 数学原理</title>
 <style>
 :root{--blue:#0b5fff;--navy:#1e3a5f;--purple:#6d28d9;--teal:#0f766e;--amber:#b45309;--ink:#1c2b3a;--mut:#64748b;
@@ -93,6 +94,48 @@ table.tests td{vertical-align:top;}
 pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5px;line-height:1.5;white-space:pre;}
 .write.code{min-height:156px;font-family:Consolas,"Courier New",monospace;font-size:14px;line-height:24px;padding:24px 10px 6px;background:#fcfdff;background-image:repeating-linear-gradient(#fcfdff 0 23px,#e8eef5 23px 24px);}
 .write.code .ph{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.4;}
+/* ---- 动画与实验台 ---- */
+.js .card{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
+.js .card.in{opacity:1;transform:none;}
+@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.18);}100%{transform:scale(1);}}
+@keyframes fall{from{transform:translateY(-30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.lab{margin:14px 0 8px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:10px 14px 12px;}
+.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px;font-size:14px;}
+.lab-head b{color:#0f2b5c;font-size:15.5px;}
+.sub{font-size:13.5px;color:var(--mut);}
+.lab-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;}
+.lab-btn{border:1px solid #94a3b8;background:#fff;color:#0f2b5c;border-radius:8px;padding:5px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.5;transition:background .15s,color .15s,transform .1s;}
+.lab-btn:hover{border-color:var(--blue);color:var(--blue);}
+.lab-btn:active{transform:scale(.96);}
+.lab-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.lab-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+.lab-btn.primary:hover{background:#0a4fd6;color:#fff;}
+.lab-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#e0ecff;color:#0b4fcf;transition:background .2s,color .2s;}
+.badge.even{background:#dcfce7;color:#15803d;}
+.badge.odd{background:#fee2e2;color:#b91c1c;}
+.badge.pop{animation:pop .4s;}
+details.labbox{margin:12px 0 6px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:0 12px;}
+details.labbox>summary{color:#0b4fcf;font-weight:700;font-size:14.5px;padding:8px 0;list-style:none;cursor:pointer;}
+details.labbox>summary::-webkit-details-marker{display:none;}
+details.labbox>summary:before{content:"\25B8 ";color:var(--mut);}
+details.labbox[open]>summary:before{content:"\25BE ";}
+details.labbox .lab{border:0;background:none;margin:0;padding:0 0 10px;}
+/* 抽屉放球 */
+.drawers{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:26px 0 8px;}
+.drawer{background:#fff;border:2px solid #94a3b8;border-top:0;border-radius:0 0 8px 8px;min-height:88px;position:relative;display:flex;flex-direction:column-reverse;align-items:center;padding:4px 0;gap:3px;transition:background .3s,border-color .3s,box-shadow .3s;}
+.drawer.hit2{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a;}
+.ball{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#93c5fd,#1d4ed8);animation:fall .35s;}
+.drawer .lbl{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut);}
+/* 关系图 */
+.graph-wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;}
+.graph-wrap svg{background:#fff;border:1px solid var(--line);border-radius:12px;max-width:100%;height:auto;}
+.graph-wrap line.draw{stroke-width:4;stroke-linecap:round;pointer-events:none;transition:stroke .25s;}
+.graph-wrap line.hit{stroke:#000;stroke-opacity:0;stroke-width:18;pointer-events:stroke;cursor:pointer;}
+.graph-wrap line.hit:hover{stroke-opacity:.12;}
+.graph-wrap polygon.tri{opacity:.3;transition:fill .25s,opacity .25s;}
+.graph-wrap circle.node{fill:#0f2b5c;}
+.graph-wrap text.nlabel{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;}
 @media (max-width:640px){
  .hero h1{font-size:24px;}
  .card{padding:4px 14px 14px;}
@@ -120,12 +163,24 @@ pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5p
  details.hint .body:before{content:"提示（先自己想 2 分钟再看）：";color:#64748b;font-weight:700;}
  details.ans{display:none;}
  .write{border-color:#94a3b8;background:#fff;min-height:44px;}
- .write.w1{min-height:26px;}
- .write.w2{min-height:54px;}
- .write.w3{min-height:80px;}
- .write.code{min-height:120px;}
+ .write.w1{min-height:22px;}
+ .write.w2{min-height:44px;}
+ .write.w3{min-height:64px;}
+ .write.code{min-height:90px;}
  a{color:inherit;text-decoration:none;}
  pre.code{font-size:11.5px;}
+ @page{size:A4;margin:12mm 12mm 14mm;}
+ body{font-size:12px;line-height:1.5;}
+ p{margin:0 0 6px;}
+ ul,ol{margin:0 0 8px;}
+ h4.lbl{margin:10px 0 4px;}
+ .prob{margin:6px 0;}
+ .card{opacity:1!important;transform:none!important;}
+ .lab,details.labbox{display:none!important;}
+}
+@media (prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important;}
+ .js .card{opacity:1;transform:none;}
 }
 </style>
 </head>
@@ -177,6 +232,12 @@ pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5p
   <p>我们班有 40 个人，谁也没统计过生日。但我敢肯定：<strong>一定有两个人在同一个月过生日。</strong></p>
   <p>把 12 个月看成 12 个抽屉，每个人按出生月份放进对应的抽屉。假如每个月都只有 3 个人或更少，全班最多 36 人，和 40 人矛盾。所以一定有某个月至少 4 个人，「两人同月」就更不用说了。</p>
   <p>这个推理没有用到任何一个人的生日，却对任何一个 40 人的班级都成立。「一定」的意思就是：<strong>不管怎么分，都逃不掉。</strong></p>
+
+  <div class="lab" id="lab-drawers">
+    <div class="lab-head"><b>动手玩一玩：13 个球放进 12 个抽屉</b><span class="sub">每点一次「放一次」，电脑随机放一遍；看看最后是不是总有一个抽屉里有 2 个球。改成 12 个球再试试。</span><span class="badge" id="drawer-badge" style="margin-left:auto">还没放</span></div>
+    <div class="drawers" id="drawers"></div>
+    <div class="lab-row"><button type="button" class="lab-btn primary" id="drawer-go">放一次</button><span class="sub">球数：</span><button type="button" class="lab-btn on" id="drawer-13">13 个</button><button type="button" class="lab-btn" id="drawer-12">12 个</button></div>
+  </div>
 
   <h4 class="lbl">两种说法</h4>
   <ul>
@@ -317,6 +378,20 @@ pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5p
     <p><strong>延伸</strong>：换成 5 个同学，这个结论还一定成立吗？如果不成立，试着画一张 5 个人的「关系图」推翻它（用实线表示朋友，虚线表示不是朋友）。</p>
     <div class="write w3"><span class="ph">证明（先盯住一个人 A，看他和其余 5 个人的关系）</span></div>
     <div class="write w2"><span class="ph">延伸 · 5 个人的反例（画图或描述）</span></div>
+    <details class="labbox"><summary>实验台：染一染 6 个人的关系图，能不能躲开同色三角形</summary>
+      <div class="lab" id="lab-graph">
+        <div class="lab-head"><span class="sub">点一条边切换「朋友 / 不是朋友」（红 / 蓝），同色的三角形会被自动涂出来</span><span class="badge" id="graph-badge" style="margin-left:auto"></span></div>
+        <div class="graph-wrap">
+          <svg id="graph" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="关系图实验台"></svg>
+          <div>
+            <div class="lab-row"><span class="sub">人数：</span><button type="button" class="lab-btn on" data-n="6">6 人</button><button type="button" class="lab-btn" data-n="5">5 人</button></div>
+            <div class="lab-row"><button type="button" class="lab-btn primary" id="graph-random">随机染一染</button><button type="button" class="lab-btn" id="graph-clear">全部涂红</button></div>
+            <p class="sub" id="graph-info"></p>
+            <p class="sub">红边 = 朋友，蓝边 = 不是朋友。6 个人时怎么染都至少有一个同色三角形；换成 5 个人，试试能不能做到 0 个。</p>
+          </div>
+        </div>
+      </div>
+    </details>
     <details class="hint"><summary>提示 1</summary><div class="body">A 和其他 5 个人的关系只有「朋友」「不是朋友」两类。5 条关系放进 2 个抽屉，一定有一个抽屉里至少有几条？</div></details>
     <details class="hint"><summary>提示 2</summary><div class="body">设 A 和 B、C、D 三人都是朋友。再看 B、C、D 之间的关系：只要有一对是朋友，结论就成立；如果一对朋友都没有，B、C、D 两两不是朋友，结论也成立。</div></details>
   </article>
@@ -532,6 +607,134 @@ window.addEventListener("afterprint", function () {
   Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; });
   syncHintButton();
 });
+
+/* ---------- 卡片进入视口时淡入 ---------- */
+var cards = document.querySelectorAll(".card");
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
+});
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.06 });
+  Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
+} else {
+  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
+}
+function popBadge(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+
+/* ---------- 实验台：13 个球放进 12 个抽屉 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-drawers"); if (!wrap) { return; }
+  var el = document.getElementById("drawers"), badge = document.getElementById("drawer-badge"), go = document.getElementById("drawer-go");
+  var b13 = document.getElementById("drawer-13"), b12 = document.getElementById("drawer-12");
+  var count = 13, timer = null, running = false;
+  function build() {
+    if (timer) { clearInterval(timer); timer = null; }
+    running = false; go.disabled = false;
+    el.innerHTML = "";
+    for (var i = 0; i < 12; i++) {
+      var d = document.createElement("div"); d.className = "drawer"; d.innerHTML = '<span class="lbl">' + (i + 1) + '</span>';
+      el.appendChild(d);
+    }
+    badge.className = "badge"; badge.textContent = "还没放：0 / " + count;
+  }
+  go.addEventListener("click", function () {
+    if (running) { return; }
+    build(); running = true; go.disabled = true;
+    var placed = 0;
+    timer = setInterval(function () {
+      if (placed >= count) {
+        clearInterval(timer); timer = null; running = false; go.disabled = false;
+        var doubles = [], kids = el.children;
+        for (var i = 0; i < kids.length; i++) {
+          if (kids[i].querySelectorAll(".ball").length >= 2) { kids[i].classList.add("hit2"); doubles.push(i + 1); }
+        }
+        if (doubles.length) { badge.className = "badge even"; badge.textContent = "第 " + doubles.join("、") + " 号抽屉里有 2 个球！"; }
+        else { badge.className = "badge odd"; badge.textContent = "每个抽屉最多 1 个：" + count + " 个球不保证"; }
+        popBadge(badge);
+        return;
+      }
+      var d = el.children[Math.floor(Math.random() * 12)];
+      var b = document.createElement("span"); b.className = "ball"; d.appendChild(b);
+      placed += 1; badge.textContent = "已放 " + placed + " / " + count;
+    }, 220);
+  });
+  function setCount(n) { count = n; b13.classList.toggle("on", n === 13); b12.classList.toggle("on", n === 12); build(); }
+  b13.addEventListener("click", function () { setCount(13); });
+  b12.addEventListener("click", function () { setCount(12); });
+  build();
+})();
+
+/* ---------- 实验台：关系图染色 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-graph"); if (!wrap) { return; }
+  var svg = document.getElementById("graph"), badge = document.getElementById("graph-badge"), info = document.getElementById("graph-info");
+  var bRandom = document.getElementById("graph-random"), bClear = document.getElementById("graph-clear");
+  var N = 6, colors = {};
+  function pts() { var a = []; for (var i = 0; i < N; i++) { var t = -Math.PI / 2 + i * 2 * Math.PI / N; a.push([150 + 118 * Math.cos(t), 150 + 118 * Math.sin(t)]); } return a; }
+  function pairs() { var e = []; for (var i = 0; i < N; i++) { for (var j = i + 1; j < N; j++) { e.push([i, j]); } } return e; }
+  function tris() { var t = []; for (var i = 0; i < N; i++) { for (var j = i + 1; j < N; j++) { for (var k = j + 1; k < N; k++) { t.push([i, j, k]); } } } return t; }
+  function render() {
+    var p = pts(), E = pairs(), T = tris(), s = "", i;
+    for (i = 0; i < T.length; i++) {
+      var tr = T[i];
+      s += '<polygon class="tri" data-t="' + tr.join("-") + '" points="' + p[tr[0]][0] + "," + p[tr[0]][1] + " " + p[tr[1]][0] + "," + p[tr[1]][1] + " " + p[tr[2]][0] + "," + p[tr[2]][1] + '"/>';
+    }
+    for (i = 0; i < E.length; i++) {
+      var e = E[i], k = e[0] + "-" + e[1];
+      var coords = 'x1="' + p[e[0]][0] + '" y1="' + p[e[0]][1] + '" x2="' + p[e[1]][0] + '" y2="' + p[e[1]][1] + '"';
+      s += '<line class="draw" data-e="' + k + '" ' + coords + '/><line class="hit" data-e="' + k + '" ' + coords + '/>';
+    }
+    for (i = 0; i < p.length; i++) {
+      s += '<circle class="node" cx="' + p[i][0] + '" cy="' + p[i][1] + '" r="15"/><text class="nlabel" x="' + p[i][0] + '" y="' + p[i][1] + '">' + String.fromCharCode(65 + i) + '</text>';
+    }
+    svg.innerHTML = s;
+    info.textContent = N + " 个人：共 " + E.length + " 条边、" + T.length + " 个三角形。";
+    paint();
+  }
+  function paint() {
+    var E = pairs(), T = tris(), mono = 0, i;
+    for (i = 0; i < E.length; i++) {
+      var k = E[i][0] + "-" + E[i][1], c = colors[k] ? "#2563eb" : "#dc2626";
+      var lines = svg.querySelectorAll('line.draw[data-e="' + k + '"]');
+      if (lines.length) { lines[0].style.stroke = c; }
+    }
+    for (i = 0; i < T.length; i++) {
+      var tr = T[i], a = colors[tr[0] + "-" + tr[1]] || 0, b = colors[tr[0] + "-" + tr[2]] || 0, c2 = colors[tr[1] + "-" + tr[2]] || 0;
+      var poly = svg.querySelectorAll('polygon.tri[data-t="' + tr.join("-") + '"]');
+      if (!poly.length) { continue; }
+      if (a === b && b === c2) { mono += 1; poly[0].style.fill = a ? "#2563eb" : "#dc2626"; poly[0].style.opacity = ".3"; }
+      else { poly[0].style.opacity = "0"; }
+    }
+    badge.className = "badge " + (mono ? "odd" : "even");
+    badge.textContent = mono ? "同色三角形 " + mono + " 个" : "同色三角形 0 个：躲开了";
+    popBadge(badge);
+  }
+  svg.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var e = t.getAttribute("data-e");
+    if (e && t.getAttribute("class") === "hit") { colors[e] = colors[e] ? 0 : 1; paint(); }
+  });
+  bRandom.addEventListener("click", function () {
+    var E = pairs();
+    for (var i = 0; i < E.length; i++) { colors[E[i][0] + "-" + E[i][1]] = Math.random() < 0.5 ? 0 : 1; }
+    paint();
+  });
+  bClear.addEventListener("click", function () { colors = {}; paint(); });
+  var nb = wrap.querySelectorAll("button[data-n]");
+  Array.prototype.forEach.call(nb, function (b) {
+    b.addEventListener("click", function () {
+      N = parseInt(b.getAttribute("data-n"), 10); colors = {};
+      Array.prototype.forEach.call(nb, function (x) { x.classList.toggle("on", x === b); });
+      render();
+    });
+  });
+  render();
+})();
 </script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
 <title>午间学习单 02 · 奇偶不变量 · 数学原理</title>
 <style>
 :root{--blue:#0b5fff;--navy:#1e3a5f;--purple:#6d28d9;--teal:#0f766e;--amber:#b45309;--ink:#1c2b3a;--mut:#64748b;
@@ -97,6 +98,74 @@ pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5p
 .board td{border:1px solid #94a3b8;width:26px;height:26px;padding:0;}
 .board td.b{background:#334155;}
 .board td.x{background:#fecaca;}
+/* ---- 动画与实验台 ---- */
+.js .card{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
+.js .card.in{opacity:1;transform:none;}
+@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.18);}100%{transform:scale(1);}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+@keyframes drop{from{transform:scale(.5);opacity:.3;}to{transform:scale(1);opacity:1;}}
+@keyframes fall{from{transform:translateY(-30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes winpulse{0%{filter:brightness(1);}50%{filter:brightness(1.5);}100%{filter:brightness(1);}}
+.shake{animation:shake .3s;}
+.lab{margin:14px 0 8px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:10px 14px 12px;}
+.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px;font-size:14px;}
+.lab-head b{color:#0f2b5c;font-size:15.5px;}
+.sub{font-size:13.5px;color:var(--mut);}
+.lab-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;}
+.lab-btn{border:1px solid #94a3b8;background:#fff;color:#0f2b5c;border-radius:8px;padding:5px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.5;transition:background .15s,color .15s,transform .1s;}
+.lab-btn:hover{border-color:var(--blue);color:var(--blue);}
+.lab-btn:active{transform:scale(.96);}
+.lab-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.lab-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+.lab-btn.primary:hover{background:#0a4fd6;color:#fff;}
+.lab-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#e0ecff;color:#0b4fcf;transition:background .2s,color .2s;}
+.badge.even{background:#dcfce7;color:#15803d;}
+.badge.odd{background:#fee2e2;color:#b91c1c;}
+.badge.pop{animation:pop .4s;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;min-height:24px;}
+.chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:13px;line-height:22px;font-family:Consolas,"Courier New",monospace;color:#1e293b;animation:pop .35s;}
+.chip.new{border-color:#86efac;background:#f0fdf4;}
+.ok{color:#15803d;font-weight:700;}
+details.labbox{margin:12px 0 6px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:0 12px;}
+details.labbox>summary{color:#0b4fcf;font-weight:700;font-size:14.5px;padding:8px 0;list-style:none;cursor:pointer;}
+details.labbox>summary::-webkit-details-marker{display:none;}
+details.labbox>summary:before{content:"\25B8 ";color:var(--mut);}
+details.labbox[open]>summary:before{content:"\25BE ";}
+details.labbox .lab{border:0;background:none;margin:0;padding:0 0 10px;}
+/* 七个杯子 */
+.cups{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+.cup{width:54px;height:72px;cursor:pointer;transition:transform .25s;perspective:300px;}
+.cup.sel{transform:translateY(-6px);}
+.cup-inner{width:100%;height:100%;position:relative;background:linear-gradient(90deg,#b8c7d9,#e8eef6 45%,#94a3b8);clip-path:polygon(10% 0,90% 0,76% 100%,24% 100%);transition:transform .55s cubic-bezier(.34,1.25,.64,1);}
+.cup.down .cup-inner{transform:rotate(180deg);}
+.cup .rim{position:absolute;left:10%;right:10%;top:0;height:7px;background:#0f2b5c;border-radius:50%;}
+.cup.sel .cup-inner{box-shadow:0 0 0 3px #f59e0b inset;}
+/* 加减号 */
+.signs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;}
+.sign{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 10px;font-size:17px;font-weight:700;font-family:Consolas,"Courier New",monospace;color:#0f2b5c;cursor:pointer;transition:background .15s,color .15s,transform .1s;}
+.sign:hover{border-color:var(--blue);}
+.sign:active{transform:scale(.94);}
+.sign.neg{color:#b91c1c;background:#fff1f2;}
+/* 一排硬币 */
+.coins{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0;}
+.coin{width:48px;height:48px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.2,.64,1);}
+.coin.down{transform:rotateY(180deg);}
+.coin .face{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid #b7791f;}
+.coin .front{background:#fde68a;color:#92400e;}
+.coin .back{background:#e2e8f0;color:#334155;border-color:#64748b;transform:rotateY(180deg);}
+.gap{width:34px;height:34px;border-radius:50%;border:1px solid #94a3b8;background:#fff;color:#0f2b5c;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
+.gap:hover{border-color:var(--blue);color:var(--blue);}
+/* 棋盘 */
+.bd{display:grid;grid-template-columns:repeat(8,32px);gap:2px;margin:8px 0;width:max-content;max-width:100%;overflow:auto;}
+.cell{width:32px;height:32px;border:0;border-radius:4px;cursor:pointer;padding:0;transition:transform .15s,background .2s,box-shadow .15s;}
+.cell.blk{background:#334155;}
+.cell.wht{background:#f8fafc;border:1px solid #cbd5e1;}
+.cell.rm{background:#fecaca;cursor:default;position:relative;}
+.cell.rm:after{content:"×";color:#b91c1c;font-weight:700;position:absolute;left:0;right:0;top:3px;font-size:18px;line-height:1;}
+.cell.sel{transform:scale(1.12);box-shadow:0 0 0 3px #f59e0b;z-index:1;}
+.cell.just{animation:drop .35s;}
+.bd.win .cell{animation:winpulse .7s;}
 @media (max-width:640px){
  .hero h1{font-size:24px;}
  .card{padding:4px 14px 14px;}
@@ -124,12 +193,24 @@ pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5p
  details.hint .body:before{content:"提示（先自己想 2 分钟再看）：";color:#64748b;font-weight:700;}
  details.ans{display:none;}
  .write{border-color:#94a3b8;background:#fff;min-height:44px;}
- .write.w1{min-height:26px;}
- .write.w2{min-height:54px;}
- .write.w3{min-height:80px;}
- .write.code{min-height:120px;}
+ .write.w1{min-height:22px;}
+ .write.w2{min-height:44px;}
+ .write.w3{min-height:64px;}
+ .write.code{min-height:90px;}
  a{color:inherit;text-decoration:none;}
  pre.code{font-size:11.5px;}
+ @page{size:A4;margin:12mm 12mm 14mm;}
+ body{font-size:12px;line-height:1.5;}
+ p{margin:0 0 6px;}
+ ul,ol{margin:0 0 8px;}
+ h4.lbl{margin:10px 0 4px;}
+ .prob{margin:6px 0;}
+ .card{opacity:1!important;transform:none!important;}
+ .lab,details.labbox{display:none!important;}
+}
+@media (prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important;}
+ .js .card{opacity:1;transform:none;}
 }
 </style>
 </head>
@@ -182,6 +263,21 @@ pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5p
   <p>7 个杯子全部朝上。每次必须<strong>同时翻转 4 个</strong>杯子。能不能经过若干次，让 7 个杯子全部朝下？</p>
   <p>试几次你会发现，朝下的杯子个数一会儿是 2，一会儿是 4，一会儿又变回 0，好像什么都有可能。但有一个东西始终没变：<strong>朝下的个数一直是偶数。</strong>因为一次翻 4 个杯子，朝下的个数可能增加 4、增加 2、不变、减少 2、减少 4，改变量全是偶数。起点朝下 0 个，是偶数，所以永远是偶数；而「7 个全部朝下」是 7 个，是奇数。</p>
   <p>所以<strong>不可能</strong>，不用再试了。这个结论对每一次尝试都成立。「不可能」的意思就是：<strong>不管怎么翻，都到不了。</strong></p>
+
+  <div class="lab" id="lab-cups">
+    <div class="lab-head"><b>动手玩一玩：七个杯子</b><span class="sub">点杯子选中，每次必须翻 <span id="cup-k">4</span> 个；也可以让电脑随机翻。盯住右上角的「偶数 / 奇数」。</span><span class="badge even" id="cup-badge" style="margin-left:auto">朝下 0 个 · 偶数</span></div>
+    <div class="cups" id="cups"></div>
+    <div class="lab-row">
+      <button type="button" class="lab-btn primary" id="cup-flip">翻转选中的 4 个</button>
+      <button type="button" class="lab-btn" id="cup-random">随机翻 4 个</button>
+      <button type="button" class="lab-btn" id="cup-reset">重来</button>
+      <span class="sub">改成每次翻：</span>
+      <button type="button" class="lab-btn on" id="cup-mode4">4 个</button>
+      <button type="button" class="lab-btn" id="cup-mode3">3 个</button>
+    </div>
+    <div class="sub">朝下个数的变化：</div>
+    <div class="chips" id="cup-history"></div>
+  </div>
 
   <h4 class="lbl">不变量是什么</h4>
   <p>一个量在每一步操作后都保持不变，或者至少保持奇偶性不变，它就叫这道题的<strong>不变量</strong>常见的不变量有：</p>
@@ -296,6 +392,13 @@ pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5p
     <div class="write w2"><span class="ph">(2) 证明（所有可能的结果有什么共同的奇偶性？为什么？）</span></div>
     <details class="hint"><summary>提示 1</summary><div class="body">先把 9 个数全加起来：45，是奇数。把某个数前面的 + 换成 −，结果减少这个数的 2 倍，是偶数。所以不管怎么加符号，结果都与 45 同奇偶。</div></details>
     <details class="hint"><summary>提示 2</summary><div class="body">(1) 要得到 1，需要让结果减少 44，也就是让「带 − 号的数」加起来等于 22。从 1 到 9 里挑几个数凑 22（例如 5 + 8 + 9），把它们改成 − 号。</div></details>
+    <details class="labbox"><summary>实验台：点点加减号，看看结果什么时候变成偶数</summary>
+      <div class="lab" id="lab-signs">
+        <div class="lab-head"><span class="sub">点数字前面的符号切换 + / −，右上角会显示当前结果的奇偶</span><span class="badge odd" id="sign-badge" style="margin-left:auto">结果 45 · 奇数</span></div>
+        <div class="signs" id="signs"></div>
+        <div class="lab-row"><span class="sub">目标：</span><button type="button" class="lab-btn on" data-t="1">凑 1</button><button type="button" class="lab-btn" data-t="2">凑 2</button><button type="button" class="lab-btn" data-t="45">全部恢复 +</button><span id="sign-result" class="sub"></span></div>
+      </div>
+    </details>
   </article>
 
   <article class="prob" id="p9">
@@ -347,6 +450,14 @@ pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5p
     <p class="note">示意图：深色格与浅色格相间，红色是剪掉的两格。</p>
     <div class="write w3"><span class="ph">证明（每块多米诺盖住的两个格子有什么关系？剪掉后两种颜色的格子各剩几格？）</span></div>
     <div class="write w2"><span class="ph">追问 · 画一种盖法（可以用「横」「竖」描述，或画在图上）</span></div>
+    <details class="labbox"><summary>实验台：试着用多米诺盖一盖</summary>
+      <div class="lab" id="lab-board">
+        <div class="lab-head"><span class="sub">先点一个空格，再点它旁边的空格，放下一块；点一块已放的多米诺可以拿走</span><span class="badge" id="board-badge" style="margin-left:auto"></span></div>
+        <div class="lab-row"><span class="sub">剪掉的两格：</span><button type="button" class="lab-btn on" data-m="diag">左上 + 右下</button><button type="button" class="lab-btn" data-m="adj">左上 + 右上</button><button type="button" class="lab-btn" id="board-clear">全部拿走</button></div>
+        <div class="bd" id="board"></div>
+        <div class="sub" id="board-info"></div>
+      </div>
+    </details>
     <details class="hint"><summary>提示 1</summary><div class="body">把棋盘像国际象棋那样黑白相间染色。一块 1×2 的多米诺无论横放竖放，盖住的一定是一黑一白。</div></details>
     <details class="hint"><summary>提示 2</summary><div class="body">左上角和右下角是同一种颜色。剪掉后，这种颜色剩 30 格，另一种剩 32 格。31 块多米诺要盖 31 黑 31 白，可是黑格只有 30 个。</div></details>
   </article>
@@ -398,6 +509,15 @@ print(sorted(seen))</code></pre>
     <div class="write w2"><span class="ph">(2)</span></div>
     <div class="write w2"><span class="ph">(3)</span></div>
     <details class="hint"><summary>提示</summary><div class="body">程序先处理 0000：翻 (1,2) 得 1100，翻 (2,3) 得 0110，翻 (3,4) 得 0011。再从这三个各翻一步，又得到 1010、0101、1001 和 1111……可以在纸上按这个顺序自己走一遍。</div></details>
+    <details class="labbox"><summary>实验台：翻一翻，看看能到哪些状态</summary>
+      <div class="lab" id="lab-coins">
+        <div class="lab-head"><span class="sub">点两枚硬币中间的「翻」，翻转相邻两枚；「让程序走一遍」会按第 13 题的方法把能到的状态逐个找出来</span><span class="badge even" id="coin-badge" style="margin-left:auto">反面 0 枚 · 偶数</span></div>
+        <div class="coins" id="coins"></div>
+        <div class="lab-row"><span class="sub">硬币数：</span><button type="button" class="lab-btn on" data-n="4">4</button><button type="button" class="lab-btn" data-n="5">5</button><button type="button" class="lab-btn" data-n="6">6</button><button type="button" class="lab-btn primary" id="coin-bfs">让程序走一遍</button><button type="button" class="lab-btn" id="coin-reset">重置</button></div>
+        <div class="sub">到过的状态（<span id="coin-count">1</span> 个）：</div>
+        <div class="chips" id="coin-seen"></div>
+      </div>
+    </details>
   </article>
 
   <article class="prob" id="p14">
@@ -596,6 +716,253 @@ window.addEventListener("afterprint", function () {
   Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; });
   syncHintButton();
 });
+
+/* ---------- 卡片进入视口时淡入 ---------- */
+var cards = document.querySelectorAll(".card");
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
+});
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.06 });
+  Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
+} else {
+  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
+}
+function popBadge(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+function keyCount(obj) { var n = 0; for (var k in obj) { if (obj[k]) { n += 1; } } return n; }
+
+/* ---------- 实验台 A：七个杯子 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-cups"); if (!wrap) { return; }
+  var cupsEl = document.getElementById("cups"), badge = document.getElementById("cup-badge"), hist = document.getElementById("cup-history");
+  var bFlip = document.getElementById("cup-flip"), bRand = document.getElementById("cup-random"), bReset = document.getElementById("cup-reset");
+  var m4 = document.getElementById("cup-mode4"), m3 = document.getElementById("cup-mode3"), kLabel = document.getElementById("cup-k");
+  var state = [], sel = {}, k = 4, history = [];
+  function count() { var c = 0; for (var i = 0; i < 7; i++) { c += state[i]; } return c; }
+  function build() {
+    cupsEl.innerHTML = ""; state = []; sel = {}; history = [];
+    for (var i = 0; i < 7; i++) {
+      state.push(0);
+      var d = document.createElement("div"); d.className = "cup";
+      d.innerHTML = '<div class="cup-inner"><span class="rim"></span></div>';
+      d.addEventListener("click", (function (idx) { return function () { toggleSel(idx); }; })(i));
+      cupsEl.appendChild(d);
+    }
+    refresh(true);
+  }
+  function toggleSel(i) {
+    if (sel[i]) { delete sel[i]; }
+    else if (keyCount(sel) < k) { sel[i] = true; }
+    else { wrap.classList.remove("shake"); void wrap.offsetWidth; wrap.classList.add("shake"); }
+    paint(); refresh(false);
+  }
+  function paint() {
+    var kids = cupsEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      kids[i].classList.toggle("sel", !!sel[i]);
+      kids[i].classList.toggle("down", !!state[i]);
+    }
+  }
+  function refresh(addHist) {
+    var c = count(), even = c % 2 === 0, n = keyCount(sel);
+    badge.className = "badge " + (even ? "even" : "odd"); badge.textContent = "朝下 " + c + " 个 · " + (even ? "偶数" : "奇数");
+    popBadge(badge);
+    bFlip.textContent = "翻转选中的 " + k + " 个（已选 " + n + "）";
+    bFlip.disabled = n !== k;
+    bRand.textContent = "随机翻 " + k + " 个";
+    if (addHist) { history.push(c); }
+    hist.innerHTML = "";
+    for (var h = 0; h < history.length; h++) {
+      var s = document.createElement("span"); s.className = "chip" + (h === history.length - 1 ? " new" : ""); s.textContent = history[h]; hist.appendChild(s);
+    }
+  }
+  function flip(indices) {
+    for (var i = 0; i < indices.length; i++) { state[indices[i]] = state[indices[i]] ? 0 : 1; }
+    sel = {}; paint(); refresh(true);
+  }
+  bFlip.addEventListener("click", function () { var idx = []; for (var j in sel) { if (sel[j]) { idx.push(parseInt(j, 10)); } } flip(idx); });
+  bRand.addEventListener("click", function () {
+    var pool = [0, 1, 2, 3, 4, 5, 6], idx = [];
+    while (idx.length < k) { idx.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); }
+    sel = {}; flip(idx);
+  });
+  bReset.addEventListener("click", build);
+  function setMode(nk) { k = nk; kLabel.textContent = k; sel = {}; m4.classList.toggle("on", k === 4); m3.classList.toggle("on", k === 3); paint(); refresh(false); }
+  m4.addEventListener("click", function () { setMode(4); });
+  m3.addEventListener("click", function () { setMode(3); });
+  build();
+})();
+
+/* ---------- 实验台 D：加减号 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-signs"); if (!wrap) { return; }
+  var el = document.getElementById("signs"), badge = document.getElementById("sign-badge"), out = document.getElementById("sign-result");
+  var signs = [1, 1, 1, 1, 1, 1, 1, 1, 1], target = 1;
+  var btns = wrap.querySelectorAll("button[data-t]");
+  function value() { var v = 0; for (var i = 0; i < 9; i++) { v += signs[i] * (i + 1); } return v; }
+  function render() {
+    el.innerHTML = "";
+    for (var i = 0; i < 9; i++) {
+      var s = document.createElement("button"); s.type = "button"; s.className = "sign" + (signs[i] < 0 ? " neg" : "");
+      s.textContent = (i === 0 ? (signs[i] < 0 ? "−" : "") : (signs[i] < 0 ? "− " : "+ ")) + (i + 1);
+      s.addEventListener("click", (function (idx) { return function () { signs[idx] = -signs[idx]; render(); }; })(i));
+      el.appendChild(s);
+    }
+    var v = value(), odd = v % 2 !== 0;
+    badge.className = "badge " + (odd ? "odd" : "even"); badge.textContent = "结果 " + v + " · " + (odd ? "奇数" : "偶数");
+    popBadge(badge);
+    out.textContent = v === target ? "= " + target + "，做到了！" : "目标是 " + target + "，还差 " + (target - v);
+    out.className = v === target ? "sub ok" : "sub";
+  }
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener("click", function () {
+      target = parseInt(b.getAttribute("data-t"), 10);
+      if (target === 45) { for (var i = 0; i < 9; i++) { signs[i] = 1; } }
+      Array.prototype.forEach.call(btns, function (x) { x.classList.toggle("on", x === b); });
+      render();
+    });
+  });
+  render();
+})();
+
+/* ---------- 实验台 B：一排硬币 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-coins"); if (!wrap) { return; }
+  var coinsEl = document.getElementById("coins"), badge = document.getElementById("coin-badge"), seenEl = document.getElementById("coin-seen"), cnt = document.getElementById("coin-count");
+  var bBfs = document.getElementById("coin-bfs"), bReset = document.getElementById("coin-reset");
+  var n = 4, st = [], seen = {}, timer = null;
+  function stateStr() { return st.join(""); }
+  function build() { stop(); st = []; seen = {}; seenEl.innerHTML = ""; for (var i = 0; i < n; i++) { st.push(0); } render(); addSeen(stateStr()); refresh(); }
+  function render() {
+    coinsEl.innerHTML = "";
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement("div"); c.className = "coin" + (st[i] ? " down" : "");
+      c.innerHTML = '<div class="face front">正</div><div class="face back">反</div>';
+      coinsEl.appendChild(c);
+      if (i < n - 1) {
+        var g = document.createElement("button"); g.type = "button"; g.className = "gap"; g.textContent = "翻";
+        g.setAttribute("aria-label", "翻转第 " + (i + 1) + "、" + (i + 2) + " 枚");
+        g.addEventListener("click", (function (idx) { return function () { flipPair(idx); }; })(i));
+        coinsEl.appendChild(g);
+      }
+    }
+  }
+  function flipPair(i) { st[i] = st[i] ? 0 : 1; st[i + 1] = st[i + 1] ? 0 : 1; paint(); }
+  function paint() {
+    var coins = coinsEl.querySelectorAll(".coin");
+    for (var i = 0; i < n; i++) { coins[i].classList.toggle("down", !!st[i]); }
+    addSeen(stateStr()); refresh();
+  }
+  function addSeen(s) {
+    if (seen[s]) { return; }
+    seen[s] = true;
+    var chip = document.createElement("span"); chip.className = "chip new"; chip.textContent = s; seenEl.appendChild(chip);
+    cnt.textContent = seenEl.children.length;
+  }
+  function refresh() {
+    var ones = 0; for (var i = 0; i < n; i++) { ones += st[i]; }
+    var even = ones % 2 === 0;
+    badge.className = "badge " + (even ? "even" : "odd"); badge.textContent = "反面 " + ones + " 枚 · " + (even ? "偶数" : "奇数");
+    popBadge(badge);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } bBfs.disabled = false; }
+  function neighbours(s) {
+    var out = [], a = s.split("");
+    for (var i = 0; i < n - 1; i++) {
+      var b = a.slice(); b[i] = b[i] === "0" ? "1" : "0"; b[i + 1] = b[i + 1] === "0" ? "1" : "0"; out.push(b.join(""));
+    }
+    return out;
+  }
+  function setState(s) { st = []; for (var i = 0; i < n; i++) { st.push(parseInt(s.charAt(i), 10)); } }
+  bBfs.addEventListener("click", function () {
+    stop();
+    var start = stateStr(), visited = {}, order = [start], queue = [start]; visited[start] = true;
+    while (queue.length) {
+      var s = queue.shift(), ns = neighbours(s);
+      for (var i = 0; i < ns.length; i++) { if (!visited[ns[i]]) { visited[ns[i]] = true; order.push(ns[i]); queue.push(ns[i]); } }
+    }
+    bBfs.disabled = true;
+    var idx = 0;
+    timer = setInterval(function () {
+      if (idx >= order.length) { stop(); return; }
+      setState(order[idx]); idx += 1; paint();
+    }, 350);
+  });
+  bReset.addEventListener("click", build);
+  var nbtns = wrap.querySelectorAll("button[data-n]");
+  Array.prototype.forEach.call(nbtns, function (b) {
+    b.addEventListener("click", function () {
+      n = parseInt(b.getAttribute("data-n"), 10);
+      Array.prototype.forEach.call(nbtns, function (x) { x.classList.toggle("on", x === b); });
+      build();
+    });
+  });
+  build();
+})();
+
+/* ---------- 实验台 C：棋盘盖多米诺 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-board"); if (!wrap) { return; }
+  var bd = document.getElementById("board"), badge = document.getElementById("board-badge"), info = document.getElementById("board-info");
+  var bClear = document.getElementById("board-clear");
+  var N = 8, mode = "diag", removed = [], domino = [], nextId = 1, selected = -1;
+  var PALETTE = ["#fde68a", "#bbf7d0", "#bfdbfe", "#fbcfe8", "#ddd6fe", "#fed7aa", "#a5f3fc", "#e9d5ff", "#f9a8d4", "#c7d2fe", "#fecaca", "#d9f99d", "#bae6fd", "#f5d0fe", "#fef3c7", "#fca5a5", "#a7f3d0", "#93c5fd", "#f5d0fe", "#ddd6fe", "#fdba74", "#99f6e4", "#c4b5fd", "#f9a8d4"];
+  function colorOf(i) { return (Math.floor(i / N) + i % N) % 2; }
+  function build() {
+    removed = mode === "diag" ? [0, N * N - 1] : [0, N - 1];
+    domino = []; for (var i = 0; i < N * N; i++) { domino.push(0); }
+    nextId = 1; selected = -1;
+    bd.classList.remove("win"); bd.innerHTML = "";
+    for (var j = 0; j < N * N; j++) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "cell " + (colorOf(j) ? "wht" : "blk");
+      if (removed.indexOf(j) >= 0) { b.classList.add("rm"); b.disabled = true; }
+      b.addEventListener("click", (function (idx) { return function () { clickCell(idx); }; })(j));
+      bd.appendChild(b);
+    }
+    refresh();
+  }
+  function adjacent(a, b) { return Math.abs(Math.floor(a / N) - Math.floor(b / N)) + Math.abs(a % N - b % N) === 1; }
+  function clickCell(i) {
+    if (domino[i]) {
+      var id = domino[i];
+      for (var j = 0; j < N * N; j++) { if (domino[j] === id) { domino[j] = 0; } }
+      selected = -1; bd.classList.remove("win"); paint(false); refresh(); return;
+    }
+    if (selected < 0 || selected === i) { selected = selected === i ? -1 : i; paint(false); return; }
+    if (adjacent(selected, i)) { domino[selected] = nextId; domino[i] = nextId; nextId += 1; selected = -1; paint(true); refresh(); }
+    else { selected = i; paint(false); }
+  }
+  function paint(anim) {
+    var cells = bd.children, lastId = anim ? nextId - 1 : -1;
+    for (var i = 0; i < cells.length; i++) {
+      var id = domino[i], b = cells[i];
+      b.style.background = id ? PALETTE[id % PALETTE.length] : "";
+      b.classList.toggle("just", !!id && id === lastId);
+      b.classList.toggle("sel", i === selected);
+    }
+  }
+  function refresh() {
+    var needB = 0, needW = 0, covered = 0;
+    for (var i = 0; i < N * N; i++) {
+      if (removed.indexOf(i) < 0) { if (colorOf(i)) { needW += 1; } else { needB += 1; } if (domino[i]) { covered += 1; } }
+    }
+    var placed = covered / 2, total = needB + needW;
+    if (needB !== needW) { badge.className = "badge odd"; badge.textContent = "黑白格数不相等（黑 " + needB + "，白 " + needW + "）：不可能盖满"; bd.classList.remove("win"); }
+    else if (covered === total) { badge.className = "badge even"; badge.textContent = "盖满了！共 " + placed + " 块"; popBadge(badge); bd.classList.add("win"); }
+    else { badge.className = "badge even"; badge.textContent = "黑白格数相等（各 " + needB + "）：试着盖满"; bd.classList.remove("win"); }
+    info.textContent = "已放 " + placed + " 块，盖住 " + covered + " 格，还剩 " + (total - covered) + " 格。";
+  }
+  var mbtns = wrap.querySelectorAll("button[data-m]");
+  Array.prototype.forEach.call(mbtns, function (b) {
+    b.addEventListener("click", function () { mode = b.getAttribute("data-m"); Array.prototype.forEach.call(mbtns, function (x) { x.classList.toggle("on", x === b); }); build(); });
+  });
+  bClear.addEventListener("click", build);
+  build();
+})();
 </script>
 </body>
 </html>
