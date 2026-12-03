@@ -3,483 +3,681 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className += " js";</script>
 <title>午间学习单 02 · 奇偶不变量 · 数学原理</title>
+<script>document.documentElement.className += " js";</script>
 <style>
-:root{--blue:#0b5fff;--navy:#1e3a5f;--purple:#6d28d9;--teal:#0f766e;--amber:#b45309;--ink:#1c2b3a;--mut:#64748b;
---line:#e2e8f0;--bg:#f1f5f9;--soft:#f8fafc;--green:#15803d;--rose:#be123c;}
+:root{
+ --bg:#ffffff; --surface:#f3f3f3; --surface-2:#e9e9e9; --ink:#232323; --muted:#6e6e6e; --accent:#a1ffcb; --accent-ink:#232323;
+ --dark:#1b1b1b; --dark-2:#232323; --dark-panel:#2b2b2b; --dark-ink:#ffffff; --dark-muted:#b5b5b5;
+ --step-small:14px; --step-body:17px; --step-lead:20px; --step-head:32px; --step-display:clamp(44px,6vw,96px);
+ --margin:40px;
+ --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+ --mono:Consolas,"Courier New",monospace;
+ --rule:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAiCAIAAAARTyRGAAAAE0lEQVR42mP4//8/w0Dj8+fPAwD91mULxXVnbAAAAABJRU5ErkJggg==");
+}
 *{box-sizing:border-box;}
-body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;}
-a{color:var(--blue);}
-.hero{background:linear-gradient(135deg,#0f766e 0%,#2fa4ff 100%);color:#fff;padding:34px 0 30px;}
-.hero .in{max-width:960px;margin:0 auto;padding:0 18px;}
-.hero .kicker{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:2px;opacity:.92;}
-.hero h1{margin:0 0 8px;font-size:30px;line-height:1.3;}
-.hero .lead{margin:0;max-width:780px;font-size:15.5px;opacity:.95;}
-.hero .meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:14px;font-size:13.5px;}
-.hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:1px 12px;}
-.main{max-width:960px;margin:0 auto;padding:18px 18px 60px;}
-.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;}
-.topbar .crumbs{display:flex;gap:8px;align-items:center;color:var(--mut);}
-.topbar .links{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
-.topbar .links a,.topbar .links button{padding:3px 11px;border:1px solid var(--blue);border-radius:8px;text-decoration:none;font-size:13.5px;background:#fff;color:var(--blue);cursor:pointer;font-family:inherit;line-height:1.6;}
-.topbar .links a.solid{background:var(--blue);color:#fff;}
-.topbar .prog{color:var(--mut);font-size:13.5px;}
+html{scrollbar-gutter:stable both-edges;}
+body{overflow-x:clip;}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:var(--step-body);line-height:1.5;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+p{margin:0 0 12px;max-width:44em;}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-0.02em;line-height:1.1;}
+ul,ol{margin:0 0 12px;padding-left:1.4em;max-width:44em;}
+li{margin:3px 0;}
+strong{font-weight:700;}
+code{font-family:var(--mono); /* taste-skill-ignore */ font-size:.9em;background:var(--surface);padding:1px 5px;border-radius:3px;color:#8b1a2e;}
+pre.code{margin:12px 0 14px;padding:14px 16px;background:var(--dark);color:var(--dark-ink);font-size:14px;line-height:1.6;font-family:var(--mono); /* taste-skill-ignore */ overflow-x:auto;tab-size:4;}
+pre.code code{background:none;color:inherit;padding:0;font-size:inherit;}
+button{font-family:inherit;}
+.muted{color:var(--muted);}
+.small{font-size:var(--step-small);}
+.lead{font-size:var(--step-lead);line-height:1.45;}
 .print-only{display:none;}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 22px 16px;margin:0 0 18px;}
-.card>h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:22px;margin:16px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);color:#0f2b5c;}
-.card>h2 .sub{font-size:14px;font-weight:400;color:var(--mut);}
-.card>h3{font-size:18px;margin:22px 0 8px;color:#0f2b5c;}
-h4.lbl{display:inline-block;margin:18px 0 6px;padding:1px 10px;border-radius:6px;background:#e0ecff;color:#0b4fcf;font-size:15px;font-weight:700;}
-p{margin:0 0 10px;}
-blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--blue);background:#eef5ff;border-radius:0 8px 8px 0;color:#1e293b;}
-.big{font-size:18px;font-weight:700;color:#0f2b5c;}
-ul,ol{margin:0 0 12px;padding-left:1.6em;}
-li{margin:2px 0;}
-table{border-collapse:collapse;width:100%;font-size:14.5px;}
-th,td{border-bottom:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top;}
-th{background:var(--soft);color:#0f2b5c;white-space:nowrap;}
-tr:last-child td{border-bottom:none;}
-.note{font-size:14px;color:var(--mut);}
-code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f7;padding:1px 5px;border-radius:4px;color:#9d174d;}
-pre.code{margin:10px 0 14px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f1b2d;font-size:14px;line-height:1.6;font-family:Consolas,"Courier New",monospace;overflow-x:auto;tab-size:4;}
-.check{margin:14px 0 6px;padding:10px 16px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;}
-.check .ttl{font-weight:700;color:#0f2b5c;padding:0 6px;font-size:15px;margin:0 0 4px;}
-details{margin:8px 0 4px;border:1px dashed #94a3b8;border-radius:10px;background:#fff;padding:0 12px;font-size:14.5px;}
-details>summary{cursor:pointer;padding:6px 0;color:var(--blue);font-weight:700;font-size:14px;list-style:none;}
-details>summary::-webkit-details-marker{display:none;}
-details>summary:before{content:"\25B8 ";color:var(--mut);}
-details[open]>summary:before{content:"\25BE ";}
-details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px;}
-details .body{padding:0 0 8px;color:#334155;}
-details.ans>summary{color:var(--green);}
-details.ans .body{background:var(--soft);border-radius:8px;padding:8px 12px;margin-bottom:8px;}
-.prob{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 10px;margin:16px 0;box-shadow:0 4px 14px rgba(15,35,70,.04);break-inside:avoid;}
-.prob-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
-.prob-head h5{margin:0;font-size:16.5px;color:#0f2b5c;flex:1 1 240px;font-weight:700;}
-.prob-head h5 .no{display:inline-block;min-width:32px;padding:0 8px;border-radius:8px;background:#0f2b5c;color:#fff;font-size:14px;text-align:center;margin-right:8px;}
-label.done{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap;}
-label.done input{width:16px;height:16px;margin:0;accent-color:var(--green);cursor:pointer;}
-.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:12.5px;font-weight:600;vertical-align:2px;color:#fff;background:var(--blue);}
-.t-judge{background:var(--blue);}
-.t-choice{background:var(--purple);}
-.t-fill{background:var(--teal);}
-.t-proof{background:var(--amber);}
-.t-build{background:#15803d;}
-.t-debug{background:var(--rose);}
-.t-code{background:var(--navy);}
-.t-open{background:#475569;}
-.stars{color:#d97706;font-size:13px;letter-spacing:1px;}
-.write{position:relative;margin:8px 0 6px;min-height:56px;border:1px dashed #cbd5e1;border-radius:8px;background:#fcfdff;}
-.write .ph{position:absolute;left:10px;top:3px;font-size:13px;color:#94a3b8;}
-.write.w1{min-height:36px;}
-.write.w2{min-height:64px;}
-.write.w3{min-height:96px;}
-.marks{display:inline-block;margin-left:6px;font-size:15px;color:#334155;white-space:nowrap;}
-.judge{list-style:none;padding-left:0;}
-.judge>li{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);}
-.judge>li:last-child{border-bottom:0;}
-.judge .stmt{flex:1 1 300px;}
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0 6px;}
-.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;color:#1e293b;font-size:14px;line-height:1.5;}
-.links a:hover{border-color:var(--blue);}
-.links a b{display:block;color:#0f2b5c;}
-.links a small{color:var(--mut);}
-.self{list-style:none;padding-left:0;}
-.self li{padding:4px 0;}
-.self label{display:flex;align-items:center;gap:8px;cursor:pointer;}
-.self input{width:16px;height:16px;accent-color:var(--green);}
-table.tests{width:auto;margin:8px 0 6px;font-size:14px;}
-table.tests td{vertical-align:top;}
-pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5px;line-height:1.5;white-space:pre;}
-.write.code{min-height:156px;font-family:Consolas,"Courier New",monospace;font-size:14px;line-height:24px;padding:24px 10px 6px;background:#fcfdff;background-image:repeating-linear-gradient(#fcfdff 0 23px,#e8eef5 23px 24px);}
-.write.code .ph{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.4;}
-.board{border-collapse:collapse;margin:8px 0;}
-.board td{border:1px solid #94a3b8;width:26px;height:26px;padding:0;}
-.board td.b{background:#334155;}
-.board td.x{background:#fecaca;}
-/* ---- 动画与实验台 ---- */
-.js .card{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
-.js .card.in{opacity:1;transform:none;}
-@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.18);}100%{transform:scale(1);}}
-@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
-@keyframes drop{from{transform:scale(.5);opacity:.3;}to{transform:scale(1);opacity:1;}}
-@keyframes fall{from{transform:translateY(-30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
-@keyframes winpulse{0%{filter:brightness(1);}50%{filter:brightness(1.5);}100%{filter:brightness(1);}}
-.shake{animation:shake .3s;}
-.lab{margin:14px 0 8px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:10px 14px 12px;}
-.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px;font-size:14px;}
-.lab-head b{color:#0f2b5c;font-size:15.5px;}
-.sub{font-size:13.5px;color:var(--mut);}
-.lab-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;}
-.lab-btn{border:1px solid #94a3b8;background:#fff;color:#0f2b5c;border-radius:8px;padding:5px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.5;transition:background .15s,color .15s,transform .1s;}
-.lab-btn:hover{border-color:var(--blue);color:var(--blue);}
-.lab-btn:active{transform:scale(.96);}
-.lab-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
-.lab-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
-.lab-btn.primary:hover{background:#0a4fd6;color:#fff;}
-.lab-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;}
-.badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#e0ecff;color:#0b4fcf;transition:background .2s,color .2s;}
-.badge.even{background:#dcfce7;color:#15803d;}
-.badge.odd{background:#fee2e2;color:#b91c1c;}
-.badge.pop{animation:pop .4s;}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;min-height:24px;}
-.chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:13px;line-height:22px;font-family:Consolas,"Courier New",monospace;color:#1e293b;animation:pop .35s;}
-.chip.new{border-color:#86efac;background:#f0fdf4;}
-.ok{color:#15803d;font-weight:700;}
-details.labbox{margin:12px 0 6px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:0 12px;}
-details.labbox>summary{color:#0b4fcf;font-weight:700;font-size:14.5px;padding:8px 0;list-style:none;cursor:pointer;}
-details.labbox>summary::-webkit-details-marker{display:none;}
-details.labbox>summary:before{content:"\25B8 ";color:var(--mut);}
-details.labbox[open]>summary:before{content:"\25BE ";}
-details.labbox .lab{border:0;background:none;margin:0;padding:0 0 10px;}
-/* 七个杯子 */
-.cups{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;}
-.cup{width:54px;height:72px;cursor:pointer;transition:transform .25s;perspective:300px;}
+.lines{background-image:var(--rule);background-repeat:repeat;background-size:1px 34px;min-height:68px;margin:8px 0 6px;}
+.lines.l1{min-height:34px;}
+.lines.l3{min-height:102px;}
+.lines.l4{min-height:136px;}
+.lines.l5{min-height:170px;}
+.lines i{display:none;}
+.btn{display:inline-block;height:48px;line-height:48px;padding:0 22px;text-decoration:none;font-weight:700;font-size:var(--step-body);transition:transform .1s,background .15s;}
+.btn:active{transform:scale(.97);}
+.btn.light{background:var(--bg);color:var(--ink);}
+.btn.light:hover{background:var(--accent);}
+
+/* ---------- 首屏：左右两半，右边是工作中的实验台 ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:80svh;background:var(--dark);color:var(--dark-ink);}
+.hero .half{display:flex;flex-direction:column;justify-content:center;padding:120px 40px 40px;}
+.hero .half.right{background:var(--dark-2);align-items:center;justify-content:center;}
+.mark{position:absolute;top:40px;left:40px;font-size:var(--step-small);font-weight:700;color:var(--dark-muted);}
+.toplink{position:absolute;top:40px;right:40px;font-size:15px;color:var(--dark-muted);text-decoration:none;cursor:pointer;background:none;border:0;padding:0;}
+.toplink:hover{color:var(--dark-ink);text-decoration:underline;}
+.hero h1{font-size:var(--step-head);font-weight:500;letter-spacing:-0.01em;}
+.hero .mask{display:block;overflow:hidden;}
+.hero .mask .line{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1);}
+.js.loaded .hero .mask .line{transform:none;}
+.hero .stand{color:var(--dark-muted);font-size:18px;margin:18px 0 26px;max-width:44ch;}
+.hero .facts{position:absolute;top:88px;left:40px;font-size:var(--step-small);line-height:1.7;color:var(--dark-muted);}
+.hero .facts b{color:var(--dark-ink);font-weight:700;}
+.js .hero .stand,.js .hero .btn{opacity:0;transform:translateY(12px);transition:opacity .6s ease .5s,transform .6s ease .5s;}
+.js.loaded .hero .stand,.js.loaded .hero .btn{opacity:1;transform:none;}
+
+/* 实验台（产品片段） */
+.frag{font-size:14px;line-height:1.45;}
+.inst{width:min(580px,100%);background:var(--dark-panel);padding:24px 26px 20px;color:var(--dark-ink);}
+.inst-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:12px;}
+.inst-head b{font-size:15px;font-weight:700;}
+.inst-head span{color:var(--dark-muted);font-size:13px;}
+.cups{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px;}
+.cup{width:60px;height:80px;cursor:pointer;transition:transform .25s;perspective:300px;}
 .cup.sel{transform:translateY(-6px);}
-.cup-inner{width:100%;height:100%;position:relative;background:linear-gradient(90deg,#b8c7d9,#e8eef6 45%,#94a3b8);clip-path:polygon(10% 0,90% 0,76% 100%,24% 100%);transition:transform .55s cubic-bezier(.34,1.25,.64,1);}
+.cup-inner{width:100%;height:100%;position:relative;background:#d7dde5;clip-path:polygon(10% 0,90% 0,76% 100%,24% 100%);transition:transform .55s cubic-bezier(.34,1.25,.64,1);}
 .cup.down .cup-inner{transform:rotate(180deg);}
-.cup .rim{position:absolute;left:10%;right:10%;top:0;height:7px;background:#0f2b5c;border-radius:50%;}
-.cup.sel .cup-inner{box-shadow:0 0 0 3px #f59e0b inset;}
-/* 加减号 */
-.signs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;}
-.sign{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 10px;font-size:17px;font-weight:700;font-family:Consolas,"Courier New",monospace;color:#0f2b5c;cursor:pointer;transition:background .15s,color .15s,transform .1s;}
-.sign:hover{border-color:var(--blue);}
+.cup .rim{position:absolute;left:10%;right:10%;top:0;height:7px;background:#1b1b1b;}
+.cup.sel .cup-inner{background:var(--accent);}
+.inst-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.inst-btn{border:1px solid #4a4a4a; /* taste-skill-ignore */ background:transparent;color:var(--dark-ink);padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s;}
+.inst-btn:hover{border-color:var(--accent);color:var(--accent);}
+.inst-btn:disabled{opacity:.4;cursor:not-allowed;}
+.inst-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.inst-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.inst-btn.primary:disabled{background:#3a3a3a;color:#d0d0d0;}
+.readout{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--dark-muted);font-variant-numeric:tabular-nums;}
+.readout b{color:var(--dark-ink);font-size:15px;}
+.readout .val{padding:0 8px;background:var(--accent);color:var(--accent-ink);font-weight:700;}
+.readout .val.odd{background:#ffd166;}
+@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.15);}100%{transform:scale(1);}}
+.pop{animation:pop .4s;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;min-height:22px;}
+.chips code{background:#3a3a3a;color:#e6e6e6;line-height:22px;padding:0 8px;}
+
+/* ---------- 一句话 ---------- */
+.idea{padding:14vh var(--margin);display:flex;justify-content:center;}
+.idea p{font-size:32px;line-height:1.25;font-weight:500;letter-spacing:-0.01em;max-width:66%;margin:0;text-align:center;}
+.th{display:inline-block;width:1.1em;height:.85em;vertical-align:-.1em;border-radius:.14em;margin:0 .12em;}
+.th.cupth{background:#d7dde5;clip-path:polygon(10% 0,90% 0,76% 100%,24% 100%);border-radius:0;}
+.th.cointh{background:#f2d06b;border-radius:50%;}
+.th.domth{background:#fff;border:1px solid #232323; /* taste-skill-ignore */ border-radius:0;position:relative;overflow:hidden;}
+.th.domth:before{content:"";position:absolute;left:0;top:0;bottom:0;width:50%;background:#232323;}
+
+/* ---------- 读一读：5/7 ---------- */
+.read{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 var(--margin) 120px;}
+.read .side{grid-column:1 / span 5;}
+.read .body{grid-column:6 / span 7;}
+.read .side .when{font-size:var(--step-lead);font-weight:700;}
+.read .side p{color:var(--muted);margin-top:8px;max-width:26ch;}
+.read .side .key{color:var(--ink);font-size:var(--step-lead);line-height:1.4;max-width:22ch;margin-top:16px;}
+.read h2{font-size:var(--step-head);margin-bottom:18px;}
+.read h3{font-size:var(--step-lead);font-weight:700;margin:26px 0 6px;}
+.read .big{font-size:var(--step-lead);line-height:1.4;max-width:40em;}
+.panel{background:var(--surface);padding:18px 20px;margin:22px 0 8px;}
+.panel .ttl{font-weight:700;margin-bottom:6px;}
+details{margin:8px 0 0;}
+details>summary{cursor:pointer;color:#0b6b4f;font-weight:700;font-size:var(--step-body);list-style:none;padding:4px 0;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary:before{content:"\25B8 ";color:var(--muted);}
+details[open]>summary:before{content:"\25BE ";}
+.hint-body{padding:4px 0 6px;font-size:var(--step-body);max-width:44em;}
+details.ans>summary{color:#0b6b4f;}
+details.labbox{margin-top:12px;padding:0 0 8px;}
+details.labbox>summary{font-weight:500;color:var(--ink);}
+details.labbox[open]>summary{margin-bottom:6px;}
+
+/* ---------- 三步：拖动条驱动 ---------- */
+.how{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);min-height:88svh;position:relative;}
+.how .half{padding:40px;display:flex;flex-direction:column;justify-content:center;}
+.how .half.right{background:var(--surface-2);align-items:center;}
+.clause{font-size:var(--step-display);line-height:1.05;letter-spacing:-0.03em;margin:0 0 18px;max-width:9em;transition:opacity .2s;}
+.clause.fade{opacity:0;}
+.how .note{color:var(--muted);max-width:34ch;font-size:var(--step-body);}
+.stage-frag{width:min(440px,100%);background:var(--bg);padding:20px 22px 16px;font-size:14px;}
+.stage-frag .cups{gap:8px;}
+.stage-frag .cup{width:44px;height:60px;}
+.stage-frag .cup{width:44px;height:60px;}
+.stage-frag .inst-head span{color:var(--muted);}
+.stage-frag .readout{color:var(--muted);}
+.stage-frag .readout b{color:var(--ink);}
+.stage-frag .readout .val{background:var(--ink);color:#fff;}
+.stage-frag .readout .val.bad{background:#ffd166;color:#232323;}
+.slider-row{position:absolute;left:28px;right:28px;bottom:28px;}
+.slider-row input{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor:pointer;}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);font-size:var(--step-small);color:var(--muted);margin-top:2px;}
+.stops span.on{color:var(--ink);font-weight:700;}
+.how-print{display:none;}
+
+/* ---------- 节目表：窄栏两端对齐 ---------- */
+.plan{padding:120px 20px;}
+.plan .col{width:min(520px,100%);margin:0 auto;}
+.plan h2{font-size:var(--step-head);margin-bottom:8px;}
+.plan .rule{color:var(--muted);margin-bottom:36px;}
+.plan .group{color:var(--muted);font-size:var(--step-body);margin:36px 0 8px;}
+.plan .row{display:flex;align-items:baseline;gap:8px;min-height:38px;}
+.plan .row .dot{width:16px;height:16px;border-radius:50%;background:var(--accent);flex:0 0 16px;align-self:center;}
+.plan .row.after .dot{background:var(--ink);}
+.plan .row .name{font-size:var(--step-body);}
+.plan .row .name small{display:block;color:var(--muted);font-size:var(--step-small);}
+.plan .row .val{margin-left:auto;font-size:var(--step-small);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* ---------- 三个梯队：标签 + 色带 ---------- */
+.tiers{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;padding:0 var(--margin) 120px;}
+.tabs{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:6px;}
+.tabs a{display:block;height:64px;padding:9px 12px;background:var(--surface);text-decoration:none;font-weight:700;line-height:1.2;transition:background .2s,color .2s;}
+.tabs a small{display:block;font-weight:400;font-size:var(--step-small);color:var(--muted);font-variant-numeric:tabular-nums;}
+.tabs a.on{background:var(--ink);color:#fff;}
+.tabs a.on small{color:#cfcfcf;}
+.tabs .th{margin-top:16px;width:100%;border:0;background:var(--ink);color:#fff;height:44px;font-weight:700;font-size:var(--step-small);cursor:pointer;}
+.tabs .th:hover{background:var(--accent);}
+.tabs .prog{margin-top:10px;font-size:var(--step-small);color:var(--muted);}
+.tier-col{min-width:0;}
+#ext h2{display:inline-block;background:var(--ink);color:#fff;padding:10px 16px 12px;}
+#ext h2 .soft{color:#cfcfcf;}
+.tier{padding:24px 0 56px;}
+.tier h2{font-size:var(--step-head);line-height:1.15;}
+.tier h2 .soft{display:block;color:var(--muted);font-weight:400;}
+.tier .when{font-size:var(--step-small);color:var(--muted);margin:6px 0 24px;font-variant-numeric:tabular-nums;}
+.prob{display:grid;grid-template-columns:64px minmax(0,1fr) 112px;gap:8px 20px;padding:22px 22px 18px;margin-bottom:4px;background:var(--surface);}
+.tier .prob:nth-of-type(even){background:var(--bg);}
+.pnum{font-size:var(--step-lead);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;}
+.pbody{min-width:0;}
+.pbody h3{font-size:var(--step-lead);font-weight:700;margin-bottom:6px;}
+.pmeta{text-align:right;font-size:var(--step-small);color:var(--muted);}
+.pmeta label{display:flex;justify-content:flex-end;gap:6px;cursor:pointer;color:var(--ink);margin-top:6px;}
+.pmeta input{width:16px;height:16px;margin:0;accent-color:var(--ink);}
+.marks{font-weight:700;white-space:nowrap;}
+.tests{border-collapse:collapse;margin:8px 0 6px;font-size:14px;}
+.tests th{text-align:left;font-weight:500;color:var(--muted);padding:0 16px 6px 0;font-size:var(--step-small);}
+.tests td{vertical-align:top;padding:4px 16px 4px 0;}
+pre.io{margin:0;padding:0;background:none;color:inherit;font-family:var(--mono); /* taste-skill-ignore */ font-size:14px;line-height:1.5;white-space:pre;}
+.board{border-collapse:collapse;margin:8px 0;}
+.board td{width:24px;height:24px;padding:0;background:#fff;}
+.board td.b{background:var(--ink);}
+.board td.x{background:#ffd166;}
+
+/* 实验台片段（界面内部约定） */
+.lab{padding:14px 0 0;}
+.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px;font-size:14px;}
+.lab-head b{font-size:15px;}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.sign{border:1px solid #cfcfcf; /* taste-skill-ignore */ background:#fff;padding:6px 10px;font-size:16px;font-weight:700;font-family:var(--mono); /* taste-skill-ignore */ color:var(--ink);cursor:pointer;transition:background .15s,transform .1s;}
+.sign:hover{background:var(--surface);}
 .sign:active{transform:scale(.94);}
-.sign.neg{color:#b91c1c;background:#fff1f2;}
-/* 一排硬币 */
+.sign.neg{background:var(--ink);color:#fff;}
 .coins{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0;}
-.coin{width:48px;height:48px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.2,.64,1);}
+.coin{width:46px;height:46px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.2,.64,1);}
 .coin.down{transform:rotateY(180deg);}
-.coin .face{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid #b7791f;}
-.coin .front{background:#fde68a;color:#92400e;}
-.coin .back{background:#e2e8f0;color:#334155;border-color:#64748b;transform:rotateY(180deg);}
-.gap{width:34px;height:34px;border-radius:50%;border:1px solid #94a3b8;background:#fff;color:#0f2b5c;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
-.gap:hover{border-color:var(--blue);color:var(--blue);}
-/* 棋盘 */
-.bd{display:grid;grid-template-columns:repeat(8,32px);gap:2px;margin:8px 0;width:max-content;max-width:100%;overflow:auto;}
-.cell{width:32px;height:32px;border:0;border-radius:4px;cursor:pointer;padding:0;transition:transform .15s,background .2s,box-shadow .15s;}
-.cell.blk{background:#334155;}
-.cell.wht{background:#f8fafc;border:1px solid #cbd5e1;}
-.cell.rm{background:#fecaca;cursor:default;position:relative;}
-.cell.rm:after{content:"×";color:#b91c1c;font-weight:700;position:absolute;left:0;right:0;top:3px;font-size:18px;line-height:1;}
-.cell.sel{transform:scale(1.12);box-shadow:0 0 0 3px #f59e0b;z-index:1;}
+.coin .face{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.coin .front{background:#f2d06b;color:#6b3f05;}
+.coin .back{background:#9aa7b8;color:#fff;transform:rotateY(180deg);}
+.gap{width:34px;height:34px;border-radius:50%;border:1px solid #9a9a9a; /* taste-skill-ignore */ background:#fff;font-size:12px;font-weight:700;cursor:pointer;}
+.gap:hover{background:var(--ink);color:#fff;}
+.bd{display:grid;grid-template-columns:repeat(8,30px);gap:2px;margin:8px 0;width:max-content;max-width:100%;overflow:auto;}
+.cell{width:30px;height:30px;border:0;cursor:pointer;padding:0;transition:transform .15s,background .2s;}
+.cell.blk{background:var(--ink);}
+.cell.wht{background:#fff;outline:1px solid #e3e3e3; /* taste-skill-ignore */ outline-offset:-1px;}
+.cell.rm{background:#ffd166;cursor:default;position:relative;}
+.cell.rm:after{content:"×";color:#232323;font-weight:700;position:absolute;left:0;right:0;top:3px;font-size:18px;line-height:1;}
+.cell.sel{transform:scale(1.12);outline:3px solid var(--accent);outline-offset:0;z-index:1;}
+@keyframes drop{from{transform:scale(.5);opacity:.3;}to{transform:scale(1);opacity:1;}}
 .cell.just{animation:drop .35s;}
+@keyframes winpulse{0%{filter:brightness(1);}50%{filter:brightness(1.5);}100%{filter:brightness(1);}}
 .bd.win .cell{animation:winpulse .7s;}
-@media (max-width:640px){
- .hero h1{font-size:24px;}
- .card{padding:4px 14px 14px;}
- .main{padding:12px 10px 40px;}
- .topbar .links{margin-left:0;}
-}
-@media print{
- body{background:#fff;font-size:12.5px;line-height:1.6;}
- .hero{background:none;color:#0f2b5c;padding:0 0 8px;border-bottom:3px solid #0f766e;}
- .hero .kicker{color:var(--mut);}
- .hero h1{font-size:22px;}
- .hero .lead{color:#334155;}
- .hero .meta span{border-color:#cbd5e1;background:#f1f5f9;color:#0f2b5c;}
- .print-only{display:block;margin:6px 0 4px;font-size:13px;color:#334155;}
- .topbar,label.done,.links{display:none!important;}
- .main{max-width:none;padding:0;}
- .card{border:0;border-radius:0;padding:0;margin:0 0 10px;}
- .card>h2{font-size:16px;margin:8px 0 6px;break-after:avoid;}
- .card>h3{font-size:14.5px;margin:10px 0 4px;break-after:avoid;}
- .prob{box-shadow:none;padding:8px 12px 6px;margin:8px 0;}
- .prob-head h5{font-size:14px;}
- details{border:0;padding:0;font-size:12px;color:#475569;margin:2px 0;}
- details>summary{display:none;}
- details .body{display:block!important;padding:0 0 4px;}
- details.hint .body:before{content:"提示（先自己想 2 分钟再看）：";color:#64748b;font-weight:700;}
- details.ans{display:none;}
- .write{border-color:#94a3b8;background:#fff;min-height:44px;}
- .write.w1{min-height:22px;}
- .write.w2{min-height:44px;}
- .write.w3{min-height:64px;}
- .write.code{min-height:90px;}
- a{color:inherit;text-decoration:none;}
- pre.code{font-size:11.5px;}
- @page{size:A4;margin:12mm 12mm 14mm;}
- body{font-size:12px;line-height:1.5;}
- p{margin:0 0 6px;}
- ul,ol{margin:0 0 8px;}
- h4.lbl{margin:10px 0 4px;}
- .prob{margin:6px 0;}
- .card{opacity:1!important;transform:none!important;}
- .lab,details.labbox{display:none!important;}
-}
+.readout.light{color:var(--muted);}
+.readout.light b{color:var(--ink);}
+.readout.light .val{background:var(--ink);color:#fff;}
+.readout.light .val.odd{background:#ffd166;color:#232323;}
+.chips.light code{background:var(--surface);color:var(--ink);}
+
+/* ---------- 收束：填空对话框 ---------- */
+.cta{background:var(--accent);color:var(--accent-ink);min-height:90svh;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto 1fr;gap:0 24px;padding:40px var(--margin);align-items:end;}
+.cta .close-line{grid-column:1 / span 5;}
+.cta h2{font-size:var(--step-display);line-height:.95;letter-spacing:-0.04em;align-self:end;}
+.cta .close-sub{grid-column:1 / span 5;align-self:start;margin:18px 0 0;max-width:36ch;}
+.cta .close-line .cta-print{margin-top:18px;}
+.cta .frag{grid-column:7 / span 5;grid-row:1 / span 3;align-self:center;justify-self:end;}
+.dialog{width:min(440px,100%);background:#fff;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.18); /* taste-skill-ignore */}
+.dlg-title{font-weight:700;font-size:15px;margin-bottom:10px;}
+.fill{font-size:15px;line-height:2.1;margin-bottom:10px;}
+.blank{display:inline-block;min-width:5em;border-bottom:1px solid #232323; /* taste-skill-ignore */ padding:0 4px;outline:none;line-height:1.3;}
+.blank:empty:before{content:attr(data-ph);color:#b5b5b5;}
+.blank:focus{background:var(--accent);}
+.blank.wide{min-width:12em;}
+.seg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin-bottom:10px;}
+.seg label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.seg input{width:16px;height:16px;margin:0;accent-color:var(--ink);}
+.dlg-note{font-size:14px;margin-bottom:12px;}
+.dlg-btn{height:44px;padding:0 18px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:14px;cursor:pointer;}
+.dlg-btn:hover{background:#000;}
+.dlg-saved{margin-left:10px;font-size:13px;color:#0b6b4f;}
+
+/* ---------- 编程题：色带 ---------- */
+.chapter{padding:120px var(--margin) 120px calc(var(--margin) + 190px);}
+.chapter h2{font-size:var(--step-head);margin-bottom:8px;}
+.chapter .intro{color:var(--muted);margin-bottom:36px;}
+.chapter .prob{background:var(--surface);}
+.chapter .prob:nth-of-type(even){background:var(--bg);}
+.chapter .pbody h3{font-size:var(--step-lead);}
+
+/* ---------- 页脚：瓷砖 ---------- */
+.foot{padding:8px;}
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;}
+.tile{background:var(--surface);padding:20px;min-height:220px;display:flex;flex-direction:column;}
+.tile p{font-size:20px;font-weight:500;line-height:1.3;margin:0;}
+.tile small{margin-top:auto;font-size:var(--step-small);color:var(--muted);}
+.t-statement{grid-column:1 / span 4;}
+.t-nav{grid-column:5 / span 3;}
+.t-nav a{display:block;text-decoration:none;font-size:var(--step-body);margin-bottom:6px;}
+.t-nav a:hover{text-decoration:underline;}
+.t-info{grid-column:8 / span 2;}
+.t-info b{font-size:var(--step-lead);}
+.t-info span{color:var(--muted);font-size:var(--step-small);margin-top:4px;}
+.t-mail{grid-column:10 / span 3;}
+.t-mail a{margin-top:auto;text-decoration:none;font-size:var(--step-lead);font-weight:700;}
+.t-mail a:hover{text-decoration:underline;}
+.t-name{grid-column:1 / span 8;background:var(--ink);color:#fff;min-height:320px;align-items:center;justify-content:center;}
+.t-name p{font-size:clamp(48px,9vw,140px);font-weight:500;letter-spacing:-0.04em;line-height:1;}
+.t-cta{grid-column:9 / span 4;background:var(--accent);text-decoration:none;position:relative;}
+.t-cta p{font-size:28px;font-weight:500;}
+.t-cta svg{position:absolute;right:20px;bottom:20px;width:40px;height:40px;}
+.t-cta:hover{background:#8df5bf;}
+
+/* ---------- 动效 ---------- */
+.js [data-anim]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.js [data-anim].in{opacity:1;transform:none;}
+.js .tiers .prob,.js .chapter .prob{transform:translateY(14px);transition:transform .5s ease;}
+.js .tiers .prob.in,.js .chapter .prob.in{transform:none;}
 @media (prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important;}
- .js .card{opacity:1;transform:none;}
+ .js [data-anim],.js .tiers .prob,.js .chapter .prob,.js .hero .stand,.js .hero .btn{opacity:1;transform:none;}
+ .js .hero .mask .line{transform:none;}
+}
+@media (max-width:900px){
+ :root{--margin:20px;}
+ .hero{grid-template-columns:1fr;min-height:0;}
+ .hero .half{padding:56px 20px 28px;justify-content:flex-end;}
+ .hero .half.right{order:-1;min-height:58svh;padding:56px 20px 28px;}
+ .hero .half.left{order:1;}
+ .hero .facts{position:static;order:2;padding:0 20px 24px;font-size:15px;}
+ .inst{width:min(78vw,420px);}
+ .inst .cup{width:42px;height:58px;}
+ .inst .cups{gap:8px;}
+ .hero h1{font-size:7.2vw;}
+ .hero .facts{top:88px;left:20px;}
+ .idea{padding:96px 20px;}
+ .idea p{max-width:100%;font-size:32px;text-align:left;}
+ .read{grid-template-columns:1fr;padding:0 20px 72px;}
+ .read .side,.read .body{grid-column:auto;}
+ .read .body{order:1;}
+ .read .side{order:2;margin-top:40px;}
+ .how{grid-template-columns:1fr;min-height:0;}
+ .how .half{padding:28px 20px;}
+ .how .half.right{order:-1;min-height:46svh;}
+ .clause{font-size:9vw;}
+ .slider-row{position:static;padding:0 20px 24px;}
+ .plan{padding:72px 20px;}
+ .tiers{grid-template-columns:1fr;gap:12px;padding:0 20px 72px;}
+ .tabs{position:sticky;top:0;z-index:5;flex-direction:row;gap:4px;background:#fff;padding:8px 0;}
+ .tabs a{flex:1 1 0;height:auto;padding:8px 10px;}
+ .tabs .th,.tabs .prog{display:none;}
+ .tier h2{font-size:28px;}
+ .tier h2 .soft{display:inline;}
+ .tier h2 .soft:after{content:" · ";}
+ .prob{grid-template-columns:1fr;}
+ .pnum{display:flex;gap:10px;align-items:baseline;}
+ .pmeta{text-align:left;}
+ .pmeta label{justify-content:flex-start;}
+ .cta{grid-template-columns:1fr;min-height:0;padding:56px 20px;}
+ .cta .close-line,.cta .close-sub,.cta .frag{grid-column:auto;grid-row:auto;}
+ .cta .frag{justify-self:stretch;}
+ .chapter{padding:72px 20px;}
+ .tiles{grid-template-columns:1fr 1fr;}
+ .tile{grid-column:auto;min-height:160px;}
+ .t-name{grid-column:1 / span 2;min-height:140px;order:-2;}
+ .t-cta{grid-column:1 / span 2;min-height:140px;order:-1;}
+ .tile{min-height:0;padding:18px;}
+ .t-name,.t-cta{min-height:140px;}
+ .t-mail a{margin-top:12px;}
+}
+@media (max-width:480px){ .idea p{font-size:24px;} }
+@media print{
+ @page{size:A4;margin:12mm 12mm 14mm;}
+ html,body{overflow:visible;}
+ body{font-size:12px;line-height:1.5;}
+ p,ul,ol{margin-bottom:6px;}
+ .mark,.toplink,.hero .half.right,.how .half.right,.slider-row,.tabs,.cta .frag,.foot,details.labbox{display:none!important;}
+ .hero{display:block;min-height:0;background:#fff;color:#000;padding:0;}
+ .hero .half{padding:0;}
+ .hero h1{font-size:24px;}
+ .hero .stand{font-size:12px;margin:0 0 8px;}
+ .js .hero .stand,.js .hero .btn{opacity:1;transform:none;}
+ .hero .btn{display:none;}
+ .idea{padding:8px 0;}
+ .idea p{font-size:13px;max-width:none;text-align:left;}
+ .read{display:block;padding:8px 0;}
+ .read h2,.read h3,.plan h2,.tier h2,.chapter h2{font-size:15px;margin:0 0 4px;}
+ .read .side{display:none;}
+ .how{display:block;background:#fff;min-height:0;padding:8px 0;}
+ .how .half{padding:0;}
+ .clause{display:none;}
+ .how .note{display:none;}
+ .how-print{display:block;}
+ .how-print li{margin:2px 0;}
+ .plan{padding:8px 0;}
+ .plan .col{width:auto;}
+ .plan .group{margin:6px 0 2px;}
+ .plan .row{min-height:20px;}
+ .tiers,.chapter{display:block;padding:8px 0;}
+ .prob{display:block;padding:8px 0;margin:0;background:#fff!important;}
+ .pnum{font-size:13px;display:inline;}
+ .pbody h3{font-size:13px;display:inline;margin-right:6px;}
+ .pmeta{display:none;}
+ .lines{background:none;min-height:0;margin:4px 0;}
+ .lines i{display:block;height:22px;border-bottom:1px solid #999; /* taste-skill-ignore */}
+ .lines.l3 i,.lines.l4 i,.lines.l5 i{height:22px;}
+ .cta{display:block;background:#fff;color:#000;padding:8px 0;min-height:0;}
+ .cta h2{font-size:15px;}
+ .cta .sub{font-size:12px;}
+ .cta-print{display:none;}
+ .cta-print p{font-size:12px;margin:4px 0;}
+ .cta-print .lines{background:none;}
+ .cta-print .lines i{display:block;height:22px;border-bottom:1px solid #999; /* taste-skill-ignore */}
+ pre.code{font-size:10.5px;background:#f3f3f3;color:#000;}
+ .tests{font-size:10.5px;}
+ pre.io{font-size:10.5px;}
+ .panel{background:#f6f6f6;padding:8px 10px;}
+ details.hint{display:none;}
+ details.hint .hint-body{display:block;}
+ .print-only{display:block;}
+ [data-anim],.js [data-anim],.js .tiers .prob,.js .chapter .prob{opacity:1!important;transform:none!important;}
+ a{color:inherit;text-decoration:none;}
 }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="in">
-    <p class="kicker">数学原理 · 午间学习单 02</p>
-    <h1>奇偶不变量：为什么「不可能」</h1>
-    <p class="lead">上一份学习单用抽屉原理证明「一定有」。这一份反过来：有些事情无论怎么试都做不到，而且可以不用试就证明。先花十分钟读懂「不变量」，再用它解决杯子、硬币、加减号和一张被剪掉两个角的棋盘；最后把「不可能」写成程序。</p>
-    <div class="meta"><span>2026 年 12 月 3 日（周四）</span><span>60 分钟</span><span>纸笔即可，可打印 A4</span><span>初中 / 小学高年级学有余力</span><span>难度 ★ 到 ★★★，分层选做</span><span>先理解，再做题</span></div>
-    <p class="print-only">姓名：____________　班级：____________　日期：____________　　用时：______ 分钟</p>
+<header class="hero" id="top">
+  <span class="mark">数学原理 · 午间学习单 02</span>
+  <button type="button" class="toplink" id="btn-print">打印学习单</button>
+  <p class="facts"><b>60 分钟</b> · 读 10 分钟，做 50 分钟<br><b>14 题 + 4 道编程题</b> · 三档：热身 / 基础 / 拓展<br><b>纸笔即可</b> · 可打印 A4 · 2026 年 12 月 3 日（周四）</p>
+  <div class="half left">
+    <h1><span class="mask"><span class="line">奇偶不变量：为什么「不可能」</span></span></h1>
+    <p class="stand">12 月 3 日（周四）午间 60 分钟：先读懂原理，再做 14 道题和 4 道编程题。纸笔即可，可打印 A4；三档难度，做快了就直接跳到拓展。</p>
+    <div><a class="btn light" href="#read">开始：先读 10 分钟</a></div>
+  </div>
+  <div class="half right">
+    <div class="frag inst" data-ui aria-label="七个杯子实验台">
+      <div class="inst-head"><b>七个杯子</b><span>每次必须同时翻 <span id="cup-k">4</span> 个 · 点杯子选中</span></div>
+      <div class="cups" id="cups"></div>
+      <div class="inst-row">
+        <button type="button" class="inst-btn primary" id="cup-flip">翻转选中的 4 个</button>
+        <button type="button" class="inst-btn" id="cup-random">随机翻 4 个</button>
+        <button type="button" class="inst-btn" id="cup-reset">重来</button>
+        <button type="button" class="inst-btn on" id="cup-mode4">每次 4 个</button>
+        <button type="button" class="inst-btn" id="cup-mode3">每次 3 个</button>
+      </div>
+      <div class="readout"><span>朝下 <b id="cup-count">0</b> 个</span><span class="val" id="cup-parity">偶数</span><span>改变量只会是 ±2、±4 或 0</span></div>
+      <div class="chips" id="cup-history"></div>
+    </div>
   </div>
 </header>
 
-<main class="main">
-<div class="topbar">
-  <div class="crumbs"><a href="../../index.html">总入口</a><span>/</span><a href="../roadmap.html">数学原理路线图</a><span>/</span><span>午间学习单 02</span></div>
-  <div class="links">
-    <button type="button" id="btn-print">打印学习单</button>
-    <button type="button" id="btn-hints">展开全部提示</button>
-    <a href="学习单01_抽屉原理_2026-12-02.html">上一单 · 01 抽屉原理</a>
-    <a href="../olympiad/week-14.html">前置 · 第 3 阶第 14 周 奇偶不变量</a>
-  </div>
-  <span class="prog" id="prog"></span>
-</div>
-
-<section class="card" id="plan">
-  <h2>60 分钟怎么用 <span class="sub">时间只是建议，做快了就直接跳到拓展</span></h2>
-  <table>
-    <thead><tr><th>环节</th><th>时间</th><th>做什么</th><th>目标</th></tr></thead>
-    <tbody>
-      <tr><td>一、读一读</td><td>0 – 10 分钟</td><td>读完原理，完成「动笔验证」2 小题</td><td>能用自己的话说出什么是不变量</td></tr>
-      <tr><td>二、热身</td><td>10 – 18 分钟</td><td>判断 4 题 + 选择 2 题，每题写一句理由</td><td>会看「每一步改变了什么」</td></tr>
-      <tr><td>三、基础闯关</td><td>18 – 38 分钟</td><td>第 7 到 10 题，写出过程</td><td>会证「不可能」，也会构造「可能」</td></tr>
-      <tr><td>四、拓展挑战</td><td>38 – 53 分钟</td><td>第 11 到 14 题，至少选 1 题</td><td>用染色和可达性看更大的图</td></tr>
-      <tr><td>五、整理</td><td>53 – 60 分钟</td><td>一句话总结 + 自评</td><td>知道自己会了什么、还差什么</td></tr>
-      <tr><td>六、编程题</td><td>课后或机房，约 20 分钟</td><td>第 15 到 17 题必做，第 18 题选做；先在纸上写，有电脑再运行核对</td><td>让程序替你「试完所有情况」</td></tr>
-    </tbody>
-  </table>
-  <p class="note">规则只有一条：<strong>先自己想 2 分钟，再看提示。</strong>提示分两级：第一级只提醒方向，第二级才说步骤。答案不在这份学习单上，做完交给老师，或课后向老师要参考解答。编程题可以先写在作答区，有电脑时誊到 IDLE，按测试组逐个运行核对输出。</p>
+<section class="idea">
+  <p data-anim>有些量每一步都在变，<span class="th cupth" data-ui></span>但它的奇偶性永远不变；<span class="th cointh" data-ui></span>起点和目标的奇偶性不同，<span class="th domth" data-ui></span>就无论怎么走都到不了。</p>
 </section>
 
-<section class="card" id="read">
-  <h2>一、读一读 <span class="sub">10 分钟 · 先理解，再做题</span></h2>
-
-  <h4 class="lbl">一句话</h4>
-  <p class="big">有些量每一步都在变，但它的奇偶性永远不变。起点和目标的奇偶性不同，就无论怎么走都到不了。</p>
-
-  <h4 class="lbl">先玩一个午饭时就能做的游戏</h4>
-  <p>7 个杯子全部朝上。每次必须<strong>同时翻转 4 个</strong>杯子。能不能经过若干次，让 7 个杯子全部朝下？</p>
-  <p>试几次你会发现，朝下的杯子个数一会儿是 2，一会儿是 4，一会儿又变回 0，好像什么都有可能。但有一个东西始终没变：<strong>朝下的个数一直是偶数。</strong>因为一次翻 4 个杯子，朝下的个数可能增加 4、增加 2、不变、减少 2、减少 4，改变量全是偶数。起点朝下 0 个，是偶数，所以永远是偶数；而「7 个全部朝下」是 7 个，是奇数。</p>
-  <p>所以<strong>不可能</strong>，不用再试了。这个结论对每一次尝试都成立。「不可能」的意思就是：<strong>不管怎么翻，都到不了。</strong></p>
-
-  <div class="lab" id="lab-cups">
-    <div class="lab-head"><b>动手玩一玩：七个杯子</b><span class="sub">点杯子选中，每次必须翻 <span id="cup-k">4</span> 个；也可以让电脑随机翻。盯住右上角的「偶数 / 奇数」。</span><span class="badge even" id="cup-badge" style="margin-left:auto">朝下 0 个 · 偶数</span></div>
-    <div class="cups" id="cups"></div>
-    <div class="lab-row">
-      <button type="button" class="lab-btn primary" id="cup-flip">翻转选中的 4 个</button>
-      <button type="button" class="lab-btn" id="cup-random">随机翻 4 个</button>
-      <button type="button" class="lab-btn" id="cup-reset">重来</button>
-      <span class="sub">改成每次翻：</span>
-      <button type="button" class="lab-btn on" id="cup-mode4">4 个</button>
-      <button type="button" class="lab-btn" id="cup-mode3">3 个</button>
+<section class="read" id="read">
+  <aside class="side">
+    <p class="when" data-anim>0 – 10 分钟</p>
+    <p data-anim>读完原理，完成「动笔验证」两小题。目标：能用自己的话说出什么是不变量。</p>
+    <p class="key" data-anim>奇偶性不同，就无论怎么走都到不了。</p>
+    <p class="muted small" data-anim>页首那七个杯子可以一直玩：改成「每次 3 个」再看右上角的读数。</p>
+    <div class="panel" data-anim>
+      <p class="ttl">动笔验证（做完再展开答案）</p>
+      <ol>
+        <li>6 张卡片全部正面朝上，每次翻 2 张不同的卡片。反面张数可能是哪些数？一定是奇数还是偶数？</li>
+        <li>黑板上写着 1、2、3。每次把其中一个数加 1、另一个数减 1。三个数的和会变吗？</li>
+      </ol>
+      <div class="lines"><i></i><i></i></div>
+      <details class="ans"><summary>动笔验证 · 参考</summary><div class="hint-body">1. 只能是 0、2、4、6，全是偶数。每次翻 2 张，反面张数改变 ±2 或 0，起点 0 是偶数，所以永远是偶数。<br>2. 不变，一直是 6。一个加 1、一个减 1，和的变化是 0。这时「不变量」是和本身，不只是奇偶性。</div></details>
+      <p class="small muted print-only">动笔验证参考（做完再看）：1. 只能是 0、2、4、6，全是偶数。　2. 不变，一直是 6。</p>
     </div>
-    <div class="sub">朝下个数的变化：</div>
-    <div class="chips" id="cup-history"></div>
-  </div>
-
-  <h4 class="lbl">不变量是什么</h4>
-  <p>一个量在每一步操作后都保持不变，或者至少保持奇偶性不变，它就叫这道题的<strong>不变量</strong>常见的不变量有：</p>
-  <ul>
-    <li>某个数的<strong>奇偶性</strong>：反面张数、所在格号、一个箱子里球的个数。</li>
-    <li>一组数的<strong>和</strong>：每次一个加、一个减，和不变。</li>
-    <li><strong>染色</strong>：黑白格子数的差。每块 1×2 多米诺恰好盖一黑一白。</li>
-    <li><strong>a + b 和 a − b 的奇偶性总是相同</strong>（它们的差是 2b）。这是所有「加减号」题的钥匙。</li>
-  </ul>
-
-  <h4 class="lbl">为什么成立：反证法</h4>
-  <p>假设经过若干步到达了目标。每一步这个量都只改变偶数或不变，所以它的奇偶性和起点相同。但目标的奇偶性与起点不同，矛盾。所以假设不成立，到不了。写证明时就按这个格式：<strong>找出量 → 说明每步怎么变 → 比较起点和目标 → 矛盾。</strong></p>
-
-  <h4 class="lbl">做题三步</h4>
-  <ol>
-    <li><strong>找一个量</strong>：它会随操作变化——反面张数、几个数的和、黑白格数之差。</li>
-    <li><strong>看每一步</strong>：这个量不变？改变偶数？还是改变奇数？</li>
-    <li><strong>比较起点和目标</strong>：奇偶性不同 → 不可能，证明结束；相同 → 只是「不能排除」，还要<strong>构造出具体的走法</strong>。</li>
-  </ol>
-
-  <h4 class="lbl">三个容易踩的坑</h4>
-  <ul>
-    <li>「奇偶性相同」不等于「一定能到」。它只说明不变量拦不住你，你还得交出一种走法。</li>
-    <li>要检查<strong>每一步</strong>都保持，不能只看某几步。「每次翻 3 个」和「每次翻 4 个」改变量的奇偶性不一样。</li>
-    <li>不变量不止奇偶。和不变、黑白格数之差不变、a + b 与 a − b 同奇偶，都是常用工具。找对量，比算得快更重要。</li>
-  </ul>
-
-  <div class="check">
-    <p class="ttl">动笔验证（做完再展开答案）</p>
-    <ol>
-      <li>6 张卡片全部正面朝上，每次翻 2 张不同的卡片。反面张数可能是哪些数？一定是奇数还是偶数？</li>
-      <li>黑板上写着 1、2、3。每次把其中一个数加 1、另一个数减 1。三个数的和会变吗？
-        <div class="write w1"><span class="ph">作答区</span></div>
-      </li>
-    </ol>
-    <details class="ans"><summary>动笔验证 · 参考</summary><div class="body">1. 只能是 0、2、4、6，全是偶数。每次翻 2 张，反面张数改变 ±2 或 0，起点 0 是偶数，所以永远是偶数。<br>2. 不变，一直是 6。一个加 1、一个减 1，和的变化是 0。这时「不变量」是和本身，不只是奇偶性。</div></details>
-    <p class="print-only note">动笔验证参考（做完再看）：1. 只能是 0、2、4、6，全是偶数。　2. 不变，一直是 6。</p>
+  </aside>
+  <div class="body">
+    <h2 data-anim>读一读：先玩七个杯子</h2>
+    <p data-anim>7 个杯子全部朝上。每次必须<strong>同时翻转 4 个</strong>杯子。能不能经过若干次，让 7 个杯子全部朝下？</p>
+    <p data-anim>试几次你会发现，朝下的杯子个数一会儿是 2，一会儿是 4，一会儿又变回 0，好像什么都有可能。但有一个东西始终没变：<strong>朝下的个数一直是偶数。</strong>因为一次翻 4 个杯子，朝下的个数可能增加 4、增加 2、不变、减少 2、减少 4，改变量全是偶数。起点朝下 0 个，是偶数，所以永远是偶数；而「7 个全部朝下」是 7 个，是奇数。</p>
+    <p data-anim>所以<strong>不可能</strong>，不用再试了。这个结论对每一次尝试都成立。「不可能」的意思就是：<strong>不管怎么翻，都到不了。</strong></p>
+    <h3 data-anim>不变量是什么</h3>
+    <p data-anim>一个量在每一步操作后都保持不变，或者至少保持奇偶性不变，它就叫这道题的<strong>不变量</strong>。常见的不变量有：</p>
+    <ul data-anim>
+      <li>某个数的<strong>奇偶性</strong>：反面张数、所在格号、一个箱子里球的个数。</li>
+      <li>一组数的<strong>和</strong>：每次一个加、一个减，和不变。</li>
+      <li><strong>染色</strong>：黑白格子数的差。每块 1×2 多米诺恰好盖一黑一白。</li>
+      <li><strong>a + b 和 a − b 的奇偶性总是相同</strong>（它们的差是 2b）。这是所有「加减号」题的钥匙。</li>
+    </ul>
+    <h3 data-anim>为什么成立：反证法</h3>
+    <p data-anim>假设经过若干步到达了目标。每一步这个量都只改变偶数或不变，所以它的奇偶性和起点相同。但目标的奇偶性与起点不同，矛盾。所以假设不成立，到不了。写证明时就按这个格式：<strong>找出量 → 说明每步怎么变 → 比较起点和目标 → 矛盾。</strong></p>
+    <h3 data-anim>三个容易踩的坑</h3>
+    <ul data-anim>
+      <li>「奇偶性相同」不等于「一定能到」。它只说明不变量拦不住你，你还得交出一种走法。</li>
+      <li>要检查<strong>每一步</strong>都保持，不能只看某几步。「每次翻 3 个」和「每次翻 4 个」改变量的奇偶性不一样。</li>
+      <li>不变量不止奇偶。和不变、黑白格数之差不变、a + b 与 a − b 同奇偶，都是常用工具。找对量，比算得快更重要。</li>
+    </ul>
   </div>
 </section>
 
-<section class="card" id="warm">
-  <h2>二、热身 <span class="sub">8 分钟 · 判断写理由，选择圈答案</span></h2>
-  <ol class="judge">
-    <li>
-      <label class="done"><input type="checkbox" data-k="p1">完成</label>
-      <span class="stmt"><b>1.</b> 对任意整数 a、b，a + b 和 a − b 的奇偶性总是相同。</span>
-      <span class="marks">□ 正确　□ 错误</span>
-      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由（试试举两个例子，再想想它们的差）：</span></div>
-    </li>
-    <li>
-      <label class="done"><input type="checkbox" data-k="p2">完成</label>
-      <span class="stmt"><b>2.</b> 一排 10 枚硬币，每次任意翻 3 枚，反面枚数的奇偶性每一步都会改变。</span>
-      <span class="marks">□ 正确　□ 错误</span>
-      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由（翻了 3 枚，反面数可能怎么变？）：</span></div>
-    </li>
-    <li>
-      <label class="done"><input type="checkbox" data-k="p3">完成</label>
-      <span class="stmt"><b>3.</b> 在 1、2、…、10 这 10 个数前面任意加 + 号或 − 号，结果一定是奇数。</span>
-      <span class="marks">□ 正确　□ 错误</span>
-      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由（把 − 号换成 + 号，结果改变多少？）：</span></div>
-    </li>
-    <li>
-      <label class="done"><input type="checkbox" data-k="p4">完成</label>
-      <span class="stmt"><b>4.</b> 8 枚硬币全部正面朝上，每次翻 2 枚，翻若干次后一定能做到恰好 5 枚反面。</span>
-      <span class="marks">□ 正确　□ 错误</span>
-      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由：</span></div>
-    </li>
-  </ol>
-
-  <article class="prob" id="p5">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p5">完成</label><h5><span class="no">5</span>去掉一个数<span class="tag t-choice">选择</span> <span class="stars">★</span></h5></div>
-    <p>在 1 到 10 这 10 个数中去掉一个数，剩下 9 个数的和：</p>
-    <p class="marks">A. 一定是奇数<br>B. 一定是偶数<br>C. 是奇是偶取决于去掉的那个数<br>D. 一定等于 50</p>
-    <div class="write w1"><span class="ph">理由：</span></div>
-  </article>
-
-  <article class="prob" id="p6">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p6">完成</label><h5><span class="no">6</span>马的颜色<span class="tag t-choice">选择</span> <span class="stars">★★</span></h5></div>
-    <p>棋盘上的马走「日」字：横 1 竖 2，或者横 2 竖 1。每走一步，它所在格子的颜色：</p>
-    <p class="marks">A. 一定改变<br>B. 一定不变<br>C. 时变时不变<br>D. 取决于怎么走</p>
-    <div class="write w1"><span class="ph">理由（用「行号 + 列号」的奇偶性想）：</span></div>
-  </article>
+<section class="how" aria-label="做题三步">
+  <div class="half left">
+    <p class="clause" id="how-clause">先找一个会变的量。</p>
+    <p class="note" id="how-note">反面张数、几个数的和、黑白格数之差。它得随操作变化，才有「不变」可言。</p>
+    <ol class="how-print">
+      <li>先找一个会变的量：反面张数、几个数的和、黑白格数之差。</li>
+      <li>看每一步它怎么变：不变、改变偶数，还是改变奇数？把 +k、0、−k 三种情况都写出来。</li>
+      <li>比较起点和目标：奇偶性不同就不可能；相同只是「不能排除」。</li>
+      <li>构造出走法：奇偶性拦不住的目标，要交出一种具体的走法才算「能到」。</li>
+    </ol>
+  </div>
+  <div class="half right">
+    <div class="frag stage-frag" data-ui aria-live="polite">
+      <div class="inst-head"><b>七个杯子</b><span id="stage-cap">量：朝下的杯子个数</span></div>
+      <div class="cups" id="stage-cups"></div>
+      <div class="readout" id="stage-readout"></div>
+    </div>
+  </div>
+  <div class="slider-row">
+    <input type="range" id="how-range" min="0" max="3" step="1" value="0" aria-label="做题三步：拖动或用方向键切换阶段">
+    <div class="stops" id="how-stops"><span class="on">找量</span><span>看变化</span><span>比起点目标</span><span>构造走法</span></div>
+  </div>
 </section>
 
-<section class="card" id="basic">
-  <h2>三、基础闯关 <span class="sub">20 分钟 · 第 7 到 10 题，写出过程</span></h2>
-
-  <article class="prob" id="p7">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p7">完成</label><h5><span class="no">7</span>七个杯子<span class="tag t-proof">证明 · 奇偶不变量</span> <span class="stars">★★</span></h5></div>
-    <p>7 个杯子全部朝上。</p>
-    <ol>
-      <li>每次同时翻转 4 个，能否让 7 个杯子全部朝下？证明你的结论。</li>
-      <li>改成每次同时翻转 3 个，奇偶性还能排除「全部朝下」吗？给出一种翻法。</li>
-      <li>追问：每次翻 k 个时，奇偶性什么时候「有用」？</li>
-    </ol>
-    <div class="write w2"><span class="ph">(1) 证明（盯住哪个量？每步怎么变？起点和目标各是奇还是偶？）</span></div>
-    <div class="write w2"><span class="ph">(2) 翻法（写出每次翻的是第几个杯子）</span></div>
-    <div class="write w1"><span class="ph">(3)</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">盯住「朝下的杯子个数」。一次翻 4 个，可能把几个朝上的翻成朝下、几个朝下的翻成朝上？个数的改变量有哪几种可能？</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">(2) 改变量变成 ±3 或 ±1，都是奇数，所以奇偶性每步都变，不能排除。要让 7 个全朝下，可以让某一个杯子翻 3 次、其余各翻 1 次：比如翻 {1,2,3}、{1,4,5}、{1,6,7}。</div></details>
-  </article>
-
-  <article class="prob" id="p8">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p8">完成</label><h5><span class="no">8</span>加减号<span class="tag t-proof">证明 + 构造</span> <span class="stars">★★</span></h5></div>
-    <p>在 1、2、3、…、9 这 9 个数前面任意加 + 号或 − 号（第一个数前面也可以是 −）。</p>
-    <ol>
-      <li>能否恰好得到 1？</li>
-      <li>能否恰好得到 2？</li>
-    </ol>
-    <p>两问都要说明理由。</p>
-    <div class="write w2"><span class="ph">(1)（能做到就写出式子；做不到就证明）</span></div>
-    <div class="write w2"><span class="ph">(2) 证明（所有可能的结果有什么共同的奇偶性？为什么？）</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">先把 9 个数全加起来：45，是奇数。把某个数前面的 + 换成 −，结果减少这个数的 2 倍，是偶数。所以不管怎么加符号，结果都与 45 同奇偶。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">(1) 要得到 1，需要让结果减少 44，也就是让「带 − 号的数」加起来等于 22。从 1 到 9 里挑几个数凑 22（例如 5 + 8 + 9），把它们改成 − 号。</div></details>
-    <details class="labbox"><summary>实验台：点点加减号，看看结果什么时候变成偶数</summary>
-      <div class="lab" id="lab-signs">
-        <div class="lab-head"><span class="sub">点数字前面的符号切换 + / −，右上角会显示当前结果的奇偶</span><span class="badge odd" id="sign-badge" style="margin-left:auto">结果 45 · 奇数</span></div>
-        <div class="signs" id="signs"></div>
-        <div class="lab-row"><span class="sub">目标：</span><button type="button" class="lab-btn on" data-t="1">凑 1</button><button type="button" class="lab-btn" data-t="2">凑 2</button><button type="button" class="lab-btn" data-t="45">全部恢复 +</button><span id="sign-result" class="sub"></span></div>
-      </div>
-    </details>
-  </article>
-
-  <article class="prob" id="p9">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p9">完成</label><h5><span class="no">9</span>三个数<span class="tag t-build">构造 · 换一个不变量</span> <span class="stars">★★</span></h5></div>
-    <p>黑板上写着 1、2、3。每一步必须把其中一个数加 1、另一个数减 1（第三个数不动）。</p>
-    <ol>
-      <li>能否变成 2、2、2？</li>
-      <li>能否变成 3、3、3？</li>
-      <li>这道题的不变量是什么？</li>
-    </ol>
-    <div class="write w1"><span class="ph">(1)（能做到就写出每一步）</span></div>
-    <div class="write w2"><span class="ph">(2) 证明</span></div>
-    <div class="write w1"><span class="ph">(3)</span></div>
-    <details class="hint"><summary>提示</summary><div class="body">这题盯住的不是奇偶性，而是三个数的<strong>和</strong>。一个加 1、一个减 1，和怎么变？起点 1 + 2 + 3 等于几？目标呢？</div></details>
-  </article>
-
-  <article class="prob" id="p10">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p10">完成</label><h5><span class="no">10</span>小华哪里说错了<span class="tag t-debug">找错 · 说理</span> <span class="stars">★★</span></h5></div>
-    <p>6 张卡片全部正面朝上，每次翻 2 张不同的卡片。小华说：「每步反面张数<strong>加 2</strong>，所以反面张数永远是偶数，1 是奇数，不可能恰好有 1 张反面。」</p>
-    <ol>
-      <li>小华的结论对吗？</li>
-      <li>理由里哪一句不对？举一个反例。</li>
-      <li>把那句话改成正确的说法，使证明仍然成立。</li>
-    </ol>
-    <div class="write w1"><span class="ph">(1)</span></div>
-    <div class="write w2"><span class="ph">(2) 反例（这一步翻的是哪两张？反面张数从几变成几？）</span></div>
-    <div class="write w2"><span class="ph">(3) 改正：</span></div>
-    <details class="hint"><summary>提示</summary><div class="body">一次翻 2 张，如果翻到的两张里有一张本来就是反面呢？两张都是反面呢？「改变量」有哪三种可能？</div></details>
-  </article>
+<section class="plan" id="plan">
+  <div class="col">
+    <h2 data-anim>60 分钟怎么用</h2>
+    <p class="rule" data-anim>规则只有一条：<strong>先自己想 2 分钟，再看提示。</strong>提示分两级：第一级只提醒方向，第二级才说步骤。答案不在这份学习单上，做完交给老师。</p>
+    <div data-anim>
+      <div class="row"><span class="dot"></span><span class="name">读一读<small>读完原理，完成「动笔验证」2 小题</small></span><span class="val">0 – 10 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">热身<small>判断 4 题 + 选择 2 题，每题写一句理由</small></span><span class="val">10 – 18 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">基础<small>第 7 到 10 题，写出过程</small></span><span class="val">18 – 38 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">拓展<small>第 11 到 14 题，至少选 1 题</small></span><span class="val">38 – 53 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">整理<small>一句话总结 + 自评</small></span><span class="val">53 – 60 分钟</span></div>
+      <p class="group">课后</p>
+      <div class="row after"><span class="dot"></span><span class="name">编程题<small>第 15 到 17 题必做，第 18 题选做；先在纸上写，有电脑再运行核对</small></span><span class="val">约 20 分钟</span></div>
+    </div>
+  </div>
 </section>
 
-<section class="card" id="ext">
-  <h2>四、拓展挑战 <span class="sub">15 分钟 · 至少选 1 题；做不出来，也把思路写下来</span></h2>
+<div class="tiers">
+  <nav class="tabs" aria-label="三个梯队">
+    <a href="#warm" data-tab="warm">热身<small>10 – 18 分钟</small></a>
+    <a href="#basic" data-tab="basic">基础<small>18 – 38 分钟</small></a>
+    <a href="#ext" data-tab="ext">拓展<small>38 – 53 分钟</small></a>
+    <button type="button" class="th" id="btn-hints">展开全部提示</button>
+    <span class="prog" id="prog"></span>
+  </nav>
 
-  <article class="prob" id="p11">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p11">完成</label><h5><span class="no">11</span>被剪掉两个角的棋盘<span class="tag t-proof">拓展 · 染色不变量</span> <span class="stars">★★★</span></h5></div>
-    <p>8×8 的棋盘剪掉左上角和右下角两个格子，剩下 62 格。能否用 31 块 1×2 的多米诺骨牌恰好盖满？</p>
-    <p><strong>追问</strong>：如果剪掉的是左上角和右上角，染色还能排除吗？不能的话，画一种盖法。</p>
-    <table class="board" aria-label="8乘8棋盘示意"><tbody>
-      <tr><td class="x"></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td></tr>
-      <tr><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td></tr>
-      <tr><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td></tr>
-      <tr><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td></tr>
-      <tr><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td></tr>
-      <tr><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td></tr>
-      <tr><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td></tr>
-      <tr><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="x"></td></tr>
-    </tbody></table>
-    <p class="note">示意图：深色格与浅色格相间，红色是剪掉的两格。</p>
-    <div class="write w3"><span class="ph">证明（每块多米诺盖住的两个格子有什么关系？剪掉后两种颜色的格子各剩几格？）</span></div>
-    <div class="write w2"><span class="ph">追问 · 画一种盖法（可以用「横」「竖」描述，或画在图上）</span></div>
-    <details class="labbox"><summary>实验台：试着用多米诺盖一盖</summary>
-      <div class="lab" id="lab-board">
-        <div class="lab-head"><span class="sub">先点一个空格，再点它旁边的空格，放下一块；点一块已放的多米诺可以拿走</span><span class="badge" id="board-badge" style="margin-left:auto"></span></div>
-        <div class="lab-row"><span class="sub">剪掉的两格：</span><button type="button" class="lab-btn on" data-m="diag">左上 + 右下</button><button type="button" class="lab-btn" data-m="adj">左上 + 右上</button><button type="button" class="lab-btn" id="board-clear">全部拿走</button></div>
-        <div class="bd" id="board"></div>
-        <div class="sub" id="board-info"></div>
+  <div class="tier-col">
+  <section class="tier" id="warm">
+    <h2 data-anim><span class="soft">先分清「一定」和「可能」</span>热身</h2>
+    <p class="when" data-anim>10 – 18 分钟 · 判断写理由，选择圈答案</p>
+
+    <article class="prob" id="p1">
+      <div class="pnum">1</div>
+      <div class="pbody"><h3>a + b 和 a − b</h3><p>对任意整数 a、b，a + b 和 a − b 的奇偶性总是相同。</p><p class="marks">□ 正确　□ 错误</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p1">完成</label></div>
+    </article>
+    <article class="prob" id="p2">
+      <div class="pnum">2</div>
+      <div class="pbody"><h3>每次翻 3 枚</h3><p>一排 10 枚硬币，每次任意翻 3 枚，反面枚数的奇偶性每一步都会改变。</p><p class="marks">□ 正确　□ 错误</p><p class="muted small">翻了 3 枚，反面数可能怎么变？</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p2">完成</label></div>
+    </article>
+    <article class="prob" id="p3">
+      <div class="pnum">3</div>
+      <div class="pbody"><h3>加减号的结果</h3><p>在 1、2、…、10 这 10 个数前面任意加 + 号或 − 号，结果一定是奇数。</p><p class="marks">□ 正确　□ 错误</p><p class="muted small">把 − 号换成 + 号，结果改变多少？</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p3">完成</label></div>
+    </article>
+    <article class="prob" id="p4">
+      <div class="pnum">4</div>
+      <div class="pbody"><h3>8 枚硬币，5 枚反面</h3><p>8 枚硬币全部正面朝上，每次翻 2 枚，翻若干次后一定能做到恰好 5 枚反面。</p><p class="marks">□ 正确　□ 错误</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p4">完成</label></div>
+    </article>
+    <article class="prob" id="p5">
+      <div class="pnum">5</div>
+      <div class="pbody"><h3>去掉一个数</h3><p>在 1 到 10 这 10 个数中去掉一个数，剩下 9 个数的和：</p><p>A. 一定是奇数<br>B. 一定是偶数<br>C. 是奇是偶取决于去掉的那个数<br>D. 一定等于 50</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">选择<label><input type="checkbox" data-k="p5">完成</label></div>
+    </article>
+    <article class="prob" id="p6">
+      <div class="pnum">6</div>
+      <div class="pbody"><h3>马的颜色</h3><p>棋盘上的马走「日」字：横 1 竖 2，或者横 2 竖 1。每走一步，它所在格子的颜色：</p><p>A. 一定改变<br>B. 一定不变<br>C. 时变时不变<br>D. 取决于怎么走</p><p class="muted small">用「行号 + 列号」的奇偶性想。</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">选择<label><input type="checkbox" data-k="p6">完成</label></div>
+    </article>
+  </section>
+
+  <section class="tier" id="basic">
+    <h2 data-anim><span class="soft">会证「不可能」，也会构造「可能」</span>基础</h2>
+    <p class="when" data-anim>18 – 38 分钟 · 第 7 到 10 题，写出过程</p>
+
+    <article class="prob" id="p7">
+      <div class="pnum">7</div>
+      <div class="pbody">
+        <h3>七个杯子</h3>
+        <p>7 个杯子全部朝上。</p>
+        <ol><li>每次同时翻转 4 个，能否让 7 个杯子全部朝下？证明你的结论。</li><li>改成每次同时翻转 3 个，奇偶性还能排除「全部朝下」吗？给出一种翻法。</li><li>追问：每次翻 k 个时，奇偶性什么时候「有用」？</li></ol>
+        <p class="muted small">(1) 证明：盯住哪个量？每步怎么变？起点和目标各是奇还是偶？</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">(2) 翻法：每次翻的是第几个杯子</p>
+        <div class="lines"><i></i><i></i></div>
+        <p class="muted small">(3)</p>
+        <div class="lines l1"><i></i></div>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">盯住「朝下的杯子个数」。一次翻 4 个，可能把几个朝上的翻成朝下、几个朝下的翻成朝上？个数的改变量有哪几种可能？</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">(2) 改变量变成 ±3 或 ±1，都是奇数，所以奇偶性每步都变，不能排除。要让 7 个全朝下，可以让某一个杯子翻 3 次、其余各翻 1 次：比如翻 {1,2,3}、{1,4,5}、{1,6,7}。</div></details>
       </div>
-    </details>
-    <details class="hint"><summary>提示 1</summary><div class="body">把棋盘像国际象棋那样黑白相间染色。一块 1×2 的多米诺无论横放竖放，盖住的一定是一黑一白。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">左上角和右下角是同一种颜色。剪掉后，这种颜色剩 30 格，另一种剩 32 格。31 块多米诺要盖 31 黑 31 白，可是黑格只有 30 个。</div></details>
-  </article>
+      <div class="pmeta">证明<label><input type="checkbox" data-k="p7">完成</label></div>
+    </article>
+    <article class="prob" id="p8">
+      <div class="pnum">8</div>
+      <div class="pbody">
+        <h3>加减号</h3>
+        <p>在 1、2、3、…、9 这 9 个数前面任意加 + 号或 − 号（第一个数前面也可以是 −）。</p>
+        <ol><li>能否恰好得到 1？</li><li>能否恰好得到 2？</li></ol>
+        <p>两问都要说明理由。</p>
+        <p class="muted small">(1) 能做到就写出式子；做不到就证明</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">(2) 证明：所有可能的结果有什么共同的奇偶性？为什么？</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="labbox" data-ui><summary>实验台：点点加减号，看看结果什么时候变成偶数</summary>
+          <div class="lab" id="lab-signs">
+            <div class="lab-head"><span class="muted">点数字前面的符号切换 + / −</span><span class="readout light" id="sign-badge" style="margin-left:auto"><b>45</b><span class="val odd">奇数</span></span></div>
+            <div class="signs" id="signs"></div>
+            <div class="lab-head"><span class="muted">目标：</span><button type="button" class="inst-btn on" data-t="1">凑 1</button><button type="button" class="inst-btn" data-t="2">凑 2</button><button type="button" class="inst-btn" data-t="45">全部恢复 +</button><span class="muted" id="sign-result"></span></div>
+          </div>
+        </details>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">先把 9 个数全加起来：45，是奇数。把某个数前面的 + 换成 −，结果减少这个数的 2 倍，是偶数。所以不管怎么加符号，结果都与 45 同奇偶。</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">(1) 要得到 1，需要让结果减少 44，也就是让「带 − 号的数」加起来等于 22。从 1 到 9 里挑几个数凑 22（例如 5 + 8 + 9），把它们改成 − 号。</div></details>
+      </div>
+      <div class="pmeta">证明 + 构造<label><input type="checkbox" data-k="p8">完成</label></div>
+    </article>
+    <article class="prob" id="p9">
+      <div class="pnum">9</div>
+      <div class="pbody">
+        <h3>三个数</h3>
+        <p>黑板上写着 1、2、3。每一步必须把其中一个数加 1、另一个数减 1（第三个数不动）。</p>
+        <ol><li>能否变成 2、2、2？</li><li>能否变成 3、3、3？</li><li>这道题的不变量是什么？</li></ol>
+        <p class="muted small">(1) 能做到就写出每一步</p><div class="lines"><i></i><i></i></div>
+        <p class="muted small">(2) 证明</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">(3)</p><div class="lines l1"><i></i></div>
+        <details class="hint"><summary>提示</summary><div class="hint-body">这题盯住的不是奇偶性，而是三个数的<strong>和</strong>。一个加 1、一个减 1，和怎么变？起点 1 + 2 + 3 等于几？目标呢？</div></details>
+      </div>
+      <div class="pmeta">构造<label><input type="checkbox" data-k="p9">完成</label></div>
+    </article>
+    <article class="prob" id="p10">
+      <div class="pnum">10</div>
+      <div class="pbody">
+        <h3>小华哪里说错了</h3>
+        <p>6 张卡片全部正面朝上，每次翻 2 张不同的卡片。小华说：「每步反面张数<strong>加 2</strong>，所以反面张数永远是偶数，1 是奇数，不可能恰好有 1 张反面。」</p>
+        <ol><li>小华的结论对吗？</li><li>理由里哪一句不对？举一个反例。</li><li>把那句话改成正确的说法，使证明仍然成立。</li></ol>
+        <p class="muted small">(1)</p><div class="lines l1"><i></i></div>
+        <p class="muted small">(2) 反例：这一步翻的是哪两张？反面张数从几变成几？</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">(3) 改正：</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示</summary><div class="hint-body">一次翻 2 张，如果翻到的两张里有一张本来就是反面呢？两张都是反面呢？「改变量」有哪三种可能？</div></details>
+      </div>
+      <div class="pmeta">找错<label><input type="checkbox" data-k="p10">完成</label></div>
+    </article>
+  </section>
 
-  <article class="prob" id="p12">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p12">完成</label><h5><span class="no">12</span>一排硬币，只能翻相邻两枚<span class="tag t-proof">拓展 · 可达与不可达</span> <span class="stars">★★★</span></h5></div>
-    <p>4 枚硬币排成一排，全部正面朝上（记作 0000）。每一步必须翻转<strong>相邻</strong>的两枚（第 1、2 枚，第 2、3 枚，或第 3、4 枚）。用 1 表示反面。</p>
-    <ol>
-      <li>能否做到恰好 1 枚反面？</li>
-      <li>恰好 2 枚反面有 6 种情况：1100、1010、1001、0110、0101、0011。每一种都能做到吗？逐一给出翻法。</li>
-      <li>猜一猜：从 0000 出发，哪些状态是能做到的？哪些永远做不到？</li>
-    </ol>
-    <div class="write w1"><span class="ph">(1)</span></div>
-    <div class="write w3"><span class="ph">(2) 六种情况各写翻法，例如「翻 (1,2) 得 1100」</span></div>
-    <div class="write w2"><span class="ph">(3) 猜想</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">(1) 每翻相邻两枚，反面枚数改变 ±2 或 0，奇偶性不变；0000 有 0 枚反面，是偶数，所以永远是偶数，1 枚反面做不到。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">(2) 1100 翻 (1,2)；0110 翻 (2,3)；0011 翻 (3,4)。再从这几个出发多翻一步，就能得到 1010、0101 和 1001。(3) 数一数：能做到的状态是不是恰好就是「1 的个数是偶数」的那些？</div></details>
-  </article>
+  <section class="tier" id="ext">
+    <h2 data-anim><span class="soft">用染色和可达性看更大的图</span>拓展</h2>
+    <p class="when" data-anim>38 – 53 分钟 · 第 11 到 14 题，至少选 1 题；做不出来，也把思路写下来</p>
 
-  <article class="prob" id="p13">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p13">完成</label><h5><span class="no">13</span>让程序把所有能到的状态都走一遍<span class="tag t-code">编程 · 读程序</span> <span class="stars">★★★</span></h5></div>
-    <p>下面的程序从 0000 出发，把「翻相邻两枚」能到达的所有状态都找出来（广度优先搜索：先记下起点，再不断从已知状态出发翻一步，新状态就记下来）。</p>
+    <article class="prob" id="p11">
+      <div class="pnum">11</div>
+      <div class="pbody">
+        <h3>被剪掉两个角的棋盘</h3>
+        <p>8×8 的棋盘剪掉左上角和右下角两个格子，剩下 62 格。能否用 31 块 1×2 的多米诺骨牌恰好盖满？</p>
+        <p><strong>追问</strong>：如果剪掉的是左上角和右上角，染色还能排除吗？不能的话，画一种盖法。</p>
+        <table class="board" aria-label="8乘8棋盘示意"><tbody>
+          <tr><td class="x"></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td></tr>
+          <tr><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td></tr>
+          <tr><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td></tr>
+          <tr><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td></tr>
+          <tr><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td></tr>
+          <tr><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td></tr>
+          <tr><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td></tr>
+          <tr><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="b"></td><td></td><td class="x"></td></tr>
+        </tbody></table>
+        <p class="muted small">示意图：深色格与浅色格相间，黄色是剪掉的两格。</p>
+        <p class="muted small">证明：每块多米诺盖住的两个格子有什么关系？剪掉后两种颜色的格子各剩几格？</p>
+        <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="muted small">追问 · 画一种盖法（用「横」「竖」描述，或画在图上）</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="labbox" data-ui><summary>实验台：试着用多米诺盖一盖</summary>
+          <div class="lab" id="lab-board">
+            <div class="lab-head"><span class="muted">先点一个空格，再点它旁边的空格，放下一块；点一块已放的多米诺可以拿走</span><span class="readout light" id="board-badge" style="margin-left:auto"></span></div>
+            <div class="lab-head"><span class="muted">剪掉的两格：</span><button type="button" class="inst-btn on" data-m="diag">左上 + 右下</button><button type="button" class="inst-btn" data-m="adj">左上 + 右上</button><button type="button" class="inst-btn" id="board-clear">全部拿走</button></div>
+            <div class="bd" id="board"></div>
+            <div class="muted small" id="board-info"></div>
+          </div>
+        </details>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">把棋盘像国际象棋那样黑白相间染色。一块 1×2 的多米诺无论横放竖放，盖住的一定是一黑一白。</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">左上角和右下角是同一种颜色。剪掉后，这种颜色剩 30 格，另一种剩 32 格。31 块多米诺要盖 31 黑 31 白，可是黑格只有 30 个。</div></details>
+      </div>
+      <div class="pmeta">证明<label><input type="checkbox" data-k="p11">完成</label></div>
+    </article>
+    <article class="prob" id="p12">
+      <div class="pnum">12</div>
+      <div class="pbody">
+        <h3>一排硬币，只能翻相邻两枚</h3>
+        <p>4 枚硬币排成一排，全部正面朝上（记作 0000）。每一步必须翻转<strong>相邻</strong>的两枚（第 1、2 枚，第 2、3 枚，或第 3、4 枚）。用 1 表示反面。</p>
+        <ol><li>能否做到恰好 1 枚反面？</li><li>恰好 2 枚反面有 6 种情况：1100、1010、1001、0110、0101、0011。每一种都能做到吗？逐一给出翻法。</li><li>猜一猜：从 0000 出发，哪些状态是能做到的？哪些永远做不到？</li></ol>
+        <p class="muted small">(1)</p><div class="lines l1"><i></i></div>
+        <p class="muted small">(2) 六种情况各写翻法，例如「翻 (1,2) 得 1100」</p><div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="muted small">(3) 猜想</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">(1) 每翻相邻两枚，反面枚数改变 ±2 或 0，奇偶性不变；0000 有 0 枚反面，是偶数，所以永远是偶数，1 枚反面做不到。</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">(2) 1100 翻 (1,2)；0110 翻 (2,3)；0011 翻 (3,4)。再从这几个出发多翻一步，就能得到 1010、0101 和 1001。(3) 数一数：能做到的状态是不是恰好就是「1 的个数是偶数」的那些？</div></details>
+      </div>
+      <div class="pmeta">证明<label><input type="checkbox" data-k="p12">完成</label></div>
+    </article>
+    <article class="prob" id="p13">
+      <div class="pnum">13</div>
+      <div class="pbody">
+        <h3>让程序把所有能到的状态都走一遍</h3>
+        <p>下面的程序从 0000 出发，把「翻相邻两枚」能到达的所有状态都找出来（广度优先搜索：先记下起点，再不断从已知状态出发翻一步，新状态就记下来）。</p>
 <pre class="code"><code>from collections import deque
 
 def flip(s, i):                     # 翻第 i 和第 i + 1 枚（相邻两枚）
@@ -500,76 +698,74 @@ while queue:
             queue.append(t)
 print(len(seen))
 print(sorted(seen))</code></pre>
-    <ol>
-      <li>程序会输出什么？</li>
-      <li>这和第 12 题的猜想有什么关系？程序找到的状态里，1 的个数有什么共同点？</li>
-      <li>把 <code>start</code> 改成 "1000"，程序会找到几个状态？其中有没有 "0111"？</li>
-    </ol>
-    <div class="write w2"><span class="ph">(1)</span></div>
-    <div class="write w2"><span class="ph">(2)</span></div>
-    <div class="write w2"><span class="ph">(3)</span></div>
-    <details class="hint"><summary>提示</summary><div class="body">程序先处理 0000：翻 (1,2) 得 1100，翻 (2,3) 得 0110，翻 (3,4) 得 0011。再从这三个各翻一步，又得到 1010、0101、1001 和 1111……可以在纸上按这个顺序自己走一遍。</div></details>
-    <details class="labbox"><summary>实验台：翻一翻，看看能到哪些状态</summary>
-      <div class="lab" id="lab-coins">
-        <div class="lab-head"><span class="sub">点两枚硬币中间的「翻」，翻转相邻两枚；「让程序走一遍」会按第 13 题的方法把能到的状态逐个找出来</span><span class="badge even" id="coin-badge" style="margin-left:auto">反面 0 枚 · 偶数</span></div>
-        <div class="coins" id="coins"></div>
-        <div class="lab-row"><span class="sub">硬币数：</span><button type="button" class="lab-btn on" data-n="4">4</button><button type="button" class="lab-btn" data-n="5">5</button><button type="button" class="lab-btn" data-n="6">6</button><button type="button" class="lab-btn primary" id="coin-bfs">让程序走一遍</button><button type="button" class="lab-btn" id="coin-reset">重置</button></div>
-        <div class="sub">到过的状态（<span id="coin-count">1</span> 个）：</div>
-        <div class="chips" id="coin-seen"></div>
+        <ol><li>程序会输出什么？</li><li>这和第 12 题的猜想有什么关系？程序找到的状态里，1 的个数有什么共同点？</li><li>把 <code>start</code> 改成 "1000"，程序会找到几个状态？其中有没有 "0111"？</li></ol>
+        <p class="muted small">(1)</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">(2)</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">(3)</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="labbox" data-ui><summary>实验台：翻一翻，看看能到哪些状态</summary>
+          <div class="lab" id="lab-coins">
+            <div class="lab-head"><span class="muted">点两枚硬币中间的「翻」，翻转相邻两枚；「让程序走一遍」会按第 13 题的方法把能到的状态逐个找出来</span><span class="readout light" id="coin-badge" style="margin-left:auto"><span class="val">反面 0 · 偶数</span></span></div>
+            <div class="coins" id="coins"></div>
+            <div class="lab-head"><span class="muted">硬币数：</span><button type="button" class="inst-btn on" data-n="4">4</button><button type="button" class="inst-btn" data-n="5">5</button><button type="button" class="inst-btn" data-n="6">6</button><button type="button" class="inst-btn primary" id="coin-bfs">让程序走一遍</button><button type="button" class="inst-btn" id="coin-reset">重置</button></div>
+            <div class="muted small">到过的状态（<span id="coin-count">1</span> 个）：</div>
+            <div class="chips light" id="coin-seen"></div>
+          </div>
+        </details>
+        <details class="hint"><summary>提示</summary><div class="hint-body">程序先处理 0000：翻 (1,2) 得 1100，翻 (2,3) 得 0110，翻 (3,4) 得 0011。再从这三个各翻一步，又得到 1010、0101、1001 和 1111……可以在纸上按这个顺序自己走一遍。</div></details>
       </div>
-    </details>
-  </article>
+      <div class="pmeta">读程序<label><input type="checkbox" data-k="p13">完成</label></div>
+    </article>
+    <article class="prob" id="p14">
+      <div class="pnum">14</div>
+      <div class="pbody">
+        <h3>自己出一道「不可能」</h3>
+        <p>请你自己设计一道「无论怎么操作都做不到」的谜题，要求：</p>
+        <ol><li>写清操作规则和目标。</li><li>写出藏在那道题里的不变量，以及为什么它证明了「不可能」。</li><li>再改一个数字，让目标变成「奇偶性拦不住」的；如果能做到，写出走法。</li><li>和同桌交换：看同桌能不能找出你的不变量，或者给你的「可能」目标找出走法。</li></ol>
+        <p class="muted small">我的谜题：</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">不变量：</p><div class="lines"><i></i><i></i></div>
+        <p class="muted small">改一个数字后：</p><div class="lines"><i></i><i></i></div>
+      </div>
+      <div class="pmeta">出题<label><input type="checkbox" data-k="p14">完成</label></div>
+    </article>
+  </section>
+  </div>
+</div>
 
-  <article class="prob" id="p14">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p14">完成</label><h5><span class="no">14</span>自己出一道「不可能」<span class="tag t-open">开放 · 出题人</span> <span class="stars">★★★</span></h5></div>
-    <p>请你自己设计一道「无论怎么操作都做不到」的谜题，要求：</p>
-    <ol>
-      <li>写清操作规则和目标。</li>
-      <li>写出藏在那道题里的不变量，以及为什么它证明了「不可能」。</li>
-      <li>再改一个数字，让目标变成「奇偶性拦不住」的；如果能做到，写出走法。</li>
-      <li>和同桌交换：看同桌能不能找出你的不变量，或者给你的「可能」目标找出走法。</li>
-    </ol>
-    <div class="write w2"><span class="ph">我的谜题：</span></div>
-    <div class="write w1"><span class="ph">不变量：</span></div>
-    <div class="write w1"><span class="ph">改一个数字后：</span></div>
-  </article>
-</section>
-
-<section class="card" id="wrap">
-  <h2>五、整理 <span class="sub">7 分钟 · 不看前面，自己写</span></h2>
-  <p><strong>1. 一句话写出「奇偶不变量」怎么用：</strong></p>
-  <div class="write w2"><span class="ph">作答区</span></div>
-  <p><strong>2. 这节课我见过的不变量有（例如：反面张数的奇偶、几个数的和、黑白格数之差……）：</strong></p>
-  <div class="write w2"><span class="ph">作答区</span></div>
-  <p><strong>3. 我还没懂的：</strong></p>
-  <div class="write w2"><span class="ph">作答区</span></div>
-  <ul class="self">
-    <li><label><input type="checkbox" data-k="s1">热身 6 题全对</label></li>
-    <li><label><input type="checkbox" data-k="s2">基础闯关做了 3 题以上</label></li>
-    <li><label><input type="checkbox" data-k="s3">挑战了至少 1 道拓展题</label></li>
-    <li><label><input type="checkbox" data-k="s4">我能把第 7 题的证明讲给同桌听</label></li>
-    <li><label><input type="checkbox" data-k="s5">编程题至少做了 1 题，并核对过输出</label></li>
-  </ul>
-  <h3>做完想去哪儿</h3>
-  <div class="links">
-    <a href="../olympiad/week-14.html"><b>第 3 阶 · 第 14 周 奇偶不变量</b><small>4 道「目标能不能到」的基础题，先把数轴跳跃和移球练熟</small></a>
-    <a href="学习单01_抽屉原理_2026-12-02.html"><b>午间学习单 01 · 抽屉原理</b><small>「一定有」和「不可能」是一对：一个证明必然，一个证明办不到</small></a>
-    <a href="../每周一页/第16周_二进制、编码与校验.html"><b>第 4 阶 · 第 16 周 二进制、编码与校验</b><small>奇偶校验位：让传输错误一定被发现的「不变量」</small></a>
-    <a href="../olympiad/week-06.html"><b>第 3 阶 · 第 6 周 异或</b><small>另一种「不变量」：异或和；第 12 题的程序用它会更短</small></a>
-    <a href="../../practice.html"><b>编程闯关 · 学生练习目录</b><small>更多「读入 → 处理 → 输出」的编程练习</small></a>
+<section class="cta" id="wrap">
+    <h2 class="close-line">不可能，<br>就是到不了。</h2>
+    <p class="sub close-sub" data-anim>53 – 60 分钟，整理：把这句话填完，勾选你做到的，存在本机。</p>
+  <div class="close-line">
+    <div class="cta-print">
+      <p>先找一个会 ______ 的量，看每一步它怎么 ______，再比较 ______ 和 ______。</p>
+      <p>我还没懂的：</p><div class="lines"><i></i><i></i><i></i></div>
+      <p>□ 热身全对　□ 基础 3 题　□ 拓展 1 题　□ 编程题 1 题　□ 能把第 7 题讲给同桌听</p>
+    </div>
+  </div>
+  <div class="frag dialog" data-ui>
+    <p class="dlg-title">用一句话写出奇偶不变量</p>
+    <p class="fill">先找一个会<span class="blank" contenteditable="true" data-ph="　" data-blank="b1"></span>的量，看每一步它怎么<span class="blank" contenteditable="true" data-ph="　" data-blank="b2"></span>，再比较<span class="blank" contenteditable="true" data-ph="　" data-blank="b3"></span>和<span class="blank" contenteditable="true" data-ph="　" data-blank="b4"></span>。</p>
+    <div class="seg">
+      <label><input type="checkbox" data-k="s1">热身全对</label>
+      <label><input type="checkbox" data-k="s2">基础 3 题</label>
+      <label><input type="checkbox" data-k="s3">拓展 1 题</label>
+      <label><input type="checkbox" data-k="s4">能讲给同桌听</label>
+      <label><input type="checkbox" data-k="s5">编程题 1 题</label>
+    </div>
+    <p class="dlg-note">还没懂的：<span class="blank wide" contenteditable="true" data-ph="写在这里" data-blank="q"></span></p>
+    <button type="button" class="dlg-btn" id="wrap-save">存到本机</button><span class="dlg-saved" id="wrap-saved"></span>
   </div>
 </section>
 
-<section class="card" id="code">
-  <h2>六、编程题 <span class="sub">课后或机房约 20 分钟 · 第 15 到 17 题必做，第 18 题选做</span></h2>
-  <p class="note">每题给出「读入」「输出」和几组测试数据。先把程序写在作答区；有电脑时复制到 IDLE，按测试组逐个运行，输出和「预期输出」一致才算通过。四道题分别是第 6 题、第 8 题、第 12 题和第 11 题的程序版。</p>
+<section class="chapter" id="code">
+  <h2 data-anim>编程题：让程序替你试完所有情况</h2>
+  <p class="intro" data-anim>课后或机房约 20 分钟，第 15 到 17 题必做，第 18 题选做。先把程序写在纸上；有电脑时复制到 IDLE，按测试组逐个运行，输出和「预期输出」一致才算通过。四道题分别是第 6、8、12、11 题的程序版。</p>
 
   <article class="prob" id="p15">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p15">完成</label><h5><span class="no">15</span>奇偶校验位<span class="tag t-code">编程 · 奇偶性</span> <span class="stars">★★</span></h5></div>
-    <p>传输 7 位数据时，发送方多加 1 位「校验位」，让 8 位里 1 的总个数是偶数；接收方数一数 1 的个数，是奇数就知道出错了。读入：第一行 7 位数据（0 和 1 组成的字符串）；第二行接收到的 8 位。输出：第一行是应该加上的校验位（0 或 1）；第二行，如果接收到的 8 位里 1 的个数是偶数输出 <code>OK</code>，否则输出 <code>ERROR</code>。</p>
-    <table class="tests">
-      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
-      <tbody>
+    <div class="pnum">15</div>
+    <div class="pbody">
+      <h3>奇偶校验位</h3>
+      <p>传输 7 位数据时，发送方多加 1 位「校验位」，让 8 位里 1 的总个数是偶数；接收方数一数 1 的个数，是奇数就知道出错了。读入：第一行 7 位数据（0 和 1 组成的字符串）；第二行接收到的 8 位。输出：第一行是应该加上的校验位（0 或 1）；第二行，如果接收到的 8 位里 1 的个数是偶数输出 <code>OK</code>，否则输出 <code>ERROR</code>。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
         <tr><td>1</td><td><pre class="io">1011010
 10110100</pre></td><td><pre class="io">0
 OK</pre></td></tr>
@@ -579,46 +775,48 @@ ERROR</pre></td></tr>
         <tr><td>3</td><td><pre class="io">1111111
 11111111</pre></td><td><pre class="io">1
 OK</pre></td></tr>
-      </tbody>
-    </table>
+      </tbody></table>
 <pre class="code"><code>data = input().strip()
 received = input().strip()
 # 从这里写（数 1 的个数可以用 data.count("1")）</code></pre>
-    <div class="write code"><span class="ph">程序</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">data 里有奇数个 1，校验位就补 1，让总数变成偶数；有偶数个 1 就补 0。所以校验位 = 1 的个数 % 2。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">接收方：received.count("1") % 2 == 0 就是 OK，否则 ERROR。想一想：如果同时错了 2 位，这个办法还能发现吗？</div></details>
-    <p><strong>追问</strong>：这个办法一定能发现「错了 1 位」。如果错了 2 位呢？错 3 位呢？</p>
-    <div class="write w1"><span class="ph">追问</span></div>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">data 里有奇数个 1，校验位就补 1，让总数变成偶数；有偶数个 1 就补 0。所以校验位 = 1 的个数 % 2。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">接收方：received.count("1") % 2 == 0 就是 OK，否则 ERROR。想一想：如果同时错了 2 位，这个办法还能发现吗？</div></details>
+      <p><strong>追问</strong>：这个办法一定能发现「错了 1 位」。如果错了 2 位呢？错 3 位呢？</p>
+      <div class="lines l1"><i></i></div>
+    </div>
+    <div class="pmeta">编程 · 奇偶性<label><input type="checkbox" data-k="p15">完成</label></div>
   </article>
 
   <article class="prob" id="p16">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p16">完成</label><h5><span class="no">16</span>加减号：先剪枝，再枚举<span class="tag t-code">编程 · 不变量当剪枝</span> <span class="stars">★★★</span></h5></div>
-    <p>读入：一行两个整数 n 和 target（2 ≤ n ≤ 12）。在 1、2、…、n 前面加 + 或 −（第一个数前面固定是 +），问能否得到 target。输出：如果 1 到 n 的总和与 target 的奇偶性不同，输出 <code>不可能：奇偶不同</code>；否则按 <code>product("+-", repeat=n - 1)</code> 的顺序枚举所有符号组合（先全是 +，最右边的符号最先变成 −，像数数一样），找到第一个就输出 <code>可以：</code> 加式子；枚举完也没有，输出 <code>不可能：枚举无解</code>。</p>
-    <table class="tests">
-      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
-      <tbody>
+    <div class="pnum">16</div>
+    <div class="pbody">
+      <h3>加减号：先剪枝，再枚举</h3>
+      <p>读入：一行两个整数 n 和 target（2 ≤ n ≤ 12）。在 1、2、…、n 前面加 + 或 −（第一个数前面固定是 +），问能否得到 target。输出：如果 1 到 n 的总和与 target 的奇偶性不同，输出 <code>不可能：奇偶不同</code>；否则按 <code>product("+-", repeat=n - 1)</code> 的顺序枚举所有符号组合（先全是 +，最右边的符号最先变成 −，像数数一样），找到第一个就输出 <code>可以：</code> 加式子；枚举完也没有，输出 <code>不可能：枚举无解</code>。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
         <tr><td>1</td><td><pre class="io">9 1</pre></td><td><pre class="io">可以：1+2+3+4+5-6-7+8-9</pre></td></tr>
         <tr><td>2</td><td><pre class="io">9 2</pre></td><td><pre class="io">不可能：奇偶不同</pre></td></tr>
         <tr><td>3</td><td><pre class="io">4 12</pre></td><td><pre class="io">不可能：枚举无解</pre></td></tr>
         <tr><td>4</td><td><pre class="io">3 0</pre></td><td><pre class="io">可以：1+2-3</pre></td></tr>
-      </tbody>
-    </table>
+      </tbody></table>
 <pre class="code"><code>from itertools import product
 
 n, target = map(int, input().split())
 total = n * (n + 1) // 2
 # 从这里写：先判断奇偶，再用 product("+-", repeat=n - 1) 枚举符号</code></pre>
-    <div class="write code"><span class="ph">程序</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">奇偶判断和第 8 题一样：(total - target) % 2 != 0 就直接输出「不可能：奇偶不同」。这一步让程序省掉了 2^(n-1) 次尝试。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">枚举：for signs in product("+-", repeat=n - 1)，signs[i] 是第 i + 2 个数前面的符号。product 像「用 + 和 − 数数」：先全是 +，然后最右边的符号先变成 −，所以 − 号靠后的组合会先出现。一边拼式子一边算值，值等于 target 就 break。用第 1 组数据验证：最先找到的解是 1+2+3+4+5-6-7+8-9。</div></details>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">奇偶判断和第 8 题一样：(total - target) % 2 != 0 就直接输出「不可能：奇偶不同」。这一步让程序省掉了 2^(n-1) 次尝试。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">枚举：for signs in product("+-", repeat=n - 1)，signs[i] 是第 i + 2 个数前面的符号。product 像「用 + 和 − 数数」：先全是 +，然后最右边的符号先变成 −，所以 − 号靠后的组合会先出现。一边拼式子一边算值，值等于 target 就 break。用第 1 组数据验证：最先找到的解是 1+2+3+4+5-6-7+8-9。</div></details>
+    </div>
+    <div class="pmeta">编程 · 剪枝<label><input type="checkbox" data-k="p16">完成</label></div>
   </article>
 
   <article class="prob" id="p17">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p17">完成</label><h5><span class="no">17</span>哪些状态能到达<span class="tag t-code">编程 · 广度优先搜索</span> <span class="stars">★★★</span></h5></div>
-    <p>把第 13 题的程序改成通用的：读入：第一行一个整数 n（2 ≤ n ≤ 12）；第二行 n 个字符的初始状态（0 正面，1 反面）。每步翻转相邻两枚。输出：第一行，从初始状态出发能到达的状态数（包括初始状态本身）；第二行，能否到达「全部反面」，能输出 <code>YES</code>，不能输出 <code>NO</code>。</p>
-    <table class="tests">
-      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
-      <tbody>
+    <div class="pnum">17</div>
+    <div class="pbody">
+      <h3>哪些状态能到达</h3>
+      <p>把第 13 题的程序改成通用的：读入：第一行一个整数 n（2 ≤ n ≤ 12）；第二行 n 个字符的初始状态（0 正面，1 反面）。每步翻转相邻两枚。输出：第一行，从初始状态出发能到达的状态数（包括初始状态本身）；第二行，能否到达「全部反面」，能输出 <code>YES</code>，不能输出 <code>NO</code>。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
         <tr><td>1</td><td><pre class="io">4
 0000</pre></td><td><pre class="io">8
 YES</pre></td></tr>
@@ -628,24 +826,25 @@ NO</pre></td></tr>
         <tr><td>3</td><td><pre class="io">3
 010</pre></td><td><pre class="io">4
 YES</pre></td></tr>
-      </tbody>
-    </table>
+      </tbody></table>
 <pre class="code"><code>from collections import deque
 
 n = int(input())
 state = input().strip()
 # 从这里写：seen 记录到过的状态，queue 是待扩展的状态；相邻对是 range(n - 1)</code></pre>
-    <div class="write code"><span class="ph">程序</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">把第 13 题的 start 换成读入的 state，把 range(3) 换成 range(n - 1)，其余不变。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">全部反面就是 "1" * n，判断它在不在 seen 里。观察三组数据：能到达的状态数总是 2^(n-1)，而且「全反面」能不能到，只取决于 n 和初始状态里 1 的个数的奇偶性是否相同。</div></details>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">把第 13 题的 start 换成读入的 state，把 range(3) 换成 range(n - 1)，其余不变。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">全部反面就是 "1" * n，判断它在不在 seen 里。观察三组数据：能到达的状态数总是 2^(n-1)，而且「全反面」能不能到，只取决于 n 和初始状态里 1 的个数的奇偶性是否相同。</div></details>
+    </div>
+    <div class="pmeta">编程 · 搜索<label><input type="checkbox" data-k="p17">完成</label></div>
   </article>
 
   <article class="prob" id="p18">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p18">完成</label><h5><span class="no">18</span>棋盘能不能盖满<span class="tag t-code">编程 · 不变量 + 回溯</span> <span class="stars">★★★</span></h5></div>
-    <p>读入：第一行一个偶数 n（2 ≤ n ≤ 8）；下面两行，每行两个整数，是剪掉的格子的行和列（从 1 开始数）。输出：如果黑白格数不同，输出 <code>NO</code>（第 11 题的染色不变量）；否则用回溯试着用 1×2 多米诺盖满剩下的格子，能盖满输出 <code>YES</code> 和用的块数，盖不满输出 <code>NO</code>。</p>
-    <table class="tests">
-      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
-      <tbody>
+    <div class="pnum">18</div>
+    <div class="pbody">
+      <h3>棋盘能不能盖满</h3>
+      <p>读入：第一行一个偶数 n（2 ≤ n ≤ 8）；下面两行，每行两个整数，是剪掉的格子的行和列（从 1 开始数）。输出：如果黑白格数不同，输出 <code>NO</code>（第 11 题的染色不变量）；否则用回溯试着用 1×2 多米诺盖满剩下的格子，能盖满输出 <code>YES</code> 和用的块数，盖不满输出 <code>NO</code>。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
         <tr><td>1</td><td><pre class="io">8
 1 1
 8 8</pre></td><td><pre class="io">NO</pre></td></tr>
@@ -658,127 +857,95 @@ state = input().strip()
         <tr><td>4</td><td><pre class="io">2
 1 1
 1 2</pre></td><td><pre class="io">YES 1</pre></td></tr>
-      </tbody>
-    </table>
+      </tbody></table>
 <pre class="code"><code>n = int(input())
 removed = [tuple(x - 1 for x in map(int, input().split())) for _ in range(2)]   # 题目用 1 起始的行列
 
 # 1. 数一数剩下的黑格、白格各几个（(行 + 列) % 2 是颜色）
 # 2. 不同就输出 NO；相同就用回溯试盖：找到第一块空格，试着横放或竖放，放不下就退回
 # 从这里写</code></pre>
-    <div class="write code"><span class="ph">程序</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">染色：遍历所有格子，跳过剪掉的两格，cnt[(r + c) % 2] += 1。cnt[0] != cnt[1] 就输出 NO，结束。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">回溯：写一个函数 cover()，找到第一块没盖的格子 (r, c)，试着和右边 (r, c+1) 或下边 (r+1, c) 组成一块多米诺：把两格标记为已盖，递归 cover()；成功就一路返回 True，失败就把标记撤销，试另一种放法。两种都不行就返回 False。所有格子都盖满了返回 True。</div></details>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">染色：遍历所有格子，跳过剪掉的两格，cnt[(r + c) % 2] += 1。cnt[0] != cnt[1] 就输出 NO，结束。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">回溯：写一个函数 cover()，找到第一块没盖的格子 (r, c)，试着和右边 (r, c+1) 或下边 (r+1, c) 组成一块多米诺：把两格标记为已盖，递归 cover()；成功就一路返回 True，失败就把标记撤销，试另一种放法。两种都不行就返回 False。所有格子都盖满了返回 True。</div></details>
+    </div>
+    <div class="pmeta">编程 · 回溯<label><input type="checkbox" data-k="p18">完成</label></div>
   </article>
 </section>
-</main>
+
+<footer class="foot">
+  <div class="tiles">
+    <div class="tile t-statement"><p>先理解，再做题。</p><small>2026 年青少年人工智能素养提升实践活动 · 备赛知识库 · 离线可用</small></div>
+    <div class="tile t-nav"><a href="../roadmap.html">四阶路线图</a><a href="学习单01_抽屉原理_2026-12-02.html">上一单 · 抽屉原理</a><a href="../olympiad/week-14.html">第 3 阶第 14 周</a><a href="../每周一页/第16周_二进制、编码与校验.html">第 16 周 编码与校验</a><a href="../../teacher-practice.html#math">教师目录</a></div>
+    <div class="tile t-info"><b>60 + 20</b><span>分钟。A4 约 11 页，中午只需前 7 页</span></div>
+    <div class="tile t-mail"><a href="../../teacher-practice.html#math">教师版参考解答</a></div>
+    <div class="tile t-name"><p>午间学习单</p></div>
+    <a class="tile t-cta" href="../olympiad/week-14.html"><p>去练第 14 周</p><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h26M22 10l10 10-10 10" fill="none" stroke="#232323" stroke-width="4"/></svg></a>
+  </div>
+</footer>
 
 <script>
 var KEY = "mp_sheet02_v1";
 function loadState(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
 function saveState(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 var state = loadState();
+function popBadge(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+window.addEventListener("load", function () { setTimeout(function () { document.documentElement.classList.add("loaded"); }, 60); });
+
+/* ---------- 勾选与进度 ---------- */
 var boxes = document.querySelectorAll('input[type="checkbox"][data-k]');
 function refresh(){
-  var all = document.querySelectorAll('label.done input[data-k]');
+  var all = document.querySelectorAll('label input[data-k^="p"]');
   var done = 0;
   Array.prototype.forEach.call(all, function (b) { if (b.checked) { done += 1; } });
   var el = document.getElementById("prog");
-  if (el) { el.textContent = "已完成 " + done + " / " + all.length + " 题（勾选会保存在本机）"; }
+  if (el) { el.textContent = "已完成 " + done + " / " + all.length + " 题（存在本机）"; }
 }
 Array.prototype.forEach.call(boxes, function (b) {
   b.checked = !!state[b.getAttribute("data-k")];
-  b.addEventListener("change", function () {
-    state[b.getAttribute("data-k")] = b.checked;
-    saveState(state);
-    refresh();
-  });
+  b.addEventListener("change", function () { state[b.getAttribute("data-k")] = b.checked; saveState(state); refresh(); });
 });
 refresh();
-var hints = document.querySelectorAll("details.hint");
-var btnHints = document.getElementById("btn-hints");
-function anyClosed(){ return Array.prototype.some.call(hints, function (d) { return !d.open; }); }
-function syncHintButton(){ if (btnHints) { btnHints.textContent = anyClosed() ? "展开全部提示" : "收起全部提示"; } }
-if (btnHints) {
-  btnHints.addEventListener("click", function () {
-    var open = anyClosed();
-    Array.prototype.forEach.call(hints, function (d) { d.open = open; });
-    syncHintButton();
-  });
-}
-var btnPrint = document.getElementById("btn-print");
-if (btnPrint) { btnPrint.addEventListener("click", function () { window.print(); }); }
-var beforePrint = {};
-window.addEventListener("beforeprint", function () {
-  Array.prototype.forEach.call(hints, function (d, i) { beforePrint[i] = d.open; d.open = true; });
-});
-window.addEventListener("afterprint", function () {
-  Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; });
-  syncHintButton();
-});
 
-/* ---------- 卡片进入视口时淡入 ---------- */
-var cards = document.querySelectorAll(".card");
-window.addEventListener("beforeprint", function () {
-  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
-});
-if ("IntersectionObserver" in window) {
-  var io = new IntersectionObserver(function (entries) {
-    Array.prototype.forEach.call(entries, function (en) {
-      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-    });
-  }, { threshold: 0.06 });
-  Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
-} else {
-  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
-}
-function popBadge(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
-function keyCount(obj) { var n = 0; for (var k in obj) { if (obj[k]) { n += 1; } } return n; }
-
-/* ---------- 实验台 A：七个杯子 ---------- */
+/* ---------- 首屏实验台：七个杯子 ---------- */
 (function () {
-  var wrap = document.getElementById("lab-cups"); if (!wrap) { return; }
-  var cupsEl = document.getElementById("cups"), badge = document.getElementById("cup-badge"), hist = document.getElementById("cup-history");
+  var wrap = document.querySelector(".inst"); if (!wrap) { return; }
+  var cupsEl = document.getElementById("cups"), countEl = document.getElementById("cup-count"), parEl = document.getElementById("cup-parity"), hist = document.getElementById("cup-history");
   var bFlip = document.getElementById("cup-flip"), bRand = document.getElementById("cup-random"), bReset = document.getElementById("cup-reset");
   var m4 = document.getElementById("cup-mode4"), m3 = document.getElementById("cup-mode3"), kLabel = document.getElementById("cup-k");
   var state = [], sel = {}, k = 4, history = [];
   function count() { var c = 0; for (var i = 0; i < 7; i++) { c += state[i]; } return c; }
+  function keyCount(obj) { var n = 0; for (var q in obj) { if (obj[q]) { n += 1; } } return n; }
   function build() {
     cupsEl.innerHTML = ""; state = []; sel = {}; history = [];
     for (var i = 0; i < 7; i++) {
       state.push(0);
-      var d = document.createElement("div"); d.className = "cup";
+      var d = document.createElement("div"); d.className = "cup"; d.setAttribute("role", "button"); d.setAttribute("tabindex", "0"); d.setAttribute("aria-label", "第 " + (i + 1) + " 个杯子");
       d.innerHTML = '<div class="cup-inner"><span class="rim"></span></div>';
       d.addEventListener("click", (function (idx) { return function () { toggleSel(idx); }; })(i));
+      d.addEventListener("keydown", (function (idx) { return function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSel(idx); } }; })(i));
       cupsEl.appendChild(d);
     }
     refresh(true);
   }
   function toggleSel(i) {
-    if (sel[i]) { delete sel[i]; }
-    else if (keyCount(sel) < k) { sel[i] = true; }
-    else { wrap.classList.remove("shake"); void wrap.offsetWidth; wrap.classList.add("shake"); }
+    if (sel[i]) { delete sel[i]; } else if (keyCount(sel) < k) { sel[i] = true; }
     paint(); refresh(false);
   }
   function paint() {
     var kids = cupsEl.children;
-    for (var i = 0; i < kids.length; i++) {
-      kids[i].classList.toggle("sel", !!sel[i]);
-      kids[i].classList.toggle("down", !!state[i]);
-    }
+    for (var i = 0; i < kids.length; i++) { kids[i].classList.toggle("sel", !!sel[i]); kids[i].classList.toggle("down", !!state[i]); }
   }
   function refresh(addHist) {
     var c = count(), even = c % 2 === 0, n = keyCount(sel);
-    badge.className = "badge " + (even ? "even" : "odd"); badge.textContent = "朝下 " + c + " 个 · " + (even ? "偶数" : "奇数");
-    popBadge(badge);
+    countEl.textContent = c;
+    parEl.textContent = even ? "偶数" : "奇数"; parEl.className = "val" + (even ? "" : " odd");
+    popBadge(parEl);
     bFlip.textContent = "翻转选中的 " + k + " 个（已选 " + n + "）";
     bFlip.disabled = n !== k;
     bRand.textContent = "随机翻 " + k + " 个";
     if (addHist) { history.push(c); }
     hist.innerHTML = "";
-    for (var h = 0; h < history.length; h++) {
-      var s = document.createElement("span"); s.className = "chip" + (h === history.length - 1 ? " new" : ""); s.textContent = history[h]; hist.appendChild(s);
-    }
+    for (var h = 0; h < history.length; h++) { var s = document.createElement("code"); s.textContent = history[h]; hist.appendChild(s); }
   }
   function flip(indices) {
     for (var i = 0; i < indices.length; i++) { state[indices[i]] = state[indices[i]] ? 0 : 1; }
@@ -797,7 +964,101 @@ function keyCount(obj) { var n = 0; for (var k in obj) { if (obj[k]) { n += 1; }
   build();
 })();
 
-/* ---------- 实验台 D：加减号 ---------- */
+/* ---------- 三步：拖动条驱动 ---------- */
+(function () {
+  var range = document.getElementById("how-range"); if (!range) { return; }
+  var clause = document.getElementById("how-clause"), note = document.getElementById("how-note"), cap = document.getElementById("stage-cap"), readout = document.getElementById("stage-readout"), stops = document.getElementById("how-stops").children;
+  var cupsEl = document.getElementById("stage-cups"), cups = [];
+  for (var i = 0; i < 7; i++) { var d = document.createElement("div"); d.className = "cup"; d.innerHTML = '<div class="cup-inner"><span class="rim"></span></div>'; cupsEl.appendChild(d); cups.push(d); }
+  var stages = [
+    { c: "先找一个会变的量。", n: "反面张数、几个数的和、黑白格数之差。它得随操作变化，才有「不变」可言。", cap: "量：朝下的杯子个数", s: [0, 0, 0, 0, 0, 0, 0], r: ["朝下 <b>0</b> 个", "起点：<span class='val'>偶数</span>"] },
+    { c: "看每一步它怎么变。", n: "不变？改变偶数？还是改变奇数？把 +k、0、−k 三种情况都写出来。", cap: "一次同时翻 4 个之后", s: [1, 1, 1, 1, 0, 0, 0], r: ["朝下 <b>4</b> 个", "这一步：<span class='val'>+4</span>", "改变量只会是 +4、+2、0、−2、−4"] },
+    { c: "再比较起点和目标。", n: "奇偶性不同，就不可能，证明结束；相同，只是「不能排除」，还要构造出具体的走法。", cap: "翻了很多次之后，再翻 2 个", s: [1, 1, 1, 1, 1, 1, 0], r: ["朝下 <b>6</b> 个", "永远是：<span class='val'>偶数</span>", "目标 7 个：<span class='val bad'>奇数</span> → 到不了"] },
+    { c: "最后构造出走法。", n: "奇偶性拦不住的目标，要交出一种具体的走法才算「能到」。", cap: "改成每次翻 3 个：{1,2,3} {1,4,5} {1,6,7}", s: [1, 1, 1, 1, 1, 1, 1], r: ["朝下 <b>7</b> 个", "改变量 ±3、±1：<span class='val bad'>奇数</span>", "每步奇偶都变，奇偶性不拦 → 做到了"] }
+  ];
+  var cur = -1;
+  function show(idx) {
+    if (idx === cur) { return; }
+    cur = idx; var st = stages[idx];
+    clause.classList.add("fade");
+    setTimeout(function () {
+      clause.textContent = st.c; note.textContent = st.n; cap.textContent = st.cap; clause.classList.remove("fade");
+    }, 160);
+    for (var i = 0; i < 7; i++) { cups[i].classList.toggle("down", !!st.s[i]); }
+    readout.innerHTML = "";
+    for (var j = 0; j < st.r.length; j++) { var sp = document.createElement("span"); sp.innerHTML = st.r[j]; readout.appendChild(sp); }
+    for (var k = 0; k < stops.length; k++) { stops[k].className = k === idx ? "on" : ""; }
+  }
+  range.addEventListener("input", function () { show(parseInt(range.value, 10)); });
+  show(0);
+})();
+
+/* ---------- 进入视口：分块淡入；侧栏标签跟随 ---------- */
+var anims = document.querySelectorAll("[data-anim], .tiers .prob, .chapter .prob");
+window.addEventListener("beforeprint", function () { Array.prototype.forEach.call(anims, function (a) { a.classList.add("in"); }); });
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (en.isIntersecting) {
+        var el = en.target, sib = el.parentNode.children, idx = 0;
+        for (var i = 0; i < sib.length; i++) { if (sib[i] === el) { idx = i; } }
+        el.style.transitionDelay = Math.min(idx, 5) * 70 + "ms";
+        el.classList.add("in"); io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.08 });
+  Array.prototype.forEach.call(anims, function (a) { io.observe(a); });
+} else {
+  Array.prototype.forEach.call(anims, function (a) { a.classList.add("in"); });
+}
+var tabs = document.querySelectorAll(".tabs a[data-tab]");
+if ("IntersectionObserver" in window && tabs.length) {
+  var tio = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (!en.isIntersecting) { return; }
+      var id = en.target.id;
+      Array.prototype.forEach.call(tabs, function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === id); });
+    });
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll(".tier"), function (t) { tio.observe(t); });
+}
+
+/* ---------- 提示与打印 ---------- */
+var hints = document.querySelectorAll("details.hint");
+var btnHints = document.getElementById("btn-hints");
+function anyClosed(){ return Array.prototype.some.call(hints, function (d) { return !d.open; }); }
+function syncHintButton(){ if (btnHints) { btnHints.textContent = anyClosed() ? "展开全部提示" : "收起全部提示"; } }
+if (btnHints) {
+  btnHints.addEventListener("click", function () {
+    var open = anyClosed();
+    Array.prototype.forEach.call(hints, function (d) { d.open = open; });
+    syncHintButton();
+  });
+}
+var btnPrint = document.getElementById("btn-print");
+if (btnPrint) { btnPrint.addEventListener("click", function () { window.print(); }); }
+var beforePrint = {};
+window.addEventListener("beforeprint", function () { Array.prototype.forEach.call(hints, function (d, i) { beforePrint[i] = d.open; d.open = true; }); });
+window.addEventListener("afterprint", function () { Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; }); syncHintButton(); });
+
+/* ---------- 整理：填空对话框 ---------- */
+(function () {
+  var dlg = document.querySelector(".dialog"); if (!dlg) { return; }
+  var blanks = dlg.querySelectorAll(".blank"), saved = state.wrap || {};
+  Array.prototype.forEach.call(blanks, function (b) {
+    var k = b.getAttribute("data-blank");
+    b.textContent = saved[k] || "";
+    b.addEventListener("input", function () { saved[k] = b.textContent; });
+  });
+  var btn = document.getElementById("wrap-save"), msg = document.getElementById("wrap-saved");
+  btn.addEventListener("click", function () {
+    state.wrap = saved; saveState(state);
+    msg.textContent = "已保存到本机";
+    setTimeout(function () { msg.textContent = ""; }, 2000);
+  });
+})();
+
+/* ---------- 实验台：加减号 ---------- */
 (function () {
   var wrap = document.getElementById("lab-signs"); if (!wrap) { return; }
   var el = document.getElementById("signs"), badge = document.getElementById("sign-badge"), out = document.getElementById("sign-result");
@@ -813,10 +1074,9 @@ function keyCount(obj) { var n = 0; for (var k in obj) { if (obj[k]) { n += 1; }
       el.appendChild(s);
     }
     var v = value(), odd = v % 2 !== 0;
-    badge.className = "badge " + (odd ? "odd" : "even"); badge.textContent = "结果 " + v + " · " + (odd ? "奇数" : "偶数");
+    badge.innerHTML = "<b>" + v + "</b><span class='val" + (odd ? " odd" : "") + "'>" + (odd ? "奇数" : "偶数") + "</span>";
     popBadge(badge);
     out.textContent = v === target ? "= " + target + "，做到了！" : "目标是 " + target + "，还差 " + (target - v);
-    out.className = v === target ? "sub ok" : "sub";
   }
   Array.prototype.forEach.call(btns, function (b) {
     b.addEventListener("click", function () {
@@ -829,7 +1089,7 @@ function keyCount(obj) { var n = 0; for (var k in obj) { if (obj[k]) { n += 1; }
   render();
 })();
 
-/* ---------- 实验台 B：一排硬币 ---------- */
+/* ---------- 实验台：一排硬币 ---------- */
 (function () {
   var wrap = document.getElementById("lab-coins"); if (!wrap) { return; }
   var coinsEl = document.getElementById("coins"), badge = document.getElementById("coin-badge"), seenEl = document.getElementById("coin-seen"), cnt = document.getElementById("coin-count");
@@ -860,21 +1120,19 @@ function keyCount(obj) { var n = 0; for (var k in obj) { if (obj[k]) { n += 1; }
   function addSeen(s) {
     if (seen[s]) { return; }
     seen[s] = true;
-    var chip = document.createElement("span"); chip.className = "chip new"; chip.textContent = s; seenEl.appendChild(chip);
+    var chip = document.createElement("code"); chip.textContent = s; seenEl.appendChild(chip);
     cnt.textContent = seenEl.children.length;
   }
   function refresh() {
     var ones = 0; for (var i = 0; i < n; i++) { ones += st[i]; }
     var even = ones % 2 === 0;
-    badge.className = "badge " + (even ? "even" : "odd"); badge.textContent = "反面 " + ones + " 枚 · " + (even ? "偶数" : "奇数");
+    badge.innerHTML = "<span class='val" + (even ? "" : " odd") + "'>反面 " + ones + " · " + (even ? "偶数" : "奇数") + "</span>";
     popBadge(badge);
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } bBfs.disabled = false; }
   function neighbours(s) {
     var out = [], a = s.split("");
-    for (var i = 0; i < n - 1; i++) {
-      var b = a.slice(); b[i] = b[i] === "0" ? "1" : "0"; b[i + 1] = b[i + 1] === "0" ? "1" : "0"; out.push(b.join(""));
-    }
+    for (var i = 0; i < n - 1; i++) { var b = a.slice(); b[i] = b[i] === "0" ? "1" : "0"; b[i + 1] = b[i + 1] === "0" ? "1" : "0"; out.push(b.join("")); }
     return out;
   }
   function setState(s) { st = []; for (var i = 0; i < n; i++) { st.push(parseInt(s.charAt(i), 10)); } }
@@ -904,13 +1162,13 @@ function keyCount(obj) { var n = 0; for (var k in obj) { if (obj[k]) { n += 1; }
   build();
 })();
 
-/* ---------- 实验台 C：棋盘盖多米诺 ---------- */
+/* ---------- 实验台：棋盘盖多米诺 ---------- */
 (function () {
   var wrap = document.getElementById("lab-board"); if (!wrap) { return; }
   var bd = document.getElementById("board"), badge = document.getElementById("board-badge"), info = document.getElementById("board-info");
   var bClear = document.getElementById("board-clear");
   var N = 8, mode = "diag", removed = [], domino = [], nextId = 1, selected = -1;
-  var PALETTE = ["#fde68a", "#bbf7d0", "#bfdbfe", "#fbcfe8", "#ddd6fe", "#fed7aa", "#a5f3fc", "#e9d5ff", "#f9a8d4", "#c7d2fe", "#fecaca", "#d9f99d", "#bae6fd", "#f5d0fe", "#fef3c7", "#fca5a5", "#a7f3d0", "#93c5fd", "#f5d0fe", "#ddd6fe", "#fdba74", "#99f6e4", "#c4b5fd", "#f9a8d4"];
+  var PALETTE = ["#f2d06b", "#a9d18e", "#9dc3e6", "#f4b6c2", "#c9b6e4", "#f8cbad", "#a5d8d8", "#e4c1f9", "#f9a8d4", "#c7d2fe", "#fca5a5", "#d9f99d", "#bae6fd", "#f5d0fe", "#fef3c7", "#fda4af"];
   function colorOf(i) { return (Math.floor(i / N) + i % N) % 2; }
   function build() {
     removed = mode === "diag" ? [0, N * N - 1] : [0, N - 1];
@@ -951,9 +1209,9 @@ function keyCount(obj) { var n = 0; for (var k in obj) { if (obj[k]) { n += 1; }
       if (removed.indexOf(i) < 0) { if (colorOf(i)) { needW += 1; } else { needB += 1; } if (domino[i]) { covered += 1; } }
     }
     var placed = covered / 2, total = needB + needW;
-    if (needB !== needW) { badge.className = "badge odd"; badge.textContent = "黑白格数不相等（黑 " + needB + "，白 " + needW + "）：不可能盖满"; bd.classList.remove("win"); }
-    else if (covered === total) { badge.className = "badge even"; badge.textContent = "盖满了！共 " + placed + " 块"; popBadge(badge); bd.classList.add("win"); }
-    else { badge.className = "badge even"; badge.textContent = "黑白格数相等（各 " + needB + "）：试着盖满"; bd.classList.remove("win"); }
+    if (needB !== needW) { badge.innerHTML = "<span class='val odd'>黑白不相等（黑 " + needB + "，白 " + needW + "）：不可能</span>"; bd.classList.remove("win"); }
+    else if (covered === total) { badge.innerHTML = "<span class='val'>盖满了！" + placed + " 块</span>"; popBadge(badge); bd.classList.add("win"); }
+    else { badge.innerHTML = "<span class='val'>黑 " + needB + " = 白 " + needW + "，试着盖满</span>"; bd.classList.remove("win"); }
     info.textContent = "已放 " + placed + " 块，盖住 " + covered + " 格，还剩 " + (total - covered) + " 格。";
   }
   var mbtns = wrap.querySelectorAll("button[data-m]");

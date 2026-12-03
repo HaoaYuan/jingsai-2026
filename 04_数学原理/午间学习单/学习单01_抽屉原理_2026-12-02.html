@@ -3,410 +3,675 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className += " js";</script>
 <title>午间学习单 01 · 抽屉原理 · 数学原理</title>
+<script>document.documentElement.className += " js";</script>
 <style>
-:root{--blue:#0b5fff;--navy:#1e3a5f;--purple:#6d28d9;--teal:#0f766e;--amber:#b45309;--ink:#1c2b3a;--mut:#64748b;
---line:#e2e8f0;--bg:#f1f5f9;--soft:#f8fafc;--green:#15803d;--rose:#be123c;}
+
+:root{
+ --bg:#ffffff; --surface:#f3f3f3; --surface-2:#e9e9e9; --ink:#232323; --muted:#6e6e6e; --accent:#a1ffcb; --accent-ink:#232323;
+ --dark:#1b1b1b; --dark-2:#232323; --dark-panel:#2b2b2b; --dark-ink:#ffffff; --dark-muted:#b5b5b5;
+ --step-small:14px; --step-body:17px; --step-lead:20px; --step-head:32px; --step-display:clamp(44px,6vw,96px);
+ --margin:40px;
+ --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+ --mono:Consolas,"Courier New",monospace;
+ --rule:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAiCAIAAAARTyRGAAAAE0lEQVR42mP4//8/w0Dj8+fPAwD91mULxXVnbAAAAABJRU5ErkJggg==");
+}
 *{box-sizing:border-box;}
-body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;}
-a{color:var(--blue);}
-.hero{background:linear-gradient(135deg,#0b5fff 0%,#2fa4ff 100%);color:#fff;padding:34px 0 30px;}
-.hero .in{max-width:960px;margin:0 auto;padding:0 18px;}
-.hero .kicker{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:2px;opacity:.92;}
-.hero h1{margin:0 0 8px;font-size:30px;line-height:1.3;}
-.hero .lead{margin:0;max-width:780px;font-size:15.5px;opacity:.95;}
-.hero .meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:14px;font-size:13.5px;}
-.hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:1px 12px;}
-.main{max-width:960px;margin:0 auto;padding:18px 18px 60px;}
-.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;}
-.topbar .crumbs{display:flex;gap:8px;align-items:center;color:var(--mut);}
-.topbar .links{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
-.topbar .links a,.topbar .links button{padding:3px 11px;border:1px solid var(--blue);border-radius:8px;text-decoration:none;font-size:13.5px;background:#fff;color:var(--blue);cursor:pointer;font-family:inherit;line-height:1.6;}
-.topbar .links a.solid{background:var(--blue);color:#fff;}
-.topbar .prog{color:var(--mut);font-size:13.5px;}
+html{scrollbar-gutter:stable both-edges;}
+body{overflow-x:clip;}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:var(--step-body);line-height:1.5;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+p{margin:0 0 12px;max-width:44em;}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-0.02em;line-height:1.1;}
+ul,ol{margin:0 0 12px;padding-left:1.4em;max-width:44em;}
+li{margin:3px 0;}
+strong{font-weight:700;}
+code{font-family:var(--mono); /* taste-skill-ignore */ font-size:.9em;background:var(--surface);padding:1px 5px;border-radius:3px;color:#8b1a2e;}
+pre.code{margin:12px 0 14px;padding:14px 16px;background:var(--dark);color:var(--dark-ink);font-size:14px;line-height:1.6;font-family:var(--mono); /* taste-skill-ignore */ overflow-x:auto;tab-size:4;}
+pre.code code{background:none;color:inherit;padding:0;font-size:inherit;}
+button{font-family:inherit;}
+.muted{color:var(--muted);}
+.small{font-size:var(--step-small);}
+.lead{font-size:var(--step-lead);line-height:1.45;}
 .print-only{display:none;}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 22px 16px;margin:0 0 18px;}
-.card>h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:22px;margin:16px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);color:#0f2b5c;}
-.card>h2 .sub{font-size:14px;font-weight:400;color:var(--mut);}
-.card>h3{font-size:18px;margin:22px 0 8px;color:#0f2b5c;}
-h4.lbl{display:inline-block;margin:18px 0 6px;padding:1px 10px;border-radius:6px;background:#e0ecff;color:#0b4fcf;font-size:15px;font-weight:700;}
-p{margin:0 0 10px;}
-blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--blue);background:#eef5ff;border-radius:0 8px 8px 0;color:#1e293b;}
-.big{font-size:18px;font-weight:700;color:#0f2b5c;}
-ul,ol{margin:0 0 12px;padding-left:1.6em;}
-li{margin:2px 0;}
-table{border-collapse:collapse;width:100%;font-size:14.5px;}
-th,td{border-bottom:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top;}
-th{background:var(--soft);color:#0f2b5c;white-space:nowrap;}
-tr:last-child td{border-bottom:none;}
-.note{font-size:14px;color:var(--mut);}
-code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f7;padding:1px 5px;border-radius:4px;color:#9d174d;}
-pre.code{margin:10px 0 14px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f1b2d;font-size:14px;line-height:1.6;font-family:Consolas,"Courier New",monospace;overflow-x:auto;tab-size:4;}
-.check{margin:14px 0 6px;padding:10px 16px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;}
-.check .ttl{font-weight:700;color:#0f2b5c;padding:0 6px;font-size:15px;margin:0 0 4px;}
-details{margin:8px 0 4px;border:1px dashed #94a3b8;border-radius:10px;background:#fff;padding:0 12px;font-size:14.5px;}
-details>summary{cursor:pointer;padding:6px 0;color:var(--blue);font-weight:700;font-size:14px;list-style:none;}
+.lines{background-image:var(--rule);background-repeat:repeat;background-size:1px 34px;min-height:68px;margin:8px 0 6px;}
+.lines.l1{min-height:34px;}
+.lines.l3{min-height:102px;}
+.lines.l4{min-height:136px;}
+.lines.l5{min-height:170px;}
+.lines i{display:none;}
+.btn{display:inline-block;height:48px;line-height:48px;padding:0 22px;text-decoration:none;font-weight:700;font-size:var(--step-body);transition:transform .1s,background .15s;}
+.btn:active{transform:scale(.97);}
+.btn.light{background:var(--bg);color:var(--ink);}
+.btn.light:hover{background:var(--accent);}
+
+/* ---------- 首屏：左右两半，右边是工作中的实验台 ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:80svh;background:var(--dark);color:var(--dark-ink);}
+.hero .half{display:flex;flex-direction:column;justify-content:center;padding:120px 40px 40px;}
+.hero .half.right{background:var(--dark-2);align-items:center;justify-content:center;}
+.mark{position:absolute;top:40px;left:40px;font-size:var(--step-small);font-weight:700;color:var(--dark-muted);}
+.toplink{position:absolute;top:40px;right:40px;font-size:15px;color:var(--dark-muted);text-decoration:none;cursor:pointer;background:none;border:0;padding:0;}
+.toplink:hover{color:var(--dark-ink);text-decoration:underline;}
+.hero h1{font-size:var(--step-head);font-weight:500;letter-spacing:-0.01em;}
+.hero .mask{display:block;overflow:hidden;}
+.hero .mask .line{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1);}
+.js.loaded .hero .mask .line{transform:none;}
+.hero .stand{color:var(--dark-muted);font-size:18px;margin:18px 0 26px;max-width:44ch;}
+.hero .facts{position:absolute;top:88px;left:40px;font-size:var(--step-small);line-height:1.7;color:var(--dark-muted);}
+.hero .facts b{color:var(--dark-ink);font-weight:700;}
+.js .hero .stand,.js .hero .btn{opacity:0;transform:translateY(12px);transition:opacity .6s ease .5s,transform .6s ease .5s;}
+.js.loaded .hero .stand,.js.loaded .hero .btn{opacity:1;transform:none;}
+
+/* 实验台（产品片段） */
+.frag{font-size:14px;line-height:1.45;}
+.inst{width:min(580px,100%);background:var(--dark-panel);padding:24px 26px 20px;color:var(--dark-ink);}
+.inst-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:12px;}
+.inst-head b{font-size:15px;font-weight:700;}
+.inst-head span{color:var(--dark-muted);font-size:13px;}
+.cups{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px;}
+.cup{width:60px;height:80px;cursor:pointer;transition:transform .25s;perspective:300px;}
+.cup.sel{transform:translateY(-6px);}
+.cup-inner{width:100%;height:100%;position:relative;background:#d7dde5;clip-path:polygon(10% 0,90% 0,76% 100%,24% 100%);transition:transform .55s cubic-bezier(.34,1.25,.64,1);}
+.cup.down .cup-inner{transform:rotate(180deg);}
+.cup .rim{position:absolute;left:10%;right:10%;top:0;height:7px;background:#1b1b1b;}
+.cup.sel .cup-inner{background:var(--accent);}
+.inst-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.inst-btn{border:1px solid #4a4a4a; /* taste-skill-ignore */ background:transparent;color:var(--dark-ink);padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s;}
+.inst-btn:hover{border-color:var(--accent);color:var(--accent);}
+.inst-btn:disabled{opacity:.4;cursor:not-allowed;}
+.inst-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.inst-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.inst-btn.primary:disabled{background:#3a3a3a;color:#d0d0d0;}
+.readout{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--dark-muted);font-variant-numeric:tabular-nums;}
+.readout b{color:var(--dark-ink);font-size:15px;}
+.readout .val{padding:0 8px;background:var(--accent);color:var(--accent-ink);font-weight:700;}
+.readout .val.odd{background:#ffd166;}
+@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.15);}100%{transform:scale(1);}}
+.pop{animation:pop .4s;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;min-height:22px;}
+.chips code{background:#3a3a3a;color:#e6e6e6;line-height:22px;padding:0 8px;}
+
+/* ---------- 一句话 ---------- */
+.idea{padding:14vh var(--margin);display:flex;justify-content:center;}
+.idea p{font-size:32px;line-height:1.25;font-weight:500;letter-spacing:-0.01em;max-width:66%;margin:0;text-align:center;}
+.th{display:inline-block;width:1.1em;height:.85em;vertical-align:-.1em;border-radius:.14em;margin:0 .12em;}
+.th.cupth{background:#d7dde5;clip-path:polygon(10% 0,90% 0,76% 100%,24% 100%);border-radius:0;}
+.th.cointh{background:#f2d06b;border-radius:50%;}
+.th.domth{background:#fff;border:1px solid #232323; /* taste-skill-ignore */ border-radius:0;position:relative;overflow:hidden;}
+.th.domth:before{content:"";position:absolute;left:0;top:0;bottom:0;width:50%;background:#232323;}
+
+/* ---------- 读一读：5/7 ---------- */
+.read{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 var(--margin) 120px;}
+.read .side{grid-column:1 / span 5;}
+.read .body{grid-column:6 / span 7;}
+.read .side .when{font-size:var(--step-lead);font-weight:700;}
+.read .side p{color:var(--muted);margin-top:8px;max-width:26ch;}
+.read .side .key{color:var(--ink);font-size:var(--step-lead);line-height:1.4;max-width:22ch;margin-top:16px;}
+.read h2{font-size:var(--step-head);margin-bottom:18px;}
+.read h3{font-size:var(--step-lead);font-weight:700;margin:26px 0 6px;}
+.read .big{font-size:var(--step-lead);line-height:1.4;max-width:40em;}
+.panel{background:var(--surface);padding:18px 20px;margin:22px 0 8px;}
+.panel .ttl{font-weight:700;margin-bottom:6px;}
+details{margin:8px 0 0;}
+details>summary{cursor:pointer;color:#0b6b4f;font-weight:700;font-size:var(--step-body);list-style:none;padding:4px 0;}
 details>summary::-webkit-details-marker{display:none;}
-details>summary:before{content:"\25B8 ";color:var(--mut);}
+details>summary:before{content:"\25B8 ";color:var(--muted);}
 details[open]>summary:before{content:"\25BE ";}
-details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px;}
-details .body{padding:0 0 8px;color:#334155;}
-details.ans>summary{color:var(--green);}
-details.ans .body{background:var(--soft);border-radius:8px;padding:8px 12px;margin-bottom:8px;}
-.prob{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 10px;margin:16px 0;box-shadow:0 4px 14px rgba(15,35,70,.04);break-inside:avoid;}
-.prob-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
-.prob-head h5{margin:0;font-size:16.5px;color:#0f2b5c;flex:1 1 240px;font-weight:700;}
-.prob-head h5 .no{display:inline-block;min-width:32px;padding:0 8px;border-radius:8px;background:#0f2b5c;color:#fff;font-size:14px;text-align:center;margin-right:8px;}
-label.done{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap;}
-label.done input{width:16px;height:16px;margin:0;accent-color:var(--green);cursor:pointer;}
-.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:12.5px;font-weight:600;vertical-align:2px;color:#fff;background:var(--blue);}
-.t-judge{background:var(--blue);}
-.t-choice{background:var(--purple);}
-.t-fill{background:var(--teal);}
-.t-proof{background:var(--amber);}
-.t-build{background:#15803d;}
-.t-debug{background:var(--rose);}
-.t-code{background:var(--navy);}
-.t-open{background:#475569;}
-.stars{color:#d97706;font-size:13px;letter-spacing:1px;}
-.write{position:relative;margin:8px 0 6px;min-height:56px;border:1px dashed #cbd5e1;border-radius:8px;background:#fcfdff;}
-.write .ph{position:absolute;left:10px;top:3px;font-size:13px;color:#94a3b8;}
-.write.w1{min-height:36px;}
-.write.w2{min-height:64px;}
-.write.w3{min-height:96px;}
-.marks{display:inline-block;margin-left:6px;font-size:15px;color:#334155;white-space:nowrap;}
-.judge{list-style:none;padding-left:0;}
-.judge>li{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);}
-.judge>li:last-child{border-bottom:0;}
-.judge .stmt{flex:1 1 300px;}
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0 6px;}
-.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;color:#1e293b;font-size:14px;line-height:1.5;}
-.links a:hover{border-color:var(--blue);}
-.links a b{display:block;color:#0f2b5c;}
-.links a small{color:var(--mut);}
-.self{list-style:none;padding-left:0;}
-.self li{padding:4px 0;}
-.self label{display:flex;align-items:center;gap:8px;cursor:pointer;}
-.self input{width:16px;height:16px;accent-color:var(--green);}
-table.tests{width:auto;margin:8px 0 6px;font-size:14px;}
-table.tests td{vertical-align:top;}
-pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5px;line-height:1.5;white-space:pre;}
-.write.code{min-height:156px;font-family:Consolas,"Courier New",monospace;font-size:14px;line-height:24px;padding:24px 10px 6px;background:#fcfdff;background-image:repeating-linear-gradient(#fcfdff 0 23px,#e8eef5 23px 24px);}
-.write.code .ph{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.4;}
-/* ---- 动画与实验台 ---- */
-.js .card{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
-.js .card.in{opacity:1;transform:none;}
-@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.18);}100%{transform:scale(1);}}
-@keyframes fall{from{transform:translateY(-30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
-.lab{margin:14px 0 8px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:10px 14px 12px;}
-.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px;font-size:14px;}
-.lab-head b{color:#0f2b5c;font-size:15.5px;}
-.sub{font-size:13.5px;color:var(--mut);}
-.lab-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;}
-.lab-btn{border:1px solid #94a3b8;background:#fff;color:#0f2b5c;border-radius:8px;padding:5px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.5;transition:background .15s,color .15s,transform .1s;}
-.lab-btn:hover{border-color:var(--blue);color:var(--blue);}
-.lab-btn:active{transform:scale(.96);}
-.lab-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
-.lab-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
-.lab-btn.primary:hover{background:#0a4fd6;color:#fff;}
-.lab-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;}
-.badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#e0ecff;color:#0b4fcf;transition:background .2s,color .2s;}
-.badge.even{background:#dcfce7;color:#15803d;}
-.badge.odd{background:#fee2e2;color:#b91c1c;}
-.badge.pop{animation:pop .4s;}
-details.labbox{margin:12px 0 6px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:0 12px;}
-details.labbox>summary{color:#0b4fcf;font-weight:700;font-size:14.5px;padding:8px 0;list-style:none;cursor:pointer;}
-details.labbox>summary::-webkit-details-marker{display:none;}
-details.labbox>summary:before{content:"\25B8 ";color:var(--mut);}
-details.labbox[open]>summary:before{content:"\25BE ";}
-details.labbox .lab{border:0;background:none;margin:0;padding:0 0 10px;}
-/* 抽屉放球 */
-.drawers{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:26px 0 8px;}
-.drawer{background:#fff;border:2px solid #94a3b8;border-top:0;border-radius:0 0 8px 8px;min-height:88px;position:relative;display:flex;flex-direction:column-reverse;align-items:center;padding:4px 0;gap:3px;transition:background .3s,border-color .3s,box-shadow .3s;}
-.drawer.hit2{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a;}
-.ball{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#93c5fd,#1d4ed8);animation:fall .35s;}
-.drawer .lbl{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut);}
-/* 关系图 */
+.hint-body{padding:4px 0 6px;font-size:var(--step-body);max-width:44em;}
+details.ans>summary{color:#0b6b4f;}
+details.labbox{margin-top:12px;padding:0 0 8px;}
+details.labbox>summary{font-weight:500;color:var(--ink);}
+details.labbox[open]>summary{margin-bottom:6px;}
+
+/* ---------- 三步：拖动条驱动 ---------- */
+.how{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);min-height:88svh;position:relative;}
+.how .half{padding:40px;display:flex;flex-direction:column;justify-content:center;}
+.how .half.right{background:var(--surface-2);align-items:center;}
+.clause{font-size:var(--step-display);line-height:1.05;letter-spacing:-0.03em;margin:0 0 18px;max-width:9em;transition:opacity .2s;}
+.clause.fade{opacity:0;}
+.how .note{color:var(--muted);max-width:34ch;font-size:var(--step-body);}
+.stage-frag{width:min(440px,100%);background:var(--bg);padding:20px 22px 16px;font-size:14px;}
+.stage-frag .cups{gap:8px;}
+.stage-frag .cup{width:44px;height:60px;}
+.stage-frag .inst-head span{color:var(--muted);}
+.stage-frag .readout{color:var(--muted);}
+.stage-frag .readout b{color:var(--ink);}
+.stage-frag .readout .val{background:var(--ink);color:#fff;}
+.stage-frag .readout .val.bad{background:#ffd166;color:#232323;}
+.slider-row{position:absolute;left:28px;right:28px;bottom:28px;}
+.slider-row input{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor:pointer;}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);font-size:var(--step-small);color:var(--muted);margin-top:2px;}
+.stops span.on{color:var(--ink);font-weight:700;}
+.how-print{display:none;}
+
+/* ---------- 节目表：窄栏两端对齐 ---------- */
+.plan{padding:120px 20px;}
+.plan .col{width:min(520px,100%);margin:0 auto;}
+.plan h2{font-size:var(--step-head);margin-bottom:8px;}
+.plan .rule{color:var(--muted);margin-bottom:36px;}
+.plan .group{color:var(--muted);font-size:var(--step-body);margin:36px 0 8px;}
+.plan .row{display:flex;align-items:baseline;gap:8px;min-height:38px;}
+.plan .row .dot{width:16px;height:16px;border-radius:50%;background:var(--accent);flex:0 0 16px;align-self:center;}
+.plan .row.after .dot{background:var(--ink);}
+.plan .row .name{font-size:var(--step-body);}
+.plan .row .name small{display:block;color:var(--muted);font-size:var(--step-small);}
+.plan .row .val{margin-left:auto;font-size:var(--step-small);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* ---------- 三个梯队：标签 + 色带 ---------- */
+.tiers{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;padding:0 var(--margin) 120px;}
+.tabs{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:6px;}
+.tabs a{display:block;height:64px;padding:9px 12px;background:var(--surface);text-decoration:none;font-weight:700;line-height:1.2;transition:background .2s,color .2s;}
+.tabs a small{display:block;font-weight:400;font-size:var(--step-small);color:var(--muted);font-variant-numeric:tabular-nums;}
+.tabs a.on{background:var(--ink);color:#fff;}
+.tabs a.on small{color:#cfcfcf;}
+.tabs .th{margin-top:16px;width:100%;border:0;background:var(--ink);color:#fff;height:44px;font-weight:700;font-size:var(--step-small);cursor:pointer;}
+.tabs .th:hover{background:var(--accent);}
+.tabs .prog{margin-top:10px;font-size:var(--step-small);color:var(--muted);}
+.tier-col{min-width:0;}
+#ext h2{display:inline-block;background:var(--ink);color:#fff;padding:10px 16px 12px;}
+#ext h2 .soft{color:#cfcfcf;}
+.tier{padding:24px 0 56px;}
+.tier h2{font-size:var(--step-head);line-height:1.15;}
+.tier h2 .soft{display:block;color:var(--muted);font-weight:400;}
+.tier .when{font-size:var(--step-small);color:var(--muted);margin:6px 0 24px;font-variant-numeric:tabular-nums;}
+.prob{display:grid;grid-template-columns:64px minmax(0,1fr) 112px;gap:8px 20px;padding:22px 22px 18px;margin-bottom:4px;background:var(--surface);}
+.tier .prob:nth-of-type(even){background:var(--bg);}
+.pnum{font-size:var(--step-lead);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;}
+.pbody{min-width:0;}
+.pbody h3{font-size:var(--step-lead);font-weight:700;margin-bottom:6px;}
+.pmeta{text-align:right;font-size:var(--step-small);color:var(--muted);}
+.pmeta label{display:flex;justify-content:flex-end;gap:6px;cursor:pointer;color:var(--ink);margin-top:6px;}
+.pmeta input{width:16px;height:16px;margin:0;accent-color:var(--ink);}
+.marks{font-weight:700;white-space:nowrap;}
+.tests{border-collapse:collapse;margin:8px 0 6px;font-size:14px;}
+.tests th{text-align:left;font-weight:500;color:var(--muted);padding:0 16px 6px 0;font-size:var(--step-small);}
+.tests td{vertical-align:top;padding:4px 16px 4px 0;}
+pre.io{margin:0;padding:0;background:none;color:inherit;font-family:var(--mono); /* taste-skill-ignore */ font-size:14px;line-height:1.5;white-space:pre;}
+.board{border-collapse:collapse;margin:8px 0;}
+.board td{width:24px;height:24px;padding:0;background:#fff;}
+.board td.b{background:var(--ink);}
+.board td.x{background:#ffd166;}
+
+/* 实验台片段（界面内部约定） */
+.lab{padding:14px 0 0;}
+.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px;font-size:14px;}
+.lab-head b{font-size:15px;}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.sign{border:1px solid #cfcfcf; /* taste-skill-ignore */ background:#fff;padding:6px 10px;font-size:16px;font-weight:700;font-family:var(--mono); /* taste-skill-ignore */ color:var(--ink);cursor:pointer;transition:background .15s,transform .1s;}
+.sign:hover{background:var(--surface);}
+.sign:active{transform:scale(.94);}
+.sign.neg{background:var(--ink);color:#fff;}
+.coins{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0;}
+.coin{width:46px;height:46px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.2,.64,1);}
+.coin.down{transform:rotateY(180deg);}
+.coin .face{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.coin .front{background:#f2d06b;color:#6b3f05;}
+.coin .back{background:#9aa7b8;color:#fff;transform:rotateY(180deg);}
+.gap{width:34px;height:34px;border-radius:50%;border:1px solid #9a9a9a; /* taste-skill-ignore */ background:#fff;font-size:12px;font-weight:700;cursor:pointer;}
+.gap:hover{background:var(--ink);color:#fff;}
+.bd{display:grid;grid-template-columns:repeat(8,30px);gap:2px;margin:8px 0;width:max-content;max-width:100%;overflow:auto;}
+.cell{width:30px;height:30px;border:0;cursor:pointer;padding:0;transition:transform .15s,background .2s;}
+.cell.blk{background:var(--ink);}
+.cell.wht{background:#fff;outline:1px solid #e3e3e3; /* taste-skill-ignore */ outline-offset:-1px;}
+.cell.rm{background:#ffd166;cursor:default;position:relative;}
+.cell.rm:after{content:"×";color:#232323;font-weight:700;position:absolute;left:0;right:0;top:3px;font-size:18px;line-height:1;}
+.cell.sel{transform:scale(1.12);outline:3px solid var(--accent);outline-offset:0;z-index:1;}
+@keyframes drop{from{transform:scale(.5);opacity:.3;}to{transform:scale(1);opacity:1;}}
+.cell.just{animation:drop .35s;}
+@keyframes winpulse{0%{filter:brightness(1);}50%{filter:brightness(1.5);}100%{filter:brightness(1);}}
+.bd.win .cell{animation:winpulse .7s;}
+.readout.light{color:var(--muted);}
+.readout.light b{color:var(--ink);}
+.readout.light .val{background:var(--ink);color:#fff;}
+.readout.light .val.odd{background:#ffd166;color:#232323;}
+.chips.light code{background:var(--surface);color:var(--ink);}
+
+/* ---------- 收束：填空对话框 ---------- */
+.cta{background:var(--accent);color:var(--accent-ink);min-height:90svh;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto 1fr;gap:0 24px;padding:40px var(--margin);align-items:end;}
+.cta .close-line{grid-column:1 / span 5;}
+.cta h2{font-size:var(--step-display);line-height:.95;letter-spacing:-0.04em;align-self:end;}
+.cta .close-sub{grid-column:1 / span 5;align-self:start;margin:18px 0 0;max-width:36ch;}
+.cta .close-line .cta-print{margin-top:18px;}
+.cta .frag{grid-column:7 / span 5;grid-row:1 / span 3;align-self:center;justify-self:end;}
+.dialog{width:min(440px,100%);background:#fff;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.18); /* taste-skill-ignore */}
+.dlg-title{font-weight:700;font-size:15px;margin-bottom:10px;}
+.fill{font-size:15px;line-height:2.1;margin-bottom:10px;}
+.blank{display:inline-block;min-width:5em;border-bottom:1px solid #232323; /* taste-skill-ignore */ padding:0 4px;outline:none;line-height:1.3;}
+.blank:empty:before{content:attr(data-ph);color:#b5b5b5;}
+.blank:focus{background:var(--accent);}
+.blank.wide{min-width:12em;}
+.seg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin-bottom:10px;}
+.seg label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.seg input{width:16px;height:16px;margin:0;accent-color:var(--ink);}
+.dlg-note{font-size:14px;margin-bottom:12px;}
+.dlg-btn{height:44px;padding:0 18px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:14px;cursor:pointer;}
+.dlg-btn:hover{background:#000;}
+.dlg-saved{margin-left:10px;font-size:13px;color:#0b6b4f;}
+
+/* ---------- 编程题：色带 ---------- */
+.chapter{padding:120px var(--margin) 120px calc(var(--margin) + 190px);}
+.chapter h2{font-size:var(--step-head);margin-bottom:8px;}
+.chapter .intro{color:var(--muted);margin-bottom:36px;}
+.chapter .prob{background:var(--surface);}
+.chapter .prob:nth-of-type(even){background:var(--bg);}
+.chapter .pbody h3{font-size:var(--step-lead);}
+
+/* ---------- 页脚：瓷砖 ---------- */
+.foot{padding:8px;}
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;}
+.tile{background:var(--surface);padding:20px;min-height:220px;display:flex;flex-direction:column;}
+.tile p{font-size:20px;font-weight:500;line-height:1.3;margin:0;}
+.tile small{margin-top:auto;font-size:var(--step-small);color:var(--muted);}
+.t-statement{grid-column:1 / span 4;}
+.t-nav{grid-column:5 / span 3;}
+.t-nav a{display:block;text-decoration:none;font-size:var(--step-body);margin-bottom:6px;}
+.t-nav a:hover{text-decoration:underline;}
+.t-info{grid-column:8 / span 2;}
+.t-info b{font-size:var(--step-lead);}
+.t-info span{color:var(--muted);font-size:var(--step-small);margin-top:4px;}
+.t-mail{grid-column:10 / span 3;}
+.t-mail a{margin-top:auto;text-decoration:none;font-size:var(--step-lead);font-weight:700;}
+.t-mail a:hover{text-decoration:underline;}
+.t-name{grid-column:1 / span 8;background:var(--ink);color:#fff;min-height:320px;align-items:center;justify-content:center;}
+.t-name p{font-size:clamp(48px,9vw,140px);font-weight:500;letter-spacing:-0.04em;line-height:1;}
+.t-cta{grid-column:9 / span 4;background:var(--accent);text-decoration:none;position:relative;}
+.t-cta p{font-size:28px;font-weight:500;}
+.t-cta svg{position:absolute;right:20px;bottom:20px;width:40px;height:40px;}
+.t-cta:hover{background:#8df5bf;}
+
+/* ---------- 动效 ---------- */
+.js [data-anim]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.js [data-anim].in{opacity:1;transform:none;}
+.js .tiers .prob,.js .chapter .prob{transform:translateY(14px);transition:transform .5s ease;}
+.js .tiers .prob.in,.js .chapter .prob.in{transform:none;}
+@media (prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important;}
+ .js [data-anim],.js .tiers .prob,.js .chapter .prob,.js .hero .stand,.js .hero .btn{opacity:1;transform:none;}
+ .js .hero .mask .line{transform:none;}
+}
+@media (max-width:900px){
+ :root{--margin:20px;}
+ .hero{grid-template-columns:1fr;min-height:0;}
+ .hero .half{padding:56px 20px 28px;justify-content:flex-end;}
+ .hero .half.right{order:-1;min-height:58svh;padding:56px 20px 28px;}
+ .hero .half.left{order:1;}
+ .hero .facts{position:static;order:2;padding:0 20px 24px;font-size:15px;}
+ .inst{width:min(78vw,420px);}
+ .inst .cup{width:42px;height:58px;}
+ .inst .cups{gap:8px;}
+ .hero h1{font-size:7.2vw;}
+ .hero .facts{top:88px;left:20px;}
+ .idea{padding:96px 20px;}
+ .idea p{max-width:100%;font-size:32px;text-align:left;}
+ .read{grid-template-columns:1fr;padding:0 20px 72px;}
+ .read .side,.read .body{grid-column:auto;}
+ .read .body{order:1;}
+ .read .side{order:2;margin-top:40px;}
+ .how{grid-template-columns:1fr;min-height:0;}
+ .how .half{padding:28px 20px;}
+ .how .half.right{order:-1;min-height:46svh;}
+ .clause{font-size:9vw;}
+ .slider-row{position:static;padding:0 20px 24px;}
+ .plan{padding:72px 20px;}
+ .tiers{grid-template-columns:1fr;gap:12px;padding:0 20px 72px;}
+ .tabs{position:sticky;top:0;z-index:5;flex-direction:row;gap:4px;background:#fff;padding:8px 0;}
+ .tabs a{flex:1 1 0;height:auto;padding:8px 10px;}
+ .tabs .th,.tabs .prog{display:none;}
+ .tier h2{font-size:28px;}
+ .tier h2 .soft{display:inline;}
+ .tier h2 .soft:after{content:" · ";}
+ .prob{grid-template-columns:1fr;}
+ .pnum{display:flex;gap:10px;align-items:baseline;}
+ .pmeta{text-align:left;}
+ .pmeta label{justify-content:flex-start;}
+ .cta{grid-template-columns:1fr;min-height:0;padding:56px 20px;}
+ .cta .close-line,.cta .close-sub,.cta .frag{grid-column:auto;grid-row:auto;}
+ .cta .frag{justify-self:stretch;}
+ .chapter{padding:72px 20px;}
+ .tiles{grid-template-columns:1fr 1fr;}
+ .tile{grid-column:auto;min-height:160px;}
+ .t-name{grid-column:1 / span 2;min-height:140px;order:-2;}
+ .t-cta{grid-column:1 / span 2;min-height:140px;order:-1;}
+ .tile{min-height:0;padding:18px;}
+ .t-name,.t-cta{min-height:140px;}
+ .t-mail a{margin-top:12px;}
+}
+@media (max-width:480px){ .idea p{font-size:24px;} }
+@media print{
+ @page{size:A4;margin:12mm 12mm 14mm;}
+ html,body{overflow:visible;}
+ body{font-size:12px;line-height:1.5;}
+ p,ul,ol{margin-bottom:6px;}
+ .mark,.toplink,.hero .half.right,.how .half.right,.slider-row,.tabs,.cta .frag,.foot,details.labbox{display:none!important;}
+ .hero{display:block;min-height:0;background:#fff;color:#000;padding:0;}
+ .hero .half{padding:0;}
+ .hero h1{font-size:24px;}
+ .hero .stand{font-size:12px;margin:0 0 8px;}
+ .js .hero .stand,.js .hero .btn{opacity:1;transform:none;}
+ .hero .btn{display:none;}
+ .idea{padding:8px 0;}
+ .idea p{font-size:13px;max-width:none;text-align:left;}
+ .read{display:block;padding:8px 0;}
+ .read h2,.read h3,.plan h2,.tier h2,.chapter h2{font-size:15px;margin:0 0 4px;}
+ .read .side{display:none;}
+ .how{display:block;background:#fff;min-height:0;padding:8px 0;}
+ .how .half{padding:0;}
+ .clause{display:none;}
+ .how .note{display:none;}
+ .how-print{display:block;}
+ .how-print li{margin:2px 0;}
+ .plan{padding:8px 0;}
+ .plan .col{width:auto;}
+ .plan .group{margin:6px 0 2px;}
+ .plan .row{min-height:20px;}
+ .tiers,.chapter{display:block;padding:8px 0;}
+ .prob{display:block;padding:8px 0;margin:0;background:#fff!important;}
+ .pnum{font-size:13px;display:inline;}
+ .pbody h3{font-size:13px;display:inline;margin-right:6px;}
+ .pmeta{display:none;}
+ .lines{background:none;min-height:0;margin:4px 0;}
+ .lines i{display:block;height:22px;border-bottom:1px solid #999; /* taste-skill-ignore */}
+ .lines.l3 i,.lines.l4 i,.lines.l5 i{height:22px;}
+ .cta{display:block;background:#fff;color:#000;padding:8px 0;min-height:0;}
+ .cta h2{font-size:15px;}
+ .cta .sub{font-size:12px;}
+ .cta-print{display:none;}
+ .cta-print p{font-size:12px;margin:4px 0;}
+ .cta-print .lines{background:none;}
+ .cta-print .lines i{display:block;height:22px;border-bottom:1px solid #999; /* taste-skill-ignore */}
+ pre.code{font-size:10.5px;background:#f3f3f3;color:#000;}
+ .tests{font-size:10.5px;}
+ pre.io{font-size:10.5px;}
+ .panel{background:#f6f6f6;padding:8px 10px;}
+ details.hint{display:none;}
+ details.hint .hint-body{display:block;}
+ .print-only{display:block;}
+ [data-anim],.js [data-anim],.js .tiers .prob,.js .chapter .prob{opacity:1!important;transform:none!important;}
+ a{color:inherit;text-decoration:none;}
+}
+
+/* ---------- 抽屉（首屏仪器与阶段演示） ---------- */
+.drawers{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:150px;margin:8px 0 14px;}
+.drawer{background:#3a3a3a;position:relative;display:flex;flex-direction:column-reverse;align-items:center;gap:3px;padding:4px 0;transition:background .3s;}
+.drawer.hit{background:var(--accent);}
+.ball{width:12px;height:12px;border-radius:50%;background:#e6e6e6;animation:fall .35s;}
+@keyframes fall{from{transform:translateY(-24px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.stage-frag .drawers{height:120px;gap:3px;margin:6px 0 10px;}
+.stage-frag .drawer{background:#dcdcdc;}
+.stage-frag .drawer.hit{background:var(--accent);}
+.stage-frag .ball{width:10px;height:10px;background:#232323;}
+/* ---------- 关系图（界面片段） ---------- */
 .graph-wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;}
-.graph-wrap svg{background:#fff;border:1px solid var(--line);border-radius:12px;max-width:100%;height:auto;}
+.graph-wrap svg{background:#fff;width:min(300px,100%);height:auto;}
 .graph-wrap line.draw{stroke-width:4;stroke-linecap:round;pointer-events:none;transition:stroke .25s;}
 .graph-wrap line.hit{stroke:#000;stroke-opacity:0;stroke-width:18;pointer-events:stroke;cursor:pointer;}
 .graph-wrap line.hit:hover{stroke-opacity:.12;}
 .graph-wrap polygon.tri{opacity:.3;transition:fill .25s,opacity .25s;}
-.graph-wrap circle.node{fill:#0f2b5c;}
+.graph-wrap circle.node{fill:#232323;}
 .graph-wrap text.nlabel{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;}
-@media (max-width:640px){
- .hero h1{font-size:24px;}
- .card{padding:4px 14px 14px;}
- .main{padding:12px 10px 40px;}
- .topbar .links{margin-left:0;}
-}
-@media print{
- body{background:#fff;font-size:12.5px;line-height:1.6;}
- .hero{background:none;color:#0f2b5c;padding:0 0 8px;border-bottom:3px solid #0b5fff;}
- .hero .kicker{color:var(--mut);}
- .hero h1{font-size:22px;}
- .hero .lead{color:#334155;}
- .hero .meta span{border-color:#cbd5e1;background:#f1f5f9;color:#0f2b5c;}
- .print-only{display:block;margin:6px 0 4px;font-size:13px;color:#334155;}
- .topbar,label.done,.links{display:none!important;}
- .main{max-width:none;padding:0;}
- .card{border:0;border-radius:0;padding:0;margin:0 0 10px;}
- .card>h2{font-size:16px;margin:8px 0 6px;break-after:avoid;}
- .card>h3{font-size:14.5px;margin:10px 0 4px;break-after:avoid;}
- .prob{box-shadow:none;padding:8px 12px 6px;margin:8px 0;}
- .prob-head h5{font-size:14px;}
- details{border:0;padding:0;font-size:12px;color:#475569;margin:2px 0;}
- details>summary{display:none;}
- details .body{display:block!important;padding:0 0 4px;}
- details.hint .body:before{content:"提示（先自己想 2 分钟再看）：";color:#64748b;font-weight:700;}
- details.ans{display:none;}
- .write{border-color:#94a3b8;background:#fff;min-height:44px;}
- .write.w1{min-height:22px;}
- .write.w2{min-height:44px;}
- .write.w3{min-height:64px;}
- .write.code{min-height:90px;}
- a{color:inherit;text-decoration:none;}
- pre.code{font-size:11.5px;}
- @page{size:A4;margin:12mm 12mm 14mm;}
- body{font-size:12px;line-height:1.5;}
- p{margin:0 0 6px;}
- ul,ol{margin:0 0 8px;}
- h4.lbl{margin:10px 0 4px;}
- .prob{margin:6px 0;}
- .card{opacity:1!important;transform:none!important;}
- .lab,details.labbox{display:none!important;}
-}
-@media (prefers-reduced-motion:reduce){
- *{transition:none!important;animation:none!important;}
- .js .card{opacity:1;transform:none;}
-}
+.graph-wrap .legend{font-size:14px;color:var(--muted);margin-top:6px;}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="in">
-    <p class="kicker">数学原理 · 午间学习单 01</p>
-    <h1>抽屉原理：为什么「一定」会发生</h1>
-    <p class="lead">东西比抽屉多，就一定有一个抽屉里不止一个。先花十分钟读懂这句话，再用它解决十几道看起来毫不相干的题：生日、袜子、苹果、整数，还有一张「朋友关系网」；最后把「保证」和「最倒霉」写成程序。</p>
-    <div class="meta"><span>2026 年 12 月 2 日（周三）</span><span>60 分钟</span><span>纸笔即可，可打印 A4</span><span>初中 / 小学高年级学有余力</span><span>难度 ★ 到 ★★★，分层选做</span><span>先理解，再做题</span></div>
-    <p class="print-only">姓名：____________　班级：____________　日期：____________　　用时：______ 分钟</p>
+<header class="hero" id="top">
+  <span class="mark">数学原理 · 午间学习单 01</span>
+  <button type="button" class="toplink" id="btn-print">打印学习单</button>
+  <p class="facts"><b>60 分钟</b> · 读 10 分钟，做 50 分钟<br><b>14 题 + 4 道编程题</b> · 三档：热身 / 基础 / 拓展<br><b>纸笔即可</b> · 可打印 A4 · 2026 年 12 月 2 日（周三）</p>
+  <div class="half left">
+    <h1><span class="mask"><span class="line">抽屉原理：为什么「一定」会发生</span></span></h1>
+    <p class="stand">12 月 2 日（周三）午间 60 分钟：先读懂原理，再做 14 道题和 4 道编程题。纸笔即可，可打印 A4；三档难度，做快了就直接跳到拓展。</p>
+    <div><a class="btn light" href="#read">开始：先读 10 分钟</a></div>
+  </div>
+  <div class="half right">
+    <div class="frag inst" data-ui aria-label="十二个抽屉实验台">
+      <div class="inst-head"><b>十二个抽屉</b><span>点「放 13 个球」，看最后是不是总有一个抽屉里有 2 个</span></div>
+      <div class="drawers" id="drawers"></div>
+      <div class="inst-row">
+        <button type="button" class="inst-btn primary" id="dr-go">放 13 个球</button>
+        <span style="align-self:center;color:var(--dark-muted);font-size:13px">球数</span>
+        <button type="button" class="inst-btn on" id="dr-13">13 个</button>
+        <button type="button" class="inst-btn" id="dr-12">12 个</button>
+      </div>
+      <div class="readout"><span>已放 <b id="dr-count">0</b> 个</span><span class="val" id="dr-result">还没放</span></div>
+    </div>
   </div>
 </header>
 
-<main class="main">
-<div class="topbar">
-  <div class="crumbs"><a href="../../index.html">总入口</a><span>/</span><a href="../roadmap.html">数学原理路线图</a><span>/</span><span>午间学习单 01</span></div>
-  <div class="links">
-    <button type="button" id="btn-print">打印学习单</button>
-    <button type="button" id="btn-hints">展开全部提示</button>
-    <a href="../olympiad/week-13.html">前置 · 第 3 阶第 13 周 抽屉原理</a>
-  </div>
-  <span class="prog" id="prog"></span>
-</div>
-
-<section class="card" id="plan">
-  <h2>60 分钟怎么用 <span class="sub">时间只是建议，做快了就直接跳到拓展</span></h2>
-  <table>
-    <thead><tr><th>环节</th><th>时间</th><th>做什么</th><th>目标</th></tr></thead>
-    <tbody>
-      <tr><td>一、读一读</td><td>0 – 10 分钟</td><td>读完原理，完成「动笔验证」2 小题</td><td>能用自己的话说出抽屉原理</td></tr>
-      <tr><td>二、热身</td><td>10 – 18 分钟</td><td>判断 4 题 + 选择 2 题，每题写一句理由</td><td>分清「一定」和「可能」</td></tr>
-      <tr><td>三、基础闯关</td><td>18 – 38 分钟</td><td>第 7 到 10 题，写出过程</td><td>学会自己「造抽屉」</td></tr>
-      <tr><td>四、拓展挑战</td><td>38 – 53 分钟</td><td>第 11 到 14 题，至少选 1 题</td><td>把原理用到关系网和整数里</td></tr>
-      <tr><td>五、整理</td><td>53 – 60 分钟</td><td>一句话总结 + 自评</td><td>知道自己会了什么、还差什么</td></tr>
-      <tr><td>六、编程题</td><td>课后或机房，约 20 分钟</td><td>第 15 到 17 题必做，第 18 题选做；先在纸上写，有电脑再运行核对</td><td>把「保证」「最倒霉」写成程序</td></tr>
-    </tbody>
-  </table>
-  <p class="note">规则只有一条：<strong>先自己想 2 分钟，再看提示。</strong>提示分两级：第一级只提醒方向，第二级才说步骤。答案不在这份学习单上，做完交给老师，或课后向老师要参考解答。编程题可以先写在作答区，有电脑时誊到 IDLE，按测试组逐个运行核对输出。</p>
+<section class="idea">
+  <p data-anim>把 n + 1 个物体放进 n 个抽屉，<span class="th cupth" data-ui></span>不管怎么放，<span class="th cointh" data-ui></span>一定有一个抽屉里至少有 2 个。</p>
 </section>
 
-<section class="card" id="read">
-  <h2>一、读一读 <span class="sub">10 分钟 · 先理解，再做题</span></h2>
-
-  <h4 class="lbl">一句话</h4>
-  <p class="big">把 n + 1 个物体放进 n 个抽屉，不管怎么放，一定有一个抽屉里至少有 2 个物体。</p>
-
-  <h4 class="lbl">先看一个午饭时就能做的推理</h4>
-  <p>我们班有 40 个人，谁也没统计过生日。但我敢肯定：<strong>一定有两个人在同一个月过生日。</strong></p>
-  <p>把 12 个月看成 12 个抽屉，每个人按出生月份放进对应的抽屉。假如每个月都只有 3 个人或更少，全班最多 36 人，和 40 人矛盾。所以一定有某个月至少 4 个人，「两人同月」就更不用说了。</p>
-  <p>这个推理没有用到任何一个人的生日，却对任何一个 40 人的班级都成立。「一定」的意思就是：<strong>不管怎么分，都逃不掉。</strong></p>
-
-  <div class="lab" id="lab-drawers">
-    <div class="lab-head"><b>动手玩一玩：13 个球放进 12 个抽屉</b><span class="sub">每点一次「放一次」，电脑随机放一遍；看看最后是不是总有一个抽屉里有 2 个球。改成 12 个球再试试。</span><span class="badge" id="drawer-badge" style="margin-left:auto">还没放</span></div>
-    <div class="drawers" id="drawers"></div>
-    <div class="lab-row"><button type="button" class="lab-btn primary" id="drawer-go">放一次</button><span class="sub">球数：</span><button type="button" class="lab-btn on" id="drawer-13">13 个</button><button type="button" class="lab-btn" id="drawer-12">12 个</button></div>
-  </div>
-
-  <h4 class="lbl">两种说法</h4>
-  <ul>
-    <li><strong>简单形式</strong>：n + 1 个物体放进 n 个抽屉，一定有一个抽屉里至少有 2 个。</li>
-    <li><strong>平均形式</strong>：k × n + 1 个物体放进 n 个抽屉，一定有一个抽屉里至少有 k + 1 个。</li>
-    <li><strong>更一般的说法</strong>：物体数除以抽屉数，商 q 余 r（r 不为 0），一定有一个抽屉里至少有 q + 1 个。上面的 40 ÷ 12 = 3 余 4，所以至少 4 人。</li>
-  </ul>
-
-  <h4 class="lbl">为什么成立：反证法</h4>
-  <p>假设每个抽屉里都最多 k 个，那么总数最多 k × n 个，比 k × n + 1 少，这和「有 k × n + 1 个物体」矛盾。所以假设不成立。这种「先假设结论不成立，再推出矛盾」的证法叫<strong>反证法</strong>，它是抽屉原理的证明核心，也是你写证明题时最该用的格式。</p>
-
-  <h4 class="lbl">做题三步</h4>
-  <ol>
-    <li><strong>找物体</strong>：题目里「多出来」的那个东西，可能是人、数、球、袜子，也可能是「两个人之间的关系」。</li>
-    <li><strong>造抽屉</strong>：把物体按某个特征分类，比如月份、颜色、余数、奇偶。抽屉常常是<strong>藏起来</strong>的，要自己造。</li>
-    <li><strong>算一算</strong>：要保证某个抽屉里有 k 个，物体数就要超过 n × (k − 1)。反过来问「至少要几个」，就先想<strong>最倒霉的情况</strong>：每个抽屉都塞到 k − 1 个，再多 1 个。</li>
-  </ol>
-
-  <h4 class="lbl">三个容易踩的坑</h4>
-  <ul>
-    <li>「保证」不是「可能」。要保证，就得经得起最倒霉的情况。</li>
-    <li>抽屉要数对。同月过生日是 12 个抽屉，同一天过生日是 366 个抽屉。</li>
-    <li>物体和抽屉都不一定写在题目里。例如「任意 4 个整数」：物体是 4 个数，抽屉是除以 3 的余数 0、1、2。</li>
-  </ul>
-
-  <div class="check">
-    <p class="ttl">动笔验证（做完再展开答案）</p>
-    <ol>
-      <li>7 个苹果放进 3 个盘子，一定有一个盘子至少有 ______ 个苹果。</li>
-      <li>12 个学生中，一定有两人同月过生日吗？如果不确定，写出一种让这个结论不成立的「分法」。
-        <div class="write w2"><span class="ph">作答区</span></div>
-      </li>
-    </ol>
-    <details class="ans"><summary>动笔验证 · 参考</summary><div class="body">1. 3 个。7 = 2 × 3 + 1，每个盘子先放 2 个，还剩 1 个，不管放哪，那个盘子就有 3 个。<br>2. 不一定。让 12 个人分别出生在 1 月到 12 月，就没有两人同月。物体数等于抽屉数，没有「多出来」，所以不能保证。</div></details>
-    <p class="print-only note">动笔验证参考（做完再看）：1. 3 个。　2. 不一定，12 个人分别出生在 1 月到 12 月即可。</p>
+<section class="read" id="read">
+  <aside class="side">
+    <p class="when" data-anim>0 – 10 分钟</p>
+    <p data-anim>读完原理，完成「动笔验证」两小题。目标：能用自己的话说出抽屉原理。</p>
+    <p class="key" data-anim>东西比抽屉多，就一定有一个抽屉里不止一个。</p>
+    <p class="muted small" data-anim>页首那十二个抽屉可以一直放：改成 12 个球再放一次，看看「保证」还在不在。</p>
+    <div class="panel" data-anim>
+      <p class="ttl">动笔验证（做完再展开答案）</p>
+      <ol>
+        <li>7 个苹果放进 3 个盘子，一定有一个盘子至少有 ______ 个苹果。</li>
+        <li>12 个学生中，一定有两人同月过生日吗？如果不确定，写出一种让这个结论不成立的「分法」。</li>
+      </ol>
+      <div class="lines"><i></i><i></i></div>
+      <details class="ans"><summary>动笔验证 · 参考</summary><div class="hint-body">1. 3 个。7 = 2 × 3 + 1，每个盘子先放 2 个，还剩 1 个，不管放哪，那个盘子就有 3 个。<br>2. 不一定。让 12 个人分别出生在 1 月到 12 月，就没有两人同月。物体数等于抽屉数，没有「多出来」，所以不能保证。</div></details>
+      <p class="small muted print-only">动笔验证参考（做完再看）：1. 3 个。　2. 不一定，12 个人分别出生在 1 月到 12 月即可。</p>
+    </div>
+  </aside>
+  <div class="body">
+    <h2 data-anim>读一读：先看一个午饭时就能做的推理</h2>
+    <p data-anim>我们班有 40 个人，谁也没统计过生日。但我敢肯定：<strong>一定有两个人在同一个月过生日。</strong></p>
+    <p data-anim>把 12 个月看成 12 个抽屉，每个人按出生月份放进对应的抽屉。假如每个月都只有 3 个人或更少，全班最多 36 人，和 40 人矛盾。所以一定有某个月至少 4 个人，「两人同月」就更不用说了。</p>
+    <p data-anim>这个推理没有用到任何一个人的生日，却对任何一个 40 人的班级都成立。「一定」的意思就是：<strong>不管怎么分，都逃不掉。</strong></p>
+    <h3 data-anim>两种说法</h3>
+    <ul data-anim>
+      <li><strong>简单形式</strong>：n + 1 个物体放进 n 个抽屉，一定有一个抽屉里至少有 2 个。</li>
+      <li><strong>平均形式</strong>：k × n + 1 个物体放进 n 个抽屉，一定有一个抽屉里至少有 k + 1 个。</li>
+      <li><strong>更一般的说法</strong>：物体数除以抽屉数，商 q 余 r（r 不为 0），一定有一个抽屉里至少有 q + 1 个。上面的 40 ÷ 12 = 3 余 4，所以至少 4 人。</li>
+    </ul>
+    <h3 data-anim>为什么成立：反证法</h3>
+    <p data-anim>假设每个抽屉里都最多 k 个，那么总数最多 k × n 个，比 k × n + 1 少，这和「有 k × n + 1 个物体」矛盾。所以假设不成立。这种「先假设结论不成立，再推出矛盾」的证法叫<strong>反证法</strong>，它是抽屉原理的证明核心，也是你写证明题时最该用的格式。</p>
+    <h3 data-anim>三个容易踩的坑</h3>
+    <ul data-anim>
+      <li>「保证」不是「可能」。要保证，就得经得起最倒霉的情况。</li>
+      <li>抽屉要数对。同月过生日是 12 个抽屉，同一天过生日是 366 个抽屉。</li>
+      <li>物体和抽屉都不一定写在题目里。例如「任意 4 个整数」：物体是 4 个数，抽屉是除以 3 的余数 0、1、2。</li>
+    </ul>
   </div>
 </section>
 
-<section class="card" id="warm">
-  <h2>二、热身 <span class="sub">8 分钟 · 判断写理由，选择圈答案</span></h2>
-  <ol class="judge">
-    <li>
-      <label class="done"><input type="checkbox" data-k="p1">完成</label>
-      <span class="stmt"><b>1.</b> 任意 13 个人中，一定有两人出生在同一个月。</span>
-      <span class="marks">□ 正确　□ 错误</span>
-      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由：</span></div>
-    </li>
-    <li>
-      <label class="done"><input type="checkbox" data-k="p2">完成</label>
-      <span class="stmt"><b>2.</b> 任意 12 个人中，一定有两人出生在同一个月。</span>
-      <span class="marks">□ 正确　□ 错误</span>
-      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由：</span></div>
-    </li>
-    <li>
-      <label class="done"><input type="checkbox" data-k="p3">完成</label>
-      <span class="stmt"><b>3.</b> 任意 3 个整数中，一定有两个数的和是偶数。</span>
-      <span class="marks">□ 正确　□ 错误</span>
-      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由（提示：想想奇偶）：</span></div>
-    </li>
-    <li>
-      <label class="done"><input type="checkbox" data-k="p4">完成</label>
-      <span class="stmt"><b>4.</b> 袋中红、黄、蓝三色球各 5 个，任意摸出 9 个球，一定有 4 个球同色。</span>
-      <span class="marks">□ 正确　□ 错误</span>
-      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由（提示：先想最倒霉的情况）：</span></div>
-    </li>
-  </ol>
-
-  <article class="prob" id="p5">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p5">完成</label><h5><span class="no">5</span>黑暗中摸袜子<span class="tag t-choice">选择</span> <span class="stars">★</span></h5></div>
-    <p>抽屉里有红、白、黄三色袜子各 6 只（不分左右）。关灯后随便摸，至少摸出几只，才能<strong>保证</strong>有一双同色的袜子？</p>
-    <p class="marks">A. 2　　B. 3　　C. 4　　D. 5</p>
-    <div class="write w1"><span class="ph">理由：</span></div>
-  </article>
-
-  <article class="prob" id="p6">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p6">完成</label><h5><span class="no">6</span>班级里的「一定」<span class="tag t-choice">选择</span> <span class="stars">★★</span></h5></div>
-    <p>某班有 45 名学生。下面四句话中，<strong>一定</strong>正确的是哪一句？</p>
-    <p class="marks">A. 一定有两人同一天过生日<br>B. 一定有某个月至少有 4 人过生日<br>C. 一定有某个月恰好有 4 人过生日<br>D. 一定有 5 人在同一周过生日</p>
-    <div class="write w2"><span class="ph">理由（另外三句为什么不一定？各写一句）：</span></div>
-  </article>
+<section class="how" aria-label="做题三步">
+  <div class="half left">
+    <p class="clause" id="how-clause">先数物体是什么。</p>
+    <p class="note" id="how-note">人、数、球、袜子，也可能是「两个人之间的关系」。它得比抽屉多，才有「一定」可言。</p>
+    <ol class="how-print">
+      <li>找物体：题目里「多出来」的那个东西，可能是人、数、球、袜子，也可能是两个人之间的关系。</li>
+      <li>造抽屉：把物体按某个特征分类——月份、颜色、余数、奇偶。抽屉常常是藏起来的，要自己造。</li>
+      <li>算一算：要保证某个抽屉里有 k 个，物体数就要超过 n × (k − 1)；反过来问「至少要几个」，就先想最倒霉的情况。</li>
+      <li>给出反例：说「至少 n + 1 个才够」，要同时给出 n 个不够的例子。</li>
+    </ol>
+  </div>
+  <div class="half right">
+    <div class="frag stage-frag" data-ui aria-live="polite">
+      <div class="inst-head"><b>十二个抽屉</b><span id="stage-cap">物体：13 个球；抽屉：12 个</span></div>
+      <div class="drawers" id="stage-drawers"></div>
+      <div class="readout" id="stage-readout"></div>
+    </div>
+  </div>
+  <div class="slider-row">
+    <input type="range" id="how-range" min="0" max="3" step="1" value="0" aria-label="做题三步：拖动或用方向键切换阶段">
+    <div class="stops" id="how-stops"><span class="on">找物体</span><span>造抽屉</span><span>算一算</span><span>给反例</span></div>
+  </div>
 </section>
 
-<section class="card" id="basic">
-  <h2>三、基础闯关 <span class="sub">20 分钟 · 第 7 到 10 题，写出过程</span></h2>
-
-  <article class="prob" id="p7">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p7">完成</label><h5><span class="no">7</span>摸球<span class="tag t-fill">填空 · 最不利</span> <span class="stars">★★</span></h5></div>
-    <p>袋中有红球 8 个、黄球 7 个、蓝球 5 个，形状相同。至少摸出 ______ 个球，才能保证有 6 个球颜色相同。</p>
-    <div class="write w2"><span class="ph">写出你的想法：最倒霉的情况是什么？一共摸了几个？再摸 1 个会怎样？</span></div>
-    <details class="hint"><summary>提示</summary><div class="body">先让每种颜色都摸到 5 个而凑不成 6 个，这时一共摸了几个？注意蓝球只有 5 个，全摸走也只有 5 个。</div></details>
-  </article>
-
-  <article class="prob" id="p8">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p8">完成</label><h5><span class="no">8</span>藏在整数里的抽屉<span class="tag t-proof">证明 · 造抽屉</span> <span class="stars">★★</span></h5></div>
-    <p>任意给出 4 个整数，证明：其中一定有两个数，它们的<strong>差</strong>是 3 的倍数。</p>
-    <p><strong>追问</strong>：把「4 个整数」换成「2027 个整数」，把「3 的倍数」换成「2026 的倍数」，结论还成立吗？为什么？</p>
-    <div class="write w3"><span class="ph">证明（物体是什么？抽屉是什么？为什么结论成立？）</span></div>
-    <div class="write w2"><span class="ph">追问</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">一个整数除以 3，余数只可能是 0、1、2 三种。这三种余数就是 3 个抽屉。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">两个数除以 3 的余数相同，那么它们的差除以 3 就余 0。4 个数放进 3 个抽屉，一定有两个数在同一个抽屉里。追问只需把「3」换成「2026」，把「4」换成「2027」。</div></details>
-  </article>
-
-  <article class="prob" id="p9">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p9">完成</label><h5><span class="no">9</span>反过来想<span class="tag t-build">构造 · 反例</span> <span class="stars">★★</span></h5></div>
-    <p>把 10 个苹果放进 4 个盘子（盘子可以空着）。</p>
-    <ol>
-      <li>一定有一个盘子里至少有几个苹果？</li>
-      <li>给出一种放法，使得<strong>没有</strong>任何一个盘子超过 3 个。</li>
-      <li>要想保证有一个盘子至少放 4 个，至少需要几个苹果？</li>
-    </ol>
-    <div class="write w1"><span class="ph">(1)</span></div>
-    <div class="write w1"><span class="ph">(2) 四个盘子分别放：____　____　____　____</span></div>
-    <div class="write w1"><span class="ph">(3)</span></div>
-    <details class="hint"><summary>提示</summary><div class="body">(1) 先把 10 写成「几个 4 再加余数」的形式，余下的苹果不管放进哪个盘子会怎样？(3) 想让每个盘子都「不到 4 个」，每个盘子最多能放几个？4 个盘子一共最多放几个？再来 1 个呢？</div></details>
-  </article>
-
-  <article class="prob" id="p10">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p10">完成</label><h5><span class="no">10</span>小华哪里错了<span class="tag t-debug">找错 · 说理</span> <span class="stars">★★</span></h5></div>
-    <p>小华说：「我们班有 40 个人，所以班里一定有两个人在同一天过生日。」</p>
-    <ol>
-      <li>这句话对吗？</li>
-      <li>写出这道题里的「物体」和「抽屉」各是什么，各有几个。</li>
-      <li>要想「保证」这个结论，全班至少要有多少人？</li>
-    </ol>
-    <div class="write w1"><span class="ph">(1)</span></div>
-    <div class="write w1"><span class="ph">(2) 物体：　　　　　　　　抽屉：　　　　　　　　抽屉数：</span></div>
-    <div class="write w1"><span class="ph">(3)</span></div>
-    <details class="hint"><summary>提示</summary><div class="body">「同一个月」是把 12 个月当抽屉；「同一天」要把一年里的每一天当抽屉。一年最多有多少天？40 比这个数多吗？</div></details>
-  </article>
+<section class="plan" id="plan">
+  <div class="col">
+    <h2 data-anim>60 分钟怎么用</h2>
+    <p class="rule" data-anim>规则只有一条：<strong>先自己想 2 分钟，再看提示。</strong>提示分两级：第一级只提醒方向，第二级才说步骤。答案不在这份学习单上，做完交给老师。</p>
+    <div data-anim>
+      <div class="row"><span class="dot"></span><span class="name">读一读<small>读完原理，完成「动笔验证」2 小题</small></span><span class="val">0 – 10 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">热身<small>判断 4 题 + 选择 2 题，每题写一句理由</small></span><span class="val">10 – 18 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">基础<small>第 7 到 10 题，写出过程</small></span><span class="val">18 – 38 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">拓展<small>第 11 到 14 题，至少选 1 题</small></span><span class="val">38 – 53 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">整理<small>一句话总结 + 自评</small></span><span class="val">53 – 60 分钟</span></div>
+      <p class="group">课后</p>
+      <div class="row after"><span class="dot"></span><span class="name">编程题<small>第 15 到 17 题必做，第 18 题选做；先在纸上写，有电脑再运行核对</small></span><span class="val">约 20 分钟</span></div>
+    </div>
+  </div>
 </section>
 
-<section class="card" id="ext">
-  <h2>四、拓展挑战 <span class="sub">15 分钟 · 至少选 1 题；做不出来，也把思路写下来</span></h2>
+<div class="tiers">
+  <nav class="tabs" aria-label="三个梯队">
+    <a href="#warm" data-tab="warm">热身<small>10 – 18 分钟</small></a>
+    <a href="#basic" data-tab="basic">基础<small>18 – 38 分钟</small></a>
+    <a href="#ext" data-tab="ext">拓展<small>38 – 53 分钟</small></a>
+    <button type="button" class="th" id="btn-hints">展开全部提示</button>
+    <span class="prog" id="prog"></span>
+  </nav>
+  <div class="tier-col">
+  <section class="tier" id="warm">
+    <h2 data-anim><span class="soft">先分清「一定」和「可能」</span>热身</h2>
+    <p class="when" data-anim>10 – 18 分钟 · 判断写理由，选择圈答案</p>
 
-  <article class="prob" id="p11">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p11">完成</label><h5><span class="no">11</span>朋友关系网<span class="tag t-proof">拓展 · 关系也是物体</span> <span class="stars">★★★</span></h5></div>
-    <p>6 个同学，任意两个人要么是朋友，要么不是朋友，只有这两种关系。证明：<strong>一定有 3 个人，他们两两都是朋友，或者两两都不是朋友。</strong></p>
-    <p><strong>延伸</strong>：换成 5 个同学，这个结论还一定成立吗？如果不成立，试着画一张 5 个人的「关系图」推翻它（用实线表示朋友，虚线表示不是朋友）。</p>
-    <div class="write w3"><span class="ph">证明（先盯住一个人 A，看他和其余 5 个人的关系）</span></div>
-    <div class="write w2"><span class="ph">延伸 · 5 个人的反例（画图或描述）</span></div>
-    <details class="labbox"><summary>实验台：染一染 6 个人的关系图，能不能躲开同色三角形</summary>
-      <div class="lab" id="lab-graph">
-        <div class="lab-head"><span class="sub">点一条边切换「朋友 / 不是朋友」（红 / 蓝），同色的三角形会被自动涂出来</span><span class="badge" id="graph-badge" style="margin-left:auto"></span></div>
-        <div class="graph-wrap">
-          <svg id="graph" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="关系图实验台"></svg>
-          <div>
-            <div class="lab-row"><span class="sub">人数：</span><button type="button" class="lab-btn on" data-n="6">6 人</button><button type="button" class="lab-btn" data-n="5">5 人</button></div>
-            <div class="lab-row"><button type="button" class="lab-btn primary" id="graph-random">随机染一染</button><button type="button" class="lab-btn" id="graph-clear">全部涂红</button></div>
-            <p class="sub" id="graph-info"></p>
-            <p class="sub">红边 = 朋友，蓝边 = 不是朋友。6 个人时怎么染都至少有一个同色三角形；换成 5 个人，试试能不能做到 0 个。</p>
-          </div>
-        </div>
+    <article class="prob" id="p1">
+      <div class="pnum">1</div>
+      <div class="pbody"><h3>同一个月过生日</h3><p>任意 13 个人中，一定有两人出生在同一个月。</p><p class="marks">□ 正确　□ 错误</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p1">完成</label></div>
+    </article>
+    <article class="prob" id="p2">
+      <div class="pnum">2</div>
+      <div class="pbody"><h3>12 个人呢</h3><p>任意 12 个人中，一定有两人出生在同一个月。</p><p class="marks">□ 正确　□ 错误</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p2">完成</label></div>
+    </article>
+    <article class="prob" id="p3">
+      <div class="pnum">3</div>
+      <div class="pbody"><h3>两个数的和是偶数</h3><p>任意 3 个整数中，一定有两个数的和是偶数。</p><p class="marks">□ 正确　□ 错误</p><p class="muted small">想想奇偶。</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p3">完成</label></div>
+    </article>
+    <article class="prob" id="p4">
+      <div class="pnum">4</div>
+      <div class="pbody"><h3>9 个球里有 4 个同色</h3><p>袋中红、黄、蓝三色球各 5 个，任意摸出 9 个球，一定有 4 个球同色。</p><p class="marks">□ 正确　□ 错误</p><p class="muted small">先想最倒霉的情况。</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p4">完成</label></div>
+    </article>
+    <article class="prob" id="p5">
+      <div class="pnum">5</div>
+      <div class="pbody"><h3>黑暗中摸袜子</h3><p>抽屉里有红、白、黄三色袜子各 6 只（不分左右）。关灯后随便摸，至少摸出几只，才能<strong>保证</strong>有一双同色的袜子？</p><p>A. 2　　B. 3　　C. 4　　D. 5</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">选择<label><input type="checkbox" data-k="p5">完成</label></div>
+    </article>
+    <article class="prob" id="p6">
+      <div class="pnum">6</div>
+      <div class="pbody"><h3>班级里的「一定」</h3><p>某班有 45 名学生。下面四句话中，<strong>一定</strong>正确的是哪一句？</p><p>A. 一定有两人同一天过生日<br>B. 一定有某个月至少有 4 人过生日<br>C. 一定有某个月恰好有 4 人过生日<br>D. 一定有 5 人在同一周过生日</p><p class="muted small">另外三句为什么不一定？各写一句。</p><div class="lines l3"><i></i><i></i><i></i></div></div>
+      <div class="pmeta">选择<label><input type="checkbox" data-k="p6">完成</label></div>
+    </article>
+  </section>
+
+  <section class="tier" id="basic">
+    <h2 data-anim><span class="soft">学会自己「造抽屉」</span>基础</h2>
+    <p class="when" data-anim>18 – 38 分钟 · 第 7 到 10 题，写出过程</p>
+
+    <article class="prob" id="p7">
+      <div class="pnum">7</div>
+      <div class="pbody">
+        <h3>摸球</h3>
+        <p>袋中有红球 8 个、黄球 7 个、蓝球 5 个，形状相同。至少摸出 ______ 个球，才能保证有 6 个球颜色相同。</p>
+        <p class="muted small">写出你的想法：最倒霉的情况是什么？一共摸了几个？再摸 1 个会怎样？</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示</summary><div class="hint-body">先让每种颜色都摸到 5 个而凑不成 6 个，这时一共摸了几个？注意蓝球只有 5 个，全摸走也只有 5 个。</div></details>
       </div>
-    </details>
-    <details class="hint"><summary>提示 1</summary><div class="body">A 和其他 5 个人的关系只有「朋友」「不是朋友」两类。5 条关系放进 2 个抽屉，一定有一个抽屉里至少有几条？</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">设 A 和 B、C、D 三人都是朋友。再看 B、C、D 之间的关系：只要有一对是朋友，结论就成立；如果一对朋友都没有，B、C、D 两两不是朋友，结论也成立。</div></details>
-  </article>
+      <div class="pmeta">填空 · 最不利<label><input type="checkbox" data-k="p7">完成</label></div>
+    </article>
+    <article class="prob" id="p8">
+      <div class="pnum">8</div>
+      <div class="pbody">
+        <h3>藏在整数里的抽屉</h3>
+        <p>任意给出 4 个整数，证明：其中一定有两个数，它们的<strong>差</strong>是 3 的倍数。</p>
+        <p><strong>追问</strong>：把「4 个整数」换成「2027 个整数」，把「3 的倍数」换成「2026 的倍数」，结论还成立吗？为什么？</p>
+        <p class="muted small">证明（物体是什么？抽屉是什么？为什么结论成立？）</p>
+        <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="muted small">追问</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">一个整数除以 3，余数只可能是 0、1、2 三种。这三种余数就是 3 个抽屉。</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">两个数除以 3 的余数相同，那么它们的差除以 3 就余 0。4 个数放进 3 个抽屉，一定有两个数在同一个抽屉里。追问只需把「3」换成「2026」，把「4」换成「2027」。</div></details>
+      </div>
+      <div class="pmeta">证明 · 造抽屉<label><input type="checkbox" data-k="p8">完成</label></div>
+    </article>
+    <article class="prob" id="p9">
+      <div class="pnum">9</div>
+      <div class="pbody">
+        <h3>反过来想</h3>
+        <p>把 10 个苹果放进 4 个盘子（盘子可以空着）。</p>
+        <ol><li>一定有一个盘子里至少有几个苹果？</li><li>给出一种放法，使得<strong>没有</strong>任何一个盘子超过 3 个。</li><li>要想保证有一个盘子至少放 4 个，至少需要几个苹果？</li></ol>
+        <p class="muted small">(1)</p><div class="lines l1"><i></i></div>
+        <p class="muted small">(2) 四个盘子分别放：____　____　____　____</p><div class="lines l1"><i></i></div>
+        <p class="muted small">(3)</p><div class="lines l1"><i></i></div>
+        <details class="hint"><summary>提示</summary><div class="hint-body">(1) 先把 10 写成「几个 4 再加余数」的形式，余下的苹果不管放进哪个盘子会怎样？(3) 想让每个盘子都「不到 4 个」，每个盘子最多能放几个？4 个盘子一共最多放几个？再来 1 个呢？</div></details>
+      </div>
+      <div class="pmeta">构造 · 反例<label><input type="checkbox" data-k="p9">完成</label></div>
+    </article>
+    <article class="prob" id="p10">
+      <div class="pnum">10</div>
+      <div class="pbody">
+        <h3>小华哪里错了</h3>
+        <p>小华说：「我们班有 40 个人，所以班里一定有两个人在同一天过生日。」</p>
+        <ol><li>这句话对吗？</li><li>写出这道题里的「物体」和「抽屉」各是什么，各有几个。</li><li>要想「保证」这个结论，全班至少要有多少人？</li></ol>
+        <p class="muted small">(1)</p><div class="lines l1"><i></i></div>
+        <p class="muted small">(2) 物体：　　　　　　　　抽屉：　　　　　　　　抽屉数：</p><div class="lines l1"><i></i></div>
+        <p class="muted small">(3)</p><div class="lines l1"><i></i></div>
+        <details class="hint"><summary>提示</summary><div class="hint-body">「同一个月」是把 12 个月当抽屉；「同一天」要把一年里的每一天当抽屉。一年最多有多少天？40 比这个数多吗？</div></details>
+      </div>
+      <div class="pmeta">找错 · 说理<label><input type="checkbox" data-k="p10">完成</label></div>
+    </article>
+  </section>
 
-  <article class="prob" id="p12">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p12">完成</label><h5><span class="no">12</span>三堆余数<span class="tag t-proof">拓展 · 按余数分堆</span> <span class="stars">★★★</span></h5></div>
-    <p>任意给出 5 个整数，证明：<strong>一定有 3 个数，它们的和是 3 的倍数。</strong></p>
-    <div class="write w3"><span class="ph">证明（按除以 3 的余数把 5 个数分堆，分几种情况讨论）</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">按余数 0、1、2 把 5 个数分成三堆。如果某一堆有 3 个或更多，从这一堆里任取 3 个，它们的和余几？</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">如果每堆最多 2 个，三堆的总数是 5，会不会有某一堆是空的？（如果一堆空着，另外两堆要装 5 个数，必有一堆不少于 3 个。）所以三堆都不空，各取一个数，它们的和是 0 + 1 + 2 = 3 的形式，余 0。</div></details>
-  </article>
+  <section class="tier" id="ext">
+    <h2 data-anim><span class="soft">把原理用到关系网和整数里</span>拓展</h2>
+    <p class="when" data-anim>38 – 53 分钟 · 第 11 到 14 题，至少选 1 题；做不出来，也把思路写下来</p>
 
-  <article class="prob" id="p13">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p13">完成</label><h5><span class="no">13</span>用程序验证「保证」<span class="tag t-code">编程 · 枚举</span> <span class="stars">★★</span></h5></div>
-    <p>下面的程序把 4 个物体放进 3 个抽屉的<strong>所有</strong>放法都试了一遍，数一数有多少种放法「没有任何抽屉里达到 2 个」。</p>
+    <article class="prob" id="p11">
+      <div class="pnum">11</div>
+      <div class="pbody">
+        <h3>朋友关系网</h3>
+        <p>6 个同学，任意两个人要么是朋友，要么不是朋友，只有这两种关系。证明：<strong>一定有 3 个人，他们两两都是朋友，或者两两都不是朋友。</strong></p>
+        <p><strong>延伸</strong>：换成 5 个同学，这个结论还一定成立吗？如果不成立，试着画一张 5 个人的「关系图」推翻它（用实线表示朋友，虚线表示不是朋友）。</p>
+        <p class="muted small">证明（先盯住一个人 A，看他和其余 5 个人的关系）</p>
+        <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="muted small">延伸 · 5 个人的反例（画图或描述）</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="labbox" data-ui><summary>实验台：染一染 6 个人的关系图，能不能躲开同色三角形</summary>
+          <div class="lab" id="lab-graph">
+            <div class="graph-wrap">
+              <svg id="graph" viewBox="0 0 300 300" role="img" aria-label="关系图实验台"></svg>
+              <div>
+                <div class="lab-head"><span class="muted">人数：</span><button type="button" class="inst-btn on" data-n="6">6 人</button><button type="button" class="inst-btn" data-n="5">5 人</button></div>
+                <div class="lab-head"><button type="button" class="inst-btn primary" id="graph-random">随机染一染</button><button type="button" class="inst-btn" id="graph-clear">全部涂红</button></div>
+                <div class="readout light" id="graph-badge"></div>
+                <p class="legend">点一条边切换「朋友 / 不是朋友」（红 / 蓝），同色的三角形会被自动涂出来。6 个人怎么染都躲不开；换成 5 个人，试试能不能做到 0 个。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">A 和其他 5 个人的关系只有「朋友」「不是朋友」两类。5 条关系放进 2 个抽屉，一定有一个抽屉里至少有几条？</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">设 A 和 B、C、D 三人都是朋友。再看 B、C、D 之间的关系：只要有一对是朋友，结论就成立；如果一对朋友都没有，B、C、D 两两不是朋友，结论也成立。</div></details>
+      </div>
+      <div class="pmeta">拓展 · 关系也是物体<label><input type="checkbox" data-k="p11">完成</label></div>
+    </article>
+    <article class="prob" id="p12">
+      <div class="pnum">12</div>
+      <div class="pbody">
+        <h3>三堆余数</h3>
+        <p>任意给出 5 个整数，证明：<strong>一定有 3 个数，它们的和是 3 的倍数。</strong></p>
+        <p class="muted small">证明（按除以 3 的余数把 5 个数分堆，分几种情况讨论）</p>
+        <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">按余数 0、1、2 把 5 个数分成三堆。如果某一堆有 3 个或更多，从这一堆里任取 3 个，它们的和余几？</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">如果每堆最多 2 个，三堆的总数是 5，会不会有某一堆是空的？（如果一堆空着，另外两堆要装 5 个数，必有一堆不少于 3 个。）所以三堆都不空，各取一个数，它们的和是 0 + 1 + 2 = 3 的形式，余 0。</div></details>
+      </div>
+      <div class="pmeta">拓展 · 按余数分堆<label><input type="checkbox" data-k="p12">完成</label></div>
+    </article>
+    <article class="prob" id="p13">
+      <div class="pnum">13</div>
+      <div class="pbody">
+        <h3>用程序验证「保证」</h3>
+        <p>下面的程序把 4 个物体放进 3 个抽屉的<strong>所有</strong>放法都试了一遍，数一数有多少种放法「没有任何抽屉里达到 2 个」。</p>
 <pre class="code"><code>from itertools import product
 
 def has_pair(placement):
@@ -418,66 +683,65 @@ for placement in product(range(3), repeat=4):
     if not has_pair(placement):
         bad += 1
 print(total, bad)</code></pre>
-    <ol>
-      <li>程序会输出什么？</li>
-      <li>把 <code>repeat=4</code> 改成 <code>repeat=3</code>，程序又会输出什么？这时被计入 <code>bad</code> 的放法长什么样？</li>
-      <li>用一句话说明：这个程序怎样帮助我们理解「至少要 4 个才能保证」？</li>
-    </ol>
-    <div class="write w1"><span class="ph">(1)</span></div>
-    <div class="write w1"><span class="ph">(2)</span></div>
-    <div class="write w2"><span class="ph">(3)</span></div>
-    <details class="hint"><summary>提示</summary><div class="body"><code>product(range(3), repeat=4)</code> 枚举的是「4 个物体各自放进哪个抽屉」的所有可能，每个物体有 3 种选择，所以一共有 3 × 3 × 3 × 3 种。<code>placement.count(d)</code> 数的是放进抽屉 d 的物体个数。没有电脑也能算：想一想 3 个物体放进 3 个抽屉，要让每个抽屉都只有 1 个，有几种放法？</div></details>
-  </article>
+        <ol><li>程序会输出什么？</li><li>把 <code>repeat=4</code> 改成 <code>repeat=3</code>，程序又会输出什么？这时被计入 <code>bad</code> 的放法长什么样？</li><li>用一句话说明：这个程序怎样帮助我们理解「至少要 4 个才能保证」？</li></ol>
+        <p class="muted small">(1)</p><div class="lines l1"><i></i></div>
+        <p class="muted small">(2)</p><div class="lines l1"><i></i></div>
+        <p class="muted small">(3)</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示</summary><div class="hint-body"><code>product(range(3), repeat=4)</code> 枚举的是「4 个物体各自放进哪个抽屉」的所有可能，每个物体有 3 种选择，所以一共有 3 × 3 × 3 × 3 种。<code>placement.count(d)</code> 数的是放进抽屉 d 的物体个数。没有电脑也能算：想一想 3 个物体放进 3 个抽屉，要让每个抽屉都只有 1 个，有几种放法？</div></details>
+      </div>
+      <div class="pmeta">编程 · 枚举<label><input type="checkbox" data-k="p13">完成</label></div>
+    </article>
+    <article class="prob" id="p14">
+      <div class="pnum">14</div>
+      <div class="pbody">
+        <h3>自己出一道题</h3>
+        <p>请你自己编一道抽屉原理题，要求：</p>
+        <ol><li>写清「物体是什么、抽屉是什么、至少要几个才能保证什么」。</li><li>说明为什么你的数字<strong>不能再小</strong>：给出少一个时失败的例子。</li><li>做完和同桌交换，看同桌能不能找出你藏起来的「抽屉」。</li></ol>
+        <p class="muted small">我的题目：</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">物体：　　　　　　　　抽屉：　　　　　　　　结论：</p><div class="lines l1"><i></i></div>
+        <p class="muted small">为什么不能再小：</p><div class="lines"><i></i><i></i></div>
+      </div>
+      <div class="pmeta">开放 · 出题人<label><input type="checkbox" data-k="p14">完成</label></div>
+    </article>
+  </section>
+  </div>
+</div>
 
-  <article class="prob" id="p14">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p14">完成</label><h5><span class="no">14</span>自己出一道题<span class="tag t-open">开放 · 出题人</span> <span class="stars">★★★</span></h5></div>
-    <p>请你自己编一道抽屉原理题，要求：</p>
-    <ol>
-      <li>写清「物体是什么、抽屉是什么、至少要几个才能保证什么」。</li>
-      <li>说明为什么你的数字<strong>不能再小</strong>：给出少一个时失败的例子。</li>
-      <li>做完和同桌交换，看同桌能不能找出你藏起来的「抽屉」。</li>
-    </ol>
-    <div class="write w2"><span class="ph">我的题目：</span></div>
-    <div class="write w1"><span class="ph">物体：　　　　　　　　抽屉：　　　　　　　　结论：</span></div>
-    <div class="write w2"><span class="ph">为什么不能再小：</span></div>
-  </article>
-</section>
-
-<section class="card" id="wrap">
-  <h2>五、整理 <span class="sub">7 分钟 · 不看前面，自己写</span></h2>
-  <p><strong>1. 一句话写出抽屉原理：</strong></p>
-  <div class="write w2"><span class="ph">作答区</span></div>
-  <p><strong>2. 这节课我学会的「造抽屉」办法有（例如：按余数分、按奇偶分……）：</strong></p>
-  <div class="write w2"><span class="ph">作答区</span></div>
-  <p><strong>3. 我还没懂的：</strong></p>
-  <div class="write w2"><span class="ph">作答区</span></div>
-  <ul class="self">
-    <li><label><input type="checkbox" data-k="s1">热身 6 题全对</label></li>
-    <li><label><input type="checkbox" data-k="s2">基础闯关做了 3 题以上</label></li>
-    <li><label><input type="checkbox" data-k="s3">挑战了至少 1 道拓展题</label></li>
-    <li><label><input type="checkbox" data-k="s4">我能把第 8 题讲给同桌听</label></li>
-    <li><label><input type="checkbox" data-k="s5">编程题至少做了 1 题，并核对过输出</label></li>
-  </ul>
-  <h3>做完想去哪儿</h3>
-  <div class="links">
-    <a href="../olympiad/week-13.html"><b>第 3 阶 · 第 13 周 抽屉原理</b><small>再来 4 道「至少摸几个」，把最不利原则练熟</small></a>
-    <a href="../每周一页/第14周_概率与期望.html"><b>第 4 阶 · 第 14 周 概率与期望</b><small>「一定」和「很可能」差多远？做完第 10 题再点开看</small></a>
-    <a href="../每周一页/补充A5_周期问题与取余.html"><b>补充 A5 · 周期问题与取余</b><small>第 8 题用到的余数，还有更多用处</small></a>
-    <a href="../roadmap.html"><b>四阶路线图</b><small>看看抽屉原理在整条数学路线上的位置</small></a>
-    <a href="../../practice.html"><b>编程闯关 · 学生练习目录</b><small>更多「读入 → 处理 → 输出」的编程练习</small></a>
+<section class="cta" id="wrap">
+    <h2 class="close-line">一定有，<br>就是逃不掉。</h2>
+    <p class="sub close-sub" data-anim>53 – 60 分钟，整理：把这句话填完，勾选你做到的，存在本机。</p>
+  <div class="close-line">
+    <div class="cta-print">
+      <p>把 ______ 个物体放进 ______ 个抽屉，一定有一个抽屉里至少 ______ 个。</p>
+      <p>我还没懂的：</p><div class="lines"><i></i><i></i><i></i></div>
+      <p>□ 热身全对　□ 基础 3 题　□ 拓展 1 题　□ 编程题 1 题　□ 能把第 8 题讲给同桌听</p>
+    </div>
+  </div>
+  <div class="frag dialog" data-ui>
+    <p class="dlg-title">用一句话写出抽屉原理</p>
+    <p class="fill">把<span class="blank" contenteditable="true" data-ph="　" data-blank="b1"></span>个物体放进<span class="blank" contenteditable="true" data-ph="　" data-blank="b2"></span>个抽屉，一定有一个抽屉里至少<span class="blank" contenteditable="true" data-ph="　" data-blank="b3"></span>个。</p>
+    <div class="seg">
+      <label><input type="checkbox" data-k="s1">热身全对</label>
+      <label><input type="checkbox" data-k="s2">基础 3 题</label>
+      <label><input type="checkbox" data-k="s3">拓展 1 题</label>
+      <label><input type="checkbox" data-k="s4">能讲给同桌听</label>
+      <label><input type="checkbox" data-k="s5">编程题 1 题</label>
+    </div>
+    <p class="dlg-note">还没懂的：<span class="blank wide" contenteditable="true" data-ph="写在这里" data-blank="q"></span></p>
+    <button type="button" class="dlg-btn" id="wrap-save">存到本机</button><span class="dlg-saved" id="wrap-saved"></span>
   </div>
 </section>
 
-<section class="card" id="code">
-  <h2>六、编程题 <span class="sub">课后或机房约 20 分钟 · 第 15 到 17 题必做，第 18 题选做</span></h2>
-  <p class="note">每题给出「读入」「输出」和几组测试数据。先把程序写在作答区；有电脑时复制到 IDLE，按测试组逐个运行，输出和「预期输出」一致才算通过。四道题分别是第 7、8、6、5 题的程序版。</p>
+<section class="chapter" id="code">
+  <h2 data-anim>编程题：把「保证」和「最倒霉」写成程序</h2>
+  <p class="intro" data-anim>课后或机房约 20 分钟，第 15 到 17 题必做，第 18 题选做。先把程序写在纸上；有电脑时复制到 IDLE，按测试组逐个运行，输出和「预期输出」一致才算通过。四道题分别是第 7、8、6、5 题的程序版。</p>
 
   <article class="prob" id="p15">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p15">完成</label><h5><span class="no">15</span>至少摸几个<span class="tag t-code">编程 · 最不利公式</span> <span class="stars">★★</span></h5></div>
-    <p>读入：第一行两个整数 n 和 k，表示有 n 种颜色、要保证 k 个球同色；第二行 n 个整数，表示每种颜色各有几个球。输出：至少摸出几个才能保证有 k 个同色；如果每种颜色都不够 k 个，输出 -1。</p>
-    <table class="tests">
-      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
-      <tbody>
+    <div class="pnum">15</div>
+    <div class="pbody">
+      <h3>至少摸几个</h3>
+      <p>读入：第一行两个整数 n 和 k，表示有 n 种颜色、要保证 k 个球同色；第二行 n 个整数，表示每种颜色各有几个球。输出：至少摸出几个才能保证有 k 个同色；如果每种颜色都不够 k 个，输出 -1。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
         <tr><td>1</td><td><pre class="io">3 6
 8 7 5</pre></td><td><pre class="io">16</pre></td></tr>
         <tr><td>2</td><td><pre class="io">3 2
@@ -486,106 +750,216 @@ print(total, bad)</code></pre>
 10 10 10 2</pre></td><td><pre class="io">12</pre></td></tr>
         <tr><td>4</td><td><pre class="io">2 3
 1 2</pre></td><td><pre class="io">-1</pre></td></tr>
-      </tbody>
-    </table>
+      </tbody></table>
 <pre class="code"><code>n, k = map(int, input().split())
 supply = list(map(int, input().split()))
 # 从这里写</code></pre>
-    <div class="write code"><span class="ph">程序（先写在这里，有电脑时誊到 IDLE 运行）</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">最倒霉的情况：每种颜色先摸到 k − 1 个。但如果这种颜色总共不到 k − 1 个，就只能全摸走。所以每种颜色最多先摸 min(个数, k − 1) 个。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">先判断「所有颜色都不到 k 个」→ 输出 -1；否则把每种颜色的 min(个数, k − 1) 加起来，再加 1。</div></details>
-    <p><strong>追问</strong>：小华的程序只有一行 <code>print(n * (k - 1) + 1)</code>。它在第 3 组会输出 13，在第 4 组会输出 5。错在哪里？</p>
-    <div class="write w1"><span class="ph">追问</span></div>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">最倒霉的情况：每种颜色先摸到 k − 1 个。但如果这种颜色总共不到 k − 1 个，就只能全摸走。所以每种颜色最多先摸 min(个数, k − 1) 个。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">先判断「所有颜色都不到 k 个」→ 输出 -1；否则把每种颜色的 min(个数, k − 1) 加起来，再加 1。</div></details>
+      <p><strong>追问</strong>：小华的程序只有一行 <code>print(n * (k - 1) + 1)</code>。它在第 3 组会输出 13，在第 4 组会输出 5。错在哪里？</p>
+      <div class="lines l1"><i></i></div>
+    </div>
+    <div class="pmeta">编程 · 最不利公式<label><input type="checkbox" data-k="p15">完成</label></div>
   </article>
 
   <article class="prob" id="p16">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p16">完成</label><h5><span class="no">16</span>同余的一对<span class="tag t-code">编程 · 余数做抽屉</span> <span class="stars">★★</span></h5></div>
-    <p>读入：第一行一个整数 m；第二行若干个整数（至少 m + 1 个，保证一定有两个数除以 m 的余数相同）。把数按顺序放进「余数抽屉」，第一个落进已经有数的抽屉时，输出一行三个数：抽屉里原有的数、新来的数、它们的差（非负）。</p>
-    <table class="tests">
-      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
-      <tbody>
+    <div class="pnum">16</div>
+    <div class="pbody">
+      <h3>同余的一对</h3>
+      <p>读入：第一行一个整数 m；第二行若干个整数（至少 m + 1 个，保证一定有两个数除以 m 的余数相同）。把数按顺序放进「余数抽屉」，第一个落进已经有数的抽屉时，输出一行三个数：抽屉里原有的数、新来的数、它们的差（非负）。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
         <tr><td>1</td><td><pre class="io">3
 10 7 25 41</pre></td><td><pre class="io">10 7 3</pre></td></tr>
         <tr><td>2</td><td><pre class="io">5
 3 8 13 2</pre></td><td><pre class="io">3 8 5</pre></td></tr>
         <tr><td>3</td><td><pre class="io">4
 2 7 10 13 1</pre></td><td><pre class="io">2 10 8</pre></td></tr>
-      </tbody>
-    </table>
+      </tbody></table>
 <pre class="code"><code>m = int(input())
 nums = list(map(int, input().split()))
 # 从这里写（可以用一个字典：余数 -&gt; 这个抽屉里已有的数）</code></pre>
-    <div class="write code"><span class="ph">程序</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">对每个数 x，先算 r = x % m。如果 r 对应的抽屉里已经有数 y，就输出 y、x、|x − y|，然后 break。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">抽屉是空的，就把 x 放进去：drawer[r] = x，继续看下一个数。用字典 drawer = {} 时，判断「r 在不在抽屉里」写 r in drawer。</div></details>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">对每个数 x，先算 r = x % m。如果 r 对应的抽屉里已经有数 y，就输出 y、x、|x − y|，然后 break。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">抽屉是空的，就把 x 放进去：drawer[r] = x，继续看下一个数。用字典 drawer = {} 时，判断「r 在不在抽屉里」写 r in drawer。</div></details>
+    </div>
+    <div class="pmeta">编程 · 余数做抽屉<label><input type="checkbox" data-k="p16">完成</label></div>
   </article>
 
   <article class="prob" id="p17">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p17">完成</label><h5><span class="no">17</span>哪个月人最多<span class="tag t-code">编程 · 数抽屉</span> <span class="stars">★★</span></h5></div>
-    <p>读入：第一行一个整数 n；第二行 n 个整数，是 n 个人各自的出生月份（1 到 12）。输出两行：第一行是人数最多的月份和这个月的人数（并列时取月份最小的）；第二行是 ⌈n ÷ 12⌉，也就是抽屉原理保证的「某个月至少有几个人」。第一行的人数必须不小于第二行。</p>
-    <table class="tests">
-      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
-      <tbody>
+    <div class="pnum">17</div>
+    <div class="pbody">
+      <h3>哪个月人最多</h3>
+      <p>读入：第一行一个整数 n；第二行 n 个整数，是 n 个人各自的出生月份（1 到 12）。输出两行：第一行是人数最多的月份和这个月的人数（并列时取月份最小的）；第二行是 ⌈n ÷ 12⌉，也就是抽屉原理保证的「某个月至少有几个人」。第一行的人数必须不小于第二行。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
         <tr><td>1</td><td><pre class="io">10
 3 3 5 7 3 12 1 5 3 9</pre></td><td><pre class="io">3 4
 1</pre></td></tr>
         <tr><td>2</td><td><pre class="io">13
 1 2 3 4 5 6 7 8 9 10 11 12 5</pre></td><td><pre class="io">5 2
 2</pre></td></tr>
-      </tbody>
-    </table>
+      </tbody></table>
 <pre class="code"><code>n = int(input())
 months = list(map(int, input().split()))
 count = [0] * 13          # count[m] 是月份 m 的人数，下标 0 不用
 # 从这里写</code></pre>
-    <div class="write code"><span class="ph">程序</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">先数：for m in months: count[m] += 1。再从 1 到 12 找最大的 count[m]，用「严格大于」来更新，并列时就会保留月份最小的那个。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">向上取整可以写成 (n + 11) // 12：10 个人时是 1，13 个人时是 2。</div></details>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">先数：for m in months: count[m] += 1。再从 1 到 12 找最大的 count[m]，用「严格大于」来更新，并列时就会保留月份最小的那个。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">向上取整可以写成 (n + 11) // 12：10 个人时是 1，13 个人时是 2。</div></details>
+    </div>
+    <div class="pmeta">编程 · 数抽屉<label><input type="checkbox" data-k="p17">完成</label></div>
   </article>
 
   <article class="prob" id="p18">
-    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p18">完成</label><h5><span class="no">18</span>枚举「3 只不够、4 只够」<span class="tag t-code">编程 · 枚举验证</span> <span class="stars">★★★</span></h5></div>
-    <p>袋里红、黄、蓝球各 2 个：<code>balls = ["红", "红", "黄", "黄", "蓝", "蓝"]</code>。对 t = 3 和 t = 4，用 <code>combinations</code> 枚举从袋里摸 t 个球的所有摸法，各输出一行三个数：t、摸法总数、其中「没有任何同色对」的摸法数。这是第 5 题的程序版，也是第 13 题的「写出来」版本。</p>
-    <table class="tests">
-      <thead><tr><th>预期输出（没有输入）</th></tr></thead>
-      <tbody><tr><td><pre class="io">3 20 8
-4 15 0</pre></td></tr></tbody>
-    </table>
+    <div class="pnum">18</div>
+    <div class="pbody">
+      <h3>枚举「3 只不够、4 只够」</h3>
+      <p>袋里红、黄、蓝球各 2 个：<code>balls = ["红", "红", "黄", "黄", "蓝", "蓝"]</code>。对 t = 3 和 t = 4，用 <code>combinations</code> 枚举从袋里摸 t 个球的所有摸法，各输出一行三个数：t、摸法总数、其中「没有任何同色对」的摸法数。</p>
+      <table class="tests"><thead><tr><th>预期输出（没有输入）</th></tr></thead><tbody><tr><td><pre class="io">3 20 8
+4 15 0</pre></td></tr></tbody></table>
 <pre class="code"><code>from itertools import combinations
 
 balls = ["红", "红", "黄", "黄", "蓝", "蓝"]
 # 从这里写：对 t = 3 和 t = 4 各枚举一遍</code></pre>
-    <div class="write code"><span class="ph">程序</span></div>
-    <details class="hint"><summary>提示 1</summary><div class="body">for draw in combinations(balls, t) 会依次给出每一种摸法，draw 是一个元组，比如 ("红", "黄", "蓝")。先数总数，再数「干净」的。</div></details>
-    <details class="hint"><summary>提示 2</summary><div class="body">判断 draw 里有没有同色对：draw.count("红") &gt;= 2 or draw.count("黄") &gt;= 2 or draw.count("蓝") &gt;= 2。三种都不满足，才算「干净」的摸法。</div></details>
-    <p><strong>追问</strong>：8 种「干净」的 3 球摸法分别是什么？为什么 4 个球时一种都没有？</p>
-    <div class="write w2"><span class="ph">追问</span></div>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">for draw in combinations(balls, t) 会依次给出每一种摸法，draw 是一个元组，比如 ("红", "黄", "蓝")。先数总数，再数「干净」的。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">判断 draw 里有没有同色对：draw.count("红") &gt;= 2 or draw.count("黄") &gt;= 2 or draw.count("蓝") &gt;= 2。三种都不满足，才算「干净」的摸法。</div></details>
+      <p><strong>追问</strong>：8 种「干净」的 3 球摸法分别是什么？为什么 4 个球时一种都没有？</p>
+      <div class="lines l3"><i></i><i></i><i></i></div>
+    </div>
+    <div class="pmeta">编程 · 枚举验证<label><input type="checkbox" data-k="p18">完成</label></div>
   </article>
 </section>
-</main>
+
+<footer class="foot">
+  <div class="tiles">
+    <div class="tile t-statement"><p>先理解，再做题。</p><small>2026 年青少年人工智能素养提升实践活动 · 备赛知识库 · 离线可用</small></div>
+    <div class="tile t-nav"><a href="../roadmap.html">四阶路线图</a><a href="学习单02_奇偶不变量_2026-12-03.html">下一单 · 奇偶不变量</a><a href="../olympiad/week-13.html">第 3 阶第 13 周 抽屉原理</a><a href="../每周一页/第14周_概率与期望.html">第 14 周 概率与期望</a><a href="../../teacher-practice.html#math">教师目录</a></div>
+    <div class="tile t-info"><b>60 + 20</b><span>分钟。A4 约 10 页，中午只需前 6 页</span></div>
+    <div class="tile t-mail"><a href="../../teacher-practice.html#math">教师版参考解答</a></div>
+    <div class="tile t-name"><p>午间学习单</p></div>
+    <a class="tile t-cta" href="../olympiad/week-13.html"><p>去练第 13 周</p><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h26M22 10l10 10-10 10" fill="none" stroke="#232323" stroke-width="4"/></svg></a>
+  </div>
+</footer>
 
 <script>
 var KEY = "mp_sheet01_v1";
 function loadState(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
 function saveState(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 var state = loadState();
+function popBadge(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+window.addEventListener("load", function () { setTimeout(function () { document.documentElement.classList.add("loaded"); }, 60); });
+
+/* ---------- 勾选与进度 ---------- */
 var boxes = document.querySelectorAll('input[type="checkbox"][data-k]');
 function refresh(){
-  var all = document.querySelectorAll('label.done input[data-k]');
+  var all = document.querySelectorAll('label input[data-k^="p"]');
   var done = 0;
   Array.prototype.forEach.call(all, function (b) { if (b.checked) { done += 1; } });
   var el = document.getElementById("prog");
-  if (el) { el.textContent = "已完成 " + done + " / " + all.length + " 题（勾选会保存在本机）"; }
+  if (el) { el.textContent = "已完成 " + done + " / " + all.length + " 题（存在本机）"; }
 }
 Array.prototype.forEach.call(boxes, function (b) {
   b.checked = !!state[b.getAttribute("data-k")];
-  b.addEventListener("change", function () {
-    state[b.getAttribute("data-k")] = b.checked;
-    saveState(state);
-    refresh();
-  });
+  b.addEventListener("change", function () { state[b.getAttribute("data-k")] = b.checked; saveState(state); refresh(); });
 });
 refresh();
+
+/* ---------- 首屏仪器：十二个抽屉 ---------- */
+function buildDrawers(el, n) {
+  el.innerHTML = ""; var ds = [];
+  for (var i = 0; i < 12; i++) { var d = document.createElement("div"); d.className = "drawer"; el.appendChild(d); ds.push(d); }
+  return ds;
+}
+(function () {
+  var el = document.getElementById("drawers"); if (!el) { return; }
+  var ds = buildDrawers(el), countEl = document.getElementById("dr-count"), result = document.getElementById("dr-result");
+  var go = document.getElementById("dr-go"), b13 = document.getElementById("dr-13"), b12 = document.getElementById("dr-12");
+  var total = 13, timer = null, running = false;
+  function reset() { if (timer) { clearInterval(timer); timer = null; } running = false; go.disabled = false; ds = buildDrawers(el); countEl.textContent = "0"; result.textContent = "还没放"; result.className = "val"; }
+  go.addEventListener("click", function () {
+    if (running) { return; }
+    reset(); running = true; go.disabled = true;
+    var placed = 0;
+    timer = setInterval(function () {
+      if (placed >= total) {
+        clearInterval(timer); timer = null; running = false; go.disabled = false;
+        var doubles = [];
+        for (var i = 0; i < 12; i++) { if (ds[i].querySelectorAll(".ball").length >= 2) { ds[i].classList.add("hit"); doubles.push(i + 1); } }
+        if (doubles.length) { result.textContent = "第 " + doubles.join("、") + " 号抽屉里有 2 个球"; result.className = "val"; }
+        else { result.textContent = "每个抽屉最多 1 个：" + total + " 个球不保证"; result.className = "val odd"; }
+        popBadge(result); return;
+      }
+      var d = ds[Math.floor(Math.random() * 12)], b = document.createElement("span"); b.className = "ball"; d.appendChild(b);
+      placed += 1; countEl.textContent = placed;
+    }, 200);
+  });
+  function setTotal(n) { total = n; b13.classList.toggle("on", n === 13); b12.classList.toggle("on", n === 12); go.textContent = "放 " + n + " 个球"; reset(); }
+  b13.addEventListener("click", function () { setTotal(13); });
+  b12.addEventListener("click", function () { setTotal(12); });
+})();
+
+/* ---------- 三步：拖动条驱动 ---------- */
+(function () {
+  var range = document.getElementById("how-range"); if (!range) { return; }
+  var clause = document.getElementById("how-clause"), note = document.getElementById("how-note"), cap = document.getElementById("stage-cap"), readout = document.getElementById("stage-readout"), stops = document.getElementById("how-stops").children;
+  var ds = buildDrawers(document.getElementById("stage-drawers"));
+  var stages = [
+    { c: "先数物体是什么。", n: "人、数、球、袜子，也可能是「两个人之间的关系」。它得比抽屉多，才有「一定」可言。", cap: "物体：13 个球；抽屉：12 个", b: [0,0,0,0,0,0,0,0,0,0,0,0], r: ["物体 <b>13</b> 个", "抽屉 <b>12</b> 个", "13 &gt; 12：<span class='val'>多出来 1 个</span>"] },
+    { c: "再造出抽屉。", n: "按月份、颜色、余数、奇偶分类。抽屉常常是题目里藏起来的，要自己造。", cap: "每个球按「放进哪个抽屉」分类", b: [0,0,0,0,0,0,0,0,0,0,0,0], r: ["抽屉：<b>12</b> 个", "抽屉的造法：<span class='val'>按位置分</span>", "别的题里可能是月份、余数、奇偶"] },
+    { c: "算一算。", n: "要保证某个抽屉里有 k 个，物体数就要超过 n × (k − 1)；反过来问「至少要几个」，就先想最倒霉的情况。", cap: "最倒霉：每个抽屉先放 1 个，共 12 个", b: [2,1,1,1,1,1,1,1,1,1,1,1], hit: [0], r: ["放了 <b>13</b> 个", "12 + 1 = 13：<span class='val'>第 1 个抽屉有 2 个</span>", "k × n + 1 = 1 × 12 + 1"] },
+    { c: "最后给出反例。", n: "说「至少 n + 1 个才够」，要同时给出 n 个不够的例子。", cap: "只放 12 个：每个抽屉 1 个", b: [1,1,1,1,1,1,1,1,1,1,1,1], hit: [], r: ["放了 <b>12</b> 个", "每个抽屉最多 1 个：<span class='val bad'>不保证</span>", "所以 13 是最小的"] }
+  ];
+  var cur = -1;
+  function show(idx) {
+    if (idx === cur) { return; }
+    cur = idx; var st = stages[idx];
+    clause.classList.add("fade");
+    setTimeout(function () { clause.textContent = st.c; note.textContent = st.n; cap.textContent = st.cap; clause.classList.remove("fade"); }, 160);
+    for (var i = 0; i < 12; i++) {
+      ds[i].innerHTML = ""; ds[i].classList.remove("hit");
+      for (var j = 0; j < st.b[i]; j++) { var b = document.createElement("span"); b.className = "ball"; ds[i].appendChild(b); }
+      if (st.hit && st.hit.indexOf(i) >= 0) { ds[i].classList.add("hit"); }
+    }
+    readout.innerHTML = "";
+    for (var k = 0; k < st.r.length; k++) { var sp = document.createElement("span"); sp.innerHTML = st.r[k]; readout.appendChild(sp); }
+    for (var m = 0; m < stops.length; m++) { stops[m].className = m === idx ? "on" : ""; }
+  }
+  range.addEventListener("input", function () { show(parseInt(range.value, 10)); });
+  show(0);
+})();
+
+/* ---------- 进入视口：分块淡入；侧栏标签跟随 ---------- */
+var anims = document.querySelectorAll("[data-anim], .tiers .prob, .chapter .prob");
+window.addEventListener("beforeprint", function () { Array.prototype.forEach.call(anims, function (a) { a.classList.add("in"); }); });
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (en.isIntersecting) {
+        var el = en.target, sib = el.parentNode.children, idx = 0;
+        for (var i = 0; i < sib.length; i++) { if (sib[i] === el) { idx = i; } }
+        el.style.transitionDelay = Math.min(idx, 5) * 70 + "ms";
+        el.classList.add("in"); io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.08 });
+  Array.prototype.forEach.call(anims, function (a) { io.observe(a); });
+} else {
+  Array.prototype.forEach.call(anims, function (a) { a.classList.add("in"); });
+}
+var tabs = document.querySelectorAll(".tabs a[data-tab]");
+if ("IntersectionObserver" in window && tabs.length) {
+  var tio = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (!en.isIntersecting) { return; }
+      var id = en.target.id;
+      Array.prototype.forEach.call(tabs, function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === id); });
+    });
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll(".tier"), function (t) { tio.observe(t); });
+}
+
+/* ---------- 提示与打印 ---------- */
 var hints = document.querySelectorAll("details.hint");
 var btnHints = document.getElementById("btn-hints");
 function anyClosed(){ return Array.prototype.some.call(hints, function (d) { return !d.open; }); }
@@ -600,78 +974,30 @@ if (btnHints) {
 var btnPrint = document.getElementById("btn-print");
 if (btnPrint) { btnPrint.addEventListener("click", function () { window.print(); }); }
 var beforePrint = {};
-window.addEventListener("beforeprint", function () {
-  Array.prototype.forEach.call(hints, function (d, i) { beforePrint[i] = d.open; d.open = true; });
-});
-window.addEventListener("afterprint", function () {
-  Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; });
-  syncHintButton();
-});
+window.addEventListener("beforeprint", function () { Array.prototype.forEach.call(hints, function (d, i) { beforePrint[i] = d.open; d.open = true; }); });
+window.addEventListener("afterprint", function () { Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; }); syncHintButton(); });
 
-/* ---------- 卡片进入视口时淡入 ---------- */
-var cards = document.querySelectorAll(".card");
-window.addEventListener("beforeprint", function () {
-  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
-});
-if ("IntersectionObserver" in window) {
-  var io = new IntersectionObserver(function (entries) {
-    Array.prototype.forEach.call(entries, function (en) {
-      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-    });
-  }, { threshold: 0.06 });
-  Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
-} else {
-  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
-}
-function popBadge(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
-
-/* ---------- 实验台：13 个球放进 12 个抽屉 ---------- */
+/* ---------- 整理：填空对话框 ---------- */
 (function () {
-  var wrap = document.getElementById("lab-drawers"); if (!wrap) { return; }
-  var el = document.getElementById("drawers"), badge = document.getElementById("drawer-badge"), go = document.getElementById("drawer-go");
-  var b13 = document.getElementById("drawer-13"), b12 = document.getElementById("drawer-12");
-  var count = 13, timer = null, running = false;
-  function build() {
-    if (timer) { clearInterval(timer); timer = null; }
-    running = false; go.disabled = false;
-    el.innerHTML = "";
-    for (var i = 0; i < 12; i++) {
-      var d = document.createElement("div"); d.className = "drawer"; d.innerHTML = '<span class="lbl">' + (i + 1) + '</span>';
-      el.appendChild(d);
-    }
-    badge.className = "badge"; badge.textContent = "还没放：0 / " + count;
-  }
-  go.addEventListener("click", function () {
-    if (running) { return; }
-    build(); running = true; go.disabled = true;
-    var placed = 0;
-    timer = setInterval(function () {
-      if (placed >= count) {
-        clearInterval(timer); timer = null; running = false; go.disabled = false;
-        var doubles = [], kids = el.children;
-        for (var i = 0; i < kids.length; i++) {
-          if (kids[i].querySelectorAll(".ball").length >= 2) { kids[i].classList.add("hit2"); doubles.push(i + 1); }
-        }
-        if (doubles.length) { badge.className = "badge even"; badge.textContent = "第 " + doubles.join("、") + " 号抽屉里有 2 个球！"; }
-        else { badge.className = "badge odd"; badge.textContent = "每个抽屉最多 1 个：" + count + " 个球不保证"; }
-        popBadge(badge);
-        return;
-      }
-      var d = el.children[Math.floor(Math.random() * 12)];
-      var b = document.createElement("span"); b.className = "ball"; d.appendChild(b);
-      placed += 1; badge.textContent = "已放 " + placed + " / " + count;
-    }, 220);
+  var dlg = document.querySelector(".dialog"); if (!dlg) { return; }
+  var blanks = dlg.querySelectorAll(".blank"), saved = state.wrap || {};
+  Array.prototype.forEach.call(blanks, function (b) {
+    var k = b.getAttribute("data-blank");
+    b.textContent = saved[k] || "";
+    b.addEventListener("input", function () { saved[k] = b.textContent; });
   });
-  function setCount(n) { count = n; b13.classList.toggle("on", n === 13); b12.classList.toggle("on", n === 12); build(); }
-  b13.addEventListener("click", function () { setCount(13); });
-  b12.addEventListener("click", function () { setCount(12); });
-  build();
+  var btn = document.getElementById("wrap-save"), msg = document.getElementById("wrap-saved");
+  btn.addEventListener("click", function () {
+    state.wrap = saved; saveState(state);
+    msg.textContent = "已保存到本机";
+    setTimeout(function () { msg.textContent = ""; }, 2000);
+  });
 })();
 
 /* ---------- 实验台：关系图染色 ---------- */
 (function () {
   var wrap = document.getElementById("lab-graph"); if (!wrap) { return; }
-  var svg = document.getElementById("graph"), badge = document.getElementById("graph-badge"), info = document.getElementById("graph-info");
+  var svg = document.getElementById("graph"), badge = document.getElementById("graph-badge");
   var bRandom = document.getElementById("graph-random"), bClear = document.getElementById("graph-clear");
   var N = 6, colors = {};
   function pts() { var a = []; for (var i = 0; i < N; i++) { var t = -Math.PI / 2 + i * 2 * Math.PI / N; a.push([150 + 118 * Math.cos(t), 150 + 118 * Math.sin(t)]); } return a; }
@@ -679,59 +1005,32 @@ function popBadge(el) { el.classList.remove("pop"); void el.offsetWidth; el.clas
   function tris() { var t = []; for (var i = 0; i < N; i++) { for (var j = i + 1; j < N; j++) { for (var k = j + 1; k < N; k++) { t.push([i, j, k]); } } } return t; }
   function render() {
     var p = pts(), E = pairs(), T = tris(), s = "", i;
-    for (i = 0; i < T.length; i++) {
-      var tr = T[i];
-      s += '<polygon class="tri" data-t="' + tr.join("-") + '" points="' + p[tr[0]][0] + "," + p[tr[0]][1] + " " + p[tr[1]][0] + "," + p[tr[1]][1] + " " + p[tr[2]][0] + "," + p[tr[2]][1] + '"/>';
-    }
-    for (i = 0; i < E.length; i++) {
-      var e = E[i], k = e[0] + "-" + e[1];
-      var coords = 'x1="' + p[e[0]][0] + '" y1="' + p[e[0]][1] + '" x2="' + p[e[1]][0] + '" y2="' + p[e[1]][1] + '"';
-      s += '<line class="draw" data-e="' + k + '" ' + coords + '/><line class="hit" data-e="' + k + '" ' + coords + '/>';
-    }
-    for (i = 0; i < p.length; i++) {
-      s += '<circle class="node" cx="' + p[i][0] + '" cy="' + p[i][1] + '" r="15"/><text class="nlabel" x="' + p[i][0] + '" y="' + p[i][1] + '">' + String.fromCharCode(65 + i) + '</text>';
-    }
-    svg.innerHTML = s;
-    info.textContent = N + " 个人：共 " + E.length + " 条边、" + T.length + " 个三角形。";
-    paint();
+    for (i = 0; i < T.length; i++) { var tr = T[i]; s += '<polygon class="tri" data-t="' + tr.join("-") + '" points="' + p[tr[0]][0] + "," + p[tr[0]][1] + " " + p[tr[1]][0] + "," + p[tr[1]][1] + " " + p[tr[2]][0] + "," + p[tr[2]][1] + '"/>'; }
+    for (i = 0; i < E.length; i++) { var e = E[i], k = e[0] + "-" + e[1]; var coords = 'x1="' + p[e[0]][0] + '" y1="' + p[e[0]][1] + '" x2="' + p[e[1]][0] + '" y2="' + p[e[1]][1] + '"'; s += '<line class="draw" data-e="' + k + '" ' + coords + '/><line class="hit" data-e="' + k + '" ' + coords + '/>'; }
+    for (i = 0; i < p.length; i++) { s += '<circle class="node" cx="' + p[i][0] + '" cy="' + p[i][1] + '" r="15"/><text class="nlabel" x="' + p[i][0] + '" y="' + p[i][1] + '">' + String.fromCharCode(65 + i) + '</text>'; }
+    svg.innerHTML = s; paint();
   }
   function paint() {
     var E = pairs(), T = tris(), mono = 0, i;
-    for (i = 0; i < E.length; i++) {
-      var k = E[i][0] + "-" + E[i][1], c = colors[k] ? "#2563eb" : "#dc2626";
-      var lines = svg.querySelectorAll('line.draw[data-e="' + k + '"]');
-      if (lines.length) { lines[0].style.stroke = c; }
-    }
+    for (i = 0; i < E.length; i++) { var k = E[i][0] + "-" + E[i][1], c = colors[k] ? "#2563eb" : "#dc2626"; var lines = svg.querySelectorAll('line.draw[data-e="' + k + '"]'); if (lines.length) { lines[0].style.stroke = c; } }
     for (i = 0; i < T.length; i++) {
       var tr = T[i], a = colors[tr[0] + "-" + tr[1]] || 0, b = colors[tr[0] + "-" + tr[2]] || 0, c2 = colors[tr[1] + "-" + tr[2]] || 0;
       var poly = svg.querySelectorAll('polygon.tri[data-t="' + tr.join("-") + '"]');
       if (!poly.length) { continue; }
-      if (a === b && b === c2) { mono += 1; poly[0].style.fill = a ? "#2563eb" : "#dc2626"; poly[0].style.opacity = ".3"; }
-      else { poly[0].style.opacity = "0"; }
+      if (a === b && b === c2) { mono += 1; poly[0].style.fill = a ? "#2563eb" : "#dc2626"; poly[0].style.opacity = ".3"; } else { poly[0].style.opacity = "0"; }
     }
-    badge.className = "badge " + (mono ? "odd" : "even");
-    badge.textContent = mono ? "同色三角形 " + mono + " 个" : "同色三角形 0 个：躲开了";
+    badge.innerHTML = mono ? "同色三角形 <span class='val odd'>" + mono + " 个</span>" : "同色三角形 <span class='val'>0 个：躲开了</span>";
     popBadge(badge);
   }
   svg.addEventListener("click", function (ev) {
-    var t = ev.target;
-    if (!t || !t.getAttribute) { return; }
-    var e = t.getAttribute("data-e");
-    if (e && t.getAttribute("class") === "hit") { colors[e] = colors[e] ? 0 : 1; paint(); }
+    var t = ev.target; if (!t || !t.getAttribute) { return; }
+    var e = t.getAttribute("data-e"); if (e && t.getAttribute("class") === "hit") { colors[e] = colors[e] ? 0 : 1; paint(); }
   });
-  bRandom.addEventListener("click", function () {
-    var E = pairs();
-    for (var i = 0; i < E.length; i++) { colors[E[i][0] + "-" + E[i][1]] = Math.random() < 0.5 ? 0 : 1; }
-    paint();
-  });
+  bRandom.addEventListener("click", function () { var E = pairs(); for (var i = 0; i < E.length; i++) { colors[E[i][0] + "-" + E[i][1]] = Math.random() < 0.5 ? 0 : 1; } paint(); });
   bClear.addEventListener("click", function () { colors = {}; paint(); });
   var nb = wrap.querySelectorAll("button[data-n]");
   Array.prototype.forEach.call(nb, function (b) {
-    b.addEventListener("click", function () {
-      N = parseInt(b.getAttribute("data-n"), 10); colors = {};
-      Array.prototype.forEach.call(nb, function (x) { x.classList.toggle("on", x === b); });
-      render();
-    });
+    b.addEventListener("click", function () { N = parseInt(b.getAttribute("data-n"), 10); colors = {}; Array.prototype.forEach.call(nb, function (x) { x.classList.toggle("on", x === b); }); render(); });
   });
   render();
 })();
