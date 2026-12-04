@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午间学习单 03 · 余数与周期 · 参考解答（教师用）</title>
+<style>
+:root{--blue:#0b5fff;--navy:#1e3a5f;--purple:#6d28d9;--teal:#0f766e;--amber:#b45309;--ink:#1c2b3a;--mut:#64748b;
+--line:#e2e8f0;--bg:#f1f5f9;--soft:#f8fafc;--green:#15803d;--rose:#be123c;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;}
+a{color:var(--blue);}
+.hero{background:linear-gradient(135deg,#1e3a5f 0%,#0f766e 100%);color:#fff;padding:30px 0 26px;}
+.hero .in{max-width:960px;margin:0 auto;padding:0 18px;}
+.hero .kicker{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:2px;opacity:.92;}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.3;}
+.hero .lead{margin:0;max-width:800px;font-size:15.5px;opacity:.95;}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:12px;font-size:13.5px;}
+.hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:1px 12px;}
+.main{max-width:960px;margin:0 auto;padding:18px 18px 60px;}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;}
+.topbar .crumbs{display:flex;gap:8px;align-items:center;color:var(--mut);}
+.topbar .links{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;}
+.topbar .links a{padding:3px 11px;border:1px solid var(--blue);border-radius:8px;text-decoration:none;font-size:13.5px;}
+.topbar .links a.solid{background:var(--blue);color:#fff;}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 22px 16px;margin:0 0 18px;}
+.card>h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:22px;margin:16px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line);color:#0f2b5c;}
+.card>h2 .sub{font-size:14px;font-weight:400;color:var(--mut);}
+.card>h3{font-size:18px;margin:22px 0 8px;color:#0f2b5c;}
+p{margin:0 0 10px;}
+blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--blue);background:#eef5ff;border-radius:0 8px 8px 0;color:#1e293b;}
+ul,ol{margin:0 0 12px;padding-left:1.6em;}
+li{margin:2px 0;}
+table{border-collapse:collapse;width:100%;font-size:14.5px;}
+th,td{border-bottom:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top;}
+th{background:var(--soft);color:#0f2b5c;white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+td.q{white-space:nowrap;font-weight:700;color:#0f2b5c;}
+.note{font-size:14px;color:var(--mut);}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f7;padding:1px 5px;border-radius:4px;color:#9d174d;}
+pre.code{margin:10px 0 14px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f1b2d;font-size:14px;line-height:1.6;font-family:Consolas,"Courier New",monospace;overflow-x:auto;tab-size:4;}
+.sol{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px 10px;margin:14px 0;}
+.sol-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
+.sol-head h4{margin:0;font-size:17px;color:#0f2b5c;flex:1 1 220px;}
+.sol-head h4 .no{display:inline-block;min-width:32px;padding:0 8px;border-radius:8px;background:#0f2b5c;color:#fff;font-size:14px;text-align:center;margin-right:8px;}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:12.5px;font-weight:600;vertical-align:2px;color:#fff;background:var(--blue);}
+.ans{background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 12px;margin:6px 0;}
+.ans b{color:#166534;}
+.key{background:#fff7e6;border:1px solid #fde3b5;border-radius:8px;padding:8px 12px;margin:6px 0;}
+.warn{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 12px;margin:6px 0;}
+.ask{background:#eef5ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px 12px;margin:6px 0;}
+.lbl{display:inline-block;margin:8px 0 2px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;color:#fff;background:var(--teal);}
+.lbl.r{background:var(--rose);}
+.lbl.b{background:var(--blue);}
+.lbl.a{background:var(--amber);}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0 6px;}
+.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;color:#1e293b;font-size:14px;line-height:1.5;}
+.links a:hover{border-color:var(--blue);}
+.links a b{display:block;color:#0f2b5c;}
+.links a small{color:var(--mut);}
+@media (max-width:640px){
+ .hero h1{font-size:22px;}
+ .card{padding:4px 14px 14px;}
+ .main{padding:12px 10px 40px;}
+}
+@media print{
+ body{background:#fff;font-size:12.5px;line-height:1.6;}
+ .hero{background:none;color:#0f2b5c;padding:0 0 8px;border-bottom:3px solid #0f766e;}
+ .hero .kicker{color:var(--mut);}
+ .hero h1{font-size:20px;}
+ .hero .lead{color:#334155;}
+ .hero .meta span{border-color:#cbd5e1;background:#f1f5f9;color:#0f2b5c;}
+ .topbar,.links{display:none!important;}
+ .main{max-width:none;padding:0;}
+ .card{border:0;border-radius:0;padding:0;margin:0 0 10px;}
+ .card>h2{font-size:16px;margin:8px 0 6px;break-after:avoid;}
+ .sol{break-inside:avoid;box-shadow:none;padding:8px 12px 6px;margin:8px 0;}
+ a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <p class="kicker">数学原理 · 午间学习单 03 · 教师用 · 请勿发给学生</p>
+    <h1>余数与周期：参考解答与讲评建议</h1>
+    <p class="lead">配套学生版《学习单03_余数与周期_2026-12-04.html》。含答案速查、每题过程与常见错误、两道拓展题的完整解法、4 道编程题的参考程序、讲评顺序。</p>
+    <div class="meta"><span>2026 年 12 月 4 日（周五）</span><span>18 题（含 4 道编程题）+ 2 道动笔验证</span><span>基础 32 分 + 拓展 / 编程每题 10 分</span><span>讲评建议 10 分钟</span></div>
+  </div>
+</header>
+
+<main class="main">
+<div class="topbar">
+  <div class="crumbs"><a href="../../index.html">总入口</a><span>/</span><a href="../../teacher-practice.html#math">教师目录</a><span>/</span><span>学习单 03 参考解答</span></div>
+  <div class="links"><a class="solid" href="../午间学习单/学习单03_余数与周期_2026-12-04.html">打开学生版学习单</a><a href="学习单02_奇偶不变量_参考解答_2026-12-03.html">学习单 02 参考解答</a><a href="../每周一页/第03周_取模运算与快速幂.html">第 4 阶第 3 周</a></div>
+</div>
+
+<section class="card" id="use">
+  <h2>使用说明</h2>
+  <ul>
+    <li><strong>适用对象</strong>：初中全体；小学高年级学有余力者。第 1 到 10 题为全体必做，第 11 到 14 题为选做。</li>
+    <li><strong>发放</strong>：打印学生版（A4 单面约 8 页，含课后编程题 4 页；中午只需发前 6 页，可双面打印）。学生版是深色仪器风格：页首右侧是一条「周期轨道」——按 +1 / +10 / +100 天往前走，指针停在哪一格、读数显示 n ÷ L = q 余 r，余 0 时落在最后一格；周期可切成 7 天、12 月、4 季。页面中段有一根拖动条，拖动（或用方向键）切换「找周期 → 算余数 → 定位置 → 余 0 与倒推」四个阶段；第 8 题有「个位循环」实验台（选底数、一下一下乘，看个位怎样循环起来）；整理区是一个可以填空并存到本机的对话框。所有仪器在打印稿里自动隐藏，只做演示和验证，不替代纸笔。学生版不含答案，提示分两级，开课前提醒「先想 2 分钟再看提示」。建议按 01 抽屉原理 → 02 奇偶不变量 → 03 余数与周期的顺序使用。</li>
+    <li><strong>时间</strong>：学生独立 53 分钟 + 整理 7 分钟，时间到即停，没做完的题课后补。讲评建议放在当天下午或次日课前，10 分钟。</li>
+    <li><strong>分层</strong>：基础薄弱的学生只要求完成第 1 到 10 题（32 分）；学有余力的学生至少做 1 道拓展题，上不封顶。第 13 题没有电脑也能做（见讲评）。</li>
+    <li><strong>计分</strong>：热身每题 2 分（结论 1 分、理由 1 分，共 12 分）；基础每题 5 分（过程 3 分、结论 2 分，共 20 分）；拓展和编程题每题 10 分。基础分 32 分为达标线。</li>
+    <li><strong>编程题（第 15 到 18 题）</strong>：课后或机房完成，约 20 分钟；15 到 17 必做，18 选做。没有电脑时先在作答区写程序，有电脑再誊到 IDLE 按测试组核对。四道题分别是第 1、8、11、12 题的程序版，讲评可放在下一次编程课，约 15 分钟。</li>
+    <li><strong>讲评顺序</strong>（10 分钟）：第 2 题（余 0 与起点）→ 第 5/10 题（「再过 n 天」和「第 n 个」的区别）→ 第 9 题（周期不从第 1 项开始）→ 第 11 题（首班错开时为什么要枚举）。其余题给答案即可。</li>
+  </ul>
+</section>
+
+<section class="card" id="quick">
+  <h2>答案速查</h2>
+  <table>
+    <thead><tr><th>题号</th><th>答案</th><th>一句话思路</th></tr></thead>
+    <tbody>
+      <tr><td class="q">1</td><td>正确</td><td>100 ÷ 4 = 25 余 0，余 0 对应最后一盏，绿色</td></tr>
+      <tr><td class="q">2</td><td>正确</td><td>余 3 对应第 3 个，星期三</td></tr>
+      <tr><td class="q">3</td><td>错误</td><td>7 ÷ 4 = 1 余 3，第 3 个是 8，不是 2</td></tr>
+      <tr><td class="q">4</td><td>错误</td><td>100 ÷ 3 = 33 余 1，3 的倍数有 33 个，拍 33 次</td></tr>
+      <tr><td class="q">5</td><td>B，星期五</td><td>100 ÷ 7 = 14 余 2，星期三往后推 2 天</td></tr>
+      <tr><td class="q">6</td><td>B，4</td><td>2026 ÷ 3 余 1 → 第 2026 个是 1，前一个是 3，和为 4</td></tr>
+      <tr><td class="q">7</td><td>星期五</td><td>相隔 28 天，28 ÷ 7 = 4 余 0，整轮，星期几不变</td></tr>
+      <tr><td class="q">8</td><td>9、9、7</td><td>个位循环周期都是 4：2026 ÷ 4 余 2 → 3、7 的第 2 个都是 9；7 ÷ 4 余 3 → 13 的第 3 个是 7</td></tr>
+      <tr><td class="q">9</td><td>蓝色</td><td>先减掉前 5 颗：2026 − 5 = 2021，2021 ÷ 3 = 673 余 2 → 第 2 个，蓝</td></tr>
+      <tr><td class="q">10</td><td>(1) 错　(2) 余 2 是往后第 2 天，星期三 → 周五；错在把余数当成「星期几」　(3) 星期四</td><td>「再过 n 天」和「第 n 个」差一个起点</td></tr>
+      <tr><td class="q">11</td><td>87 分钟；追问：首班都在 0 时是最小公倍数 105</td><td>三个余数条件同时满足；首班错开没有公式，逐分钟枚举</td></tr>
+      <tr><td class="q">12</td><td>8；2；追问：余数 1 到 6 各出现一次才回到 1，所以循环节恰好 6 位</td><td>循环节 142857 / 714285，对 6 取余</td></tr>
+      <tr><td class="q">13</td><td>([3, 9, 7, 1], 3)、([3, 9, 7, 1], 9)、([7, 9, 3, 1], 1)；(n − 1) 把余 0 映射到最后一个；n = 0 会取到 6，而 2⁰ = 1，函数只对 n ≥ 1 成立</td><td>读程序：找循环 + 余数定位</td></tr>
+      <tr><td class="q">14</td><td>按四项标准评价，见下</td><td>周期、起点、余 0 约定、紧性</td></tr>
+      <tr><td class="q">15</td><td>绿 / 三 / a / f</td><td>cycle[(n − 1) % L]</td></tr>
+      <tr><td class="q">16</td><td>9 / 1 / 4 / 7</td><td>找循环，cycle[(n − 1) % len(cycle)]</td></tr>
+      <tr><td class="q">17</td><td>87 / 120 / -1</td><td>t 从 1 枚举到各间隔乘积，全部满足就输出</td></tr>
+      <tr><td class="q">18</td><td>8 / 2 / 0 / 3</td><td>竖除：每步 r *= 10，这一位是 r // p，再 r %= p</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card" id="warm">
+  <h2>热身 · 第 1 到 6 题 <span class="sub">每题 2 分：结论 1 分，理由 1 分</span></h2>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">1 – 2</span>余数与位置<span class="tag">判断</span></h4></div>
+    <div class="ans"><b>1 正确；2 正确。</b>第 1 题：100 ÷ 4 = 25 余 0，余 0 对应一轮的最后一盏，绿色。第 2 题：2026 ÷ 7 = 289 余 3，余 3 对应第 3 个，从星期一开始数就是星期三。</div>
+    <p><span class="lbl a">讲评要点</span> 这两题一起讲「余 0 的约定」：余 0 不是没有位置，而是最后一个。可以追问：第 101 盏、第 2027 天各是什么？（红、星期四。）</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">3</span>2 的幂的个位<span class="tag">判断</span></h4></div>
+    <div class="ans"><b>错误。</b>2、4、8、6 每 4 个一轮，7 ÷ 4 = 1 余 3，第 3 个是 8。</div>
+    <p><span class="lbl r">常见错误</span> 把 7 直接对 4 取余得到 3，却数成第 3 个之后的那一个（6）。要强调：余 3 就是第 3 个。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">4</span>拍手<span class="tag">判断</span></h4></div>
+    <div class="ans"><b>错误。</b>3 的倍数是 3、6、…、99，一共 100 ÷ 3 = 33 余 1 → 33 个，所以拍 33 次，不是 34 次。</div>
+    <p><span class="lbl b">追问</span> 如果报到 7 的倍数拍手呢？（14 次。）</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">5</span>再过 100 天<span class="tag">选择</span></h4></div>
+    <div class="ans"><b>B，星期五。</b>100 ÷ 7 = 14 余 2，「再过」是从今天往后数：星期三往后第 2 天是星期五。</div>
+    <p><span class="lbl r">常见错误</span> 选 A（把余 2 当成「往后 1 天」或忘了今天不算）；选 C（从星期四开始数）。和第 10 题一起讲。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">6</span>第 2026 个数<span class="tag">选择</span></h4></div>
+    <div class="ans"><b>B，4。</b>2026 ÷ 3 = 675 余 1，第 2026 个是 1；前一个数是第 2025 个，2025 ÷ 3 余 2，是 3；和为 4。</div>
+    <p><span class="lbl b">追问</span> 第 2026 个数与它后一个数的和呢？（1 + 2 = 3。）</p>
+  </div>
+</section>
+
+<section class="card" id="basic">
+  <h2>基础闯关 · 第 7 到 10 题 <span class="sub">每题 5 分：过程 3 分，结论 2 分</span></h2>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">7</span>元旦是星期几<span class="tag">解答 · 星期几</span></h4></div>
+    <div class="ans"><b>星期五。</b>12 月 4 日到 12 月 31 日是 27 天，再到 1 月 1 日加 1 天，共 28 天。28 ÷ 7 = 4 余 0，整轮，星期几不变。</div>
+    <p><span class="lbl">评分</span> 算对相隔 28 天 2 分；写出 28 ÷ 7 余 0 并说明「整轮不变」3 分。<span class="lbl r">常见错误</span> 把 12 月当成 30 天算成 27 天；或者余 0 时不知道对应什么。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">8</span>幂的个位<span class="tag">解答 · 个位循环</span></h4></div>
+    <div class="ans"><b>9、9、7。</b>3 的个位循环 3、9、7、1；7 的个位循环 7、9、3、1；13 的个位只看 3，循环也是 3、9、7、1，周期都是 4。2026 ÷ 4 = 506 余 2，第 2 个：3 的是 9，7 的是 9。7 ÷ 4 = 1 余 3，第 3 个：13 的是 7。</div>
+    <p><span class="lbl">评分</span> 每个底数写出循环 2 分；三个结论各 1 分。<span class="lbl b">讲评要点</span> 13ⁿ 的个位只由 3 决定，因为乘积的个位只与乘数的个位有关。这是第 16 题的程序和第 4 阶「快速幂」的起点。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">9</span>周期不从第 1 颗开始<span class="tag">解答 · 先减起点</span></h4></div>
+    <div class="ans"><b>蓝色。</b>前 5 颗不循环，从第 6 颗到第 2026 颗共 2026 − 5 = 2021 颗在循环里。2021 ÷ 3 = 673 余 2，对应循环里的第 2 个，蓝色。</div>
+    <p><span class="lbl">评分</span> 减掉前 5 颗 2 分；取余 2 分；结论 1 分。<span class="lbl r">常见错误</span> 直接用 2026 ÷ 3 余 2 也得到蓝色——这一次凑巧对了；把题目里的 2026 改成 2027 让他们再试一次（正确答案 2022 ÷ 3 余 0 → 绿色，不减起点会算成蓝），就能看出减不减起点的区别。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">10</span>小华哪里错了<span class="tag">找错 · 说理</span></h4></div>
+    <div class="ans"><b>(1) 错，是星期五。</b><b>(2)</b> 「再过 100 天」是从今天往后数 100 天，余 2 表示往后推 2 天：星期三 → 星期四 → 星期五。小华错在把余数 2 直接当成了「星期二」，也就是把「往后第 2 天」当成了「第 2 个星期」。<b>(3)</b> 改成「从星期三开始数第 100 天」，星期三是第 1 个，余 2 对应第 2 个，是星期四。</div>
+    <p><span class="lbl">评分</span> (1) 1 分；(2) 说出「往后数」与「余数当星期数」的区别 3 分；(3) 1 分。<span class="lbl a">讲评要点</span> 这是本单最值得花时间的一题：「再过 n 天」用加法推，「第 n 个」用位置定，两者差一个起点。</p>
+  </div>
+</section>
+
+<section class="card" id="ext">
+  <h2>拓展挑战 · 第 11 到 14 题 <span class="sub">每题 10 分；只写出正确思路也给 5 分</span></h2>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">11</span>三路车再次同时发车<span class="tag">拓展 · 两个周期叠加</span></h4></div>
+    <div class="ans"><b>87 分钟。</b>t 要同时满足：t ÷ 3 余 0，(t − 2) ÷ 5 余 0，(t − 3) ÷ 7 余 0。没有现成公式，从 1 开始逐分钟检查，第一个全部满足的是 87：87 ÷ 3 = 29，85 ÷ 5 = 17，84 ÷ 7 = 12。<br><b>追问</b>：首班都在 0 时，t 只要同时是 3、5、7 的倍数，最小是 105，也就是最小公倍数。区别在于：首班对齐时是「求公倍数」，有公式；首班错开时是「几个余数条件同时成立」（同余），只能枚举或用中国剩余定理。</div>
+    <p><span class="lbl">评分</span> 写出三个余数条件 4 分；得到 87 并验证 4 分；追问 2 分。<span class="lbl b">衔接</span> 第 17 题的程序就是把这里的枚举写成代码；第 4 阶补充 B3 讲中国剩余定理。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">12</span>循环小数的第 n 位<span class="tag">拓展 · 循环节</span></h4></div>
+    <div class="ans"><b>8；2。</b>1/7 = 0.142857…，循环节 142857；100 ÷ 6 = 16 余 4，第 4 位是 8。5/7 = 0.714285…，循环节 714285；2026 ÷ 6 = 337 余 4，第 4 位是 2。<br><b>追问</b>：做除法时每一步的余数只能是 1 到 6；余数一旦重复，商就开始重复。1 ÷ 7 的余数依次是 1、3、2、6、4、5，再回到 1，六个各不相同，所以循环节恰好 6 位。</div>
+    <p><span class="lbl">评分</span> 两个结论各 3 分；追问 4 分。<span class="lbl b">衔接</span> 第 18 题的程序用竖除一位一位算；「10 的幂除以 7 的余数」就是第 4 阶第 3 周的取模与快速幂。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">13</span>让程序找出循环<span class="tag">编程 · 读程序</span></h4></div>
+    <div class="ans"><b>(1)</b> <code>([3, 9, 7, 1], 3)</code>、<code>([3, 9, 7, 1], 9)</code>、<code>([7, 9, 3, 1], 1)</code>。<br><b>(2)</b> 下标从 0 开始，而「第 n 个」从 1 开始：n = 1 时 (1 − 1) % 4 = 0，取到第 1 个；n = 4 时 (4 − 1) % 4 = 3，取到最后一个。这正是「余 0 对应最后一个」在程序里的写法。<b>(3)</b> n = 0 时 (0 − 1) % 4 = 3，会取到 2⁴ 的个位 6，而 2⁰ = 1，所以函数只对 n ≥ 1 成立。</div>
+    <p><span class="lbl">评分</span> 三行输出各 1 分（共 3 分）；(2) 4 分；(3) 3 分。<span class="lbl b">没有电脑时</span> 让学生在纸上按 3 → 9 → 7 → 1 → 3 走一遍，数出 cycle 什么时候停。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">14</span>自己出一道周期题<span class="tag">开放 · 出题人</span></h4></div>
+    <p><span class="lbl">评价标准</span>（10 分）</p>
+    <ul>
+      <li>周期、起点、问的是什么三者写清楚，各 1 分，共 3 分；</li>
+      <li>写出「余数 → 位置」的对应并说明余 0 的约定，3 分；</li>
+      <li>给出一个小一点的 n 让答案不同，2 分；</li>
+      <li>起点不是第 1 项（需要先减掉前几项）的加 2 分。</li>
+    </ul>
+    <p><span class="lbl a">示例题</span> 一串珠子前 3 颗是白色，从第 4 颗起按红、黄、蓝循环。第 100 颗是什么颜色？答：先减 3，97 ÷ 3 = 32 余 1 → 红色；余 0 对应蓝色。改成第 99 颗：96 ÷ 3 余 0 → 蓝色，和第 100 颗不同。</p>
+    <p><span class="lbl b">同桌互评</span> 交换后只做一件事：用一句话说出对方题目里的周期、起点和余 0 的约定。说不出，说明题没写清楚。</p>
+  </div>
+</section>
+
+<section class="card" id="code">
+  <h2>编程题 · 第 15 到 18 题 <span class="sub">每题 10 分：通过全部测试组 6 分，能说出思路 2 分，追问 2 分。参考程序均已按测试组实跑</span></h2>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">15</span>第 n 个是什么<span class="tag">编程 · 取余定位 · 对应第 1 题</span></h4></div>
+<pre class="code"><code>L, n = map(int, input().split())
+cycle = input().strip()
+print(cycle[(n - 1) % L])</code></pre>
+    <div class="ans"><b>测试组输出：绿、三、a、f。</b>第 2 组：2026 ÷ 7 = 289 余 3 → 第 3 个「三」；第 4 组：6 ÷ 6 余 0 → 最后一个 f。</div>
+    <p><span class="lbl">评分</span> 四组各 1.5 分（共 6 分）；能说明为什么是 n − 1 2 分；追问 2 分。<span class="lbl r">常见错误</span> 写成 <code>n % L</code>（余 0 时越界或取错）；<code>input()</code> 没 <code>strip()</code>，把换行符读进了 cycle。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">16</span>幂的个位<span class="tag">编程 · 找循环 · 对应第 8、13 题</span></h4></div>
+<pre class="code"><code>base, n = map(int, input().split())
+cycle = []
+d = base % 10
+while d not in cycle:            # 个位一旦重复，循环就找到了
+    cycle.append(d)
+    d = d * base % 10
+print(cycle[(n - 1) % len(cycle)])</code></pre>
+    <div class="ans"><b>测试组输出：9、1、4、7。</b>13 的循环由个位 3 决定，也是 3、9、7、1。</div>
+    <p><span class="lbl">评分</span> 四组各 1.5 分（共 6 分）；先找循环再取余、没有直接算 baseⁿ 2 分；追问 2 分。<span class="lbl b">追问答案</span> n 最大 10⁹ 也只是算几次乘法加一次取余，和直接算 3^(10⁹) 的天文数字无关，这就是第 4 阶快速幂要解决的问题。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">17</span>再次同时发车<span class="tag">编程 · 枚举 · 对应第 11 题</span></h4></div>
+<pre class="code"><code>k = int(input())
+periods = list(map(int, input().split()))
+firsts = list(map(int, input().split()))
+limit = 1
+for p in periods:
+    limit *= p                 # 各间隔的乘积：超过它就不可能再同时发车
+t = 1
+while t &lt;= limit:
+    if all((t - f) % p == 0 for p, f in zip(periods, firsts)):
+        print(t)
+        break
+    t += 1
+else:
+    print(-1)                  # 循环没有被 break 打断：没有解</code></pre>
+    <div class="ans"><b>测试组输出：87、120、-1。</b></div>
+    <p><span class="lbl">评分</span> 三组各 2 分（共 6 分）；写出「界限 + 找不到输出 -1」2 分；追问 2 分。<span class="lbl r">常见错误</span> 不设界限，第 3 组死循环；条件写成 <code>t % p == f</code>（f 大于等于 p 时出错）；忘了 <code>break</code> 之后还会多输出。<span class="lbl b">追问</span> 为什么界限取乘积就够了？因为 t 每隔「乘积」分钟所有余数条件都重复一遍。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h4><span class="no">18</span>1/p 的第 n 位小数<span class="tag">编程 · 竖除 · 对应第 12 题</span></h4></div>
+<pre class="code"><code>p, n = map(int, input().split())
+r = 1                                  # 当前的余数
+for _ in range(n):
+    r *= 10
+    digit = r // p                     # 这一位商
+    r %= p
+print(digit)</code></pre>
+    <div class="ans"><b>测试组输出：8、2、0、3。</b>1 ÷ 7：10 ÷ 7 商 1 余 3，第 1 位是 1；30 ÷ 7 商 4 余 2，第 2 位是 4……第 100 位是 8；2025 ÷ 6 余 3，第 3 位是 2。</div>
+    <p><span class="lbl">评分</span> 四组各 1.5 分（共 6 分）；用整数竖除而不是浮点数 2 分；追问 2 分。<span class="lbl r">常见错误</span> 用 <code>1 / p</code> 再转字符串，浮点数只有 16 位左右有效数字，第 100 位全是错的；循环里忘了更新 r。</p>
+  </div>
+</section>
+
+<section class="card" id="board">
+  <h2>板书与讲评要点</h2>
+  <ul>
+    <li><strong>一句话原理</strong>：n = q × L + r，整轮的部分对位置没有影响，位置就是 r；余 0 对应最后一个。</li>
+    <li><strong>做题三步</strong>：找周期（含起点）→ 算余数 → 定位置（余 0 = 最后一个）。倒着数用减法，再用小的 n 验算。</li>
+    <li><strong>「再过 n 天」与「第 n 个」</strong>：前者是往后推 n 步，后者是位置为 n。两者差一个起点，第 5、10 题都在练这个。</li>
+    <li><strong>两个周期叠加</strong>：首班对齐求最小公倍数；首班错开是几个余数条件同时成立，没有公式就枚举——「公式是特殊的解，枚举是通用的解」。</li>
+    <li><strong>和前两单对照</strong>：抽屉原理证「一定有」，奇偶不变量证「不可能」，余数与周期算「是哪个」。三件工具合起来，就是第 3、4 阶数论和组合题的常用手段。</li>
+  </ul>
+  <h3>延伸与衔接</h3>
+  <div class="links">
+    <a href="../每周一页/第03周_取模运算与快速幂.html"><b>第 4 阶 · 第 3 周 取模运算与快速幂</b><small>幂的末几位、循环左移、凯撒密码、费马小定理</small></a>
+    <a href="../每周一页/补充A5_周期问题与取余.html"><b>补充 A5 · 周期问题与取余</b><small>7¹⁰⁰ 的个位、137 小时后几点、彩灯、闰年生日</small></a>
+    <a href="学习单02_奇偶不变量_参考解答_2026-12-03.html"><b>学习单 02 · 奇偶不变量 参考解答</b><small>上一个「不可能」</small></a>
+    <a href="学习单01_抽屉原理_参考解答_2026-12-02.html"><b>学习单 01 · 抽屉原理 参考解答</b><small>上一个「一定有」</small></a>
+    <a href="../每周一页/第02周_最大公约数与欧几里得算法.html"><b>第 4 阶 · 第 2 周 最大公约数</b><small>最小公倍数与第 11 题</small></a>
+    <a href="../../teacher-practice.html#math"><b>教师目录 · 数学原理</b><small>返回全部教师材料</small></a>
+  </div>
+</section>
+</main>
+</body>
+</html>

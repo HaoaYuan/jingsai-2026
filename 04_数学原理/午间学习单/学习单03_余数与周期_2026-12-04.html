@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午间学习单 03 · 余数与周期 · 数学原理</title>
+<script>document.documentElement.className += " js";</script>
+<style>
+
+:root{
+ --bg:#ffffff; --surface:#f3f3f3; --surface-2:#e9e9e9; --ink:#232323; --muted:#6e6e6e; --accent:#a1ffcb; --accent-ink:#232323;
+ --dark:#1b1b1b; --dark-2:#232323; --dark-panel:#2b2b2b; --dark-ink:#ffffff; --dark-muted:#b5b5b5;
+ --step-small:14px; --step-body:17px; --step-lead:20px; --step-head:32px; --step-display:clamp(44px,6vw,96px);
+ --margin:40px;
+ --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+ --mono:Consolas,"Courier New",monospace;
+ --rule:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAiCAIAAAARTyRGAAAAE0lEQVR42mP4//8/w0Dj8+fPAwD91mULxXVnbAAAAABJRU5ErkJggg==");
+}
+*{box-sizing:border-box;}
+html{scrollbar-gutter:stable both-edges;}
+body{overflow-x:clip;}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:var(--step-body);line-height:1.5;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+p{margin:0 0 12px;max-width:44em;}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-0.02em;line-height:1.1;}
+ul,ol{margin:0 0 12px;padding-left:1.4em;max-width:44em;}
+li{margin:3px 0;}
+strong{font-weight:700;}
+code{font-family:var(--mono); /* taste-skill-ignore */ font-size:.9em;background:var(--surface);padding:1px 5px;border-radius:3px;color:#8b1a2e;}
+pre.code{margin:12px 0 14px;padding:14px 16px;background:var(--dark);color:var(--dark-ink);font-size:14px;line-height:1.6;font-family:var(--mono); /* taste-skill-ignore */ overflow-x:auto;tab-size:4;}
+pre.code code{background:none;color:inherit;padding:0;font-size:inherit;}
+button{font-family:inherit;}
+.muted{color:var(--muted);}
+.small{font-size:var(--step-small);}
+.lead{font-size:var(--step-lead);line-height:1.45;}
+.print-only{display:none;}
+.lines{background-image:var(--rule);background-repeat:repeat;background-size:1px 34px;min-height:68px;margin:8px 0 6px;}
+.lines.l1{min-height:34px;}
+.lines.l3{min-height:102px;}
+.lines.l4{min-height:136px;}
+.lines.l5{min-height:170px;}
+.lines i{display:none;}
+.btn{display:inline-block;height:48px;line-height:48px;padding:0 22px;text-decoration:none;font-weight:700;font-size:var(--step-body);transition:transform .1s,background .15s;}
+.btn:active{transform:scale(.97);}
+.btn.light{background:var(--bg);color:var(--ink);}
+.btn.light:hover{background:var(--accent);}
+
+/* ---------- 首屏：左右两半，右边是工作中的实验台 ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:80svh;background:var(--dark);color:var(--dark-ink);}
+.hero .half{display:flex;flex-direction:column;justify-content:center;padding:120px 40px 40px;}
+.hero .half.right{background:var(--dark-2);align-items:center;justify-content:center;}
+.mark{position:absolute;top:40px;left:40px;font-size:var(--step-small);font-weight:700;color:var(--dark-muted);}
+.toplink{position:absolute;top:40px;right:40px;font-size:15px;color:var(--dark-muted);text-decoration:none;cursor:pointer;background:none;border:0;padding:0;}
+.toplink:hover{color:var(--dark-ink);text-decoration:underline;}
+.hero h1{font-size:var(--step-head);font-weight:500;letter-spacing:-0.01em;}
+.hero .mask{display:block;overflow:hidden;}
+.hero .mask .line{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1);}
+.js.loaded .hero .mask .line{transform:none;}
+.hero .stand{color:var(--dark-muted);font-size:18px;margin:18px 0 26px;max-width:44ch;}
+.hero .facts{position:absolute;top:88px;left:40px;font-size:var(--step-small);line-height:1.7;color:var(--dark-muted);}
+.hero .facts b{color:var(--dark-ink);font-weight:700;}
+.js .hero .stand,.js .hero .btn{opacity:0;transform:translateY(12px);transition:opacity .6s ease .5s,transform .6s ease .5s;}
+.js.loaded .hero .stand,.js.loaded .hero .btn{opacity:1;transform:none;}
+
+/* 实验台（产品片段） */
+.frag{font-size:14px;line-height:1.45;}
+.inst{width:min(580px,100%);background:var(--dark-panel);padding:24px 26px 20px;color:var(--dark-ink);}
+.inst-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:12px;}
+.inst-head b{font-size:15px;font-weight:700;}
+.inst-head span{color:var(--dark-muted);font-size:13px;}
+.cups{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px;}
+.cup{width:60px;height:80px;cursor:pointer;transition:transform .25s;perspective:300px;}
+.cup.sel{transform:translateY(-6px);}
+.cup-inner{width:100%;height:100%;position:relative;background:#d7dde5;clip-path:polygon(10% 0,90% 0,76% 100%,24% 100%);transition:transform .55s cubic-bezier(.34,1.25,.64,1);}
+.cup.down .cup-inner{transform:rotate(180deg);}
+.cup .rim{position:absolute;left:10%;right:10%;top:0;height:7px;background:#1b1b1b;}
+.cup.sel .cup-inner{background:var(--accent);}
+.inst-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.inst-btn{border:1px solid #4a4a4a; /* taste-skill-ignore */ background:transparent;color:var(--dark-ink);padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s;}
+.inst-btn:hover{border-color:var(--accent);color:var(--accent);}
+.inst-btn:disabled{opacity:.4;cursor:not-allowed;}
+.inst-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.inst-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.inst-btn.primary:disabled{background:#3a3a3a;color:#d0d0d0;}
+.readout{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--dark-muted);font-variant-numeric:tabular-nums;}
+.readout b{color:var(--dark-ink);font-size:15px;}
+.readout .val{padding:0 8px;background:var(--accent);color:var(--accent-ink);font-weight:700;}
+.readout .val.odd{background:#ffd166;}
+@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.15);}100%{transform:scale(1);}}
+.pop{animation:pop .4s;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;min-height:22px;}
+.chips code{background:#3a3a3a;color:#e6e6e6;line-height:22px;padding:0 8px;}
+
+/* ---------- 一句话 ---------- */
+.idea{padding:14vh var(--margin);display:flex;justify-content:center;}
+.idea p{font-size:32px;line-height:1.25;font-weight:500;letter-spacing:-0.01em;max-width:66%;margin:0;text-align:center;}
+.th{display:inline-block;width:1.1em;height:.85em;vertical-align:-.1em;border-radius:.14em;margin:0 .12em;}
+.th.cupth{background:#d7dde5;clip-path:polygon(10% 0,90% 0,76% 100%,24% 100%);border-radius:0;}
+.th.cointh{background:#f2d06b;border-radius:50%;}
+.th.domth{background:#fff;border:1px solid #232323; /* taste-skill-ignore */ border-radius:0;position:relative;overflow:hidden;}
+.th.domth:before{content:"";position:absolute;left:0;top:0;bottom:0;width:50%;background:#232323;}
+
+/* ---------- 读一读：5/7 ---------- */
+.read{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:0 var(--margin) 120px;}
+.read .side{grid-column:1 / span 5;}
+.read .body{grid-column:6 / span 7;}
+.read .side .when{font-size:var(--step-lead);font-weight:700;}
+.read .side p{color:var(--muted);margin-top:8px;max-width:26ch;}
+.read .side .key{color:var(--ink);font-size:var(--step-lead);line-height:1.4;max-width:22ch;margin-top:16px;}
+.read h2{font-size:var(--step-head);margin-bottom:18px;}
+.read h3{font-size:var(--step-lead);font-weight:700;margin:26px 0 6px;}
+.read .big{font-size:var(--step-lead);line-height:1.4;max-width:40em;}
+.panel{background:var(--surface);padding:18px 20px;margin:22px 0 8px;}
+.panel .ttl{font-weight:700;margin-bottom:6px;}
+details{margin:8px 0 0;}
+details>summary{cursor:pointer;color:#0b6b4f;font-weight:700;font-size:var(--step-body);list-style:none;padding:4px 0;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary:before{content:"\25B8 ";color:var(--muted);}
+details[open]>summary:before{content:"\25BE ";}
+.hint-body{padding:4px 0 6px;font-size:var(--step-body);max-width:44em;}
+details.ans>summary{color:#0b6b4f;}
+details.labbox{margin-top:12px;padding:0 0 8px;}
+details.labbox>summary{font-weight:500;color:var(--ink);}
+details.labbox[open]>summary{margin-bottom:6px;}
+
+/* ---------- 三步：拖动条驱动 ---------- */
+.how{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);min-height:88svh;position:relative;}
+.how .half{padding:40px;display:flex;flex-direction:column;justify-content:center;}
+.how .half.right{background:var(--surface-2);align-items:center;}
+.clause{font-size:var(--step-display);line-height:1.05;letter-spacing:-0.03em;margin:0 0 18px;max-width:9em;transition:opacity .2s;}
+.clause.fade{opacity:0;}
+.how .note{color:var(--muted);max-width:34ch;font-size:var(--step-body);}
+.stage-frag{width:min(440px,100%);background:var(--bg);padding:20px 22px 16px;font-size:14px;}
+.stage-frag .cups{gap:8px;}
+.stage-frag .cup{width:44px;height:60px;}
+.stage-frag .cup{width:44px;height:60px;}
+.stage-frag .inst-head span{color:var(--muted);}
+.stage-frag .readout{color:var(--muted);}
+.stage-frag .readout b{color:var(--ink);}
+.stage-frag .readout .val{background:var(--ink);color:#fff;}
+.stage-frag .readout .val.bad{background:#ffd166;color:#232323;}
+.slider-row{position:absolute;left:28px;right:28px;bottom:28px;}
+.slider-row input{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor:pointer;}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);font-size:var(--step-small);color:var(--muted);margin-top:2px;}
+.stops span.on{color:var(--ink);font-weight:700;}
+.how-print{display:none;}
+
+/* ---------- 节目表：窄栏两端对齐 ---------- */
+.plan{padding:120px 20px;}
+.plan .col{width:min(520px,100%);margin:0 auto;}
+.plan h2{font-size:var(--step-head);margin-bottom:8px;}
+.plan .rule{color:var(--muted);margin-bottom:36px;}
+.plan .group{color:var(--muted);font-size:var(--step-body);margin:36px 0 8px;}
+.plan .row{display:flex;align-items:baseline;gap:8px;min-height:38px;}
+.plan .row .dot{width:16px;height:16px;border-radius:50%;background:var(--accent);flex:0 0 16px;align-self:center;}
+.plan .row.after .dot{background:var(--ink);}
+.plan .row .name{font-size:var(--step-body);}
+.plan .row .name small{display:block;color:var(--muted);font-size:var(--step-small);}
+.plan .row .val{margin-left:auto;font-size:var(--step-small);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* ---------- 三个梯队：标签 + 色带 ---------- */
+.tiers{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;padding:0 var(--margin) 120px;}
+.tabs{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:6px;}
+.tabs a{display:block;height:64px;padding:9px 12px;background:var(--surface);text-decoration:none;font-weight:700;line-height:1.2;transition:background .2s,color .2s;}
+.tabs a small{display:block;font-weight:400;font-size:var(--step-small);color:var(--muted);font-variant-numeric:tabular-nums;}
+.tabs a.on{background:var(--ink);color:#fff;}
+.tabs a.on small{color:#cfcfcf;}
+.tabs .th{margin-top:16px;width:100%;border:0;background:var(--ink);color:#fff;height:44px;font-weight:700;font-size:var(--step-small);cursor:pointer;}
+.tabs .th:hover{background:var(--accent);}
+.tabs .prog{margin-top:10px;font-size:var(--step-small);color:var(--muted);}
+.tier-col{min-width:0;}
+#ext h2{display:inline-block;background:var(--ink);color:#fff;padding:10px 16px 12px;}
+#ext h2 .soft{color:#cfcfcf;}
+.tier{padding:24px 0 56px;}
+.tier h2{font-size:var(--step-head);line-height:1.15;}
+.tier h2 .soft{display:block;color:var(--muted);font-weight:400;}
+.tier .when{font-size:var(--step-small);color:var(--muted);margin:6px 0 24px;font-variant-numeric:tabular-nums;}
+.prob{display:grid;grid-template-columns:64px minmax(0,1fr) 112px;gap:8px 20px;padding:22px 22px 18px;margin-bottom:4px;background:var(--surface);}
+.tier .prob:nth-of-type(even){background:var(--bg);}
+.pnum{font-size:var(--step-lead);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;}
+.pbody{min-width:0;}
+.pbody h3{font-size:var(--step-lead);font-weight:700;margin-bottom:6px;}
+.pmeta{text-align:right;font-size:var(--step-small);color:var(--muted);}
+.pmeta label{display:flex;justify-content:flex-end;gap:6px;cursor:pointer;color:var(--ink);margin-top:6px;}
+.pmeta input{width:16px;height:16px;margin:0;accent-color:var(--ink);}
+.marks{font-weight:700;white-space:nowrap;}
+.tests{border-collapse:collapse;margin:8px 0 6px;font-size:14px;}
+.tests th{text-align:left;font-weight:500;color:var(--muted);padding:0 16px 6px 0;font-size:var(--step-small);}
+.tests td{vertical-align:top;padding:4px 16px 4px 0;}
+pre.io{margin:0;padding:0;background:none;color:inherit;font-family:var(--mono); /* taste-skill-ignore */ font-size:14px;line-height:1.5;white-space:pre;}
+.board{border-collapse:collapse;margin:8px 0;}
+.board td{width:24px;height:24px;padding:0;background:#fff;}
+.board td.b{background:var(--ink);}
+.board td.x{background:#ffd166;}
+
+/* 实验台片段（界面内部约定） */
+.lab{padding:14px 0 0;}
+.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:8px;font-size:14px;}
+.lab-head b{font-size:15px;}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.sign{border:1px solid #cfcfcf; /* taste-skill-ignore */ background:#fff;padding:6px 10px;font-size:16px;font-weight:700;font-family:var(--mono); /* taste-skill-ignore */ color:var(--ink);cursor:pointer;transition:background .15s,transform .1s;}
+.sign:hover{background:var(--surface);}
+.sign:active{transform:scale(.94);}
+.sign.neg{background:var(--ink);color:#fff;}
+.coins{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0;}
+.coin{width:46px;height:46px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.2,.64,1);}
+.coin.down{transform:rotateY(180deg);}
+.coin .face{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.coin .front{background:#f2d06b;color:#6b3f05;}
+.coin .back{background:#9aa7b8;color:#fff;transform:rotateY(180deg);}
+.gap{width:34px;height:34px;border-radius:50%;border:1px solid #9a9a9a; /* taste-skill-ignore */ background:#fff;font-size:12px;font-weight:700;cursor:pointer;}
+.gap:hover{background:var(--ink);color:#fff;}
+.bd{display:grid;grid-template-columns:repeat(8,30px);gap:2px;margin:8px 0;width:max-content;max-width:100%;overflow:auto;}
+.cell{width:30px;height:30px;border:0;cursor:pointer;padding:0;transition:transform .15s,background .2s;}
+.cell.blk{background:var(--ink);}
+.cell.wht{background:#fff;outline:1px solid #e3e3e3; /* taste-skill-ignore */ outline-offset:-1px;}
+.cell.rm{background:#ffd166;cursor:default;position:relative;}
+.cell.rm:after{content:"×";color:#232323;font-weight:700;position:absolute;left:0;right:0;top:3px;font-size:18px;line-height:1;}
+.cell.sel{transform:scale(1.12);outline:3px solid var(--accent);outline-offset:0;z-index:1;}
+@keyframes drop{from{transform:scale(.5);opacity:.3;}to{transform:scale(1);opacity:1;}}
+.cell.just{animation:drop .35s;}
+@keyframes winpulse{0%{filter:brightness(1);}50%{filter:brightness(1.5);}100%{filter:brightness(1);}}
+.bd.win .cell{animation:winpulse .7s;}
+.readout.light{color:var(--muted);}
+.readout.light b{color:var(--ink);}
+.readout.light .val{background:var(--ink);color:#fff;}
+.readout.light .val.odd{background:#ffd166;color:#232323;}
+.chips.light code{background:var(--surface);color:var(--ink);}
+
+/* ---------- 收束：填空对话框 ---------- */
+.cta{background:var(--accent);color:var(--accent-ink);min-height:90svh;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto 1fr;gap:0 24px;padding:40px var(--margin);align-items:end;}
+.cta .close-line{grid-column:1 / span 5;}
+.cta h2{font-size:var(--step-display);line-height:.95;letter-spacing:-0.04em;align-self:end;}
+.cta .close-sub{grid-column:1 / span 5;align-self:start;margin:18px 0 0;max-width:36ch;}
+.cta .close-line .cta-print{margin-top:18px;}
+.cta .frag{grid-column:7 / span 5;grid-row:1 / span 3;align-self:center;justify-self:end;}
+.dialog{width:min(440px,100%);background:#fff;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.18); /* taste-skill-ignore */}
+.dlg-title{font-weight:700;font-size:15px;margin-bottom:10px;}
+.fill{font-size:15px;line-height:2.1;margin-bottom:10px;}
+.blank{display:inline-block;min-width:5em;border-bottom:1px solid #232323; /* taste-skill-ignore */ padding:0 4px;outline:none;line-height:1.3;}
+.blank:empty:before{content:attr(data-ph);color:#b5b5b5;}
+.blank:focus{background:var(--accent);}
+.blank.wide{min-width:12em;}
+.seg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin-bottom:10px;}
+.seg label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.seg input{width:16px;height:16px;margin:0;accent-color:var(--ink);}
+.dlg-note{font-size:14px;margin-bottom:12px;}
+.dlg-btn{height:44px;padding:0 18px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:14px;cursor:pointer;}
+.dlg-btn:hover{background:#000;}
+.dlg-saved{margin-left:10px;font-size:13px;color:#0b6b4f;}
+
+/* ---------- 编程题：色带 ---------- */
+.chapter{padding:120px var(--margin) 120px calc(var(--margin) + 190px);}
+.chapter h2{font-size:var(--step-head);margin-bottom:8px;}
+.chapter .intro{color:var(--muted);margin-bottom:36px;}
+.chapter .prob{background:var(--surface);}
+.chapter .prob:nth-of-type(even){background:var(--bg);}
+.chapter .pbody h3{font-size:var(--step-lead);}
+
+/* ---------- 页脚：瓷砖 ---------- */
+.foot{padding:8px;}
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;}
+.tile{background:var(--surface);padding:20px;min-height:220px;display:flex;flex-direction:column;}
+.tile p{font-size:20px;font-weight:500;line-height:1.3;margin:0;}
+.tile small{margin-top:auto;font-size:var(--step-small);color:var(--muted);}
+.t-statement{grid-column:1 / span 4;}
+.t-nav{grid-column:5 / span 3;}
+.t-nav a{display:block;text-decoration:none;font-size:var(--step-body);margin-bottom:6px;}
+.t-nav a:hover{text-decoration:underline;}
+.t-info{grid-column:8 / span 2;}
+.t-info b{font-size:var(--step-lead);}
+.t-info span{color:var(--muted);font-size:var(--step-small);margin-top:4px;}
+.t-mail{grid-column:10 / span 3;}
+.t-mail a{margin-top:auto;text-decoration:none;font-size:var(--step-lead);font-weight:700;}
+.t-mail a:hover{text-decoration:underline;}
+.t-name{grid-column:1 / span 8;background:var(--ink);color:#fff;min-height:320px;align-items:center;justify-content:center;}
+.t-name p{font-size:clamp(48px,9vw,140px);font-weight:500;letter-spacing:-0.04em;line-height:1;}
+.t-cta{grid-column:9 / span 4;background:var(--accent);text-decoration:none;position:relative;}
+.t-cta p{font-size:28px;font-weight:500;}
+.t-cta svg{position:absolute;right:20px;bottom:20px;width:40px;height:40px;}
+.t-cta:hover{background:#8df5bf;}
+
+/* ---------- 动效 ---------- */
+.js [data-anim]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.js [data-anim].in{opacity:1;transform:none;}
+.js .tiers .prob,.js .chapter .prob{transform:translateY(14px);transition:transform .5s ease;}
+.js .tiers .prob.in,.js .chapter .prob.in{transform:none;}
+@media (prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important;}
+ .js [data-anim],.js .tiers .prob,.js .chapter .prob,.js .hero .stand,.js .hero .btn{opacity:1;transform:none;}
+ .js .hero .mask .line{transform:none;}
+}
+@media (max-width:900px){
+ :root{--margin:20px;}
+ .hero{grid-template-columns:1fr;min-height:0;}
+ .hero .half{padding:56px 20px 28px;justify-content:flex-end;}
+ .hero .half.right{order:-1;min-height:58svh;padding:56px 20px 28px;}
+ .hero .half.left{order:1;}
+ .hero .facts{position:static;order:2;padding:0 20px 24px;font-size:15px;}
+ .inst{width:min(78vw,420px);}
+ .inst .cup{width:42px;height:58px;}
+ .inst .cups{gap:8px;}
+ .hero h1{font-size:7.2vw;}
+ .hero .facts{top:88px;left:20px;}
+ .idea{padding:96px 20px;}
+ .idea p{max-width:100%;font-size:32px;text-align:left;}
+ .read{grid-template-columns:1fr;padding:0 20px 72px;}
+ .read .side,.read .body{grid-column:auto;}
+ .read .body{order:1;}
+ .read .side{order:2;margin-top:40px;}
+ .how{grid-template-columns:1fr;min-height:0;}
+ .how .half{padding:28px 20px;}
+ .how .half.right{order:-1;min-height:46svh;}
+ .clause{font-size:9vw;}
+ .slider-row{position:static;padding:0 20px 24px;}
+ .plan{padding:72px 20px;}
+ .tiers{grid-template-columns:1fr;gap:12px;padding:0 20px 72px;}
+ .tabs{position:sticky;top:0;z-index:5;flex-direction:row;gap:4px;background:#fff;padding:8px 0;}
+ .tabs a{flex:1 1 0;height:auto;padding:8px 10px;}
+ .tabs .th,.tabs .prog{display:none;}
+ .tier h2{font-size:28px;}
+ .tier h2 .soft{display:inline;}
+ .tier h2 .soft:after{content:" · ";}
+ .prob{grid-template-columns:1fr;}
+ .pnum{display:flex;gap:10px;align-items:baseline;}
+ .pmeta{text-align:left;}
+ .pmeta label{justify-content:flex-start;}
+ .cta{grid-template-columns:1fr;min-height:0;padding:56px 20px;}
+ .cta .close-line,.cta .close-sub,.cta .frag{grid-column:auto;grid-row:auto;}
+ .cta .frag{justify-self:stretch;}
+ .chapter{padding:72px 20px;}
+ .tiles{grid-template-columns:1fr 1fr;}
+ .tile{grid-column:auto;min-height:160px;}
+ .t-name{grid-column:1 / span 2;min-height:140px;order:-2;}
+ .t-cta{grid-column:1 / span 2;min-height:140px;order:-1;}
+ .tile{min-height:0;padding:18px;}
+ .t-name,.t-cta{min-height:140px;}
+ .t-mail a{margin-top:12px;}
+}
+@media (max-width:480px){ .idea p{font-size:24px;} }
+@media print{
+ @page{size:A4;margin:12mm 12mm 14mm;}
+ html,body{overflow:visible;}
+ body{font-size:12px;line-height:1.5;}
+ p,ul,ol{margin-bottom:6px;}
+ .mark,.toplink,.hero .half.right,.how .half.right,.slider-row,.tabs,.cta .frag,.foot,details.labbox{display:none!important;}
+ .hero{display:block;min-height:0;background:#fff;color:#000;padding:0;}
+ .hero .half{padding:0;}
+ .hero h1{font-size:24px;}
+ .hero .stand{font-size:12px;margin:0 0 8px;}
+ .js .hero .stand,.js .hero .btn{opacity:1;transform:none;}
+ .hero .btn{display:none;}
+ .idea{padding:8px 0;}
+ .idea p{font-size:13px;max-width:none;text-align:left;}
+ .read{display:block;padding:8px 0;}
+ .read h2,.read h3,.plan h2,.tier h2,.chapter h2{font-size:15px;margin:0 0 4px;}
+ .read .side{display:none;}
+ .how{display:block;background:#fff;min-height:0;padding:8px 0;}
+ .how .half{padding:0;}
+ .clause{display:none;}
+ .how .note{display:none;}
+ .how-print{display:block;}
+ .how-print li{margin:2px 0;}
+ .plan{padding:8px 0;}
+ .plan .col{width:auto;}
+ .plan .group{margin:6px 0 2px;}
+ .plan .row{min-height:20px;}
+ .tiers,.chapter{display:block;padding:8px 0;}
+ .prob{display:block;padding:8px 0;margin:0;background:#fff!important;}
+ .pnum{font-size:13px;display:inline;}
+ .pbody h3{font-size:13px;display:inline;margin-right:6px;}
+ .pmeta{display:none;}
+ .lines{background:none;min-height:0;margin:4px 0;}
+ .lines i{display:block;height:22px;border-bottom:1px solid #999; /* taste-skill-ignore */}
+ .lines.l3 i,.lines.l4 i,.lines.l5 i{height:22px;}
+ .cta{display:block;background:#fff;color:#000;padding:8px 0;min-height:0;}
+ .cta h2{font-size:15px;}
+ .cta .sub{font-size:12px;}
+ .cta-print{display:none;}
+ .cta-print p{font-size:12px;margin:4px 0;}
+ .cta-print .lines{background:none;}
+ .cta-print .lines i{display:block;height:22px;border-bottom:1px solid #999; /* taste-skill-ignore */}
+ pre.code{font-size:10.5px;background:#f3f3f3;color:#000;}
+ .tests{font-size:10.5px;}
+ pre.io{font-size:10.5px;}
+ .panel{background:#f6f6f6;padding:8px 10px;}
+ details.hint{display:none;}
+ details.hint .hint-body{display:block;}
+ .print-only{display:block;}
+ [data-anim],.js [data-anim],.js .tiers .prob,.js .chapter .prob{opacity:1!important;transform:none!important;}
+ a{color:inherit;text-decoration:none;}
+}
+
+/* ---------- 周期轨道（首屏仪器与阶段演示） ---------- */
+.track{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap;}
+.tc{flex:1 1 0;min-width:38px;padding:14px 4px 12px;text-align:center;background:#3a3a3a;color:#bdbdbd;font-size:14px;transition:background .3s,color .3s,transform .3s;}
+.tc small{display:block;font-size:12px;opacity:.7;margin-top:4px;font-variant-numeric:tabular-nums;}
+.tc.on{background:var(--accent);color:var(--accent-ink);transform:translateY(-6px);}
+.stage-frag .track{gap:4px;margin:6px 0 10px;}
+.stage-frag .tc{background:#dcdcdc;color:#232323;min-width:30px;padding:10px 2px 8px;font-size:13px;}
+.stage-frag .tc.on{background:var(--accent);}
+/* ---------- 末位数字实验台 ---------- */
+.digits{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.digits span{display:inline-block;min-width:34px;padding:6px 8px;background:#fff;text-align:center;font-family:var(--mono); /* taste-skill-ignore */ font-size:16px;font-weight:700;}
+.digits span.cyc{background:var(--accent);}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <span class="mark">数学原理 · 午间学习单 03</span>
+  <button type="button" class="toplink" id="btn-print">打印学习单</button>
+  <p class="facts"><b>60 分钟</b> · 读 10 分钟，做 50 分钟<br><b>14 题 + 4 道编程题</b> · 三档：热身 / 基础 / 拓展<br><b>纸笔即可</b> · 可打印 A4 · 2026 年 12 月 4 日（周五）</p>
+  <div class="half left">
+    <h1><span class="mask"><span class="line">余数与周期：第 n 个是什么</span></span></h1>
+    <p class="stand">12 月 4 日（周五）午间 60 分钟：先读懂「余数就是位置」，再做 14 道题和 4 道编程题。纸笔即可，可打印 A4；三档难度，做快了就直接跳到拓展。</p>
+    <div><a class="btn light" href="#read">开始：先读 10 分钟</a></div>
+  </div>
+  <div class="half right">
+    <div class="frag inst" data-ui aria-label="周期轨道实验台">
+      <div class="inst-head"><b>周期轨道</b><span>从第 1 天开始往前走，看指针停在哪一格、余数是几</span></div>
+      <div class="track" id="track"></div>
+      <div class="inst-row">
+        <button type="button" class="inst-btn" id="tr-1">+1 天</button>
+        <button type="button" class="inst-btn" id="tr-10">+10 天</button>
+        <button type="button" class="inst-btn" id="tr-100">+100 天</button>
+        <button type="button" class="inst-btn" id="tr-reset">回到第 1 天</button>
+        <span style="align-self:center;color:var(--dark-muted);font-size:13px">周期</span>
+        <button type="button" class="inst-btn on" data-l="7">7 天</button>
+        <button type="button" class="inst-btn" data-l="12">12 月</button>
+        <button type="button" class="inst-btn" data-l="4">4 季</button>
+      </div>
+      <div class="readout"><span>第 <b id="tr-n">1</b> 个</span><span id="tr-div">1 ÷ 7 = 0 余 1</span><span class="val" id="tr-pos">星期一</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="idea">
+  <p data-anim>周期里的东西每隔 L 个重复一次，<span class="th cupth" data-ui></span>所以要求第 n 个，<span class="th cointh" data-ui></span>只需看 n 除以 L 的余数；<span class="th domth" data-ui></span>余 0 就是最后一个。</p>
+</section>
+
+<section class="read" id="read">
+  <aside class="side">
+    <p class="when" data-anim>0 – 10 分钟</p>
+    <p data-anim>读完原理，完成「动笔验证」两小题。目标：能说出「余数就是位置」，并知道余 0 怎么处理。</p>
+    <p class="key" data-anim>余数，就是位置。</p>
+    <p class="muted small" data-anim>页首那条轨道可以一直按：按到第 7、14、21 个，看余 0 时指针落在哪。</p>
+    <div class="panel" data-anim>
+      <p class="ttl">动笔验证（做完再展开答案）</p>
+      <ol>
+        <li>彩灯按红、黄、蓝、绿每 4 盏一轮，第 1 盏是红色。第 10 盏是什么颜色？</li>
+        <li>从星期一开始数，第 14 天是星期几？第 15 天呢？</li>
+      </ol>
+      <div class="lines"><i></i><i></i></div>
+      <details class="ans"><summary>动笔验证 · 参考</summary><div class="hint-body">1. 黄色。10 ÷ 4 = 2 余 2，余 2 对应周期里的第 2 个，是黄色。<br>2. 第 14 天：14 ÷ 7 = 2 余 0，余 0 对应最后一格，是星期日；第 15 天：15 ÷ 7 = 2 余 1，是星期一。</div></details>
+      <p class="small muted print-only">动笔验证参考（做完再看）：1. 黄色（10 ÷ 4 余 2）。　2. 第 14 天星期日（余 0 → 最后一格），第 15 天星期一。</p>
+    </div>
+  </aside>
+  <div class="body">
+    <h2 data-anim>读一读：为什么「余数就是位置」</h2>
+    <p data-anim>一排彩灯按红、黄、蓝、绿每 4 盏一轮，第 1 盏是红色。第 100 盏是什么颜色？</p>
+    <p data-anim>不用一盏一盏数：100 ÷ 4 = 25 余 0，说明前 100 盏恰好是 25 整轮，第 100 盏是一轮的<strong>最后一盏</strong>，绿色。第 101 盏呢？101 ÷ 4 = 25 余 1，余 1 就是新一轮的第 1 盏，红色。</p>
+    <p data-anim>把「每 4 盏一轮」换成「每 7 天一周」「每 12 个月一年」「2 的幂的个位按 2、4、8、6 循环」，道理完全一样：<strong>周期里的东西每隔 L 个重复一次，第 n 个只跟 n 除以 L 的余数有关。</strong>余 1 对应第 1 个，余 2 对应第 2 个……余 0 对应最后一个。</p>
+    <h3 data-anim>为什么成立</h3>
+    <p data-anim>n = q × L + r（0 ≤ r &lt; L）。前面的 q × L 个恰好是 q 整轮，对位置没有影响；剩下的 r 个从周期开头数起，所以位置就是 r。r = 0 时一个不剩，位置就是周期的最后一个。这个式子也是所有「周期题」程序里的那一行：<code>(n - 1) % L</code>（把余 0 变成最后一格的下标）。</p>
+    <h3 data-anim>三个容易踩的坑</h3>
+    <ul data-anim>
+      <li><strong>余 0 不是「没有」</strong>，是周期的最后一个。第 100 盏灯（4 色一轮）是绿色，不是「没颜色」。</li>
+      <li><strong>起点要对</strong>。「今天星期三，再过 100 天」是从今天往后数，余 2 是「往后第 2 天」；「从星期一开始数第 100 天」才是「第 100 个」。</li>
+      <li><strong>周期不一定从第 1 项开始</strong>。前几项不规则的，先把它们减掉，再对后面的周期取余。</li>
+    </ul>
+    <h3 data-anim>幂的个位为什么也有周期</h3>
+    <p data-anim>个位只跟上一个个位乘以底数后的个位有关：3 → 9 → 7 → 1 → 3……个位只有 10 种，迟早重复，而一旦重复就永远重复。3 的幂个位按 3、9、7、1 每 4 个一轮，3²⁰²⁶ 的个位就是 2026 ÷ 4 = 506 余 2 → 第 2 个 → 9。这也是第 4 阶「快速幂」的起点。</p>
+  </div>
+</section>
+
+<section class="how" aria-label="做题三步">
+  <div class="half left">
+    <p class="clause" id="how-clause">先找周期。</p>
+    <p class="note" id="how-note">周期 L 是多少？从第几项开始循环？前面的不规则部分先减掉。</p>
+    <ol class="how-print">
+      <li>找周期：L 是多少，从哪一项开始循环；前面不规则的先减掉。</li>
+      <li>算余数：n ÷ L = q 余 r，只看 r。</li>
+      <li>定位置：余 1 是第 1 个，余 2 是第 2 个……余 0 是最后一个。</li>
+      <li>倒着数与验证：倒推用减法，再代一个小的 n 或用程序验算。</li>
+    </ol>
+  </div>
+  <div class="half right">
+    <div class="frag stage-frag" data-ui aria-live="polite">
+      <div class="inst-head"><b>周期轨道</b><span id="stage-cap">每 7 天一轮</span></div>
+      <div class="track" id="stage-track"></div>
+      <div class="readout" id="stage-readout"></div>
+    </div>
+  </div>
+  <div class="slider-row">
+    <input type="range" id="how-range" min="0" max="3" step="1" value="0" aria-label="做题三步：拖动或用方向键切换阶段">
+    <div class="stops" id="how-stops"><span class="on">找周期</span><span>算余数</span><span>定位置</span><span>余 0 与倒推</span></div>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="col">
+    <h2 data-anim>60 分钟怎么用</h2>
+    <p class="rule" data-anim>规则只有一条：<strong>先自己想 2 分钟，再看提示。</strong>提示分两级：第一级只提醒方向，第二级才说步骤。答案不在这份学习单上，做完交给老师。</p>
+    <div data-anim>
+      <div class="row"><span class="dot"></span><span class="name">读一读<small>读完原理，完成「动笔验证」2 小题</small></span><span class="val">0 – 10 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">热身<small>判断 4 题 + 选择 2 题，每题写一句理由</small></span><span class="val">10 – 18 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">基础<small>第 7 到 10 题，写出过程</small></span><span class="val">18 – 38 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">拓展<small>第 11 到 14 题，至少选 1 题</small></span><span class="val">38 – 53 分钟</span></div>
+      <div class="row"><span class="dot"></span><span class="name">整理<small>一句话总结 + 自评</small></span><span class="val">53 – 60 分钟</span></div>
+      <p class="group">课后</p>
+      <div class="row after"><span class="dot"></span><span class="name">编程题<small>第 15 到 17 题必做，第 18 题选做；先在纸上写，有电脑再运行核对</small></span><span class="val">约 20 分钟</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="tiers">
+  <nav class="tabs" aria-label="三个梯队">
+    <a href="#warm" data-tab="warm">热身<small>10 – 18 分钟</small></a>
+    <a href="#basic" data-tab="basic">基础<small>18 – 38 分钟</small></a>
+    <a href="#ext" data-tab="ext">拓展<small>38 – 53 分钟</small></a>
+    <button type="button" class="th" id="btn-hints">展开全部提示</button>
+    <span class="prog" id="prog"></span>
+  </nav>
+  <div class="tier-col">
+  <section class="tier" id="warm">
+    <h2 data-anim><span class="soft">先分清「第 n 个」和「往后 n 个」</span>热身</h2>
+    <p class="when" data-anim>10 – 18 分钟 · 判断写理由，选择圈答案</p>
+
+    <article class="prob" id="p1">
+      <div class="pnum">1</div>
+      <div class="pbody"><h3>第 100 盏彩灯</h3><p>一排彩灯按红、黄、蓝、绿每 4 盏一轮，第 1 盏是红色。第 100 盏是绿色。</p><p class="marks">□ 正确　□ 错误</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p1">完成</label></div>
+    </article>
+    <article class="prob" id="p2">
+      <div class="pnum">2</div>
+      <div class="pbody"><h3>第 2026 天</h3><p>从星期一开始数，2026 ÷ 7 = 289 余 3，所以第 2026 天是星期三。</p><p class="marks">□ 正确　□ 错误</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p2">完成</label></div>
+    </article>
+    <article class="prob" id="p3">
+      <div class="pnum">3</div>
+      <div class="pbody"><h3>2 的幂的个位</h3><p>2 的幂的个位按 2、4、8、6 循环，所以 2⁷ 的个位是 2。</p><p class="marks">□ 正确　□ 错误</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p3">完成</label></div>
+    </article>
+    <article class="prob" id="p4">
+      <div class="pnum">4</div>
+      <div class="pbody"><h3>拍手</h3><p>从 1 到 100 依次报数，报到 3 的倍数就拍一次手，一共拍 34 次。</p><p class="marks">□ 正确　□ 错误</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">判断<label><input type="checkbox" data-k="p4">完成</label></div>
+    </article>
+    <article class="prob" id="p5">
+      <div class="pnum">5</div>
+      <div class="pbody"><h3>再过 100 天</h3><p>今天是星期三，再过 100 天是星期几？</p><p>A. 星期四　　B. 星期五　　C. 星期六　　D. 星期日</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">选择<label><input type="checkbox" data-k="p5">完成</label></div>
+    </article>
+    <article class="prob" id="p6">
+      <div class="pnum">6</div>
+      <div class="pbody"><h3>第 2026 个数</h3><p>一列数 1、2、3、1、2、3、… 每三个一循环。第 2026 个数与它前一个数的和是：</p><p>A. 3　　B. 4　　C. 5　　D. 6</p><div class="lines"><i></i><i></i></div></div>
+      <div class="pmeta">选择<label><input type="checkbox" data-k="p6">完成</label></div>
+    </article>
+  </section>
+
+  <section class="tier" id="basic">
+    <h2 data-anim><span class="soft">会定位置，也会对起点</span>基础</h2>
+    <p class="when" data-anim>18 – 38 分钟 · 第 7 到 10 题，写出过程</p>
+
+    <article class="prob" id="p7">
+      <div class="pnum">7</div>
+      <div class="pbody">
+        <h3>元旦是星期几</h3>
+        <p>2026 年 12 月 4 日是星期五。2027 年 1 月 1 日是星期几？</p>
+        <p class="muted small">先算相隔多少天，再看余数；余 0 说明什么？</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示</summary><div class="hint-body">12 月 4 日到 12 月 31 日是 27 天，再加 1 天到 1 月 1 日，一共 28 天。28 ÷ 7 = 4 余 0，余 0 表示整轮，星期几不变。</div></details>
+      </div>
+      <div class="pmeta">解答 · 星期几<label><input type="checkbox" data-k="p7">完成</label></div>
+    </article>
+    <article class="prob" id="p8">
+      <div class="pnum">8</div>
+      <div class="pbody">
+        <h3>幂的个位</h3>
+        <p>求 3²⁰²⁶、7²⁰²⁶、13⁷ 的个位数字。</p>
+        <p class="muted small">先写出每个底数的个位循环，再看指数除以周期长度的余数。</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="labbox" data-ui><summary>实验台：个位是怎样循环起来的</summary>
+          <div class="lab" id="lab-digits">
+            <div class="lab-head"><span class="muted">底数</span><button type="button" class="inst-btn on" data-b="3">3</button><button type="button" class="inst-btn" data-b="7">7</button><button type="button" class="inst-btn" data-b="13">13</button><button type="button" class="inst-btn" data-b="2">2</button><button type="button" class="inst-btn primary" id="dg-step">再乘一次</button><button type="button" class="inst-btn" id="dg-reset">重来</button></div>
+            <div class="digits" id="digits"></div>
+            <div class="readout light" id="dg-readout"></div>
+          </div>
+        </details>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">3 的个位循环是 3、9、7、1；7 的是 7、9、3、1；13 的个位只看 3，所以也是 3、9、7、1。周期都是 4。</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">2026 ÷ 4 = 506 余 2，第 2 个：3 的是 9，7 的是 9。7 ÷ 4 = 1 余 3，第 3 个：13 的是 7。</div></details>
+      </div>
+      <div class="pmeta">解答 · 个位循环<label><input type="checkbox" data-k="p8">完成</label></div>
+    </article>
+    <article class="prob" id="p9">
+      <div class="pnum">9</div>
+      <div class="pbody">
+        <h3>周期不从第 1 颗开始</h3>
+        <p>一串珠子，第 1 到 5 颗是红色，从第 6 颗起按黄、蓝、绿每 3 颗一轮循环。第 2026 颗是什么颜色？</p>
+        <p class="muted small">前 5 颗不参与循环，先把它们减掉。</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">从第 6 颗到第 2026 颗，一共有 2026 − 5 = 2021 颗在循环里。</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">2021 ÷ 3 = 673 余 2，对应循环里的第 2 个，蓝色。</div></details>
+      </div>
+      <div class="pmeta">解答 · 先减起点<label><input type="checkbox" data-k="p9">完成</label></div>
+    </article>
+    <article class="prob" id="p10">
+      <div class="pnum">10</div>
+      <div class="pbody">
+        <h3>小华哪里错了</h3>
+        <p>今天是星期三。小华说：「100 ÷ 7 = 14 余 2，余 2，所以再过 100 天是星期二。」</p>
+        <ol><li>小华的答案对吗？</li><li>「余 2」在这道题里应该怎么用？错在哪一步？</li><li>如果改成「从星期三开始数，第 100 天」，答案又是什么？</li></ol>
+        <p class="muted small">(1)</p><div class="lines l1"><i></i></div>
+        <p class="muted small">(2)</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">(3)</p><div class="lines l1"><i></i></div>
+        <details class="hint"><summary>提示</summary><div class="hint-body">「再过 100 天」是从今天往后数 100 天：余 2 表示往后推 2 天，星期三 → 星期四 → 星期五。「从星期三开始数第 100 天」是把星期三当作第 1 个，余 2 对应第 2 个，是星期四。</div></details>
+      </div>
+      <div class="pmeta">找错 · 说理<label><input type="checkbox" data-k="p10">完成</label></div>
+    </article>
+  </section>
+
+  <section class="tier" id="ext">
+    <h2 data-anim><span class="soft">两个周期、循环节和大指数</span>拓展</h2>
+    <p class="when" data-anim>38 – 53 分钟 · 第 11 到 14 题，至少选 1 题；做不出来，也把思路写下来</p>
+
+    <article class="prob" id="p11">
+      <div class="pnum">11</div>
+      <div class="pbody">
+        <h3>三路车再次同时发车</h3>
+        <p>三路公交车分别每 3、5、7 分钟发一班车，首班分别在第 0、2、3 分钟发出。至少多少分钟后，三路车第一次再次同时发车？</p>
+        <p><strong>追问</strong>：如果首班都在第 0 分钟，答案是 3、5、7 的什么？两种情况有什么不同？</p>
+        <p class="muted small">先想：t 要同时满足哪三个「余数」条件？</p>
+        <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="muted small">追问</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">t 分钟时，第一路车要求 t ÷ 3 余 0，第二路车要求 (t − 2) ÷ 5 余 0，第三路车要求 (t − 3) ÷ 7 余 0。</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">首班都在 0 时，t 只要同时是 3、5、7 的倍数，最小是 105。首班错开时没有现成公式，就从 1 开始逐分钟检查，第一次全部满足就停：答案是 87（87 ÷ 3 余 0，85 ÷ 5 余 0，84 ÷ 7 余 0）。</div></details>
+      </div>
+      <div class="pmeta">拓展 · 两个周期叠加<label><input type="checkbox" data-k="p11">完成</label></div>
+    </article>
+    <article class="prob" id="p12">
+      <div class="pnum">12</div>
+      <div class="pbody">
+        <h3>循环小数的第 n 位</h3>
+        <p>1/7 = 0.142857142857…，小数部分每 6 位一循环。第 100 位小数是几？5/7 的第 2026 位小数呢？</p>
+        <p><strong>追问</strong>：1/7 的循环节为什么恰好是 6 位，而不是更短？</p>
+        <p class="muted small">先把循环节写出来，再把 100 和 2026 对 6 取余。</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">追问</p>
+        <div class="lines l3"><i></i><i></i><i></i></div>
+        <details class="hint"><summary>提示 1</summary><div class="hint-body">1/7 的循环节是 142857。100 ÷ 6 = 16 余 4，第 4 位是 8。5/7 = 0.714285…，循环节是 714285；2026 ÷ 6 = 337 余 4，第 4 位是 2。</div></details>
+        <details class="hint"><summary>提示 2</summary><div class="hint-body">做除法时每一步的余数只能是 1 到 6；余数一旦重复，商就开始重复。1 ÷ 7 的余数依次是 1、3、2、6、4、5，再回到 1，6 个各不相同，所以循环节恰好 6 位。</div></details>
+      </div>
+      <div class="pmeta">拓展 · 循环节<label><input type="checkbox" data-k="p12">完成</label></div>
+    </article>
+    <article class="prob" id="p13">
+      <div class="pnum">13</div>
+      <div class="pbody">
+        <h3>让程序找出循环</h3>
+        <p>下面的程序先找出一个底数的幂的个位循环，再用余数定位。</p>
+<pre class="code"><code>def last_digit(base, n):
+    cycle = []
+    d = base % 10
+    while d not in cycle:          # 个位一旦重复，循环就找到了
+        cycle.append(d)
+        d = d * base % 10
+    return cycle, cycle[(n - 1) % len(cycle)]
+
+print(last_digit(3, 1))
+print(last_digit(3, 2026))
+print(last_digit(7, 100))</code></pre>
+        <ol><li>三行分别输出什么？</li><li>为什么要用 <code>(n - 1) % len(cycle)</code> 而不是 <code>n % len(cycle)</code>？</li><li>把第二个参数改成 0（也就是 2⁰）会出什么问题？</li></ol>
+        <p class="muted small">(1)</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">(2)</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">(3)</p><div class="lines l1"><i></i></div>
+        <details class="hint"><summary>提示</summary><div class="hint-body">n = 1 时 (1 − 1) % 4 = 0，取到循环的第 1 个；n = 4 时 (4 − 1) % 4 = 3，取到最后一个。这正是「余 0 对应最后一个」在程序里的写法。n = 0 时 (0 − 1) % 4 = 3，会取到 2⁴ 的个位 6，而 2⁰ = 1，所以这个函数只对 n ≥ 1 成立。</div></details>
+      </div>
+      <div class="pmeta">读程序<label><input type="checkbox" data-k="p13">完成</label></div>
+    </article>
+    <article class="prob" id="p14">
+      <div class="pnum">14</div>
+      <div class="pbody">
+        <h3>自己出一道周期题</h3>
+        <p>请你自己编一道周期题，要求：</p>
+        <ol><li>写清周期是什么、从第几项开始、第 n 个问的是什么。</li><li>写出「余数 → 位置」的对应，特别是余 0 的约定。</li><li>说明为什么你的 n 不能再小：给出一个小一点的 n，让答案恰好和你的不同。</li><li>和同桌交换，看同桌能不能说出你的周期和起点。</li></ol>
+        <p class="muted small">我的题目：</p><div class="lines l3"><i></i><i></i><i></i></div>
+        <p class="muted small">周期：　　　起点：　　　余 0 对应：</p><div class="lines l1"><i></i></div>
+        <p class="muted small">为什么 n 不能再小：</p><div class="lines"><i></i><i></i></div>
+      </div>
+      <div class="pmeta">出题人<label><input type="checkbox" data-k="p14">完成</label></div>
+    </article>
+  </section>
+  </div>
+</div>
+
+<section class="cta" id="wrap">
+    <h2 class="close-line">余数，<br>就是位置。</h2>
+    <p class="sub close-sub" data-anim>53 – 60 分钟，整理：把这句话填完，勾选你做到的，存在本机。</p>
+  <div class="close-line">
+    <div class="cta-print">
+      <p>第 n 个是周期里的第 ______ 个：先算 ______，余 0 就是 ______。</p>
+      <p>我还没懂的：</p><div class="lines"><i></i><i></i><i></i></div>
+      <p>□ 热身全对　□ 基础 3 题　□ 拓展 1 题　□ 编程题 1 题　□ 能把第 10 题讲给同桌听</p>
+    </div>
+  </div>
+  <div class="frag dialog" data-ui>
+    <p class="dlg-title">用一句话写出周期题怎么做</p>
+    <p class="fill">第 n 个是周期里的第<span class="blank" contenteditable="true" data-ph="　" data-blank="b1"></span>个：先算<span class="blank" contenteditable="true" data-ph="　" data-blank="b2"></span>，余 0 就是<span class="blank" contenteditable="true" data-ph="　" data-blank="b3"></span>。</p>
+    <div class="seg">
+      <label><input type="checkbox" data-k="s1">热身全对</label>
+      <label><input type="checkbox" data-k="s2">基础 3 题</label>
+      <label><input type="checkbox" data-k="s3">拓展 1 题</label>
+      <label><input type="checkbox" data-k="s4">能讲给同桌听</label>
+      <label><input type="checkbox" data-k="s5">编程题 1 题</label>
+    </div>
+    <p class="dlg-note">还没懂的：<span class="blank wide" contenteditable="true" data-ph="写在这里" data-blank="q"></span></p>
+    <button type="button" class="dlg-btn" id="wrap-save">存到本机</button><span class="dlg-saved" id="wrap-saved"></span>
+  </div>
+</section>
+
+<section class="chapter" id="code">
+  <h2 data-anim>编程题：把「余数就是位置」写成程序</h2>
+  <p class="intro" data-anim>课后或机房约 20 分钟，第 15 到 17 题必做，第 18 题选做。先把程序写在纸上；有电脑时复制到 IDLE，按测试组逐个运行，输出和「预期输出」一致才算通过。四道题分别是第 1、8、11、12 题的程序版。</p>
+
+  <article class="prob" id="p15">
+    <div class="pnum">15</div>
+    <div class="pbody">
+      <h3>第 n 个是什么</h3>
+      <p>读入：第一行两个整数 L 和 n；第二行一个由 L 个字符组成的字符串，表示一个周期（第 1 个字符是周期里的第 1 个）。输出：第 n 个字符。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
+        <tr><td>1</td><td><pre class="io">4 100
+红黄蓝绿</pre></td><td><pre class="io">绿</pre></td></tr>
+        <tr><td>2</td><td><pre class="io">7 2026
+一二三四五六日</pre></td><td><pre class="io">三</pre></td></tr>
+        <tr><td>3</td><td><pre class="io">3 7
+abc</pre></td><td><pre class="io">a</pre></td></tr>
+        <tr><td>4</td><td><pre class="io">6 6
+abcdef</pre></td><td><pre class="io">f</pre></td></tr>
+      </tbody></table>
+<pre class="code"><code>L, n = map(int, input().split())
+cycle = input().strip()
+# 从这里写（余 0 要对应最后一个）</code></pre>
+      <div class="lines l3"><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示</summary><div class="hint-body">下标从 0 开始：位置 = (n − 1) % L，对应 cycle[(n − 1) % L]。第 4 组 n = 6、L = 6：(6 − 1) % 6 = 5，取到最后一个 f。</div></details>
+    </div>
+    <div class="pmeta">编程 · 取余定位<label><input type="checkbox" data-k="p15">完成</label></div>
+  </article>
+
+  <article class="prob" id="p16">
+    <div class="pnum">16</div>
+    <div class="pbody">
+      <h3>幂的个位</h3>
+      <p>读入：一行两个整数 base 和 n（2 ≤ base ≤ 99，1 ≤ n ≤ 10⁹）。输出 baseⁿ 的个位数字。要求先找出个位循环，再用余数定位，不能直接算 baseⁿ。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
+        <tr><td>1</td><td><pre class="io">3 2026</pre></td><td><pre class="io">9</pre></td></tr>
+        <tr><td>2</td><td><pre class="io">7 100</pre></td><td><pre class="io">1</pre></td></tr>
+        <tr><td>3</td><td><pre class="io">2 10</pre></td><td><pre class="io">4</pre></td></tr>
+        <tr><td>4</td><td><pre class="io">13 7</pre></td><td><pre class="io">7</pre></td></tr>
+      </tbody></table>
+<pre class="code"><code>base, n = map(int, input().split())
+cycle = []
+d = base % 10
+while d not in cycle:
+    cycle.append(d)
+    d = d * base % 10
+# 从这里写</code></pre>
+      <div class="lines l3"><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示</summary><div class="hint-body">和第 13 题一样：print(cycle[(n - 1) % len(cycle)])。想一想：n 最大 10⁹ 时这个程序为什么还是瞬间出结果？</div></details>
+    </div>
+    <div class="pmeta">编程 · 循环<label><input type="checkbox" data-k="p16">完成</label></div>
+  </article>
+
+  <article class="prob" id="p17">
+    <div class="pnum">17</div>
+    <div class="pbody">
+      <h3>再次同时发车</h3>
+      <p>读入：第一行一个整数 k（1 ≤ k ≤ 3）；第二行 k 个整数，是各路车的发车间隔；第三行 k 个整数，是各路车的首班分钟数。输出：t ≥ 1 中第一个让所有车同时发车的分钟数；如果在前 ≤ 各间隔乘积的时间内找不到，输出 -1。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
+        <tr><td>1</td><td><pre class="io">3
+3 5 7
+0 2 3</pre></td><td><pre class="io">87</pre></td></tr>
+        <tr><td>2</td><td><pre class="io">3
+3 5 8
+0 0 0</pre></td><td><pre class="io">120</pre></td></tr>
+        <tr><td>3</td><td><pre class="io">2
+4 6
+0 3</pre></td><td><pre class="io">-1</pre></td></tr>
+      </tbody></table>
+<pre class="code"><code>k = int(input())
+periods = list(map(int, input().split()))
+firsts = list(map(int, input().split()))
+# 从这里写：t 从 1 开始逐分钟检查，全部满足就输出；超过界限输出 -1</code></pre>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">t 满足第 i 路车的条件是 (t - firsts[i]) % periods[i] == 0。用 all(...) 一次检查所有车。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">界限取各间隔的乘积（第 1 组是 105）：t 超过它还没有，就不可能再有了。第 3 组里 4 和 6 的倍数关系决定了永远凑不到，所以输出 -1。</div></details>
+    </div>
+    <div class="pmeta">编程 · 枚举<label><input type="checkbox" data-k="p17">完成</label></div>
+  </article>
+
+  <article class="prob" id="p18">
+    <div class="pnum">18</div>
+    <div class="pbody">
+      <h3>1/p 的第 n 位小数</h3>
+      <p>读入：一行两个整数 p 和 n（p 是 2 到 97 之间的质数，1 ≤ n ≤ 10⁶）。输出 1/p 的小数点后第 n 位数字（用列竖除的方法一位一位算，不要用浮点数）。</p>
+      <table class="tests"><thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead><tbody>
+        <tr><td>1</td><td><pre class="io">7 100</pre></td><td><pre class="io">8</pre></td></tr>
+        <tr><td>2</td><td><pre class="io">7 2025</pre></td><td><pre class="io">2</pre></td></tr>
+        <tr><td>3</td><td><pre class="io">13 1</pre></td><td><pre class="io">0</pre></td></tr>
+        <tr><td>4</td><td><pre class="io">3 5</pre></td><td><pre class="io">3</pre></td></tr>
+      </tbody></table>
+<pre class="code"><code>p, n = map(int, input().split())
+r = 1                                  # 当前的余数
+# 从这里写：每一步 r *= 10，这一位就是 r // p，然后 r %= p</code></pre>
+      <div class="lines l5"><i></i><i></i><i></i><i></i><i></i></div>
+      <details class="hint"><summary>提示 1</summary><div class="hint-body">1 ÷ 7：10 ÷ 7 商 1 余 3，第 1 位是 1；30 ÷ 7 商 4 余 2，第 2 位是 4……做 n 次就能得到第 n 位。</div></details>
+      <details class="hint"><summary>提示 2</summary><div class="hint-body">n 最大 10⁶，循环一百万次在 Python 里不到一秒。追问：把每一步的余数记下来，余数第几次重复时，循环节就开始了？</div></details>
+    </div>
+    <div class="pmeta">编程 · 竖除<label><input type="checkbox" data-k="p18">完成</label></div>
+  </article>
+</section>
+
+<footer class="foot">
+  <div class="tiles">
+    <div class="tile t-statement"><p>先理解，再做题。</p><small>2026 年青少年人工智能素养提升实践活动 · 备赛知识库 · 离线可用</small></div>
+    <div class="tile t-nav"><a href="../roadmap.html">四阶路线图</a><a href="学习单02_奇偶不变量_2026-12-03.html">上一单 · 奇偶不变量</a><a href="../每周一页/第03周_取模运算与快速幂.html">第 4 阶第 3 周 取模与快速幂</a><a href="../每周一页/补充A5_周期问题与取余.html">补充 A5 周期问题与取余</a><a href="../../teacher-practice.html#math">教师目录</a></div>
+    <div class="tile t-info"><b>60 + 20</b><span>分钟。A4 约 8 页，中午只需前 6 页</span></div>
+    <div class="tile t-mail"><a href="../../teacher-practice.html#math">教师版参考解答</a></div>
+    <div class="tile t-name"><p>午间学习单</p></div>
+    <a class="tile t-cta" href="../每周一页/补充A5_周期问题与取余.html"><p>去练补充 A5</p><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h26M22 10l10 10-10 10" fill="none" stroke="#232323" stroke-width="4"/></svg></a>
+  </div>
+</footer>
+
+<script>
+var KEY = "mp_sheet03_v1";
+function loadState(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+function saveState(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+var state = loadState();
+function popBadge(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+window.addEventListener("load", function () { setTimeout(function () { document.documentElement.classList.add("loaded"); }, 60); });
+
+/* ---------- 勾选与进度 ---------- */
+var boxes = document.querySelectorAll('input[type="checkbox"][data-k]');
+function refresh(){
+  var all = document.querySelectorAll('label input[data-k^="p"]');
+  var done = 0;
+  Array.prototype.forEach.call(all, function (b) { if (b.checked) { done += 1; } });
+  var el = document.getElementById("prog");
+  if (el) { el.textContent = "已完成 " + done + " / " + all.length + " 题（存在本机）"; }
+}
+Array.prototype.forEach.call(boxes, function (b) {
+  b.checked = !!state[b.getAttribute("data-k")];
+  b.addEventListener("change", function () { state[b.getAttribute("data-k")] = b.checked; saveState(state); refresh(); });
+});
+refresh();
+
+/* ---------- 周期轨道 ---------- */
+var CYCLES = {
+  7: ["一", "二", "三", "四", "五", "六", "日"],
+  12: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+  4: ["春", "夏", "秋", "冬"]
+};
+function cycleName(L, i) { return L === 7 ? "星期" + CYCLES[7][i] : CYCLES[L][i]; }
+function buildTrack(el, L) {
+  el.innerHTML = ""; var cells = [];
+  for (var i = 0; i < L; i++) { var d = document.createElement("div"); d.className = "tc"; d.innerHTML = cycleName(L, i) + "<small>" + (i + 1) + "</small>"; el.appendChild(d); cells.push(d); }
+  return cells;
+}
+(function () {
+  var el = document.getElementById("track"); if (!el) { return; }
+  var nEl = document.getElementById("tr-n"), divEl = document.getElementById("tr-div"), posEl = document.getElementById("tr-pos");
+  var L = 7, n = 1, cells = buildTrack(el, L);
+  function paint() {
+    var r = n % L, p = r === 0 ? L : r;
+    for (var i = 0; i < cells.length; i++) { cells[i].classList.toggle("on", i === p - 1); }
+    nEl.textContent = n;
+    divEl.textContent = n + " ÷ " + L + " = " + Math.floor(n / L) + " 余 " + r;
+    posEl.textContent = cycleName(L, p - 1) + (r === 0 ? "（余 0 → 最后一格）" : "（第 " + r + " 格）");
+    popBadge(posEl);
+  }
+  function step(k) { n += k; paint(); }
+  document.getElementById("tr-1").addEventListener("click", function () { step(1); });
+  document.getElementById("tr-10").addEventListener("click", function () { step(10); });
+  document.getElementById("tr-100").addEventListener("click", function () { step(100); });
+  document.getElementById("tr-reset").addEventListener("click", function () { n = 1; paint(); });
+  var lbs = document.querySelectorAll(".inst button[data-l]");
+  Array.prototype.forEach.call(lbs, function (b) {
+    b.addEventListener("click", function () { L = parseInt(b.getAttribute("data-l"), 10); Array.prototype.forEach.call(lbs, function (x) { x.classList.toggle("on", x === b); }); cells = buildTrack(el, L); paint(); });
+  });
+  paint();
+})();
+
+/* ---------- 三步：拖动条驱动 ---------- */
+(function () {
+  var range = document.getElementById("how-range"); if (!range) { return; }
+  var clause = document.getElementById("how-clause"), note = document.getElementById("how-note"), cap = document.getElementById("stage-cap"), readout = document.getElementById("stage-readout"), stops = document.getElementById("how-stops").children;
+  var cells = buildTrack(document.getElementById("stage-track"), 7);
+  var stages = [
+    { c: "先找周期。", n: "周期 L 是多少？从第几项开始循环？前面的不规则部分先减掉。", cap: "每 7 天一轮：L = 7", p: 1, r: ["周期 <b>L = 7</b>", "从星期一开始，第 1 个是星期一"] },
+    { c: "再算余数。", n: "n ÷ L = q 余 r，只看 r。整轮的部分对位置没有影响。", cap: "问：第 100 天是星期几", p: 2, r: ["<b>100</b> ÷ 7 = 14 余 <b>2</b>", "前 98 天是 14 整轮，剩下 2 天从头数"] },
+    { c: "然后定位置。", n: "余 1 是第 1 个，余 2 是第 2 个……对应周期里的那一格。", cap: "余 2 → 第 2 格", p: 2, r: ["余 <b>2</b> → 第 2 格", "<span class='val'>星期二</span>"] },
+    { c: "余 0 就是最后一个。", n: "余 0 不是「没有」：第 98 天 98 ÷ 7 = 14 余 0，落在最后一格星期日。倒着数时用减法，再用小的 n 验算。", cap: "问：第 98 天是星期几", p: 7, r: ["<b>98</b> ÷ 7 = 14 余 <b>0</b>", "余 0 → 最后一格：<span class='val'>星期日</span>"] }
+  ];
+  var cur = -1;
+  function show(idx) {
+    if (idx === cur) { return; }
+    cur = idx; var st = stages[idx];
+    clause.classList.add("fade");
+    setTimeout(function () { clause.textContent = st.c; note.textContent = st.n; cap.textContent = st.cap; clause.classList.remove("fade"); }, 160);
+    for (var i = 0; i < 7; i++) { cells[i].classList.toggle("on", i === st.p - 1); }
+    readout.innerHTML = "";
+    for (var k = 0; k < st.r.length; k++) { var sp = document.createElement("span"); sp.innerHTML = st.r[k]; readout.appendChild(sp); }
+    for (var m = 0; m < stops.length; m++) { stops[m].className = m === idx ? "on" : ""; }
+  }
+  range.addEventListener("input", function () { show(parseInt(range.value, 10)); });
+  show(0);
+})();
+
+/* ---------- 进入视口：分块淡入；侧栏标签跟随 ---------- */
+var anims = document.querySelectorAll("[data-anim], .tiers .prob, .chapter .prob");
+window.addEventListener("beforeprint", function () { Array.prototype.forEach.call(anims, function (a) { a.classList.add("in"); }); });
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (en.isIntersecting) {
+        var el = en.target, sib = el.parentNode.children, idx = 0;
+        for (var i = 0; i < sib.length; i++) { if (sib[i] === el) { idx = i; } }
+        el.style.transitionDelay = Math.min(idx, 5) * 70 + "ms";
+        el.classList.add("in"); io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.08 });
+  Array.prototype.forEach.call(anims, function (a) { io.observe(a); });
+} else {
+  Array.prototype.forEach.call(anims, function (a) { a.classList.add("in"); });
+}
+var tabs = document.querySelectorAll(".tabs a[data-tab]");
+if ("IntersectionObserver" in window && tabs.length) {
+  var tio = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (!en.isIntersecting) { return; }
+      var id = en.target.id;
+      Array.prototype.forEach.call(tabs, function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === id); });
+    });
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll(".tier"), function (t) { tio.observe(t); });
+}
+
+/* ---------- 提示与打印 ---------- */
+var hints = document.querySelectorAll("details.hint");
+var btnHints = document.getElementById("btn-hints");
+function anyClosed(){ return Array.prototype.some.call(hints, function (d) { return !d.open; }); }
+function syncHintButton(){ if (btnHints) { btnHints.textContent = anyClosed() ? "展开全部提示" : "收起全部提示"; } }
+if (btnHints) {
+  btnHints.addEventListener("click", function () {
+    var open = anyClosed();
+    Array.prototype.forEach.call(hints, function (d) { d.open = open; });
+    syncHintButton();
+  });
+}
+var btnPrint = document.getElementById("btn-print");
+if (btnPrint) { btnPrint.addEventListener("click", function () { window.print(); }); }
+var beforePrint = {};
+window.addEventListener("beforeprint", function () { Array.prototype.forEach.call(hints, function (d, i) { beforePrint[i] = d.open; d.open = true; }); });
+window.addEventListener("afterprint", function () { Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; }); syncHintButton(); });
+
+/* ---------- 整理：填空对话框 ---------- */
+(function () {
+  var dlg = document.querySelector(".dialog"); if (!dlg) { return; }
+  var blanks = dlg.querySelectorAll(".blank"), saved = state.wrap || {};
+  Array.prototype.forEach.call(blanks, function (b) {
+    var k = b.getAttribute("data-blank");
+    b.textContent = saved[k] || "";
+    b.addEventListener("input", function () { saved[k] = b.textContent; });
+  });
+  var btn = document.getElementById("wrap-save"), msg = document.getElementById("wrap-saved");
+  btn.addEventListener("click", function () {
+    state.wrap = saved; saveState(state);
+    msg.textContent = "已保存到本机";
+    setTimeout(function () { msg.textContent = ""; }, 2000);
+  });
+})();
+
+/* ---------- 实验台：个位循环 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-digits"); if (!wrap) { return; }
+  var el = document.getElementById("digits"), out = document.getElementById("dg-readout");
+  var base = 3, seq = [], d;
+  var bbs = wrap.querySelectorAll("button[data-b]");
+  function reset() { d = base % 10; seq = []; render(); }
+  function render() {
+    el.innerHTML = "";
+    var start = -1, j = -1, i, k;
+    for (i = 0; i < seq.length && start < 0; i++) { k = seq.indexOf(seq[i], i + 1); if (k >= 0) { start = i; j = k; } }
+    for (i = 0; i < seq.length; i++) {
+      var s = document.createElement("span");
+      s.textContent = seq[i];
+      if (start >= 0 && i >= start) { s.className = "cyc"; }
+      el.appendChild(s);
+    }
+    var cyc = start >= 0 ? seq.slice(start, j) : [];
+    if (cyc.length) { out.innerHTML = "个位循环：" + cyc.join(" ") + "（周期 " + cyc.length + "）" + (seq.length >= 8 ? "　第 2026 个 → 2026 mod " + cyc.length + " = " + (2026 % cyc.length) + " → <span class='val'>" + cyc[(2026 - 1) % cyc.length] + "</span>" : ""); }
+    else { out.innerHTML = "再乘几次，个位就会重复"; }
+  }
+  document.getElementById("dg-step").addEventListener("click", function () {
+    if (!seq.length) { seq.push(d); } else { d = d * base % 10; seq.push(d); }
+    if (seq.length > 12) { seq.shift(); }
+    render();
+  });
+  document.getElementById("dg-reset").addEventListener("click", reset);
+  Array.prototype.forEach.call(bbs, function (b) {
+    b.addEventListener("click", function () { base = parseInt(b.getAttribute("data-b"), 10); Array.prototype.forEach.call(bbs, function (x) { x.classList.toggle("on", x === b); }); reset(); });
+  });
+  reset();
+})();
+</script>
+</body>
+</html>
