@@ -4,13 +4,14 @@ from pathlib import Path
 import unicodedata
 
 
-ROOT = Path(__file__).resolve().parent
+SRC = Path(__file__).resolve().parent           # source/05_知识工程/：课程数据与模板
+ROOT = SRC.parents[1] / "05_知识工程"           # 成品 index.html 所在目录
 TOKEN = "__COURSE_DATA__"
 
 
 def build():
-    course = json.loads((ROOT / "lesson-course.json").read_text(encoding="utf-8"))
-    bank = json.loads((ROOT / "practice-bank.json").read_text(encoding="utf-8"))
+    course = json.loads((SRC / "lesson-course.json").read_text(encoding="utf-8"))
+    bank = json.loads((SRC / "practice-bank.json").read_text(encoding="utf-8"))
     course["practiceBank"] = bank
     modules = course["modules"]
     questions = course["exam"]["questions"]
@@ -60,7 +61,7 @@ def build():
     if len(prompts) != len(normalized_prompts):
         raise ValueError("Duplicate question prompt in the course, mock, or practice bank.")
 
-    template = (ROOT / "course-template.html").read_text(encoding="utf-8")
+    template = (SRC / "course-template.html").read_text(encoding="utf-8")
     if template.count(TOKEN) != 1:
         raise ValueError("The template needs exactly one course data placeholder.")
     data = json.dumps(course, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
