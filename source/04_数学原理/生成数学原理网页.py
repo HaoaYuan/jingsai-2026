@@ -2,14 +2,14 @@
 # -*- coding: utf-8 -*-
 """数学原理课程网页生成器（单内容源）。
 
-小学数学主课：elementary-math-lessons.md 与教师工具/elementary-math-exercises.md。
+小学数学主课：elementary-math-lessons.md 与 elementary-math-exercises.md。
   生成 index.html、elementary-math/ 周页和独立教师参考解。
 
-小学奥数思维提高课：olympiad-lessons.md 与教师工具/olympiad-exercises.md。
+小学奥数思维提高课：olympiad-lessons.md 与 olympiad-exercises.md。
   生成 olympiad.html、olympiad/ 周页和独立教师参考解。
 
 通用编程数学拓展：
-  coding-math-lessons.md、教师工具/coding-math-exercises.md
+  coding-math-lessons.md、coding-math-exercises.md
   生成 general.html、coding-math/week-01.html 至 week-16.html 和教师参考解。
 
 跨赛项拓展归档：
@@ -25,9 +25,9 @@
 进度存储：localStorage 键名 mp_progress_v1（已完成题目）、mp_settings_v1（显示偏好）。
 
 用法：
-  python 04_数学原理/教师工具/生成数学原理网页.py             生成全部 94 个网页（含四阶总路线图 roadmap.html）
-  python 04_数学原理/教师工具/生成数学原理网页.py --selftest  结构、离线、ES2017、链接检查
-  python 04_数学原理/教师工具/生成数学原理网页.py --verify    实跑全部代码并核对 # => 预期输出
+  python "source/04_数学原理/生成数学原理网页.py"             生成全部 94 个网页（含四阶总路线图 roadmap.html）
+  python "source/04_数学原理/生成数学原理网页.py" --selftest  结构、离线、ES2017、链接检查
+  python "source/04_数学原理/生成数学原理网页.py" --verify    实跑全部代码并核对 # => 预期输出
 
 只依赖 Python 3.9+ 标准库。
 """
@@ -43,18 +43,19 @@ import re
 import subprocess
 import sys
 
-TRACK_ROOT = pathlib.Path(__file__).resolve().parent.parent  # 04_数学原理/
+TRACK_ROOT = pathlib.Path(__file__).resolve().parents[2] / "04_数学原理"  # 04_数学原理/
+SRC = pathlib.Path(__file__).resolve().parent              # source/04_数学原理/：课程文稿与 assets
 REPO_ROOT = TRACK_ROOT.parent
-MAIN_MD = TRACK_ROOT / "数学原理与编程实现.md"
-DRILL_MD = TRACK_ROOT / "数学原理泛化练习.md"
+MAIN_MD = SRC / "数学原理与编程实现.md"
+DRILL_MD = SRC / "数学原理泛化练习.md"
 OUT_MAIN = TRACK_ROOT / "数学原理与编程实现.html"
 OUT_DRILL = TRACK_ROOT / "数学原理泛化练习.html"
 OUT_INDEX = TRACK_ROOT / "index.html"
 OUT_ARCHIVE = TRACK_ROOT / "archive.html"
 OUT_ROADMAP = TRACK_ROOT / "roadmap.html"
 OUT_WEEKS = TRACK_ROOT / "每周一页"          # 每周一个独立网页（16 周 + 20 个补充选题）
-CODING_MAIN = TRACK_ROOT / "coding-math-lessons.md"
-CODING_DRILL = TRACK_ROOT / "教师工具" / "coding-math-exercises.md"
+CODING_MAIN = SRC / "coding-math-lessons.md"
+CODING_DRILL = SRC / "coding-math-exercises.md"
 CODING_WEEKS = TRACK_ROOT / "coding-math"
 CODING_ANSWERS = TRACK_ROOT / "教师工具" / "coding-math-answers.html"
 CODING_MODULES = ("数量、比例与单位", "条件、集合与周期", "积累、统计与空间", "表示、关系与算法")
@@ -1446,7 +1447,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 def render_comic(comic_id, summary, image_name, panels, *, sheet_half=None):
-    sheet = base64.b64encode((TRACK_ROOT / "assets" / image_name).read_bytes()).decode("ascii")
+    sheet = base64.b64encode((SRC / "assets" / image_name).read_bytes()).decode("ascii")
     sheet_layout = f' data-sheet-half="{sheet_half}"' if sheet_half else ""
     items = []
     for title, state, lines in panels:
@@ -1489,7 +1490,7 @@ def cycle_comic():
 
 
 def cycle_lab():
-    scene = base64.b64encode((TRACK_ROOT / "assets" / "cycle-lamps.jpg").read_bytes()).decode("ascii")
+    scene = base64.b64encode((SRC / "assets" / "cycle-lamps.jpg").read_bytes()).decode("ascii")
     beats = (1, 2, 3, 4, 3, 2, 1)
     headers = "".join(
         '<th scope="col"%s>%d</th>' % (' class="figure-accent"' if beat == 7 else "", beat)
@@ -2452,11 +2453,11 @@ def main():
     ap.add_argument("--verify", action="store_true", help="实跑全部代码并核对预期输出，不写文件")
     args = ap.parse_args()
     data = read_course(MAIN_MD, DRILL_MD)
-    data[OLYMPIAD.prefix] = read_course(TRACK_ROOT / "olympiad-lessons.md",
-                                       TRACK_ROOT / "教师工具" / "olympiad-exercises.md")
+    data[OLYMPIAD.prefix] = read_course(SRC / "olympiad-lessons.md",
+                                       SRC / "olympiad-exercises.md")
     data[GENERAL.prefix] = read_course(CODING_MAIN, CODING_DRILL)
-    data[ELEMENTARY.prefix] = read_course(TRACK_ROOT / "elementary-math-lessons.md",
-                                          TRACK_ROOT / "教师工具" / "elementary-math-exercises.md")
+    data[ELEMENTARY.prefix] = read_course(SRC / "elementary-math-lessons.md",
+                                          SRC / "elementary-math-exercises.md")
     if args.selftest:
         sys.exit(0 if selftest(data) else 1)
     if args.verify:
