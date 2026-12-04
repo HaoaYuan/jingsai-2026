@@ -16,7 +16,7 @@ import subprocess
 import sys
 from html import escape as html_escape
 
-TRACK_ROOT = pathlib.Path(__file__).resolve().parent.parent  # 03_图像识别/
+TRACK_ROOT = pathlib.Path(__file__).resolve().parents[2] / "03_图像识别"  # 03_图像识别/
 ROOT = TRACK_ROOT / "系统课程16讲"
 REPO = TRACK_ROOT.parent                                     # 仓库根
 OUT_HTML = TRACK_ROOT / "图像识别全课程.html"
