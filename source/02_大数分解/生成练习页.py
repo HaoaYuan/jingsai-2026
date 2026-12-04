@@ -17,7 +17,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-TRACK_ROOT = Path(__file__).resolve().parent.parent   # 02_大数分解/
+TRACK_ROOT = Path(__file__).resolve().parents[2] / "02_大数分解"   # 02_大数分解/
 COURSE_ROOT = TRACK_ROOT / "练习与模拟"
 
 # ============================================================
@@ -2232,7 +2232,7 @@ def generate_all():
         fh.write(DS_ALL_IN_ONE_HTML.replace("__ALL_DATA__", all_data))
     pages.append(all_out)
     import runpy
-    daily = runpy.run_path(str(TRACK_ROOT.parent / "_工程文档" / "生成每日训练.py"))
+    daily = runpy.run_path(str(TRACK_ROOT.parent / "scripts" / "生成每日训练.py"))
     daily["write_track"](1)
     daily["link_track_portal"](1)
     return pages

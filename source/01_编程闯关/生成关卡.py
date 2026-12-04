@@ -2,10 +2,11 @@
 # -*- coding: utf-8 -*-
 """生成关卡.py -- 编程闯关 全部网页的唯一内容源（教师工具）
 
-用法（在仓库任意目录运行均可）:
-    python 工具/生成关卡.py             # 生成 10 个 HTML（地图 + 8 关 + 模拟关）
-    python 工具/生成关卡.py --verify    # 先实跑全部编程任务参考解法比对预期输出，再生成
-    python 工具/生成关卡.py --selftest  # 归一化与报错判定自测
+在仓库根目录运行：
+    python "source/01_编程闯关/生成关卡.py"                # 生成课程和练习页
+    python "source/01_编程闯关/生成关卡.py" --verify       # 验证参考解后生成
+    python "source/01_编程闯关/生成关卡.py" --verify-only  # 只验证参考解
+    python "source/01_编程闯关/生成关卡.py" --selftest     # 运行自检
 
 环境：Python 3.9+ 标准库，Windows 10，离线。
 """
@@ -19,7 +20,8 @@ import sys
 import tempfile
 from html import escape as html_escape
 
-TEACHER_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 01_编程闯关/教师与教案/
+TEACHER_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                            "01_编程闯关", "教师与教案")                  # 01_编程闯关/教师与教案/
 BASE = os.path.dirname(TEACHER_DIR)                                        # 01_编程闯关/
 REPO = os.path.dirname(BASE)                                               # 仓库根
 OUT_LEVELS = os.path.join(BASE, "练习与模拟")
@@ -2742,7 +2744,7 @@ def generate():
         f.write(render_all_in_one())
     made.append(os.path.relpath(OUT_ALL, REPO))
     import runpy
-    daily = runpy.run_path(os.path.join(REPO, "_工程文档", "生成每日训练.py"))
+    daily = runpy.run_path(os.path.join(REPO, "scripts", "生成每日训练.py"))
     daily["write_track"](0)
     daily["link_track_portal"](0)
     for m in made:
@@ -2754,6 +2756,8 @@ def generate():
 def main(argv):
     if "--selftest" in argv:
         return run_selftest()
+    if "--verify-only" in argv:
+        return run_verify()
     if "--verify" in argv:
         rc = run_verify()
         if rc != 0:

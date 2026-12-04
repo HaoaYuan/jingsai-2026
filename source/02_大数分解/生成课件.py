@@ -19,7 +19,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.oxml.ns import qn
 
-TRACK_ROOT = Path(__file__).resolve().parent.parent   # 02_大数分解/
+TRACK_ROOT = Path(__file__).resolve().parents[2] / "02_大数分解"   # 02_大数分解/
 COURSE_ROOT = TRACK_ROOT / "练习与模拟"
 
 BLUE = RGBColor(0x24, 0x46, 0x6E)   # 主色
