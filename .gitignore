@@ -4,6 +4,7 @@
 
 # Local tool state and locks
 /.mimosa/
+/.v2c/
 /.video_agent/
 
 # Python bytecode & cache
