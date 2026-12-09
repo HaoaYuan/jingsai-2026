@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
+<title>午间学习单 05 · 取石策略 · 数学原理</title>
+<style>
+
+:root{--blue:#0b5fff;--navy:#1e3a5f;--purple:#6d28d9;--teal:#0f766e;--amber:#b45309;--ink:#1c2b3a;--mut:#64748b;
+--line:#e2e8f0;--bg:#f1f5f9;--soft:#f8fafc;--green:#15803d;--rose:#be123c;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px;}
+a{color:var(--blue);}
+.hero{background:#1d4ed8;color:#fff;padding:28px 0 24px;}
+.hero .in{max-width:960px;margin:0 auto;padding:0 18px;}
+.hero .kicker{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:2px;opacity:.92;}
+.hero h1{margin:0 0 8px;font-size:30px;line-height:1.3;}
+.hero .lead{margin:0;max-width:780px;font-size:15.5px;opacity:.95;}
+.hero .meta{display:flex;flex-wrap:wrap;gap:4px 0;margin-top:12px;font-size:14px;opacity:.95;}
+.hero .meta span{padding:0;}
+.hero .meta span+span:before{content:"·";margin:0 10px;opacity:.6;}
+.main{max-width:960px;margin:0 auto;padding:18px 18px 60px;}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;}
+.topbar .crumbs{display:flex;gap:8px;align-items:center;color:var(--mut);}
+.topbar .links{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.topbar .links a,.topbar .links button{padding:3px 11px;border:1px solid var(--blue);border-radius:8px;text-decoration:none;font-size:13.5px;background:#fff;color:var(--blue);cursor:pointer;font-family:inherit;line-height:1.6;}
+.topbar .links a.solid{background:var(--blue);color:#fff;}
+.topbar .prog{color:var(--mut);font-size:13.5px;}
+.print-only{display:none;}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 22px 16px;margin:0 0 22px;}
+.card>h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:22px;margin:16px 0 12px;padding:0 0 0 12px;border-left:5px solid var(--blue);color:#0f2b5c;line-height:1.3;}
+.card>h2 .sub{font-size:14px;font-weight:400;color:var(--mut);}
+.card>h3{font-size:18px;margin:22px 0 8px;color:#0f2b5c;}
+h4.lbl{display:inline-block;margin:18px 0 6px;padding:1px 10px;border-radius:6px;background:#e0ecff;color:#0b4fcf;font-size:15px;font-weight:700;}
+p{margin:0 0 10px;}
+blockquote{margin:0 0 14px;padding:10px 16px;border-left:4px solid var(--blue);background:#eef5ff;border-radius:0 8px 8px 0;color:#1e293b;}
+.big{font-size:18px;font-weight:700;color:#0f2b5c;}
+ul,ol{margin:0 0 12px;padding-left:1.6em;}
+li{margin:2px 0;}
+table{border-collapse:collapse;width:100%;font-size:14.5px;}
+th,td{border-bottom:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top;}
+th{background:var(--soft);color:#0f2b5c;white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+.note{font-size:14px;color:var(--mut);}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:#eef2f7;padding:1px 5px;border-radius:4px;color:#9d174d;}
+pre.code{margin:10px 0 14px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f1b2d;font-size:14px;line-height:1.6;font-family:Consolas,"Courier New",monospace;overflow-x:auto;tab-size:4;}
+.check{margin:14px 0 6px;padding:10px 16px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;}
+.check .ttl{font-weight:700;color:#0f2b5c;padding:0 6px;font-size:15px;margin:0 0 4px;}
+details{margin:8px 0 4px;border:1px dashed #94a3b8;border-radius:10px;background:#fff;padding:0 12px;font-size:14.5px;}
+details>summary{cursor:pointer;padding:6px 0;color:var(--blue);font-weight:700;font-size:14px;list-style:none;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary:before{content:"\25B8 ";color:var(--mut);}
+details[open]>summary:before{content:"\25BE ";}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px;}
+details .body{padding:0 0 8px;color:#334155;}
+details.ans>summary{color:var(--green);}
+details.ans .body{background:var(--soft);border-radius:8px;padding:8px 12px;margin-bottom:8px;}
+.prob{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:14px 18px 10px;margin:12px 0;break-inside:avoid;}
+.prob-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+.prob-head h5{margin:0;font-size:16.5px;color:#0f2b5c;flex:1 1 240px;font-weight:700;}
+.prob-head h5 .no{display:inline-block;min-width:32px;padding:0 8px;border-radius:8px;background:#0f2b5c;color:#fff;font-size:14px;text-align:center;margin-right:8px;}
+label.done{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap;}
+label.done input{width:16px;height:16px;margin:0;accent-color:var(--green);cursor:pointer;}
+.tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:12.5px;font-weight:600;vertical-align:2px;color:#fff;background:var(--blue);}
+.t-judge{background:var(--blue);}
+.t-choice{background:var(--purple);}
+.t-fill{background:var(--teal);}
+.t-proof{background:var(--amber);}
+.t-build{background:#15803d;}
+.t-debug{background:var(--rose);}
+.t-code{background:var(--navy);}
+.t-open{background:#475569;}
+.stars{color:#d97706;font-size:13px;letter-spacing:1px;}
+.write{position:relative;margin:8px 0 6px;min-height:56px;border:1px dashed #cbd5e1;border-radius:8px;background:#fcfdff;}
+.write .ph{position:absolute;left:10px;top:3px;font-size:13px;color:#94a3b8;}
+.write.w1{min-height:36px;}
+.write.w2{min-height:64px;}
+.write.w3{min-height:96px;}
+.marks{display:inline-block;margin-left:6px;font-size:15px;color:#334155;white-space:nowrap;}
+.judge{list-style:none;padding-left:0;}
+.judge>li{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);}
+.judge>li:last-child{border-bottom:0;}
+.judge .stmt{flex:1 1 300px;}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0 6px;}
+.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-decoration:none;color:#1e293b;font-size:14px;line-height:1.5;}
+.links a:hover{border-color:var(--blue);}
+.links a b{display:block;color:#0f2b5c;}
+.links a small{color:var(--mut);}
+.self{list-style:none;padding-left:0;}
+.self li{padding:4px 0;}
+.self label{display:flex;align-items:center;gap:8px;cursor:pointer;}
+.self input{width:16px;height:16px;accent-color:var(--green);}
+table.tests{width:auto;margin:8px 0 6px;font-size:14px;}
+table.tests td{vertical-align:top;}
+pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13.5px;line-height:1.5;white-space:pre;}
+.write.code{min-height:156px;font-family:Consolas,"Courier New",monospace;font-size:14px;line-height:24px;padding:24px 10px 6px;background:#fcfdff;background-image:repeating-linear-gradient(#fcfdff 0 23px,#e8eef5 23px 24px);}
+.write.code .ph{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.4;}
+table.mk-tab{width:auto;margin:8px 0;font-size:14px;}
+table.mk-tab th,table.mk-tab td{text-align:center;min-width:40px;padding:6px;height:36px;}
+table.mk-tab th:first-child,table.mk-tab td:first-child{text-align:left;white-space:nowrap;min-width:0;padding-right:14px;}
+/* ---- 动画与实验台 ---- */
+.js .card{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
+.js .card.in{opacity:1;transform:none;}
+@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.18);}100%{transform:scale(1);}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+@keyframes drop{from{transform:scale(.5);opacity:.3;}to{transform:scale(1);opacity:1;}}
+@keyframes winpulse{0%{filter:brightness(1);}50%{filter:brightness(1.5);}100%{filter:brightness(1);}}
+.shake{animation:shake .3s;}
+.lab{margin:14px 0 8px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:10px 14px 12px;}
+.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px;font-size:14px;}
+.lab-head b{color:#0f2b5c;font-size:15.5px;}
+.sub{font-size:13.5px;color:var(--mut);}
+.lab-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;}
+.lab-btn{border:1px solid #94a3b8;background:#fff;color:#0f2b5c;border-radius:8px;padding:5px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.5;transition:background .15s,color .15s,transform .1s;}
+.lab-btn:hover{border-color:var(--blue);color:var(--blue);}
+.lab-btn:active{transform:scale(.96);}
+.lab-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.lab-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+.lab-btn.primary:hover{background:#0a4fd6;color:#fff;}
+.lab-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#e0ecff;color:#0b4fcf;transition:background .2s,color .2s;}
+.badge.even{background:#dcfce7;color:#15803d;}
+.badge.odd{background:#fee2e2;color:#b91c1c;}
+.badge.pop{animation:pop .4s;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;min-height:24px;}
+.chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:13px;line-height:22px;font-family:Consolas,"Courier New",monospace;color:#1e293b;animation:pop .35s;}
+.chip.new{border-color:#86efac;background:#f0fdf4;}
+.ok{color:#15803d;font-weight:700;}
+.bad{color:#b91c1c;font-weight:700;}
+details.labbox{margin:12px 0 6px;border:1px solid #bfdbfe;border-radius:12px;background:#f8fbff;padding:0 12px;}
+details.labbox>summary{color:#0b4fcf;font-weight:700;font-size:14.5px;padding:8px 0;list-style:none;cursor:pointer;}
+details.labbox>summary::-webkit-details-marker{display:none;}
+details.labbox>summary:before{content:"\25B8 ";color:var(--mut);}
+details.labbox[open]>summary:before{content:"\25BE ";}
+details.labbox .lab{border:0;background:none;margin:0;padding:0 0 10px;}
+.secnav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;margin-bottom:16px;}
+.secnav a{padding:6px 12px;border-radius:8px;text-decoration:none;font-size:14px;color:#334155;white-space:nowrap;}
+.secnav a:hover{background:#eef5ff;}
+.secnav a.on{background:var(--blue);color:#fff;}
+.secnav .sp{flex:1 1 auto;}
+.secnav .prog{align-self:center;font-size:13.5px;color:var(--mut);padding:0 8px;}
+@media (max-width:640px){
+ .secnav{overflow-x:auto;flex-wrap:nowrap;}
+ .secnav .prog{display:none;}
+ .hero h1{font-size:24px;}
+ .card{padding:4px 14px 14px;}
+ .main{padding:12px 10px 40px;}
+ .topbar .links{margin-left:0;}
+}
+@media print{
+ body{background:#fff;font-size:12.5px;line-height:1.6;}
+ .hero{background:none;color:#0f2b5c;padding:0 0 8px;border-bottom:3px solid #0f766e;}
+ .hero .kicker{color:var(--mut);}
+ .hero h1{font-size:22px;}
+ .hero .lead{color:#334155;}
+ .hero .meta span{border-color:#cbd5e1;background:#f1f5f9;color:#0f2b5c;}
+ .print-only{display:block;margin:6px 0 4px;font-size:13px;color:#334155;}
+ .topbar,.secnav,label.done,.links{display:none!important;}
+ .main{max-width:none;padding:0;}
+ .card{border:0;border-radius:0;padding:0;margin:0 0 10px;}
+ .card>h2{font-size:16px;margin:8px 0 6px;break-after:avoid;}
+ .card>h3{font-size:14.5px;margin:10px 0 4px;break-after:avoid;}
+ .prob{box-shadow:none;padding:8px 12px 6px;margin:8px 0;}
+ .prob-head h5{font-size:14px;}
+ details{border:0;padding:0;font-size:12px;color:#475569;margin:2px 0;}
+ details>summary{display:none;}
+ details .body{display:block!important;padding:0 0 4px;}
+ details.hint .body:before{content:"提示（先自己想 2 分钟再看）：";color:#64748b;font-weight:700;}
+ details.ans{display:none;}
+ .write{border-color:#94a3b8;background:#fff;min-height:44px;}
+ .write.w1{min-height:22px;}
+ .write.w2{min-height:44px;}
+ .write.w3{min-height:64px;}
+ .write.code{min-height:90px;}
+ a{color:inherit;text-decoration:none;}
+ pre.code{font-size:11.5px;}
+ @page{size:A4;margin:12mm 12mm 14mm;}
+ body{font-size:12px;line-height:1.5;}
+ p{margin:0 0 6px;}
+ ul,ol{margin:0 0 8px;}
+ h4.lbl{margin:10px 0 4px;}
+ .prob{margin:6px 0;}
+ .card{opacity:1!important;transform:none!important;}
+ .lab,details.labbox{display:none!important;}
+}
+@media (prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important;}
+ .js .card{opacity:1;transform:none;}
+}
+
+/* ---- 石子堆 ---- */
+.stones{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:26px;}
+.stone{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e2e8f0,#64748b);border:1px solid #475569;transition:opacity .3s,transform .3s;}
+.stone.gone{opacity:.16;transform:scale(.6);}
+.glog{font-size:13.5px;color:#334155;background:#fff;border:1px dashed #cbd5e1;border-radius:8px;padding:6px 10px;margin:8px 0;max-height:104px;overflow:auto;line-height:1.6;}
+.glog:empty{display:none;}
+.glog div:before{content:"· ";color:var(--mut);}
+.glog div:last-child{font-weight:700;color:#0f2b5c;}
+/* ---- 标输赢 ---- */
+.mkrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.mk{display:flex;flex-direction:column;align-items:center;justify-content:center;width:50px;height:50px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;transition:background .25s,border-color .25s,color .25s;}
+.mk b{font-size:15px;color:#0f2b5c;line-height:1.1;}
+.mk i{font-style:normal;font-size:12px;color:#94a3b8;line-height:1.2;margin-top:2px;}
+.mk.win{background:#dcfce7;border-color:#86efac;}
+.mk.win i{color:#15803d;font-weight:700;}
+.mk.lose{background:#fee2e2;border-color:#fca5a5;}
+.mk.lose i{color:#b91c1c;font-weight:700;}
+.mk.now{transform:scale(1.1);box-shadow:0 0 0 3px #f59e0b;z-index:1;}
+.mk.pop{animation:pop .4s;}
+
+/* ---- 试卷风主题覆盖（2026-12-09 回刷，保持原类名与实验台）---- */
+body{background:#fffdf8;color:#1b1b1b;font-family:"SimSun","NSimSun","Songti SC","FangSong",serif;font-size:16.5px;line-height:1.9;}
+.hero{background:#fffdf8;color:#1b1b1b;padding:24px 0 18px;border-bottom:3px double #1b1b1b;}
+.hero .in{max-width:900px;text-align:center;}
+.hero .kicker{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:14px;letter-spacing:4px;color:#8a1f1f;opacity:1;}
+.hero h1{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:27px;color:#1b1b1b;letter-spacing:3px;}
+.hero .lead{margin:8px auto 0;font-size:15px;color:#3a372f;opacity:1;}
+.hero .meta{justify-content:center;font-size:13.5px;opacity:1;color:#5a564e;}
+.hero .meta span+span:before{margin:0 9px;color:#9a9284;opacity:1;}
+.main{max-width:900px;padding:8px 26px 60px;}
+.topbar{background:#fbfaf5;border:1px solid #cfcab9;border-radius:2px;font-size:13.5px;}
+.topbar .links a,.topbar .links button{border-radius:2px;border-color:#8f8a7e;color:#4a463e;}
+.topbar .links a.solid{background:#1b1b1b;border-color:#1b1b1b;color:#fff;}
+.topbar .prog{color:#5a564e;}
+.secnav{background:#fbfaf5;border:1px solid #8f8a7e;border-radius:2px;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+.secnav a{border-radius:2px;color:#3a372f;}
+.secnav a:hover{background:#f1ede1;}
+.secnav a.on{background:#1b1b1b;}
+.secnav .prog{color:#5a564e;font-family:"SimSun","NSimSun",serif;}
+.card{background:none;border:0;border-radius:0;padding:0;margin:0 0 20px;}
+.card>h2{border-left:0;border-bottom:1px solid #8f8a7e;padding:0 0 4px;color:#1b1b1b;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;letter-spacing:1px;}
+.card>h3{color:#1b1b1b;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+h4.lbl{background:#f1ede1;color:#4a463e;border:1px solid #8f8a7e;border-radius:2px;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+blockquote{border-left-color:#8f8a7b;background:#f7f4ea;color:#2a2822;border-radius:0;}
+.big{color:#1b1b1b;}
+code{background:#f1eee4;color:#1f2937;border-radius:2px;}
+pre.code{border-color:#8f8a7e;background:#fbfaf5;border-radius:2px;}
+.check{border-color:#8f8a7e;background:#f7f4ea;border-radius:2px;}
+.check .ttl{color:#1b1b1b;}
+details{border-color:#8f8a7e;border-radius:2px;background:#fbfaf5;}
+details.ans>summary{color:#8a1f1f;}
+details.ans .body{background:#f7f4ea;border-radius:0;}
+details.labbox{border-color:#8f8a7e;border-radius:2px;background:#f7f4ea;}
+details.labbox>summary{color:#4a463e;}
+.prob{background:#fffdf8;border-color:#cfcab9;border-radius:2px;}
+.prob-head h5{color:#1b1b1b;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+.prob-head h5 .no{background:#1b1b1b;border-radius:2px;}
+.tag{border-radius:2px;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+.write{border:1px solid #cfcab9;border-radius:0;background:#fffdf8;}
+.write.code{background:#fffdf8;background-image:repeating-linear-gradient(#fffdf8 0 23px,#e3ded0 23px 24px);}
+.judge>li{border-bottom-color:#d8d3c5;}
+.marks{color:#2a2822;}
+th{color:#1b1b1b;background:#f1ede1;}
+.links a{border-color:#cfcab9;border-radius:2px;color:#2a2822;}
+.links a b{color:#1b1b1b;}
+.lab{border-color:#8f8a7e;background:#f7f4ea;border-radius:2px;}
+.lab-head b{color:#1b1b1b;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+.lab-btn{border-radius:2px;}
+.badge{border-radius:2px;background:#f1ede1;color:#4a463e;}
+.badge.even{background:#eef4ea;color:#4a6741;}
+.badge.odd{background:#f7ebea;color:#8a3a34;}
+.chip{border-radius:2px;}
+@media print{
+ body{background:#fff;}
+ .hero{border-bottom:3px double #000;}
+ .prob{background:#fff;}
+ .write{background:#fff;background-image:none;border-color:#55524a;}
+ .write.code{background:#fff;background-image:repeating-linear-gradient(#fff 0 23px,#c9c4b6 23px 24px);}
+ details{background:#fff;}
+ details .body{background:none!important;}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <p class="kicker">数学原理 · 午间学习单 05</p>
+    <h1>取石策略：给对手留下什么</h1>
+    <p class="lead">两人轮流取石，每次取 1 到 3 颗，取到最后一颗的人赢。想赢，不是去猜对手会拿几颗，而是让对手每一次都面对一个「怎么拿都输」的局面。先花十分钟和电脑下几局、给 1 到 12 颗的局面标上输赢，再用它找出必胜的第一步；最后把它写成程序。</p>
+    <div class="meta"><span>2026 年 12 月 8 日（周二）</span><span>60 分钟</span><span>纸笔即可，可打印 A4</span><span>初中 / 小学高年级学有余力</span><span>难度 ★ 到 ★★★，分层选做</span><span>先理解，再做题</span></div>
+    <p class="print-only">姓名：____________　班级：____________　日期：____________　　用时：______ 分钟</p>
+  </div>
+</header>
+
+<main class="main">
+<div class="topbar">
+  <div class="crumbs"><a href="../../index.html">总入口</a><span>/</span><a href="../roadmap.html">数学原理路线图</a><span>/</span><span>午间学习单 05</span></div>
+  <div class="links">
+    <button type="button" id="btn-print">打印学习单</button>
+    <button type="button" id="btn-hints">展开全部提示</button>
+    <a href="学习单04_余数与周期_2026-12-04.html">上一单 · 04 余数与周期</a>
+    <a href="../olympiad/week-16.html">延伸 · 第 3 阶第 16 周 取石策略</a>
+  </div>
+  <span class="prog" id="prog"></span>
+</div>
+<nav class="secnav" aria-label="小节导航">
+  <a href="#read" data-nav="read">读一读</a><a href="#warm" data-nav="warm">热身</a><a href="#basic" data-nav="basic">基础</a><a href="#ext" data-nav="ext">拓展</a><a href="#wrap" data-nav="wrap">整理</a><a href="#code" data-nav="code">编程题</a><span class="sp"></span><span class="prog" id="prog2"></span>
+</nav>
+
+<section class="card" id="plan">
+  <h2>60 分钟怎么用 <span class="sub">时间只是建议，做快了就直接跳到拓展</span></h2>
+  <table>
+    <thead><tr><th>环节</th><th>时间</th><th>做什么</th><th>目标</th></tr></thead>
+    <tbody>
+      <tr><td>一、读一读</td><td>0 – 10 分钟</td><td>读完原理，和电脑下 3 局，完成「动笔验证」2 小题</td><td>能说出「轮到谁面对 4 颗，谁就麻烦了」</td></tr>
+      <tr><td>二、热身</td><td>10 – 18 分钟</td><td>判断 4 题 + 选择 2 题，每题写一句理由</td><td>会判断一个局面是赢还是输</td></tr>
+      <tr><td>三、基础闯关</td><td>18 – 38 分钟</td><td>第 7 到 10 题，写出过程</td><td>会用「每轮合取 4」倒推第一步</td></tr>
+      <tr><td>四、拓展挑战</td><td>38 – 53 分钟</td><td>第 11 到 14 题，至少选 1 题</td><td>改规则、两堆石子、读程序</td></tr>
+      <tr><td>五、整理</td><td>53 – 60 分钟</td><td>一句话总结 + 自评</td><td>知道自己会了什么、还差什么</td></tr>
+      <tr><td>六、编程题</td><td>课后或机房，约 20 分钟</td><td>第 15 到 17 题必做，第 18 题选做；先在纸上写，有电脑再运行核对</td><td>把「取余定第一步」写成程序</td></tr>
+    </tbody>
+  </table>
+  <p class="note">规则只有一条：<strong>先自己想 2 分钟，再看提示。</strong>提示分两级：第一级只提醒方向，第二级才说步骤。答案不在这份学习单上，做完交给老师，或课后向老师要参考解答。编程题可以先写在作答区，有电脑时誊到 IDLE，按测试组逐个运行核对输出。</p>
+</section>
+
+<section class="card" id="read">
+  <h2>一、读一读 <span class="sub">10 分钟 · 先理解，再做题</span></h2>
+
+  <h4 class="lbl">一句话</h4>
+  <p class="big">轮到谁面对 4 的倍数颗，谁就没有必胜走法（只要对手应对正确）。所以第一步取 n ÷ 4 的余数 r 颗，把 4 的倍数留给对手；之后对手拿几，你就拿「4 减几」。</p>
+
+  <h4 class="lbl">先看一局</h4>
+  <p>桌上 10 颗石子，你先取。你取 2 颗，留下 8 颗。对手拿 1，你拿 3；对手拿 2，你拿 2；对手拿 3，你拿 1。不管对手怎么拿，这一轮两个人合起来恰好拿走 4 颗，留给对手的又是 4 颗。再来一次，最后一颗一定落在你手里。</p>
+  <p>为什么第一步是 2？10 ÷ 4 = 2 余 2，取走余数 2 颗，剩下的 8 就是 4 的倍数。上一单我们用余数找「第 n 个是什么」，这一单用余数找「第一步取几颗」。</p>
+
+  <div class="lab" id="lab-game" data-ui>
+    <div class="lab-head"><b>动手玩一玩：和电脑下一局</b><span class="sub">每次取 1 到 3 颗，取到最后一颗的赢。电脑会认真下，想赢它，先想清楚第一步取几颗。</span><span class="badge even" id="g-turn" style="margin-left:auto">轮到你</span></div>
+    <div class="stones" id="g-pile"></div>
+    <div class="sub">剩 <b id="g-n">10</b> 颗　<span class="badge" id="g-div">10 ÷ 4 = 2 余 2</span>　<span id="g-note">余 2 → 轮到的人取 2 颗，就能留 4 的倍数给对方</span></div>
+    <div class="lab-row">
+      <button type="button" class="lab-btn primary" data-take="1">取 1 颗</button>
+      <button type="button" class="lab-btn" data-take="2">取 2 颗</button>
+      <button type="button" class="lab-btn" data-take="3">取 3 颗</button>
+      <button type="button" class="lab-btn" id="g-reset">重来</button>
+      <span class="sub">石子：</span>
+      <button type="button" class="lab-btn" data-n="7">7</button>
+      <button type="button" class="lab-btn" data-n="8">8</button>
+      <button type="button" class="lab-btn on" data-n="10">10</button>
+      <button type="button" class="lab-btn" data-n="12">12</button>
+      <button type="button" class="lab-btn" data-n="15">15</button>
+      <span class="sub">谁先：</span>
+      <button type="button" class="lab-btn on" data-first="me">我</button>
+      <button type="button" class="lab-btn" data-first="pc">电脑</button>
+    </div>
+    <div class="glog" id="g-log"></div>
+  </div>
+
+  <h4 class="lbl">为什么成立</h4>
+  <p>从最少的石子想起。轮到你时有 1、2、3 颗，你一次拿完，赢。轮到你时有 4 颗：拿 1 剩 3、拿 2 剩 2、拿 3 剩 1，每一种都正好让对手一次拿完，输。有 5 颗呢？拿 1 颗留 4 给对手，对手就落进刚才那个「输」的局面里，所以 5 颗是赢。6 颗拿 2、7 颗拿 3，都留 4，都是赢。8 颗呢？拿 1 剩 7、拿 2 剩 6、拿 3 剩 5，对手拿 3、2、1 又把 4 留给你，所以 8 颗是输。输的局面是 4、8、12……全是 4 的倍数。</p>
+  <p>这个「从最少的情况开始，一格一格往后推」的办法叫<strong>倒推</strong>。第 8 题会让你亲手把 1 到 12 颗全标一遍。</p>
+
+  <h4 class="lbl">做题三步</h4>
+  <ol>
+    <li><strong>找关键数</strong>：每次最多取 k 颗，关键数就是 k + 1（本题 3 + 1 = 4），因为不管对手拿几，你都能把这一轮凑成 4。</li>
+    <li><strong>算余数</strong>：n ÷ 4 = q 余 r。</li>
+    <li><strong>定第一步</strong>：r 不是 0，先取 r 颗，之后每轮凑成 4；r 是 0，你正面对一个「输」的局面，没有必胜走法，拿 1 颗等对手犯错。</li>
+  </ol>
+
+  <h4 class="lbl">三个容易踩的坑</h4>
+  <ul>
+    <li><strong>「4 的倍数」是留给对手的</strong>，不是留给自己的。自己面对 4 的倍数才是麻烦。</li>
+    <li><strong>对手拿 x 颗，你拿 4 − x 颗</strong>，是「凑成 4」，不是「和对手拿一样多」。</li>
+    <li><strong>余 0 不是「拿 0 颗」</strong>。规则要求拿 1 到 3 颗，这时没有必胜走法，但游戏还要继续，拿 1 颗然后等对手出错。</li>
+  </ul>
+
+  <div class="check">
+    <p class="ttl">动笔验证（做完再展开答案）</p>
+    <ol>
+      <li>7 颗石子，每次取 1 到 3 颗，取到最后一颗的赢。先取几颗必胜？留下几颗给对手？</li>
+      <li>规则改成每次取 1 到 2 颗。关键数是几？8 颗时先取几颗？
+        <div class="write w1"><span class="ph">作答区</span></div>
+      </li>
+    </ol>
+    <details class="ans"><summary>动笔验证 · 参考</summary><div class="body">1. 7 ÷ 4 = 1 余 3，先取 3 颗，留 4 颗给对手。<br>2. 关键数是 2 + 1 = 3；8 ÷ 3 = 2 余 2，先取 2 颗，留 6 颗给对手。</div></details>
+    <p class="print-only note">动笔验证参考（做完再看）：1. 先取 3 颗，留 4 颗（7 ÷ 4 余 3）。　2. 关键数 3；8 ÷ 3 余 2，先取 2 颗，留 6 颗。</p>
+  </div>
+</section>
+
+<section class="card" id="warm">
+  <h2>二、热身 <span class="sub">8 分钟 · 判断写理由，选择圈答案</span></h2>
+  <ol class="judge">
+    <li>
+      <label class="done"><input type="checkbox" data-k="p1">完成</label>
+      <span class="stmt"><b>1.</b> 10 颗石子，每次取 1 到 3 颗，取到最后一颗的赢。先取 2 颗，之后每轮和对手合起来恰好取 4 颗，就一定能赢。</span>
+      <span class="marks">□ 正确　□ 错误</span>
+      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由（10 ÷ 4 等于几余几？留下的 8 颗、4 颗各是谁面对？）：</span></div>
+    </li>
+    <li>
+      <label class="done"><input type="checkbox" data-k="p2">完成</label>
+      <span class="stmt"><b>2.</b> 轮到我时还有 8 颗。只要我拿得聪明，就一定能赢。</span>
+      <span class="marks">□ 正确　□ 错误</span>
+      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由（我拿 1、2、3 颗后各剩几颗？对手能不能再把 4 的倍数留给我？）：</span></div>
+    </li>
+    <li>
+      <label class="done"><input type="checkbox" data-k="p3">完成</label>
+      <span class="stmt"><b>3.</b> 12 颗石子，先手一上来就取 3 颗，留下 9 颗，这是必胜的第一步。</span>
+      <span class="marks">□ 正确　□ 错误</span>
+      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由（12 ÷ 4 余几？余 0 说明什么？对手接下来取几颗？）：</span></div>
+    </li>
+    <li>
+      <label class="done"><input type="checkbox" data-k="p4">完成</label>
+      <span class="stmt"><b>4.</b> 规则改成每次取 1 到 4 颗，那么留给对手 5 的倍数就稳赢。</span>
+      <span class="marks">□ 正确　□ 错误</span>
+      <div class="write w1" style="flex:1 1 100%"><span class="ph">理由（最多取 4 颗时，关键数是几？）：</span></div>
+    </li>
+  </ol>
+
+  <article class="prob" id="p5">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p5">完成</label><h5><span class="no">5</span>先取几颗<span class="tag t-choice">选择</span> <span class="stars">★</span></h5></div>
+    <p>6 颗石子，每次取 1 到 3 颗，取到最后一颗的赢。先取几颗必胜？</p>
+    <p class="marks">A. 1 颗　　B. 2 颗　　C. 3 颗　　D. 没有必胜走法</p>
+    <div class="write w1"><span class="ph">理由（6 ÷ 4 等于几余几？）：</span></div>
+  </article>
+
+  <article class="prob" id="p6">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p6">完成</label><h5><span class="no">6</span>走到一半了<span class="tag t-choice">选择</span> <span class="stars">★★</span></h5></div>
+    <p>9 颗石子，每次取 1 到 3 颗，取到最后一颗的赢。先手取了 2 颗，对手取了 3 颗，现在轮到先手。接下来会怎样？</p>
+    <p class="marks">A. 剩 4 颗，先手怎么拿都输　　B. 剩 4 颗，先手取 1 颗就能赢　　C. 剩 4 颗，先手取 3 颗就能赢　　D. 剩 6 颗，先手取 2 颗就能赢</p>
+    <div class="write w2"><span class="ph">理由（先手第一步取 2 颗对吗？应该取几颗？）：</span></div>
+  </article>
+</section>
+
+<section class="card" id="basic">
+  <h2>三、基础闯关 <span class="sub">20 分钟 · 第 7 到 10 题，写出过程</span></h2>
+
+  <article class="prob" id="p7">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p7">完成</label><h5><span class="no">7</span>15 颗石子<span class="tag t-proof">解答 · 第一步与应对</span> <span class="stars">★★</span></h5></div>
+    <p>15 颗石子，每次取 1 到 3 颗，取到最后一颗的赢。你先取。</p>
+    <ol>
+      <li>先取几颗？留下几颗给对手？</li>
+      <li>对手拿 1、2、3 颗时，你各拿几颗？把前两轮的经过写出来。</li>
+    </ol>
+    <div class="write w1"><span class="ph">(1)</span></div>
+    <div class="write w3"><span class="ph">(2)</span></div>
+    <details class="hint"><summary>提示 1</summary><div class="body">15 ÷ 4 = 3 余 3，先取 3 颗，留 12 颗给对手。</div></details>
+    <details class="hint"><summary>提示 2</summary><div class="body">对手拿 a 颗，你拿 4 − a 颗，剩下的石子 12 → 8 → 4 → 0。把 a = 1、2、3 三种情况各写一行。</div></details>
+  </article>
+
+  <article class="prob" id="p8">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p8">完成</label><h5><span class="no">8</span>给 1 到 12 颗标输赢<span class="tag t-proof">解答 · 倒推</span> <span class="stars">★★</span></h5></div>
+    <p>每次取 1 到 3 颗，取到最后一颗的赢。轮到的人面对 n 颗时，能不能必胜？在下表里填「赢」或「输」，再写出所有「输」的局面的共同点。</p>
+    <table class="mk-tab">
+      <thead><tr><th>石子数 n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
+      <tbody><tr><td>轮到的人</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <div class="write w2"><span class="ph">「输」的局面：　　　　　　　共同点：</span></div>
+    <details class="labbox"><summary>实验台：一格一格标输赢</summary>
+      <div class="lab" id="lab-mark" data-ui>
+        <div class="lab-head"><span class="sub">每次最多取</span><button type="button" class="lab-btn on" data-k="3">3 颗</button><button type="button" class="lab-btn" data-k="4">4 颗</button><button type="button" class="lab-btn" data-k="5">5 颗</button><button type="button" class="lab-btn primary" id="mk-step">下一格</button><button type="button" class="lab-btn" id="mk-all">全部标出</button><button type="button" class="lab-btn" id="mk-reset">重来</button></div>
+        <div class="mkrow" id="mk-row"></div>
+        <div class="sub" id="mk-read"></div>
+        <div class="sub">拿完后剩 0 颗，就是对手没得拿，算对手输。</div>
+      </div>
+    </details>
+    <details class="hint"><summary>提示 1</summary><div class="body">从 1 开始：1、2、3 颗都能一次拿完，赢。4 颗怎么拿都留给对手 1 到 3 颗，输。</div></details>
+    <details class="hint"><summary>提示 2</summary><div class="body">5、6、7 颗都能留 4 给对手，赢；8 颗怎么拿都留给对手 5 到 7 颗，对手再留 4 给你，输。照这个办法标到 12。</div></details>
+  </article>
+
+  <article class="prob" id="p9">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p9">完成</label><h5><span class="no">9</span>每次取 1 到 4 颗<span class="tag t-proof">解答 · 换规则找关键数</span> <span class="stars">★★</span></h5></div>
+    <p>规则改成每次取 1 到 4 颗，取到最后一颗的赢。</p>
+    <ol>
+      <li>先给 1 到 7 颗标「赢」或「输」。</li>
+      <li>关键数是几？为什么不是 4？</li>
+      <li>20 颗时先取几颗？22 颗呢？</li>
+    </ol>
+    <table class="mk-tab">
+      <thead><tr><th>石子数 n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+      <tbody><tr><td>轮到的人</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <div class="write w2"><span class="ph">(2) 关键数：</span></div>
+    <div class="write w2"><span class="ph">(3)</span></div>
+    <details class="hint"><summary>提示 1</summary><div class="body">1 到 4 颗赢，5 颗输；6 到 9 颗赢，10 颗输。输的局面是 5、10……</div></details>
+    <details class="hint"><summary>提示 2</summary><div class="body">不管对手拿几（1 到 4），你都能把这一轮凑成 5，所以关键数是 4 + 1 = 5。20 ÷ 5 余 0，没有必胜走法；22 ÷ 5 = 4 余 2，先取 2 颗留 20。</div></details>
+  </article>
+
+  <article class="prob" id="p10">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p10">完成</label><h5><span class="no">10</span>小华哪里错了<span class="tag t-debug">找错 · 说理</span> <span class="stars">★★</span></h5></div>
+    <p>11 颗石子，每次取 1 到 3 颗，取到最后一颗的赢。小华先取，他说：「11 ÷ 4 = 2 余 3，我先取 3 颗留 8。对手拿 1，我也拿 1，剩 6；对手拿 2，剩 4，轮到我，我输了。这个办法不管用。」</p>
+    <ol>
+      <li>小华的第一步对吗？</li>
+      <li>哪一步错了？当时应该拿几颗？</li>
+      <li>如果小华每一步都对，对手也不犯错，最后一颗是谁拿到的？</li>
+    </ol>
+    <div class="write w1"><span class="ph">(1)</span></div>
+    <div class="write w3"><span class="ph">(2)</span></div>
+    <div class="write w1"><span class="ph">(3)</span></div>
+    <details class="hint"><summary>提示</summary><div class="body">第一步取 3 颗是对的。错在「对手拿 1，我也拿 1」：应该是「凑成 4」，对手拿 1，我拿 3，留 4 给对手。然后对手无论拿几，都留 1 到 3 颗给小华，最后一颗是小华的。</div></details>
+  </article>
+</section>
+
+<section class="card" id="ext">
+  <h2>四、拓展挑战 <span class="sub">15 分钟 · 至少选 1 题；做不出来，也把思路写下来</span></h2>
+
+  <article class="prob" id="p11">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p11">完成</label><h5><span class="no">11</span>取到最后一颗的人输<span class="tag t-proof">拓展 · 改规则</span> <span class="stars">★★★</span></h5></div>
+    <p>规则改成「取到最后一颗的人输」，每次仍取 1 到 3 颗。10 颗石子，你先取。</p>
+    <ol>
+      <li>你最想留给对手几颗？为什么？</li>
+      <li>照这个思路，应该留给对手哪些数？10 颗时先取几颗？</li>
+    </ol>
+    <p><strong>追问</strong>：这个规则下，轮到的人面对哪些石子数会输？和原来「4 的倍数」有什么不同？</p>
+    <div class="write w2"><span class="ph">(1)</span></div>
+    <div class="write w2"><span class="ph">(2)</span></div>
+    <div class="write w2"><span class="ph">追问</span></div>
+    <details class="hint"><summary>提示 1</summary><div class="body">想留给对手 1 颗：对手只能拿走它，就输了。所以留给对手的是 1、5、9……也就是 4 的倍数加 1。</div></details>
+    <details class="hint"><summary>提示 2</summary><div class="body">10 ÷ 4 = 2 余 2，取「余数减 1」= 1 颗，留 9。之后每轮仍凑成 4：9 → 5 → 1。追问：输的局面是 1、5、9、13……比 4 的倍数多 1。</div></details>
+  </article>
+
+  <article class="prob" id="p12">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p12">完成</label><h5><span class="no">12</span>两堆石子<span class="tag t-proof">拓展 · 留对称</span> <span class="stars">★★★</span></h5></div>
+    <p>两堆石子，一堆 3 颗、一堆 5 颗。两人轮流从任意一堆里取，每次至少 1 颗、至多把整堆拿完，取到最后一颗的人赢。你先取，怎么取必胜？</p>
+    <p><strong>追问</strong>：如果一开始两堆一样多，比如 (3, 3)，先手还有必胜走法吗？</p>
+    <div class="write w3"><span class="ph">先想 (1, 1)、(2, 2) 时轮到的人为什么麻烦，再回到 (3, 5)。</span></div>
+    <div class="write w2"><span class="ph">追问</span></div>
+    <details class="hint"><summary>提示 1</summary><div class="body">(1, 1)：你从一堆拿 1 颗，对手拿走另一堆的最后一颗，你输。(2, 2)、(3, 3) 也一样，两堆相同就麻烦。</div></details>
+    <details class="hint"><summary>提示 2</summary><div class="body">先从 5 颗那堆取 2 颗，留 (3, 3)。之后对手在哪堆取几颗，你就在另一堆取几颗，两堆始终一样多，最后一颗一定在你手里。追问：没有。</div></details>
+  </article>
+
+  <article class="prob" id="p13">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p13">完成</label><h5><span class="no">13</span>让程序给出第一步<span class="tag t-code">编程 · 读程序</span> <span class="stars">★★★</span></h5></div>
+    <p>下面的程序读入石子数，用余数给出第一步的建议。</p>
+<pre class="code"><code>n = int(input())          # 石子数
+k = 3                     # 每次最多取 3 颗
+r = n % (k + 1)
+if r != 0:
+    print("先取", r, "颗，留下", n - r, "颗给对手")
+else:
+    print("没有必胜走法，随便取，等对手犯错")</code></pre>
+    <ol><li>分别输入 10、12、7，各输出什么？</li><li>为什么是 <code>k + 1</code> 而不是 <code>k</code>？</li><li>对手拿了几颗 x 之后，下一步应该拿几颗？这个程序能提示吗？</li></ol>
+    <div class="write w3"><span class="ph">(1)</span></div>
+    <div class="write w2"><span class="ph">(2)</span></div>
+    <div class="write w1"><span class="ph">(3)</span></div>
+    <details class="hint"><summary>提示</summary><div class="body">10 → 先取 2 颗，留下 8 颗给对手；12 → 没有必胜走法，随便取，等对手犯错；7 → 先取 3 颗，留下 4 颗给对手。k + 1 是「每轮两人合取的数」：不管对手拿几，你都能凑成 k + 1。对手拿 x，下一步拿 4 − x；程序只算了第一步，要提示后面的步骤，得把对手每步拿几颗读进来，这就是第 16 题。</div></details>
+  </article>
+
+  <article class="prob" id="p14">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p14">完成</label><h5><span class="no">14</span>自己设计一个取石游戏<span class="tag t-open">开放 · 出题人</span> <span class="stars">★★★</span></h5></div>
+    <p>请你自己设计一个取石游戏，要求：</p>
+    <ol><li>写清规则：石子数 n，每次最少取几颗、最多取几颗，取到最后一颗的算赢还是算输。</li><li>找出你的游戏里的「关键数」，说出第一步取几颗。</li><li>说明 n 是多少时，先手没有必胜走法。</li><li>和同桌玩 3 局，看同桌能不能发现你的必胜法；再让同桌改一个数，看你的结论还成不成立。</li></ol>
+    <div class="write w2"><span class="ph">我的规则：</span></div>
+    <div class="write w1"><span class="ph">关键数：　　　第一步：</span></div>
+    <div class="write w2"><span class="ph">先手没有必胜走法，当 n 为：</span></div>
+  </article>
+</section>
+
+<section class="card" id="wrap">
+  <h2>五、整理 <span class="sub">7 分钟 · 不看前面，自己写</span></h2>
+  <p><strong>1. 一句话写出取石题怎么做：</strong></p>
+  <div class="write w2"><span class="ph">作答区</span></div>
+  <p><strong>2. 这节课我踩过或避开的坑有（4 的倍数留给谁、凑成 4 还是跟着拿、余 0 怎么办……）：</strong></p>
+  <div class="write w2"><span class="ph">作答区</span></div>
+  <p><strong>3. 我还没懂的：</strong></p>
+  <div class="write w2"><span class="ph">作答区</span></div>
+  <ul class="self">
+    <li><label><input type="checkbox" data-k="s1">热身 6 题全对</label></li>
+    <li><label><input type="checkbox" data-k="s2">基础闯关做了 3 题以上</label></li>
+    <li><label><input type="checkbox" data-k="s3">挑战了至少 1 道拓展题</label></li>
+    <li><label><input type="checkbox" data-k="s4">我能把第 10 题讲给同桌听</label></li>
+    <li><label><input type="checkbox" data-k="s5">编程题至少做了 1 题，并核对过输出</label></li>
+  </ul>
+  <h3>做完想去哪儿</h3>
+  <div class="links">
+    <a href="../olympiad/week-16.html"><b>第 3 阶 · 第 16 周 取石策略</b><small>1 到 3 颗的必胜法、改成 1 到 4 颗、给游戏做一步提示</small></a>
+    <a href="../每周一页/第08周_动态规划.html"><b>第 4 阶 · 第 8 周 动态规划</b><small>从最小的局面倒推：标输赢就是最朴素的动态规划</small></a>
+    <a href="学习单04_余数与周期_2026-12-04.html"><b>午间学习单 04 · 余数与周期</b><small>上一单用余数找「位置」，这一单用余数找「第一步」</small></a>
+    <a href="../../practice.html"><b>编程闯关 · 学生练习目录</b><small>更多「读入 → 处理 → 输出」的编程练习</small></a>
+  </div>
+</section>
+
+<section class="card" id="code">
+  <h2>六、编程题 <span class="sub">课后或机房约 20 分钟 · 第 15 到 17 题必做，第 18 题选做</span></h2>
+  <p class="note">每题给出「读入」「输出」和几组测试数据。先把程序写在作答区；有电脑时复制到 IDLE，按测试组逐个运行，输出和「预期输出」一致才算通过。四道题分别是第 7、10、8、11 题的程序版。</p>
+
+  <article class="prob" id="p15">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p15">完成</label><h5><span class="no">15</span>第一步取几颗<span class="tag t-code">编程 · 取余定第一步</span> <span class="stars">★★</span></h5></div>
+    <p>读入：一行两个整数 n 和 k（1 ≤ n ≤ 10⁹，1 ≤ k ≤ 1000），表示 n 颗石子，每次取 1 到 k 颗，取到最后一颗的赢，你先取。输出：有必胜走法时输出先取的颗数；没有必胜走法时输出 0。</p>
+    <table class="tests">
+      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><pre class="io">10 3</pre></td><td><pre class="io">2</pre></td></tr>
+        <tr><td>2</td><td><pre class="io">12 3</pre></td><td><pre class="io">0</pre></td></tr>
+        <tr><td>3</td><td><pre class="io">7 3</pre></td><td><pre class="io">3</pre></td></tr>
+        <tr><td>4</td><td><pre class="io">22 4</pre></td><td><pre class="io">2</pre></td></tr>
+        <tr><td>5</td><td><pre class="io">25 4</pre></td><td><pre class="io">0</pre></td></tr>
+      </tbody>
+    </table>
+<pre class="code"><code>n, k = map(int, input().split())
+# 从这里写：关键数是 k + 1，看 n 除以它的余数</code></pre>
+    <div class="write code"><span class="ph">程序（先写在这里，有电脑时誊到 IDLE 运行）</span></div>
+    <details class="hint"><summary>提示</summary><div class="body">r = n % (k + 1)。r 不为 0 时输出 r；r 为 0 时输出 0。第 4 组：22 ÷ 5 = 4 余 2，先取 2 颗留 20。</div></details>
+  </article>
+
+  <article class="prob" id="p16">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p16">完成</label><h5><span class="no">16</span>走完一整局<span class="tag t-code">编程 · 每轮凑成 4</span> <span class="stars">★★★</span></h5></div>
+    <p>读入：第一行一个整数 n；第二行若干个整数，是对手每一步取的颗数（每次取 1 到 3 颗，保证按规则走能走完一局）。你先取，规则是「有余数取余数，余 0 取 1」。输出：第一行是你每一步取的颗数，用空格隔开；第二行是 <code>先手赢</code> 或 <code>对手赢</code>（谁拿到最后一颗谁赢）。</p>
+    <table class="tests">
+      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><pre class="io">10
+1 1</pre></td><td><pre class="io">2 3 3
+先手赢</pre></td></tr>
+        <tr><td>2</td><td><pre class="io">10
+3 2</pre></td><td><pre class="io">2 1 2
+先手赢</pre></td></tr>
+        <tr><td>3</td><td><pre class="io">8
+3 3</pre></td><td><pre class="io">1 1
+对手赢</pre></td></tr>
+        <tr><td>4</td><td><pre class="io">13
+2 1 1</pre></td><td><pre class="io">1 2 3 3
+先手赢</pre></td></tr>
+      </tbody>
+    </table>
+<pre class="code"><code>n = int(input())
+moves = list(map(int, input().split()))   # 对手每一步取的颗数
+mine = []                                  # 我每一步取的颗数
+winner = "对手赢"
+i = 0                                      # 轮到对手的第几步
+while n > 0:
+    r = n % 4
+    # 从这里写：决定 take（r 不为 0 取 r，否则取 1），记进 mine，更新 n；n 为 0 时先手赢并跳出
+    n -= moves[i]                          # 对手取 moves[i] 颗
+    i += 1
+print(*mine)
+print(winner)</code></pre>
+    <div class="write code"><span class="ph">程序</span></div>
+    <details class="hint"><summary>提示 1</summary><div class="body">take = r if r != 0 else 1；然后 mine.append(take)，n -= take；如果 n == 0，把 winner 改成 "先手赢" 并 break。回到循环开头时 n 大于 0 才继续，所以对手拿完最后一颗后循环自然结束。</div></details>
+    <details class="hint"><summary>提示 2</summary><div class="body">第 3 组：8 ÷ 4 余 0，只好取 1；对手取 3 剩 4，又余 0，再取 1；对手取 3 拿到最后一颗。所以输出 1 1 和「对手赢」。</div></details>
+  </article>
+
+  <article class="prob" id="p17">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p17">完成</label><h5><span class="no">17</span>用程序标输赢<span class="tag t-code">编程 · 倒推填表</span> <span class="stars">★★★</span></h5></div>
+    <p>读入：一行两个整数 n 和 k（1 ≤ n ≤ 1000，1 ≤ k ≤ 100）。每次取 1 到 k 颗，取到最后一颗的赢。输出：从 1 到 n 中，所有「轮到的人没有必胜走法」的石子数，用空格隔开。</p>
+    <table class="tests">
+      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><pre class="io">12 3</pre></td><td><pre class="io">4 8 12</pre></td></tr>
+        <tr><td>2</td><td><pre class="io">10 2</pre></td><td><pre class="io">3 6 9</pre></td></tr>
+        <tr><td>3</td><td><pre class="io">7 4</pre></td><td><pre class="io">5</pre></td></tr>
+        <tr><td>4</td><td><pre class="io">5 1</pre></td><td><pre class="io">2 4</pre></td></tr>
+      </tbody>
+    </table>
+<pre class="code"><code>n, k = map(int, input().split())
+win = [False] * (n + 1)        # win[i]：轮到的人面对 i 颗能否必胜；win[0] 表示没得拿，算输
+# 从这里写：i 从 1 到 n，拿 t 颗（1 到 k，且 t 不超过 i）后，如果 win[i - t] 是 False，win[i] 就是 True
+print(*[i for i in range(1, n + 1) if not win[i]])</code></pre>
+    <div class="write code"><span class="ph">程序</span></div>
+    <details class="hint"><summary>提示 1</summary><div class="body">两层 for：外层 i 从 1 到 n，内层 t 从 1 到 min(k, i)。只要有一个 t 让 win[i - t] 为 False，就说明拿 t 颗能把「输」留给对手，win[i] = True，然后 break。</div></details>
+    <details class="hint"><summary>提示 2</summary><div class="body">最后一行已经写好：把 win[i] 为 False 的 i 挑出来打印。第 4 组 k = 1：只能拿 1 颗，2、4 颗时轮到的人输，这就是「每次只能拿 1 颗，偶数颗先手输」。</div></details>
+  </article>
+
+  <article class="prob" id="p18">
+    <div class="prob-head"><label class="done"><input type="checkbox" data-k="p18">完成</label><h5><span class="no">18</span>取到最后一颗的人输<span class="tag t-code">编程 · 选做</span> <span class="stars">★★★</span></h5></div>
+    <p>读入：一行两个整数 n 和 k（1 ≤ n ≤ 10⁹，1 ≤ k ≤ 1000）。每次取 1 到 k 颗，取到最后一颗的人<strong>输</strong>，你先取。输出：有必胜走法时输出先取的颗数；没有必胜走法时输出 0。</p>
+    <table class="tests">
+      <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><pre class="io">10 3</pre></td><td><pre class="io">1</pre></td></tr>
+        <tr><td>2</td><td><pre class="io">9 3</pre></td><td><pre class="io">0</pre></td></tr>
+        <tr><td>3</td><td><pre class="io">8 3</pre></td><td><pre class="io">3</pre></td></tr>
+        <tr><td>4</td><td><pre class="io">22 4</pre></td><td><pre class="io">1</pre></td></tr>
+      </tbody>
+    </table>
+<pre class="code"><code>n, k = map(int, input().split())
+r = n % (k + 1)
+# 从这里写：想留给对手的是「k + 1 的倍数加 1」颗</code></pre>
+    <div class="write code"><span class="ph">程序</span></div>
+    <details class="hint"><summary>提示 1</summary><div class="body">输的局面是 1、k + 2、2k + 3……也就是除以 k + 1 余 1。r 等于 1 时你已经在这个局面里，输出 0。</div></details>
+    <details class="hint"><summary>提示 2</summary><div class="body">r 不为 1 时，取 r − 1 颗就能留下「余 1」的数。但 r 等于 0 时 r − 1 是 −1，不能拿：这时拿 k 颗，剩下的数除以 k + 1 正好余 1（第 3 组：8 ÷ 4 余 0，取 3 颗留 5）。</div></details>
+  </article>
+</section>
+</main>
+
+<script>
+var KEY = "mp_sheet05_v1";
+function loadState(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+function saveState(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+var state = loadState();
+var boxes = document.querySelectorAll('input[type="checkbox"][data-k]');
+function refresh(){
+  var all = document.querySelectorAll('label.done input[data-k]');
+  var done = 0;
+  Array.prototype.forEach.call(all, function (b) { if (b.checked) { done += 1; } });
+  var el = document.getElementById("prog");
+  var txt = "已完成 " + done + " / " + all.length + " 题（勾选会保存在本机）";
+  if (el) { el.textContent = txt; }
+  var el2 = document.getElementById("prog2"); if (el2) { el2.textContent = txt; }
+}
+Array.prototype.forEach.call(boxes, function (b) {
+  b.checked = !!state[b.getAttribute("data-k")];
+  b.addEventListener("change", function () {
+    state[b.getAttribute("data-k")] = b.checked;
+    saveState(state);
+    refresh();
+  });
+});
+refresh();
+var navs = document.querySelectorAll(".secnav a[data-nav]");
+if ("IntersectionObserver" in window && navs.length) {
+  var nio = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (!en.isIntersecting) { return; }
+      var id = en.target.id;
+      Array.prototype.forEach.call(navs, function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === id); });
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll("section[id]"), function (s) { nio.observe(s); });
+}
+var hints = document.querySelectorAll("details.hint");
+var btnHints = document.getElementById("btn-hints");
+function anyClosed(){ return Array.prototype.some.call(hints, function (d) { return !d.open; }); }
+function syncHintButton(){ if (btnHints) { btnHints.textContent = anyClosed() ? "展开全部提示" : "收起全部提示"; } }
+if (btnHints) {
+  btnHints.addEventListener("click", function () {
+    var open = anyClosed();
+    Array.prototype.forEach.call(hints, function (d) { d.open = open; });
+    syncHintButton();
+  });
+}
+var btnPrint = document.getElementById("btn-print");
+if (btnPrint) { btnPrint.addEventListener("click", function () { window.print(); }); }
+var beforePrint = {};
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(hints, function (d, i) { beforePrint[i] = d.open; d.open = true; });
+});
+window.addEventListener("afterprint", function () {
+  Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; });
+  syncHintButton();
+});
+
+/* ---------- 卡片进入视口时淡入 ---------- */
+var cards = document.querySelectorAll(".card");
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
+});
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.06 });
+  Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
+} else {
+  Array.prototype.forEach.call(cards, function (c) { c.classList.add("in"); });
+}
+function popBadge(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+
+</script>
+<script>
+/* ---------- 和电脑下一局 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-game"); if (!wrap) { return; }
+  var pileEl = document.getElementById("g-pile"), nEl = document.getElementById("g-n"), divEl = document.getElementById("g-div"), noteEl = document.getElementById("g-note"), turnEl = document.getElementById("g-turn"), logEl = document.getElementById("g-log");
+  var total = 10, n = 10, meFirst = true, myTurn = true, over = false, timer = null;
+  var takeBtns = wrap.querySelectorAll("button[data-take]"), nBtns = wrap.querySelectorAll("button[data-n]"), fBtns = wrap.querySelectorAll("button[data-first]");
+  function log(s) { var d = document.createElement("div"); d.textContent = s; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; }
+  function render() {
+    pileEl.innerHTML = "";
+    for (var i = 0; i < total; i++) { var s = document.createElement("span"); s.className = "stone" + (i < n ? "" : " gone"); pileEl.appendChild(s); }
+    nEl.textContent = n;
+    var r = n % 4;
+    divEl.textContent = n + " ÷ 4 = " + Math.floor(n / 4) + " 余 " + r;
+    if (over) {
+      turnEl.textContent = "本局结束"; turnEl.className = "badge"; noteEl.textContent = "";
+    } else {
+      turnEl.textContent = myTurn ? "轮到你" : "电脑思考中"; turnEl.className = "badge " + (myTurn ? "even" : "odd"); popBadge(turnEl);
+      noteEl.textContent = r === 0 ? "余 0 → 轮到的人面对 4 的倍数，没有必胜走法" : "余 " + r + " → 轮到的人取 " + r + " 颗，就能留 4 的倍数给对方";
+    }
+    Array.prototype.forEach.call(takeBtns, function (b) { var t = parseInt(b.getAttribute("data-take"), 10); b.disabled = !myTurn || over || t > n; });
+  }
+  function finish(meWin) {
+    over = true;
+    if (meWin) { log("你拿到最后一颗，赢了！"); } else { log("电脑拿到最后一颗。换一个石子数，或让电脑先走，看看它第一步取几颗。"); }
+    render();
+  }
+  function pcMove() {
+    if (over || myTurn) { return; }
+    var r = n % 4, t;
+    if (n <= 3) { t = n; log("电脑取走剩下的 " + n + " 颗"); }
+    else if (r !== 0) { t = r; log("电脑取了 " + t + " 颗（凑成 4），剩 " + (n - t) + " 颗"); }
+    else { t = 1; log("电脑面对 4 的倍数，只好取 1 颗，剩 " + (n - 1) + " 颗"); }
+    n -= t;
+    if (n === 0) { finish(false); return; }
+    myTurn = true; render();
+  }
+  function schedulePc() { if (timer) { clearTimeout(timer); } timer = setTimeout(pcMove, 450); }
+  function reset() {
+    if (timer) { clearTimeout(timer); }
+    n = total; over = false; logEl.innerHTML = "";
+    log(total + " 颗，" + (meFirst ? "你先取" : "电脑先取"));
+    myTurn = meFirst; render();
+    if (!meFirst) { schedulePc(); }
+  }
+  Array.prototype.forEach.call(takeBtns, function (b) {
+    b.addEventListener("click", function () {
+      if (!myTurn || over) { return; }
+      var t = parseInt(b.getAttribute("data-take"), 10);
+      if (t > n) { return; }
+      n -= t;
+      log("你取了 " + t + " 颗，剩 " + n + " 颗");
+      if (n === 0) { finish(true); return; }
+      myTurn = false; render(); schedulePc();
+    });
+  });
+  document.getElementById("g-reset").addEventListener("click", reset);
+  Array.prototype.forEach.call(nBtns, function (b) {
+    b.addEventListener("click", function () {
+      total = parseInt(b.getAttribute("data-n"), 10);
+      Array.prototype.forEach.call(nBtns, function (x) { x.classList.toggle("on", x === b); });
+      reset();
+    });
+  });
+  Array.prototype.forEach.call(fBtns, function (b) {
+    b.addEventListener("click", function () {
+      meFirst = b.getAttribute("data-first") === "me";
+      Array.prototype.forEach.call(fBtns, function (x) { x.classList.toggle("on", x === b); });
+      reset();
+    });
+  });
+  reset();
+})();
+/* ---------- 标输赢 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-mark"); if (!wrap) { return; }
+  var rowEl = document.getElementById("mk-row"), readEl = document.getElementById("mk-read");
+  var N = 12, k = 3, win = [], idx = 0;
+  var kBtns = wrap.querySelectorAll("button[data-k]");
+  function compute(i) { for (var t = 1; t <= k && t <= i; t++) { if (!win[i - t]) { return true; } } return false; }
+  function build() {
+    rowEl.innerHTML = ""; win = [false]; idx = 0;
+    for (var i = 1; i <= N; i++) { var c = document.createElement("span"); c.className = "mk"; c.innerHTML = "<b>" + i + "</b><i>?</i>"; rowEl.appendChild(c); }
+    readEl.className = "sub";
+    readEl.innerHTML = "点「下一格」，从 1 颗开始一格一格标。";
+  }
+  function step() {
+    if (idx >= N) { return; }
+    idx += 1; win[idx] = compute(idx);
+    var i, c;
+    for (i = 1; i <= N; i++) {
+      c = rowEl.children[i - 1];
+      c.className = "mk" + (i > idx ? "" : (win[i] ? " win" : " lose")) + (i === idx ? " now pop" : "");
+      c.children[1].textContent = i > idx ? "?" : (win[i] ? "赢" : "输");
+    }
+    var parts = [];
+    for (var t = 1; t <= k && t <= idx; t++) { parts.push("拿 " + t + " → 对手面对 " + (idx - t) + " 颗（" + (win[idx - t] ? "对手赢" : "对手输") + "）"); }
+    readEl.className = "sub";
+    readEl.innerHTML = "<b>" + idx + " 颗</b>：" + parts.join("；") + "。" + (win[idx] ? "有一种拿法能留给对手「输」的局面，所以 <b class=\"ok\">赢</b>。" : "怎么拿都留给对手「赢」的局面，所以 <b class=\"bad\">输</b>。");
+    if (idx >= N) {
+      var loses = [];
+      for (i = 1; i <= N; i++) { if (!win[i]) { loses.push(i); } }
+      readEl.innerHTML += "　<b>输的局面：" + loses.join("、") + "</b>，都是 " + (k + 1) + " 的倍数。";
+    }
+  }
+  function all() { while (idx < N) { step(); } }
+  document.getElementById("mk-step").addEventListener("click", step);
+  document.getElementById("mk-all").addEventListener("click", all);
+  document.getElementById("mk-reset").addEventListener("click", build);
+  Array.prototype.forEach.call(kBtns, function (b) {
+    b.addEventListener("click", function () {
+      k = parseInt(b.getAttribute("data-k"), 10);
+      Array.prototype.forEach.call(kBtns, function (x) { x.classList.toggle("on", x === b); });
+      build();
+    });
+  });
+  build();
+})();
+</script>
+</body>
+</html>

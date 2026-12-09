@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午间试卷 06 · 质数与筛法 · 参考答案与评分标准（教师用）</title>
+<style>
+:root{--ink:#1b1b1b;--gray:#5a564e;--rule:#8f8a7e;--faint:#cfcab9;--paper:#fffdf8;--bg:#e9e6df;--red:#8a1f1f;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"SimSun","NSimSun","Songti SC","FangSong",serif;font-size:16.5px;line-height:1.9;}
+a{color:#1d4ed8;}
+.sheet{max-width:860px;margin:22px auto 60px;background:var(--paper);border:1px solid #c6c0b2;box-shadow:0 3px 16px rgba(40,35,20,.14);padding:22px 42px 46px 42px;}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;border-bottom:1px solid var(--faint);padding-bottom:8px;margin-bottom:14px;color:var(--gray);}
+.topbar a{color:#4a463e;text-decoration:none;border-bottom:1px dotted #9a9284;}
+.topbar .solid{border:1px solid var(--red);color:var(--red);padding:2px 10px;text-decoration:none;}
+.paper-head{text-align:center;border-bottom:3px double var(--ink);padding-bottom:12px;margin-bottom:8px;}
+.paper-head .kick{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:14px;letter-spacing:4px;color:var(--red);margin:0;}
+.paper-head h1{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:25px;margin:8px 0 4px;letter-spacing:3px;}
+.paper-head .sub{font-size:15px;color:var(--gray);margin:0;}
+.paper-head .meta{display:flex;justify-content:center;gap:8px 10px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;}
+.paper-head .meta span{border:1px solid var(--rule);padding:0 12px;background:#fff;}
+.sec{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:17.5px;margin:26px 0 8px;border-bottom:1px solid var(--rule);padding-bottom:4px;}
+.sec .pts{font-family:"SimSun","NSimSun",serif;font-weight:400;font-size:14px;color:var(--gray);letter-spacing:0;}
+p{margin:8px 0;}
+ul,ol{margin:4px 0 10px;padding-left:1.8em;}
+li{margin:3px 0;}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;}
+th,td{border:1px solid var(--rule);padding:5px 10px;text-align:left;vertical-align:top;}
+th{background:#f3f0e8;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;white-space:nowrap;}
+td.q{white-space:nowrap;font-family:"SimHei","Microsoft YaHei",sans-serif;text-align:center;}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#f1eee4;padding:1px 5px;color:#1f2937;}
+pre.code{margin:8px 0 10px;padding:12px 14px;border:1px solid var(--rule);background:#fbfaf5;color:#1f2937;font-size:13.5px;line-height:1.6;font-family:Consolas,"Courier New",monospace;overflow-x:auto;tab-size:4;}
+.sol{border:1px solid var(--rule);background:#fff;padding:10px 16px 8px;margin:12px 0;break-inside:avoid;}
+.sol-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
+.sol-head h3{margin:0;font-size:16px;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+.sol-head h3 .no{display:inline-block;min-width:34px;padding:0 8px;border:1px solid var(--ink);background:#fff;font-size:14px;text-align:center;margin-right:8px;}
+.ans{background:#f7f4ea;border:1px solid #b9b2a2;padding:8px 12px;margin:6px 0;}
+.ans b{color:var(--red);}
+.tag{display:inline-block;padding:0 7px;border:1px solid var(--rule);border-radius:2px;font-size:12px;color:var(--gray);vertical-align:1px;}
+.lbl{display:inline-block;margin:6px 0 2px;padding:0 7px;border:1px solid var(--gray);color:var(--gray);font-size:12.5px;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+.lbl.r{border-color:var(--red);color:var(--red);}
+.lbl.b{border-color:#1d4ed8;color:#1d4ed8;}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:10px 0 6px;}
+.links a{display:block;border:1px solid var(--rule);background:#fff;padding:8px 12px;text-decoration:none;color:#2a2822;font-size:13.5px;line-height:1.6;}
+.links a:hover{border-color:var(--red);}
+.links a b{display:block;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+.links a small{color:var(--gray);}
+@media (max-width:640px){
+ .sheet{padding:18px 14px 36px;margin:10px 6px 40px;}
+ .paper-head h1{font-size:20px;}
+}
+@media print{
+ body{background:#fff;font-size:12.5px;line-height:1.7;}
+ .sheet{max-width:none;margin:0;border:0;box-shadow:none;padding:0;}
+ .topbar,.links{display:none!important;}
+ .paper-head h1{font-size:20px;}
+ .sec{font-size:14.5px;page-break-after:avoid;}
+ .sol{break-inside:avoid;padding:8px 12px 6px;margin:8px 0;}
+ a{color:inherit;text-decoration:none;}
+ pre.code{font-size:11px;}
+ @page{size:A4;margin:12mm 12mm 14mm;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="topbar">
+  <a href="../../index.html">总入口</a><a href="../../teacher-practice.html#math">教师目录</a>
+  <span style="flex:1 1 auto"></span>
+  <a class="solid" href="../午间学习单/学习单06_质数与筛法_2026-12-09.html">打开学生版试卷</a>
+  <a href="学习单05_取石策略_参考解答_2026-12-08.html">学习单 05 参考解答</a>
+  <a href="../每周一页/第01周_质数与筛法.html">第 4 阶第 1 周</a>
+</div>
+
+<header class="paper-head">
+  <p class="kick">数学原理 · 午间训练（六） · 教师用 · 请勿发给学生</p>
+  <h1>质数与筛法：参考答案与评分标准</h1>
+  <p class="sub">配套学生版《学习单06_质数与筛法_2026-12-09.html》（试卷风格）。含得分速查、每题答案与评分点、常见错误、4 道编程题的参考程序、讲评顺序。</p>
+  <div class="meta"><span>2026 年 12 月 9 日（星期三）</span><span>18 题（含 4 道编程题）+ 例前热身 2 题</span><span>基础满分 32 分（第 1 ~ 10 题）</span><span>讲评建议 10 分钟</span></div>
+</header>
+
+<section>
+  <h2 class="sec">使用说明</h2>
+  <ul>
+    <li><strong>版式说明</strong>：从这一份起改用试卷风格（白纸卷面、密封线、得分栏、宋体正文），便于当堂作答与批改；01 到 05 仍是练习单风格。学生版没有本机进度存档，进度以卷面勾画为准。</li>
+    <li><strong>适用对象</strong>：初中全体；小学高年级学有余力者。第 1 到 10 题全体必做（32 分达标线），第 11 到 14 题至少选 1 题，第 15 到 17 题课后必做、第 18 题选做。</li>
+    <li><strong>发放</strong>：打印学生版（A4 约 7 页；第 1 到 4 页是知识准备到拓展题，考后小结与编程题从第 5 页起，课后完成。中午发前 4 页即可，小结可口头进行；也可一次发前 5 页）。学生版含 2 个动画实验台：知识准备里的「埃氏筛 100 以内」（点 2 / 3 / 5 / 7 看倍数从各自平方起被划掉，可自动筛完）和第 7 题的「试除判定台」（预设 91 / 97 / 221 / 397 / 9973，逐个试除、显示 d × d ≤ n 边界和因子对）。用电脑或平板打开即可玩，打印稿自动隐藏。</li>
+    <li><strong>顺序</strong>：建议按 01 抽屉原理 → 02 奇偶不变量 → 04 余数与周期 → 05 取石策略 → 06 质数与筛法的顺序使用（03 为另一份格点最短路学习单）。本卷按第 3 阶 16 周走完后，接第 4 阶第 1 周，直接服务 12 月的大数分解赛项。</li>
+    <li><strong>计分</strong>：判断每题 2 分（结论 1 分、理由 1 分，共 8 分）；选择每题 2 分（共 4 分）；解答每题 5 分（过程 3 分、结论 2 分，共 20 分）；拓展与编程每题 10 分。基础 32 分达标。</li>
+    <li><strong>讲评顺序</strong>（10 分钟）：第 1 题（1 不是质数）→ 第 3 题（为什么试 2、3、5、7、9 就够）→ 第 5 题（先试小因子）→ 第 9 题（大因子跟着小因子）→ 第 10 题（从平方开始划）。其余题给答案即可。</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec">得分速查</h2>
+  <table>
+    <thead><tr><th>题号</th><th>答案</th><th>一句话思路</th></tr></thead>
+    <tbody>
+      <tr><td class="q">1</td><td>×</td><td>1 既不是质数也不是合数；最小的质数是 2</td></tr>
+      <tr><td class="q">2</td><td>√</td><td>2 是唯一的偶质数，其余质数都是奇数</td></tr>
+      <tr><td class="q">3</td><td>√</td><td>101 是奇数，偶数试 2 就排除，9 由 3 覆盖；2、3、5、7 已盖住 ≤ √101 ≈ 10.05 的所有可能因子</td></tr>
+      <tr><td class="q">4</td><td>√</td><td>√100 = 10，筛 2、3、5、7 后剩下的全是质数</td></tr>
+      <tr><td class="q">5</td><td>C</td><td>87 = 3 × 29，91 = 7 × 13，119 = 7 × 17，97 是质数</td></tr>
+      <tr><td class="q">6</td><td>A</td><td>划完 2、3、5、7 与 1，剩 25 个全是质数，不用再划 11、13</td></tr>
+      <tr><td class="q">7</td><td>221 = 13 × 17，不是质数</td><td>√221 ≈ 14.9，试 2、3、5、7、11、13，到 13 除尽即可停</td></tr>
+      <tr><td class="q">8</td><td>10 个</td><td>2, 3, 5, 7, 11, 13, 17, 19, 23, 29；用埃氏筛划 1、4、6、8、9、10、12…保证不重不漏</td></tr>
+      <tr><td class="q">9</td><td>大因子必伴随小因子</td><td>35 = 5 × 7，试到 5（≤ √35 ≈ 5.9）就发现，不用试到 34</td></tr>
+      <tr><td class="q">10</td><td>15 个</td><td>2 从 4、3 从 9、5 从 25、7 从 49，划完剩 15 个质数</td></tr>
+      <tr><td class="q">11</td><td>84 = 2² × 3 × 7，360 = 2³ × 3² × 5；追问：都有 2 和 3</td><td>短除或逐个试除，把质因数全部拆成质数</td></tr>
+      <tr><td class="q">12</td><td>4 对；追问：(29, 31)、(41, 43)</td><td>写出质数表，找相差 2 的相邻对</td></tr>
+      <tr><td class="q">13</td><td>[2,3,5,7,11,13,17,19,23,29]；25；[83,89,97]</td><td>从 p² 起划，是因更小的倍数早被更小的质数划过</td></tr>
+      <tr><td class="q">14</td><td>按三项标准评价，见下</td><td>合数要写试到几发现因子，质数要写试到几停</td></tr>
+      <tr><td class="q">15</td><td>yes / no / yes / yes</td><td>先判 2 与偶数，再只试奇数到 √n</td></tr>
+      <tr><td class="q">16</td><td>10 / 1 / 15 / 6（附质数表）</td><td>埃氏筛：p 从 2 起，从 p² 开始划</td></tr>
+      <tr><td class="q">17</td><td>2 / 11 / 23 / 31</td><td>把第 15 题的判定写成 is_prime，从 n + 1 逐个查</td></tr>
+      <tr><td class="q">18</td><td>7 / 13 / 7 / 97</td><td>试除第一个除尽的就是最小质因子，全没除尽则 n 是质数</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2 class="sec">一、判断题 · 第 1 到 4 题 <span class="pts">每题 2 分：结论 1 分，理由 1 分</span></h2>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">1</span>1 是最小的质数</h3><span class="tag">判断</span></div>
+    <div class="ans"><b>×。</b>质数要有且只有 1 和它自己两个因数，1 只有一个因数，所以 1 既不是质数也不是合数。最小的质数是 2。</div>
+    <p><span class="lbl r">常见错误</span> 勾「√」并写「1 只能被 1 整除，所以是质数」。讲评时把定义里「大于 1」这三个字圈出来。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">2</span>除 2 以外都是奇数</h3><span class="tag">判断</span></div>
+    <div class="ans"><b>√。</b>偶质数若有第三个，就得大于 2 且是偶数，必然也被 2 整除，与「只有两个因数」矛盾。</div>
+    <p><span class="lbl b">追问</span> 试除时为什么先试 2、之后可以只试奇数？（第 4 组测试 2147483647 之所以瞬间出结果，一半功劳在这里。）</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">3</span>试到 9 就断定 101</h3><span class="tag">判断</span></div>
+    <div class="ans"><b>√。</b>√101 ≈ 10.05，严格说整数要试到 10。但 101 是奇数，4、6、8、10 这些偶数因子在试 2 时就排除了；9 = 3 × 3，试 3 时也排除了。所以 2、3、5、7、9 试完全部除不尽，所有可能的因子都排除，101 是质数。</div>
+    <p><span class="lbl">讲评要点</span> 这题是本卷最值得讨论的一题：不是「试到几」的数字问题，而是「合数因子被它的质因子代表」。可以追问：如果把 101 换成 143（11 × 13），试 2、3、5、7、9 够吗？（不够，143 = 11 × 13，11 比 9 大，会漏判。）</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">4</span>筛完 2、3、5、7 就够</h3><span class="tag">判断</span></div>
+    <div class="ans"><b>√。</b>√100 = 10，而 10 以内的质数恰好是 2、3、5、7。任何一个 ≤ 100 的合数都有不超过 10 的质因子，必被某一轮划掉。让学生在实验台里点「自动筛完」核对剩下的红格子恰好 25 个。</div>
+    <p><span class="lbl r">常见错误</span> 认为还要再划 11、13 的倍数。11² = 121 &gt; 100：11 的倍数里凡 ≤ 100 的（22、33、…），都含更小的质因子，早被划掉。</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">二、选择题 · 第 5 到 6 题 <span class="pts">每题 2 分</span></h2>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">5</span>哪个是质数</h3><span class="tag">选择</span></div>
+    <div class="ans"><b>C，97。</b>87 = 3 × 29（数字和 15 是 3 的倍数）；91 = 7 × 13（例前热身原题）；119 = 7 × 17（119 ÷ 7 = 17）。</div>
+    <p><span class="lbl">评分</span> 结论 2 分。<span class="lbl r">常见错误</span> 选 B：91 看着像质数，正好练「先试 7」。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">6</span>划完剩下的数</h3><span class="tag">选择</span></div>
+    <div class="ans"><b>A。</b>剩下恰好 25 个，全是质数，不用再划 11、13 的倍数（理由见第 4 题）。</div>
+    <p><span class="lbl b">衔接</span> 「100 以内 25 个质数」是埃氏筛的常考数据，第 13、16 题都会用到。</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">三、解答题 · 第 7 到 10 题 <span class="pts">每题 5 分：过程 3 分，结论 2 分</span></h2>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">7</span>判定 221</h3><span class="tag">解答 · 试除</span></div>
+    <div class="ans"><b>221 = 13 × 17，不是质数。</b>14² = 196 ≤ 221 &lt; 225 = 15²，√221 ≈ 14.9，试到 14 就够。先试 2（101 是奇数的道理同第 3 题），再试奇数 3、5、7、9、11、13：3、5、7、11 都除不尽，13 × 17 = 221 除尽，停止。</div>
+    <p><span class="lbl">评分</span> 写出边界「试到 14」2 分；试除过程 2 分；结论 1 分。<span class="lbl b">实验台</span> 试除判定台预设了 221，让学生点「试到底」看过程条。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">8</span>30 以内的质数</h3><span class="tag">解答 · 筛法</span></div>
+    <div class="ans"><b>2、3、5、7、11、13、17、19、23、29，共 10 个。</b>办法：1 到 30 的数表，划掉 1；2 的倍数从 4 划；3 的倍数从 9 划；5 的倍数从 25 划；√30 取整是 5，划到这里停，剩下没划的就是质数。</div>
+    <p><span class="lbl">评分</span> 10 个质数全对 3 分（漏 1 个扣 1 分，扣完为止）；说清筛法步骤 2 分。<span class="lbl r">常见错误</span> 漏 29 或把 1 列进去。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">9</span>小明的疑问</h3><span class="tag">找错 · 说理</span></div>
+    <div class="ans"><b>小明把「有比 √n 大的因子」想成了「可能只有比 √n 大的因子」。</b>因子是成对出现的：n = a × b（a ≤ b）时，a 一定不超过 √n。35 = 5 × 7：试到 5 就发现 5 是因子，同时也就知道了 7，不用试到 34。所以「除到 √n 都除不尽」意味着既没有小因子、也没有大因子，n 是质数。</div>
+    <p><span class="lbl">评分</span> 说出「成对出现 / 小因子不超过 √n」3 分；用 35 举例 2 分。<span class="lbl">讲评要点</span> 这是第 15 题程序为什么快的全部理由。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">10</span>筛 50 以内</h3><span class="tag">解答 · 筛法</span></div>
+    <div class="ans"><b>15 个质数：2、3、5、7、11、13、17、19、23、29、31、37、41、43、47。</b>划数顺序：√50 ≈ 7.07，筛 2、3、5、7 四轮——2 的倍数从 4 划；3 的倍数从 9 划（15、21、27、33、39、45 是奇数倍，这轮才划；6、12 等已被 2 划）；5 的倍数从 25 划（35、45 已划，只剩 25）；7 的倍数从 49 划（只有 49 自己）。</div>
+    <p><span class="lbl">评分</span> 15 个全对 2 分；四轮起点与顺序 2 分；数出 15 个 1 分。<span class="lbl b">讲评要点</span> 「从平方开始划」在本题省下的就是 6、10、12、14、15、20…这些重复划的数。</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">四、拓展题 · 第 11 到 14 题 <span class="pts">每题 10 分；只写出正确思路也给 5 分</span></h2>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">11</span>分解质因数</h3><span class="tag">分解 · 唯一分解</span></div>
+    <div class="ans"><b>84 = 2² × 3 × 7；360 = 2³ × 3² × 5。</b><b>追问</b>：都有 2 和 3（360 还多一个 5）。84 = 2² × 3 × 7，360 = 2³ × 3² × 5。</div>
+    <p><span class="lbl">评分</span> 两个分解各 4 分；追问 2 分。<span class="lbl b">衔接</span> 分解质因数是大数分解赛项的基本功，第 4 阶第 1、4 周接着讲。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">12</span>孪生质数</h3><span class="tag">构造 · 找规律</span></div>
+    <div class="ans"><b>(3, 5)、(5, 7)、(11, 13)、(17, 19)，共 4 对。</b><b>追问</b>：50 以内还有 (29, 31)、(41, 43)。先写出 50 以内的 15 个质数，再逐对看相差几。</div>
+    <p><span class="lbl">评分</span> 4 对全对 5 分；追问两对各 2 分，说出「先列表再找相差 2」再给 1 分。<span class="lbl b">背景</span> 孪生质数是否有无穷多对，是至今未解决的猜想，可以顺口提一句。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">13</span>读程序</h3><span class="tag">读程序</span></div>
+    <div class="ans"><b>(1)</b> 第一行 <code>[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</code>；第二行 <code>25</code>；第三行 <code>[83, 89, 97]</code>。<b>(2)</b> 2p、3p……(p − 1)p 这些更小的倍数里，各含一个比 p 小的质因子，早被更小的质数划掉了；从 p × 2 开始只是重复劳动。<b>(2)</b> 追问：外层为什么 <code>p * p &gt; limit</code> 就停？（划到 √limit 就够，理由同第 4 题。）</div>
+    <p><span class="lbl">评分</span> 三个输出各 2 分（共 6 分）；(2) 4 分。<span class="lbl b">没有电脑时</span> 让学生在纸上按 p = 2、3、5、7 走一遍 while 循环，数 is_p 里 True 的个数。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">14</span>出题人</h3><span class="tag">出题人</span></div>
+    <p><span class="lbl">评价标准</span>（10 分）</p>
+    <ul>
+      <li>合数选得「像质数」（三位数、不含 2/3/5 这类一眼因子），2 分；写出试除到哪个数发现因子，4 分；</li>
+      <li>质数题写清「试到几停」及理由（不超过 √n），2 分；</li>
+      <li>交换判定后能比较两人用的次数，2 分。</li>
+    </ul>
+    <p><span class="lbl a">示例</span> 341：看着像质数，341 ÷ 11 = 31，试到 11 就发现（√341 ≈ 18.5，还要试 13、17 才能确证剩下的）；质数题选 577：√577 ≈ 24，试 2、3、5、7、11、13、17、19、23 都除不尽。</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">五、编程题 · 第 15 到 18 题 <span class="pts">每题 10 分：通过全部测试组 6 分，能说出思路 2 分，追问 2 分。参考程序均已按测试组实跑</span></h2>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">15</span>质数判定</h3><span class="tag">编程 · 试除到根号 · 对应第 7 题</span></div>
+<pre class="code"><code>n = int(input())
+if n == 2:
+    print("yes")
+elif n % 2 == 0:
+    print("no")
+else:
+    d = 3
+    while d * d &lt;= n and n % d != 0:
+        d += 2
+    print("no" if d * d &lt;= n else "yes")</code></pre>
+    <div class="ans"><b>测试组输出：yes、no、yes、yes。</b>第 4 组 65537 是有名的费马质数，只试到 256 左右的奇数就能确认。</div>
+    <p><span class="lbl">评分</span> 四组各 1.5 分（共 6 分）；「先判 2、只试奇数、到 √n 停」三件事各占思路分。<span class="lbl r">常见错误</span> 循环条件忘写 <code>n % d != 0</code> 导致一直加；结束判断写成 <code>print("yes" if ... else "no")</code>（反了）；对 n = 2 没有特判输出 no。</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">16</span>质数表</h3><span class="tag">编程 · 埃氏筛 · 对应第 8、10 题</span></div>
+<pre class="code"><code>limit = int(input())
+is_p = [True] * (limit + 1)
+is_p[0] = is_p[1] = False
+p = 2
+while p * p &lt;= limit:
+    if is_p[p]:
+        for m in range(p * p, limit + 1, p):
+            is_p[m] = False
+    p += 1
+primes = [n for n in range(2, limit + 1) if is_p[n]]
+print(len(primes))
+print(*primes)</code></pre>
+    <div class="ans"><b>测试组输出：10 / 1 / 15 / 6，第二行分别是 2 3 5 7 11 13 17 19 23 29、2、2 3 5 7 11 13 17 19 23 29 31 37 41 43 47、2 3 5 7 11 13。</b></div>
+    <p><span class="lbl">评分</span> 四组各 1.5 分（共 6 分）；写出「从 p² 开始划」2 分；追问 2 分。<span class="lbl r">常见错误</span> 忘了 is_p[0] = is_p[1] = False（1 混进质数表）；内层从 p × 2 开始（结果仍对，但没拿到「从平方开始」的思路分）。<span class="lbl b">追问</span> limit = 10000 时最多算多少次？（粗略每轮 limit/p 次，总量约 limit × ln ln limit，很小。）</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">17</span>下一个质数</h3><span class="tag">编程 · 判定的运用 · 对应第 15 题</span></div>
+<pre class="code"><code>n = int(input())
+
+def is_prime(d):
+    if d &lt; 2:
+        return False
+    if d == 2:
+        return True
+    if d % 2 == 0:
+        return False
+    k = 3
+    while k * k &lt;= d:
+        if d % k == 0:
+            return False
+        k += 2
+    return True
+
+d = n + 1
+while not is_prime(d):
+    d += 1
+print(d)</code></pre>
+    <div class="ans"><b>测试组输出：2、11、23、31。</b>第 1 组 n = 1 时 d 从 2 起查，2 本身就是质数；第 3 组 20 后面是 21（3 × 7）、22（偶）、23。</div>
+    <p><span class="lbl">评分</span> 四组各 1.5 分（共 6 分）；把判定写成函数并从 n + 1 起查 2 分；追问 2 分。<span class="lbl r">常见错误</span> 从 <code>d = n</code> 开始查（n 本身可能是质数，题目要求「比 n 大」）；忘了 2 的特判导致 n = 1 时死循环或误判。<span class="lbl b">追问</span> 为什么这个循环不必担心跑很久？（相邻质数的间隔不大，查几次就停。）</p>
+  </div>
+
+  <div class="sol"><div class="sol-head"><h3><span class="no">18</span>最小质因子</h3><span class="tag">编程 · 选做 · 对应第 7、11 题</span></div>
+<pre class="code"><code>n = int(input())
+d = 2
+while d * d &lt;= n:
+    if n % d == 0:
+        print(d)
+        break
+    d += 1 if d == 2 else 2
+else:
+    print(n)</code></pre>
+    <div class="ans"><b>测试组输出：7、13、7、97。</b>第 4 组 97 全程没除尽，while 循环自然结束走 else，输出 97。<b>为什么第一个除尽的 d 一定是质数</b>：若 d 是合数，d 的质因子更小，也会整除 n，而试除是从小到大来的，矛盾。</div>
+    <p><span class="lbl">评分</span> 四组各 1.5 分（共 6 分）；说出「最小因子必是质数，不用另判」2 分；追问 2 分。<span class="lbl r">常见错误</span> 对每个 d 再写一遍质数判定（白做）；忘了 while-else，n 是质数时什么都不输出。<span class="lbl b">衔接</span> 这一题就是大数分解里「分解的第一刀」，第 4 阶第 4 周的因数分解从这里出发。</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">板书与讲评要点</h2>
+  <ul>
+    <li><strong>一句话原理</strong>：大于 1 且只有 1 和自身两个因数的是质数；判定试除到 √n，成批找用埃氏筛。</li>
+    <li><strong>判定三步</strong>：先试 2 → 之后只试奇数 → 除到 √n 停。「合数因子被它的质因子代表」是整套办法的根。</li>
+    <li><strong>筛法三步</strong>：从 2 起 → 每个质数从自己的平方划 → 划到 √limit 止。100 以内 25 个、50 以内 15 个、30 以内 10 个。</li>
+    <li><strong>三个坑</strong>：1 不是质数；2 是唯一偶质数；大因子跟着小因子。</li>
+    <li><strong>和前几单对照</strong>：抽屉证「一定有」，奇偶证「不可能」，余数算「是哪个」，取石算「怎么赢」，质数与筛法回答「哪些数是基础材料」。第 4 阶数论（大数分解）从这一单起跑。</li>
+  </ul>
+  <h2 class="sec" style="font-size:15.5px">延伸与衔接</h2>
+  <div class="links">
+    <a href="../每周一页/第01周_质数与筛法.html"><b>第 4 阶 · 第 1 周 质数与筛法</b><small>质数表、唯一分解、因数个数</small></a>
+    <a href="../每周一页/第04周_因数分解与素性检测.html"><b>第 4 阶 · 第 4 周 因数分解与素性检测</b><small>分解的第一刀就是第 18 题</small></a>
+    <a href="../每周一页/补充B3_欧拉函数与中国剩余定理.html"><b>补充 B3 · 欧拉函数与中国剩余定理</b><small>质数表的应用</small></a>
+    <a href="学习单05_取石策略_参考解答_2026-12-08.html"><b>学习单 05 · 取石策略 参考解答</b><small>上一单</small></a>
+    <a href="../../teacher-practice.html#math"><b>教师目录 · 数学原理</b><small>返回全部教师材料</small></a>
+  </div>
+  <p style="text-align:center;font-size:13px;color:var(--gray);border-top:3px double var(--ink);margin-top:24px;padding-top:8px;">数学原理 · 午间训练（六）参考答案 · 质数与筛法 · 2026-12-09 · 教师用</p>
+</section>
+</div>
+</body>
+</html>
