@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>练习模板 · 请改标题</title>
+<!--
+  单页练习模板（engineering/templates/单页练习模板.html）
+  用法：复制到项目 内容/ 目录，只改下面「=== 1. 页面信息 ===」「=== 2. 题目 ===」两段，其余不动。
+  导出的 JSON 符合 engineering/json规范.md（jiaozuo-xunlian/v1）。
+-->
+<style>
+:root{--ink:#1b1b1b;--gray:#5a564e;--rule:#8f8a7e;--faint:#cfcab9;--paper:#fffdf8;--bg:#e9e6df;--red:#8a1f1f;--blue:#1d4ed8;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"SimSun","NSimSun","Songti SC",serif;font-size:16.5px;line-height:1.9;}
+.sheet{max-width:860px;margin:22px auto 60px;background:var(--paper);border:1px solid #c6c0b2;box-shadow:0 3px 16px rgba(40,35,20,.14);padding:22px 42px 46px;}
+.head{text-align:center;border-bottom:3px double var(--ink);padding-bottom:12px;margin-bottom:14px;}
+.head .kick{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:14px;letter-spacing:4px;color:var(--gray);margin:0;}
+.head h1{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:25px;margin:8px 0 4px;letter-spacing:2px;}
+.head .sub{font-size:14px;color:var(--gray);margin:0;}
+.who{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;margin:12px 0 2px;font-size:15.5px;}
+.who label{font-weight:400;color:var(--gray);}
+.who input{font:inherit;border:0;border-bottom:1px solid var(--ink);background:transparent;width:120px;text-align:center;color:var(--ink);}
+.notice{border:1px solid var(--rule);background:#f7f4ea;padding:8px 14px;font-size:14px;margin:12px 0;}
+.gate{display:flex;justify-content:center;gap:14px;align-items:center;margin:14px 0;flex-wrap:wrap;}
+.btn{border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:2px;padding:6px 18px;font:inherit;cursor:pointer;}
+.btn.primary{background:var(--ink);color:#fff;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.q{margin:16px 0 6px;padding:12px 14px;border:1px solid var(--faint);background:#fff;}
+.q .no{font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:700;margin-right:6px;}
+.q .tag{font-size:12px;color:var(--gray);border:1px solid var(--rule);padding:0 6px;margin-left:6px;vertical-align:2px;}
+.opts label{display:block;margin:2px 0;}
+.q textarea{width:100%;min-height:120px;font-family:Consolas,"Courier New",monospace;font-size:14px;line-height:1.6;border:1px solid var(--rule);background:#fbfaf5;padding:8px;}
+.q .tests{font-family:Consolas,"Courier New",monospace;font-size:13px;background:#f7f4ea;border:1px solid var(--faint);padding:6px 10px;white-space:pre-wrap;}
+.q input[type=text]{font:inherit;border:0;border-bottom:1px solid var(--ink);background:transparent;width:200px;}
+details{margin-top:6px;font-size:14px;border:1px dashed var(--rule);padding:0 10px;background:#fbfaf5;}
+details summary{cursor:pointer;color:#7a7466;font-weight:700;font-size:13.5px;padding:4px 0;}
+details .body{padding:0 0 6px;color:#3a372f;}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#fbfaf5;border:1px solid var(--rule);padding:6px;margin-bottom:12px;font-size:14px;}
+.done{border:2px solid var(--red);background:#fff;padding:10px 14px;margin:16px 0;font-size:15px;}
+.hide{display:none;}
+@media print{body{background:#fff;}.sheet{box-shadow:none;border:0;margin:0;max-width:none;}.bar,.gate,.done,.btn{display:none!important;}.q{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="head">
+    <p class="kick" id="kick">项目 · 网页编号</p>
+    <h1 id="title">练习标题</h1>
+    <p class="sub" id="sub">计划日期 · 建议用时</p>
+    <div class="who">
+      <label>班级 <input id="cls" type="text" autocomplete="off"></label>
+      <label>姓名 <input id="name" type="text" autocomplete="off"></label>
+    </div>
+  </header>
+  <div class="notice">先填班级姓名再点「开始」，计时会自动记录。每题先自己想，再看提示。做完点「导出 JSON」，文件会保存到桌面：<b>作答_网页编号_姓名.json</b>，不要改名。老师会用极域统一回收。</div>
+  <div class="gate"><button class="btn primary" id="start">开始</button><span id="gateMsg" style="color:var(--red);font-size:14px;"></span></div>
+  <div class="bar hide" id="bar"><span>用时 <b id="clock">00:00</b></span><span>已完成 <b id="done">0</b> / <b id="total">0</b></span><span style="flex:1"></span><button class="btn primary" id="export">导出 JSON</button></div>
+  <main id="main" class="hide"></main>
+  <div class="done hide" id="doneBox">已导出：<b id="doneFile"></b>。请确认文件在桌面，然后把这件事告诉老师。</div>
+</div>
+
+<script>
+/* === 1. 页面信息（改这里）=== */
+var PAGE = { id: "XX-D01", title: "练习标题", project: "项目名", planDate: "2026-12-17", durationMin: 40, kind: "练习" };
+
+/* === 2. 题目（改这里；type 可选 judge / choice / fill / code / written）===
+   correctAnswer：客观题填标准答案（choice 填 "A"，judge 填 "对"/"错"，fill 填精确字符串或数组表示多解）；
+   code 题不填 correctAnswer，由老师批改；tests 是给学生看的测试组。 */
+var QUESTIONS = [
+  { id: "q1", type: "judge", prompt: "示例判断题：1 是最小的质数。", correctAnswer: "错", score: 2, maxScore: 2,
+    hint: "质数的定义要求大于 1。" },
+  { id: "q2", type: "choice", prompt: "示例选择题：下面哪个数是质数？", options: ["87", "91", "97", "119"], correctAnswer: "C", score: 2, maxScore: 2,
+    hint: "87 是 3 的倍数，91 和 119 都是 7 的倍数。" },
+  { id: "q3", type: "fill", prompt: "示例填空题：30 以内一共有 ____ 个质数。", correctAnswer: ["10", "10个"], score: 2, maxScore: 2,
+    hint: "2、3、5、7、11、13、17、19、23、29。" },
+  { id: "q4", type: "code", prompt: "示例编程题：读入一个整数 n，判断它是不是质数，是输出 yes，否则输出 no。", score: 10, maxScore: 10,
+    tests: "输入 97 → yes\n输入 221 → no\n输入 2 → yes", starter: "n = int(input())\n# 从这里写", hint: "先判 2 和偶数，再只试奇数到 √n。" }
+];
+
+/* === 3. 以下不用改 === */
+var state = { started: null, active: 0, lastTick: null, q: {} }, finished = false;
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+document.title = PAGE.title;
+$("kick").textContent = PAGE.project + " · " + PAGE.id;
+$("title").textContent = PAGE.title;
+$("sub").textContent = "计划日期 " + PAGE.planDate + " · 建议用时 " + PAGE.durationMin + " 分钟 · " + PAGE.kind;
+$("total").textContent = QUESTIONS.length;
+
+function render() {
+  var html = "";
+  QUESTIONS.forEach(function (q, i) {
+    html += '<section class="q" data-q="' + q.id + '"><div><span class="no">' + (i + 1) + ".</span>" + esc(q.prompt) + '<span class="tag">' + q.maxScore + " 分</span></div>";
+    if (q.type === "judge") {
+      html += '<div class="opts"><label><input type="radio" name="' + q.id + '" value="对"> 对</label><label><input type="radio" name="' + q.id + '" value="错"> 错</label></div>';
+    } else if (q.type === "choice") {
+      html += '<div class="opts">' + q.options.map(function (o, k) { return '<label><input type="radio" name="' + q.id + '" value="' + String.fromCharCode(65 + k) + '"> ' + String.fromCharCode(65 + k) + ". " + esc(o) + "</label>"; }).join("") + "</div>";
+    } else if (q.type === "fill") {
+      html += '<div>答：<input type="text" data-fill="' + q.id + '"></div>';
+    } else if (q.type === "code") {
+      if (q.tests) { html += '<div class="tests">测试组：\n' + esc(q.tests) + "</div>"; }
+      html += '<textarea data-code="' + q.id + '" placeholder="在这里写程序">' + esc(q.starter || "") + "</textarea>";
+    } else {
+      html += '<textarea data-code="' + q.id + '" placeholder="在这里写解答"></textarea>';
+    }
+    html += '<details data-hint="' + q.id + '"><summary>提示（先自己想 2 分钟）</summary><div class="body">' + esc(q.hint || "暂无提示") + "</div></details></section>";
+  });
+  $("main").innerHTML = html;
+  $("main").classList.remove("hide");
+  QUESTIONS.forEach(function (q) { state.q[q.id] = { firstSeconds: null, seconds: 0, attempts: 0, hintUsed: false, focus: null }; });
+  var main = $("main");
+  main.addEventListener("click", function (e) { var d = e.target.closest("details[data-hint]"); if (d && e.target.tagName === "SUMMARY") { state.q[d.getAttribute("data-hint")].hintUsed = true; } });
+  main.addEventListener("input", function (e) { var id = e.target.name || e.target.getAttribute("data-fill") || e.target.getAttribute("data-code"); if (!id || !state.q[id]) { return; } var s = state.q[id]; if (s.firstSeconds === null) { s.firstSeconds = Math.round((Date.now() - state.started) / 1000); } s.attempts += 1; updateDone(); });
+  main.addEventListener("focusin", function (e) { var id = e.target.name || e.target.getAttribute("data-fill") || e.target.getAttribute("data-code"); if (id && state.q[id]) { state.q[id].focus = Date.now(); } });
+  main.addEventListener("focusout", function (e) { var id = e.target.name || e.target.getAttribute("data-fill") || e.target.getAttribute("data-code"); if (id && state.q[id] && state.q[id].focus) { state.q[id].seconds += Math.round((Date.now() - state.q[id].focus) / 1000); state.q[id].focus = null; } });
+}
+function answerOf(q) {
+  if (q.type === "judge" || q.type === "choice") { var el = document.querySelector('input[name="' + q.id + '"]:checked'); return el ? el.value : ""; }
+  if (q.type === "fill") { var f = document.querySelector('[data-fill="' + q.id + '"]'); return f ? f.value.trim() : ""; }
+  var t = document.querySelector('[data-code="' + q.id + '"]'); return t ? t.value : "";
+}
+function isCorrect(q, a) {
+  if (q.type === "code" || q.type === "written") { return null; }
+  var ans = [].concat(q.correctAnswer).map(String);
+  return ans.indexOf(String(a).trim()) >= 0;
+}
+function updateDone() { var n = 0; QUESTIONS.forEach(function (q) { if (answerOf(q) !== "") { n += 1; } }); $("done").textContent = n; }
+function tick() {
+  if (!state.started || finished) { return; }
+  var now = Date.now();
+  if (state.lastTick && !document.hidden) { state.active += now - state.lastTick; }
+  state.lastTick = now;
+  var s = Math.round(state.active / 1000), m = Math.floor(s / 60);
+  $("clock").textContent = (m < 10 ? "0" + m : m) + ":" + (s % 60 < 10 ? "0" + (s % 60) : s % 60);
+}
+setInterval(tick, 1000);
+document.addEventListener("visibilitychange", function () { state.lastTick = Date.now(); });
+$("start").addEventListener("click", function () {
+  var name = $("name").value.trim(), cls = $("cls").value.trim();
+  if (!name || !cls) { $("gateMsg").textContent = "请先填班级和姓名。"; return; }
+  state.started = Date.now(); state.lastTick = Date.now();
+  $("gateMsg").textContent = ""; this.disabled = true;
+  $("bar").classList.remove("hide"); render();
+});
+function buildRecord() {
+  var now = new Date(); var tz = -now.getTimezoneOffset(); var sign = tz >= 0 ? "+" : "-"; var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + sign + pad(Math.floor(Math.abs(tz) / 60)) + ":" + pad(Math.abs(tz) % 60); };
+  QUESTIONS.forEach(function (q) { var s = state.q[q.id]; if (s.focus) { s.seconds += Math.round((Date.now() - s.focus) / 1000); s.focus = null; } });
+  var questions = QUESTIONS.map(function (q) {
+    var a = answerOf(q), c = isCorrect(q, a), s = state.q[q.id] || {};
+    return { id: q.id, type: q.type, prompt: q.prompt, options: q.options || undefined, answer: a, correctAnswer: q.type === "code" || q.type === "written" ? "" : q.correctAnswer,
+             correct: c, score: c === null ? null : (c ? q.score : 0), maxScore: q.maxScore,
+             firstSeconds: s.firstSeconds, seconds: s.seconds, attempts: s.attempts, hintUsed: !!s.hintUsed };
+  });
+  return {
+    schema: "jiaoxue-xunlian/v1",
+    page: { id: PAGE.id, title: PAGE.title, project: PAGE.project, planDate: PAGE.planDate, durationMin: PAGE.durationMin, kind: PAGE.kind },
+    student: { name: $("name").value.trim(), class: $("cls").value.trim(), id: "" },
+    session: { start: iso(new Date(state.started)), end: iso(now), totalSeconds: Math.round((now - state.started) / 1000), activeSeconds: Math.round(state.active / 1000) },
+    questions: questions,
+    client: { exportedAt: iso(now), version: "1" }
+  };
+}
+$("export").addEventListener("click", function () {
+  if (!state.started) { return; }
+  var rec = buildRecord();
+  var fname = "作答_" + PAGE.id + "_" + rec.student.name.replace(/[\\/:*?"<>|\s]/g, "") + ".json";
+  var blob = new Blob([JSON.stringify(rec, null, 2)], { type: "application/json" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  finished = true; updateDone();
+  $("doneFile").textContent = fname; $("doneBox").classList.remove("hide");
+});
+window.__buildRecord = buildRecord; // 仅供模板自检使用
+</script>
+</body>
+</html>
