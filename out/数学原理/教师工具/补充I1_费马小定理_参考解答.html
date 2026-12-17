@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I1 费马小定理 · 参考解答（教师用）</title>
+<style>
+:root{--ink:#1b1b1b;--gray:#5a564e;--rule:#8f8a7e;--faint:#cfcab9;--paper:#fffdf8;--bg:#e9e6df;--red:#8a1f1f;--blue:#1d4ed8;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"SimSun","NSimSun","Songti SC",serif;font-size:16px;line-height:1.85;}
+.sheet{max-width:880px;margin:20px auto 60px;background:var(--paper);border:1px solid #c6c0b2;box-shadow:0 3px 16px rgba(40,35,20,.14);padding:22px 34px 46px;}
+a{color:var(--blue);}
+h1{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:24px;margin:0 0 4px;letter-spacing:2px;font-weight:400;text-align:center;}
+.kick{text-align:center;color:var(--red);font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:14px;letter-spacing:4px;margin:0;}
+.sub{text-align:center;color:var(--gray);font-size:14px;margin:0 0 10px;border-bottom:3px double var(--ink);padding-bottom:12px;}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--gray);margin-bottom:10px;}
+.topbar a{color:#4a463e;}
+h2{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:17.5px;font-weight:400;border-bottom:1px solid var(--rule);padding-bottom:4px;margin:24px 0 8px;}
+table{border-collapse:collapse;width:100%;font-size:14px;}
+th,td{border:1px solid var(--rule);padding:5px 10px;text-align:left;vertical-align:top;}
+th{background:#f1ede1;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+td.q{text-align:center;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+.sol{border:1px solid var(--rule);background:#fff;padding:10px 14px;margin:12px 0;}
+.sol h3{font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;font-size:16px;margin:0 0 6px;}
+.ans{background:#f7f4ea;border:1px solid #b9b2a2;padding:8px 12px;margin:6px 0;}
+.ans b{color:var(--red);}
+.lbl{display:inline-block;margin:6px 0 2px;padding:0 7px;border:1px solid var(--gray);color:var(--gray);font-size:12.5px;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+.lbl.r{border-color:var(--red);color:var(--red);}
+.lbl.b{border-color:var(--blue);color:var(--blue);}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#f1eee4;padding:1px 5px;}
+pre.code{margin:8px 0 10px;padding:12px 14px;border:1px solid var(--rule);background:#fbfaf5;color:#1f2937;font-size:13.5px;line-height:1.6;font-family:Consolas,"Courier New",monospace;overflow-x:auto;}
+.impl{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media (max-width:720px){.impl{grid-template-columns:1fr;}}
+@media print{body{background:#fff;}.sheet{box-shadow:none;border:0;margin:0;max-width:none;padding:0;}.topbar{display:none;}.sol{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="sheet">
+<p class="kick">内功 · 数学原理 · I1 · 教师用 · 请勿发给学生</p>
+<h1>费马小定理：参考解答与讲评建议</h1>
+<p class="sub">配套学生页《专题/I1_费马小定理.html》（v2：预备知识、三种证法、推论与推广、RSA 与素性检测、6 个数学演示）· 6 题 70 分（10 × 5 + 20）+ 整理 2 项 · 讲评建议 10 分钟</p>
+<div class="topbar"><a href="../../../归档/2026/门户/index.html">总入口</a> · <a href="../../../归档/2026/门户/teacher-practice.html">教师目录</a> · <a href="../专题/I1_费马小定理.html">打开学生页</a> · <a href="../专题/index.html">专题目录</a> · <a href="../../../内功/数学原理/培训计划/内功内容全景图.md">全景图</a></div>
+
+<h2>使用说明</h2>
+<ul>
+<li><strong>定位</strong>：I 系列定理与证明的第一个专题，也是数论线的起点（见全景图第八节依赖链）。学生已学第 4 阶 W1–W3（质数、GCD、快速幂）。v2 把数学讲透：预备知识（同余、剩余类、消去律、欧几里得引理、逆元）、三种表述、三种证法（排列 / 归纳 + 二项式 / 群与阶）、推论（逆元公式、大指数化小、威尔逊、域）、推广（欧拉定理、原根、卢卡斯、循环小数）、应用（素性检测、RSA、卡迈克尔数）与历史。</li>
+<li><strong>六个演示怎么用</strong>：① 模 p 的环——先建立「模 p 的世界」直觉，顺带发现逆元；② 弦图——本页核心，投影上逐步演示「为什么成立」，再让学生换 a = 2、5 重放；③ 杨辉三角 mod p——配合证法二，看到第 p 行中间全 0；④ 元素的阶——讲群论观点时用，看所有阶整除 p − 1；⑤ RSA——应用部分，看 m 加密后解回来；⑥ 伪素数与卡迈克尔数——讲完「定理只能淘汰」后放。</li>
+<li><strong>数学深度要求</strong>（专题页规范第二节）：证明不跳步，每种证法说清用到「质数」的哪一处；学生至少能复述一种证法。</li>
+<li><strong>计分</strong>：每题过程分 + 结论分；第 4 题证明题看「p 整除乘积 → p 整除 C(p, k)」这一步有没有说清；第 6 题两种语言各 10 分，Python 可用内置 <code>pow</code>，C++ 必须手写快速幂（循环乘 p−2 次不得分）。</li>
+<li><strong>导出</strong>：学生页导出 <code>作答_I1_姓名.json</code>，4 题均为待批改类型，用学情分析器「人工批改」录分。</li>
+</ul>
+
+<h2>答案速查</h2>
+<table>
+<tr><th>题号</th><th>答案</th><th>一句话思路</th></tr>
+<tr><td class="q">1</td><td>9</td><td>2<sup>10</sup> ≡ 1 (mod 11)，2026 = 10 × 202 + 6，2<sup>6</sup> = 64 ≡ 9</td></tr>
+<tr><td class="q">2</td><td>8；5 × 8 = 40 ≡ 1 (mod 13)</td><td>5<sup>12</sup> ≡ 1，逆元 = 5<sup>11</sup>；5<sup>2</sup> ≡ −1，拼 8 + 2 + 1</td></tr>
+<tr><td class="q">3</td><td>2 的阶 10（是原根）；3 的阶 5</td><td>依次算幂直到出现 1；阶必整除 10</td></tr>
+<tr><td class="q">4</td><td>由 p | C(p,k)·k!(p−k)! 且 p ∤ k!(p−k)!，欧几里得引理给出 p | C(p,k)</td><td>分母不含质因数 p</td></tr>
+<tr><td class="q">5</td><td>(1) 2<sup>10</sup> = 1024 ≡ 1 (mod 341)，故 2<sup>340</sup> ≡ 1 (2) 能，3<sup>340</sup> ≡ 56 (3) 561 = 3 × 11 × 17，卡迈克尔数</td><td>逆命题不成立；换底数能识破伪素数，识不破卡迈克尔数</td></tr>
+<tr><td class="q">6</td><td>5 / 8 / 500000004 / 25170271</td><td>输出 a<sup>p−2</sup> mod p，快速幂 O(log p)</td></tr>
+</table>
+
+<h2>第 1 题 · 求余数 <span style="font-size:13px;color:var(--gray)">10 分</span></h2>
+<div class="sol"><h3>2<sup>2026</sup> mod 11</h3>
+<div class="ans"><b>9。</b>11 是质数，2 与 11 互质，费马小定理给出 2<sup>10</sup> ≡ 1 (mod 11)。2026 = 10 × 202 + 6，所以 2<sup>2026</sup> = (2<sup>10</sup>)<sup>202</sup> × 2<sup>6</sup> ≡ 1 × 64 ≡ 64 − 55 = 9 (mod 11)。</div>
+<p><span class="lbl">评分</span> 写出 2<sup>10</sup> ≡ 1 并说明条件 4 分；拆指数 3 分；结论 3 分。<span class="lbl r">常见错误</span> 直接算 2<sup>2026</sup>（算不动）；拆成 2026 = 11 × 184 + 2 后误用 2<sup>11</sup> ≡ 1（指数该除以 p − 1 = 10，不是 p）。</p></div>
+
+<h2>第 2 题 · 逆元 <span style="font-size:13px;color:var(--gray)">10 分</span></h2>
+<div class="sol"><h3>5<sup>11</sup> mod 13 与验证</h3>
+<div class="ans"><b>8。</b>13 是质数，5<sup>12</sup> ≡ 1 (mod 13)，两边除以 5：5<sup>11</sup> ≡ 5<sup>−1</sup>，它就是逆元。计算：5<sup>2</sup> = 25 ≡ 12 ≡ −1；5<sup>4</sup> ≡ (−1)<sup>2</sup> = 1；5<sup>8</sup> ≡ 1；11 = 8 + 2 + 1，5<sup>11</sup> ≡ 1 × (−1) × 5 = −5 ≡ 8。验证：5 × 8 = 40 = 3 × 13 + 1 ≡ 1。</div>
+<p><span class="lbl">评分</span> 指出逆元关系 3 分；平方逐步取余算出 8 且过程 4 分；验证 3 分。<span class="lbl r">常见错误</span> 把 25 ≡ 12 写成 25 ≡ −2；忘记验证；误以为逆元是 1/5 的小数。</div></div>
+
+<h2>第 3 题 · 元素的阶 <span style="font-size:13px;color:var(--gray)">10 分</span></h2>
+<div class="sol"><h3>2 与 3 模 11 的阶</h3>
+<div class="ans"><b>2 的阶是 10，是原根；3 的阶是 5。</b>2: 2 → 4 → 8 → 5 → 10 → 9 → 7 → 3 → 6 → 1，第 10 次出现 1，且 10 = 11 − 1，所以 2 是模 11 的原根。3: 3 → 9 → 5 → 4 → 1，阶 5，5 整除 10（不是原根）。</div>
+<p><span class="lbl">评分</span> 2 的幂序列全对 4 分；阶 10 并判断为原根 2 分；3 的阶 5 且过程 4 分。<span class="lbl r">常见错误</span> 把「幂第一次等于 1」数错（多算或少算一步）；以为阶必须等于 p − 1。</p></div>
+
+<h2>第 4 题 · 证明 C(p, k) 是 p 的倍数 <span style="font-size:13px;color:var(--gray)">10 分</span></h2>
+<div class="sol"><h3>二项式系数的整除性</h3>
+<div class="ans"><b>证明</b>：由组合意义 C(p, k) 是整数，且 C(p, k) · k!(p − k)! = p!。右边 p! 含质因数 p；左边 k!(p − k)! 的每个因数都在 1 到 p − 1 之间，都不含质因数 p，所以 gcd(k!(p − k)!, p) = 1。p 整除左边的乘积，由欧几里得引理，p 整除 C(p, k)。∎</div>
+<p><span class="lbl">评分</span> 写出恒等式 3 分；说明 k!(p−k)! 不含 p 3 分；引用欧几里得引理下结论 3 分；提到 C(p, k) 是整数 1 分。<span class="lbl b">讲评要点</span> 这是证法二的核心引理，也是学生第一次正式用欧几里得引理。追问：p 换成合数 n 还成立吗？（不一定，如 C(4, 2) = 6 不是 4 的倍数。）</p></div>
+
+<h2>第 5 题 · 找错：伪素数与卡迈克尔数 <span style="font-size:13px;color:var(--gray)">10 分</span></h2>
+<div class="sol"><h3>费马检测的边界</h3>
+<div class="ans"><b>(1)</b> 2<sup>10</sup> = 1024 = 3 × 341 + 1，所以 2<sup>340</sup> = (2<sup>10</sup>)<sup>34</sup> ≡ 1 (mod 341)，尽管 341 = 11 × 31。<b>(2)</b> 能：3<sup>340</sup> ≡ 56 (mod 341) ≠ 1，底数 3 把它识破。<b>(3)</b> 有：561 = 3 × 11 × 17 是卡迈克尔数，对每个与它互质的 a 都有 a<sup>560</sup> ≡ 1 (mod 561)。理由（选读）：a<sup>2</sup> ≡ 1 (mod 3)、a<sup>10</sup> ≡ 1 (mod 11)、a<sup>16</sup> ≡ 1 (mod 17)，而 560 同时是 2、10、16 的倍数，由中国剩余定理得 a<sup>560</sup> ≡ 1 (mod 561)。所以五个底数全通过，程序仍会说「质数」。</div>
+<p><span class="lbl">评分</span> (1) 3 分；(2) 3 分；(3) 给出 561 并说明 2 分，写出理由 2 分。<span class="lbl r">常见错误</span> 以为「换几个底数」就万无一失；这正是要引出米勒–拉宾的地方。</p></div>
+
+<h2>第 6 题 · 编程 <span style="font-size:13px;color:var(--gray)">20 分：Python 10 + C++ 10</span></h2>
+<div class="sol"><h3>输出 a<sup>p−2</sup> mod p（参考程序已按 4 组测试实跑）</h3>
+<div class="impl">
+<div><pre class="code"><code>a, p = map(int, input().split())
+
+def power_mod(a, e, m):
+    result = 1
+    base = a % m
+    while e &gt; 0:
+        if e % 2 == 1:
+            result = result * base % m
+        base = base * base % m
+        e //= 2
+    return result
+
+print(power_mod(a, p - 2, p))
+# 也可直接写 print(pow(a, p - 2, p))</code></pre></div>
+<div><pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+long long power_mod(long long a, long long e, long long m) {
+    long long result = 1;
+    long long base = a % m;
+    while (e &gt; 0) {
+        if (e % 2 == 1) result = result * base % m;
+        base = base * base % m;
+        e /= 2;
+    }
+    return result;
+}
+
+int main() {
+    long long a, p;
+    cin &gt;&gt; a &gt;&gt; p;
+    cout &lt;&lt; power_mod(a, p - 2, p) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+</div>
+<div class="ans"><b>测试组输出：5、8、500000004、25170271</b>（Python 与 C++ 一致，每组 a × 输出 ≡ 1 mod p）。为什么是 p − 2：a × a<sup>p−2</sup> = a<sup>p−1</sup> ≡ 1。</div>
+<p><span class="lbl">评分</span> 每种语言 4 组各 1.5 分（共 6 分）+ 能说出「p − 2 的来源」2 分 + 用快速幂而不是循环乘 2 分。<span class="lbl r">常见错误</span> C++ 用 <code>int</code> 导致 <code>base * base</code> 溢出（必须 <code>long long</code>）；<code>p - 2</code> 写成 <code>p - 1</code>（输出恒为 1）；Python 写 <code>a ** (p-2) % p</code> 能过但先算出天文数字再取余。</p></div>
+
+<h2>板书与讲评要点</h2>
+<ul>
+<li><strong>一句话原理</strong>：p 质数、a 不是 p 的倍数 ⇒ a<sup>p−1</sup> ≡ 1 (mod p)；等价 a<sup>p</sup> ≡ a (mod p) 对一切 a。</li>
+<li><strong>三种证法各用「质数」在哪</strong>：排列证明——消去律（欧几里得引理）；归纳证明——C(p, k) ≡ 0；群论证明——乘法群有逆元。三种证法合起来，学生就知道「质数」这个条件不是摆设。</li>
+<li><strong>推论与推广</strong>：逆元 a<sup>p−2</sup>、大指数化小、威尔逊定理、模 p 是域；换成任意模数就是欧拉定理（I2），循环长度整除 p − 1 指向原根（J2）。</li>
+<li><strong>三个坑</strong>：p 不是质数不能用；a 是 p 的倍数时余 0；逆命题不成立（伪素数）。</li>
+<li><strong>两个直接应用</strong>：大指数取余（拆指数）；求逆元 a<sup>p−2</sup>——下一专题 E20 把它推广到「p 不是质数」的情形（扩展 GCD）。</li>
+<li><strong>衔接</strong>：I2 欧拉定理把 p 换成任意 n；大数分解赛项的素性检测与 Pollard ρ 都以这里为起点。</li>
+</ul>
+</div>
+</body>
+</html>

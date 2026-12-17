@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学生练习目录 · 竞赛备赛</title>
+<style>
+  :root { --ink:#13253d; --muted:#4b6078; --blue:#1859a5; --line:#d4ddea; --paper:#f2f5f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  header { padding:26px 0; border-top:6px solid #f3cd72; background:#17395b; color:#fff; }
+  header a { color:#e4efff; }
+  h1 { margin:9px 0 4px; font-size:clamp(1.8rem,5vw,2.7rem); }
+  header p { margin:4px 0 0; }
+  a { color:var(--blue); text-underline-offset:3px; }
+  a:focus-visible, summary:focus-visible { outline:3px solid #a84c13; outline-offset:3px; }
+  header a:focus-visible { outline-color:#fff; }
+  nav { display:flex; flex-wrap:wrap; gap:9px 18px; padding:16px 0; border-bottom:1px solid var(--line); }
+  section { margin:24px 0; padding:18px 20px; background:#fff; border:1px solid var(--line); border-left:4px solid var(--blue); scroll-margin-top:12px; }
+  h2 { margin:0 0 12px; font-size:1.3rem; }
+  h3 { margin:0 0 4px; font-size:1rem; }
+  .groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px 20px; }
+  ul { margin:2px 0 10px; padding-left:1.25em; }
+  li { margin:5px 0; }
+  details { border-top:1px solid var(--line); padding-top:9px; margin-top:8px; }
+  summary { width:max-content; max-width:100%; color:var(--blue); cursor:pointer; font-weight:700; }
+  .days { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 18px; margin-top:7px; }
+  @media(max-width:680px) {
+    .wrap { padding:0 14px; }
+    section { padding:14px; }
+    .groups, .days { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html">返回备赛总工作台</a>
+    <h1>学生练习目录</h1>
+    <p>选一个赛项，再按需要打开课内练习、专项或模拟卷。下面的网页可离线使用。</p>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="按赛项跳转">
+    <a href="#coding">编程闯关</a>
+    <a href="#factorization">大数分解</a>
+    <a href="#image-recognition">图像识别</a>
+    <a href="#math">数学原理</a>
+    <a href="#knowledge">知识工程</a>
+  </nav>
+
+  <section id="coding">
+    <h2>编程闯关</h2>
+    <div class="groups">
+      <div>
+        <h3>基础与课内练习</h3>
+        <ul>
+          <li><a href="../编程闯关/内容/index.html">闯关地图 · 基础 8 关</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/basic-drill01.html">基础练习第 1 套</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/basic-drill02.html">基础练习第 2 套</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/logic-operators-practice-2026-12-01.html">与、或、非 · 三个数比大小</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>专项与加练</h3>
+        <ul>
+          <li><a href="../编程闯关/内容/练习与模拟/list-practice01.html">列表专题 · 先讲后练</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/list-practice02.html">列表专题第 2 套 · 修改与逐项比较</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/nested-loop-practice01.html">循环嵌套 · 入门练习</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/nested-loop-practice02.html">循环嵌套 · 巩固练习</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/array-practice01.html">数组专题 · 一维与二维</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/drillA.html">加练 A · 基础巩固</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/drillB.html">加练 B · 综合练习</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>模拟卷</h3>
+        <ul>
+          <li><a href="../编程闯关/内容/练习与模拟/final.html">终极模拟 · 40 分钟</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/mock01.html">阶段模拟一 · 60 分钟</a></li>
+          <li><a href="../编程闯关/内容/练习与模拟/训练_D08_阶段模拟二.html">阶段模拟二 · 60 分钟</a></li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>按训练日查找</summary>
+      <ul class="days">
+<!-- daily:coding:start -->
+        <li><a href="../编程闯关/内容/练习与模拟/训练_D01_分段运费结算.html">D01 · 分段运费结算</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/训练_D02_社团报名名额统计.html">D02 · 社团报名名额统计</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/mock02.html">D03 · 值班表处理</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/mock01.html">D04 · 阶段模拟一</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/训练_D05_设备日志纠错.html">D05 · 设备日志纠错</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/ext01.html">D06 · 候选编号配对</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/训练_D07_站点数据汇总.html">D07 · 站点数据汇总</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/训练_D08_阶段模拟二.html">D08 · 阶段模拟二</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/训练_D09_重复记录筛查.html">D09 · 重复记录筛查</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/训练_D10_自习室读数分档.html">D10 · 自习室读数分档</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/训练_D11_相邻巡检读数比较.html">D11 · 相邻巡检读数比较</a></li>
+        <li><a href="../编程闯关/内容/练习与模拟/训练_D12_图书角借还核对.html">D12 · 图书角借还核对</a></li>
+<!-- daily:coding:end -->
+      </ul>
+    </details>
+  </section>
+
+  <section id="factorization">
+    <h2>大数分解</h2>
+    <div class="groups">
+      <div>
+        <h3>基础与课内练习</h3>
+        <ul>
+          <li><a href="../大数分解/内容/index.html">系统课练习 · 5 讲</a></li>
+          <li><a href="../大数分解/内容/大数分解.html">初中生交互学习单 · 三函数核心版、多维变式与 120 分钟冲奖行动卡</a></li>
+          <li><a href="../大数分解/内容/练习与模拟/factorization-practice-worksheet.html">分解、筛选与双算法实测</a></li>
+          <li><a href="../大数分解/内容/练习与模拟/factorization-sprint-worksheet-2026-12-02.html">三天冲刺学习单 · 6k±1、费马小定理与汇报</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>专项与拓展</h3>
+        <ul>
+          <li><a href="../大数分解/内容/练习与模拟/factorization-objective-practice.html">客观题练习</a></li>
+          <li><a href="../大数分解/内容/练习与模拟/factorization-6k-practice.html">6k±1 逐步解析与竞赛改编题</a></li>
+          <li><a href="../大数分解/内容/练习与模拟/factorization-algorithms.html">大数分解算法手册</a></li>
+          <li><a href="../大数分解/内容/练习与模拟/factorization-mixed-practice.html">大数分解综合练习 · 客观题与程序题</a></li>
+          <li><a href="../大数分解/内容/练习与模拟/拓展卷01.html">半质数判定专项</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>模拟卷</h3>
+        <ul>
+          <li><a href="../大数分解/内容/练习与模拟/模拟卷01.html">核心任务模拟一 · 60 分钟</a></li>
+          <li><a href="../大数分解/内容/练习与模拟/训练_D08_核心任务模拟二.html">核心任务模拟二 · 60 分钟</a></li>
+          <li><a href="../大数分解/内容/练习与模拟/factorization-contest-mock.html">赛前模拟 · 120 分钟</a></li>
+          <li><a href="../大数分解/内容/练习与模拟/factorization-sprint-mock-2026-12-01.html">三天冲刺模拟卷 · 120 分钟</a></li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>按训练日查找</summary>
+      <ul class="days">
+<!-- daily:factorization:start -->
+        <li><a href="../大数分解/内容/练习与模拟/训练_D01_批量分解记录.html">D01 · 批量分解记录</a></li>
+        <li><a href="../大数分解/内容/练习与模拟/训练_D02_因数筛选汇总.html">D02 · 因数筛选汇总</a></li>
+        <li><a href="../大数分解/内容/练习与模拟/拓展卷01.html">D03 · 半质数判定</a></li>
+        <li><a href="../大数分解/内容/练习与模拟/模拟卷01.html">D04 · 核心任务模拟一</a></li>
+        <li><a href="../大数分解/内容/练习与模拟/训练_D05_试除计时实验.html">D05 · 试除计时实验</a></li>
+        <li><a href="../大数分解/内容/练习与模拟/训练_D06_批量素数筛查.html">D06 · 批量素数筛查</a></li>
+        <li><a href="../大数分解/内容/练习与模拟/训练_D07_从实验数据写报告.html">D07 · 从实验数据写报告</a></li>
+        <li><a href="../大数分解/内容/练习与模拟/训练_D08_核心任务模拟二.html">D08 · 核心任务模拟二</a></li>
+<!-- daily:factorization:end -->
+      </ul>
+    </details>
+  </section>
+
+  <section id="image-recognition">
+    <h2>图像识别</h2>
+    <div class="groups">
+      <div>
+        <h3>基础与课内练习</h3>
+        <ul>
+          <li><a href="../图像识别/内容/00_完整程序/README.md">00 完整程序总目录 · 两套 NumPy 完整版与纯标准库兜底版</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/print/image-recognition-program-guide.pdf">NumPy 完整程序与逐行解析 · 背诵版（PDF · 7 页）</a></li>
+          <li><a href="../图像识别/内容/系统课程16讲/index.html">系统课程 · 16 讲</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/image-reading-worksheet.html">读取图形文件 · 逐步练习</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/image-recognition-numpy-worksheet.html">NumPy 形状识别 · 学生练习</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/image-recognition-template-worksheet.html">NumPy 点阵识别 · 逐段读代码</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>客观题与专项</h3>
+        <ul>
+          <li><a href="../图像识别/内容/练习与模拟/image-recognition-quiz.html">专项客观题 · 20 题</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/image-recognition-quiz-advanced.html">专项客观题进阶训练 · 40 题</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/image-recognition-quiz-03.html">专项客观题第三套 · 图像识别领域基础 · 40 题</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/客观题练习.html">冲刺客观题 · 30 题</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/拓展练习_多形与空心.html">空心与实心专项</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>模拟卷</h3>
+        <ul>
+          <li><a href="../图像识别/内容/练习与模拟/全真模拟试卷.html">冲刺模拟卷 · 40 分钟</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/全真模拟试卷2.html">阶段模拟一 · 60 分钟</a></li>
+          <li><a href="../图像识别/内容/练习与模拟/训练_D08_阶段模拟二.html">阶段模拟二 · 60 分钟</a></li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>按训练日查找</summary>
+      <ul class="days">
+<!-- daily:image-recognition:start -->
+        <li><a href="../图像识别/内容/练习与模拟/训练_D01_点阵体检.html">D01 · 点阵体检</a></li>
+        <li><a href="../图像识别/内容/练习与模拟/训练_D02_图形平移后怎么认.html">D02 · 图形平移后怎么认</a></li>
+        <li><a href="../图像识别/内容/练习与模拟/拓展练习_多形与空心.html">D03 · 空心与实心</a></li>
+        <li><a href="../图像识别/内容/练习与模拟/全真模拟试卷2.html">D04 · 阶段模拟一</a></li>
+        <li><a href="../图像识别/内容/练习与模拟/训练_D05_给图形编特征.html">D05 · 给图形编特征</a></li>
+        <li><a href="../图像识别/内容/练习与模拟/训练_D06_在图库里找模板.html">D06 · 在图库里找模板</a></li>
+        <li><a href="../图像识别/内容/练习与模拟/训练_D07_相似图形复测.html">D07 · 相似图形复测</a></li>
+        <li><a href="../图像识别/内容/练习与模拟/训练_D08_阶段模拟二.html">D08 · 阶段模拟二</a></li>
+<!-- daily:image-recognition:end -->
+      </ul>
+    </details>
+  </section>
+
+  <section id="math">
+    <h2>数学原理（四阶循序渐进）</h2>
+    <ul>
+      <li><a href="../数学原理/内容/roadmap.html">四阶总路线图 &amp; 30 秒起点自测 · 五大螺旋专题与赛项对照</a></li>
+      <li><a href="../数学原理/内容/午间学习单/学习单01_抽屉原理_2026-12-02.html">午间学习单 01 · 抽屉原理（2026-12-02 · 60 分钟 · 先理解再做题 · 判断 / 选择 / 证明 / 构造 / 读程序 / 出题 14 题 + 课后 4 道编程题 · 可打印）</a></li>
+      <li><a href="../数学原理/内容/午间学习单/学习单02_奇偶不变量_2026-12-03.html">午间学习单 02 · 奇偶不变量（2026-12-03 · 60 分钟 · 为什么「不可能」· 杯子 / 硬币 / 加减号 / 棋盘染色 14 题 + 课后 4 道编程题 · 可打印）</a></li>
+      <li><a href="../数学原理/内容/午间学习单/学习单04_余数与周期_2026-12-04.html">午间学习单 04 · 余数与周期（2026-12-04 · 60 分钟 · 余数就是位置 · 星期几 / 个位循环 / 循环节 / 同时发车 14 题 + 课后 4 道编程题 · 可打印）</a></li>
+      <li><a href="../数学原理/内容/午间学习单/学习单05_取石策略_2026-12-08.html">午间学习单 05 · 取石策略（2026-12-08 · 60 分钟 · 给对手留下什么 · 4 的倍数 / 标输赢 / 关键数 / 取最后一颗输 / 两堆石子 14 题 + 课后 4 道编程题 · 可打印）</a></li>
+      <li><a href="../数学原理/内容/午间学习单/学习单06_质数与筛法_2026-12-09.html">午间试卷 06 · 质数与筛法（2026-12-09 · 试卷风格 · 60 分钟 · 判断 / 选择 / 解答 / 拓展 / 编程 18 题 · 基础满分 32 分 · 可打印）</a></li>
+      <li><a href="../数学原理/内容/午间学习单/学习单07_十个一和一个十_2026-12-15.html">午间试卷 07 · 十个一和一个十（2026-12-15 · 试卷风格 · 对齐培训计划第 1 周 · 一例 + 周三 2 题 + 周四 2 题 + 挑战 · 基础满分 100 分 · 可打印）</a></li>
+      <li><a href="../数学原理/内容/午间学习单/学习单03_格点最短路_2026-12-04.html">午间学习单 03 · 格点最短路（2026-12-04 · 60 分钟 · 一共有多少种走法 · 标数 / 避障拆段 / 爬楼梯 / 卡特兰数 / 最小费用 14 题 + 课后 4 道编程题 · 可打印）</a></li>
+      <li><a href="../数学原理/内容/index.html">第 1 阶 · 小学数学原理（16 周，每周 4 题 · 零基础启蒙）</a></li>
+      <li><a href="../数学原理/内容/general.html">第 2 阶 · 通用编程数学拓展（16 周，每周 4 题 · 初中零基础推荐起点）</a></li>
+      <li><a href="../数学原理/内容/olympiad.html">第 3 阶 · 奥数思维与逻辑闯关（16 周，每周 4 题）</a> · <a href="../数学原理/内容/olympiad/week-05.html">直达第 5 周逻辑运算</a></li>
+      <li><a href="../数学原理/内容/archive.html">第 4 阶 · 跨赛项数学拓展归档（16 周主线 + 20 补充专题）</a></li>
+    </ul>
+  </section>
+
+  <section id="knowledge">
+    <h2>知识工程</h2>
+    <ul>
+      <li><a href="../知识工程/内容/knowledge-engineering-study-guide.pdf">知识工程赛项备赛复习提纲（PDF · 15 页）</a></li>
+      <li><a href="../知识工程/内容/index.html">两天备赛课与上机练习</a></li>
+      <li><a href="../知识工程/内容/index.html#practice-bank">生活情境专项 · 100 题</a></li>
+      <li><a href="../知识工程/内容/index.html#mock">100 分自编模拟卷</a></li>
+      <li><a href="../知识工程/内容/paper-logic-practice.html">全考点纸笔练习 · 32 题</a></li>
+      <li><a href="../知识工程/内容/市赛冲刺.html">市赛冲刺（12 月 12 日 · 无框架）· 复习提纲（2 页 A4）+ 5 套模拟卷（每卷 4 页 A4 可单卷打印）+ 24 题变式</a></li>
+      <li><a href="../知识工程/内容/知识工程_市赛模拟卷A-E_学生版_A4.pdf">市赛全真模拟试卷 A--E（精排 A4 打印版 PDF · 20 页 · 每卷 4 页双面直印）</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

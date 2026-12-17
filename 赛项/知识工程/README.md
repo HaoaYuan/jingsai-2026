@@ -1,6 +1,6 @@
 # 知识工程 · 项目台账
 
-> 2026 届已比完。两天课、冲刺课、纸笔模拟卷 A–E 与全题解析都留着。
+> 2026 届已比完，教材已归档到 `归档/2026/知识工程/`（只读，复用时复制到 `out/`）。两天课、冲刺课、纸笔模拟卷 A–E 与全题解析都留着。
 
 ## 1. 概况
 
@@ -20,16 +20,16 @@
 
 ## 3. 时间线与当前阶段
 
-- 培训安排：见 `培训计划/2026.md`
+- 培训安排：见 `归档/2026/知识工程/培训计划/2026.md`
 - 当前阶段：赛季结束
 - 下一步：归档官方附件；填复盘；标注可复用
 
 ## 4. 交付清单
 
-- 学生页：`内容/index.html`（两天课 + 冲刺课 + 模拟，由 `src/build_course.py` 生成）、`内容/paper-logic-practice.html`（纸笔练习）
-- 冲刺：`内容/市赛冲刺.html`、`内容/知识工程_市赛模拟卷A-E_学生版_A4.pdf`、`内容/knowledge-engineering-study-guide.pdf`
-- 教师：`内容/teacher-guide.html`、`内容/教师工具/`（市赛冲刺参考作答、模拟卷全题答案与解析、参考作答 PDF）
-- 源码：`src/build_course.py` + `lesson-course.json` / `practice-bank.json` / `course-template.html`；`src/生成市赛冲刺.py`、`src/city_sprint_data.py`；`src/导出市赛试卷PDF.py`
+- 学生页：`归档/2026/知识工程/内容/index.html`（两天课 + 冲刺课 + 模拟，由 `归档/2026/知识工程/src/build_course.py` 生成）、`归档/2026/知识工程/内容/paper-logic-practice.html`（纸笔练习）
+- 冲刺：`归档/2026/知识工程/内容/市赛冲刺.html`、`归档/2026/知识工程/内容/知识工程_市赛模拟卷A-E_学生版_A4.pdf`、`归档/2026/知识工程/内容/knowledge-engineering-study-guide.pdf`
+- 教师：`归档/2026/知识工程/内容/teacher-guide.html`、`归档/2026/知识工程/内容/教师工具/`（市赛冲刺参考作答、模拟卷全题答案与解析、参考作答 PDF）
+- 源码：`归档/2026/知识工程/src/build_course.py` + `lesson-course.json` / `practice-bank.json` / `course-template.html`；`归档/2026/知识工程/src/生成市赛冲刺.py`、`归档/2026/知识工程/src/city_sprint_data.py`；`归档/2026/知识工程/src/导出市赛试卷PDF.py`
 
 ## 5. 结果与复盘
 
@@ -39,9 +39,9 @@
 
 | 材料 | 路径 | 怎么复用 | 注意 |
 |---|---|---|---|
-| 两天课与冲刺课 | `内容/index.html`（源 `src/lesson-course.json`） | 改 JSON 即改课 | 知识范围变了先对照官方附件 |
-| 模拟卷 A–E | `内容/教师工具/知识工程_市赛模拟卷A-E_*` | 赛前纸笔模拟 |  |
-| 100 题练习库 | `src/practice-bank.json` | 客观题练习 |  |
+| 两天课与冲刺课 | `归档/2026/知识工程/内容/index.html`（源 `归档/2026/知识工程/src/lesson-course.json`） | 改 JSON 即改课 | 知识范围变了先对照官方附件 |
+| 模拟卷 A–E | `归档/2026/知识工程/内容/教师工具/知识工程_市赛模拟卷A-E_*` | 赛前纸笔模拟 |  |
+| 100 题练习库 | `归档/2026/知识工程/src/practice-bank.json` | 客观题练习 |  |
 
 ## 7. 层级阈值
 

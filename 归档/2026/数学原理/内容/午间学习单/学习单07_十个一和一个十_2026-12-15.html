@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
+<title>午间试卷 07 · 十个一和一个十 · 数学原理</title>
+<style>
+
+:root{--ink:#1b1b1b;--gray:#5a564e;--rule:#8f8a7e;--faint:#cfcab9;--paper:#fffdf8;--bg:#e9e6df;--red:#8a1f1f;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"SimSun","NSimSun","Songti SC","FangSong",serif;font-size:16.5px;line-height:1.9;}
+a{color:#1d4ed8;}
+.sheet{max-width:860px;margin:22px auto 60px;background:var(--paper);border:1px solid #c6c0b2;box-shadow:0 3px 16px rgba(40,35,20,.14);position:relative;padding:22px 42px 46px 108px;}
+.seal{position:absolute;left:40px;top:0;bottom:0;pointer-events:none;}
+.seal:before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px dashed #b5ae9e;}
+.seal .st{position:absolute;left:12px;top:130px;writing-mode:vertical-rl;font-size:12.5px;color:#9a9284;letter-spacing:12px;white-space:nowrap;}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;border-bottom:1px solid var(--faint);padding-bottom:8px;margin-bottom:14px;color:var(--gray);}
+.topbar a{color:#4a463e;text-decoration:none;border-bottom:1px dotted #9a9284;}
+.topbar a:hover{color:var(--red);}
+.topbar button{border:1px solid var(--rule);background:#fff;color:#3a372f;border-radius:2px;padding:2px 10px;font-size:13px;font-family:inherit;cursor:pointer;}
+.topbar button:hover{border-color:var(--red);color:var(--red);}
+.topbar .sp{flex:1 1 auto;}
+.paper-head{text-align:center;border-bottom:3px double var(--ink);padding-bottom:12px;margin-bottom:6px;}
+.paper-head .kick{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:14px;letter-spacing:4px;color:var(--gray);margin:0;}
+.paper-head h1{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:27px;margin:8px 0 4px;letter-spacing:3px;}
+.paper-head .sub{font-size:15px;color:var(--gray);margin:0;}
+.paper-head .who{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;font-size:15.5px;margin:12px 0 2px;}
+.who b{font-weight:400;color:var(--gray);}
+.u{display:inline-block;min-width:120px;border-bottom:1px solid var(--ink);height:1.2em;vertical-align:bottom;}
+table.scores{margin:14px auto 0;border-collapse:collapse;font-size:14px;line-height:1.5;}
+.scores th,.scores td{border:1px solid var(--ink);padding:2px 12px;text-align:center;}
+.scores th{font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+.notice{border:1px solid var(--rule);background:#f7f4ea;padding:8px 14px;font-size:14px;margin:14px 0 0;}
+.notice p{margin:4px 0;}
+.sec{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:17.5px;margin:28px 0 8px;clear:both;scroll-margin-top:56px;}
+.sec .pts{font-family:"SimSun","NSimSun",serif;font-weight:400;font-size:14px;color:var(--gray);letter-spacing:0;}
+table.mark{float:right;width:106px;margin:2px 0 8px 16px;border-collapse:collapse;font-size:12.5px;line-height:1.4;}
+.mark th,.mark td{border:1px solid var(--rule);text-align:center;height:22px;font-family:"SimSun","NSimSun",serif;}
+.mark th{font-weight:400;width:54px;background:#f3f0e8;}
+p{margin:8px 0;}
+.kai{font-family:"KaiTi","STKaiti","FangSong",serif;}
+.big{font-weight:700;}
+.q{margin:14px 0 4px;}
+.q .no{font-family:"SimHei","Microsoft YaHei",sans-serif;}
+.blank{display:inline-block;min-width:110px;border-bottom:1px solid var(--ink);height:1.15em;vertical-align:bottom;}
+.why{border-bottom:1px solid #55524a;height:27px;margin:2px 2px 9px;}
+.ansbox{border:1px solid var(--rule);background:repeating-linear-gradient(var(--paper) 0 27px,#ddd8ca 27px 28px);min-height:114px;padding:2px 12px;margin:6px 0 10px;}
+.ansbox.sm{min-height:84px;}
+.tag{display:inline-block;padding:0 7px;border:1px solid var(--rule);border-radius:2px;font-size:12px;color:var(--gray);vertical-align:1px;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+.stars{color:#b45309;font-size:12.5px;letter-spacing:1px;}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#f1eee4;padding:1px 5px;color:#1f2937;}
+pre.code{margin:8px 0 10px;padding:12px 14px;border:1px solid var(--rule);background:#fbfaf5;color:#1f2937;font-size:13.5px;line-height:1.6;font-family:Consolas,"Courier New",monospace;overflow-x:auto;tab-size:4;}
+table.tests{border-collapse:collapse;width:auto;margin:8px 0;font-size:13.5px;line-height:1.5;}
+.tests th,.tests td{border:1px solid var(--rule);padding:5px 11px;vertical-align:top;text-align:left;}
+.tests th{background:#f3f0e8;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;white-space:nowrap;}
+pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13px;line-height:1.5;white-space:pre;font-family:Consolas,"Courier New",monospace;}
+details{margin:8px 0 4px;border:1px dashed var(--rule);background:#fbfaf5;padding:0 12px;font-size:14px;}
+details>summary{cursor:pointer;padding:5px 0;color:#7a7466;font-weight:700;font-size:13.5px;list-style:none;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary:before{content:"\25B8 ";color:var(--gray);}
+details[open]>summary:before{content:"\25BE ";}
+details[open]>summary{border-bottom:1px solid var(--faint);margin-bottom:4px;}
+details .body{padding:0 0 6px;color:#3a372f;}
+details.ans>summary{color:var(--red);}
+details.ans .body{background:#f7f4ea;padding:6px 10px;margin-bottom:6px;}
+.secnav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:4px;background:#fbfaf5;border:1px solid var(--rule);padding:4px;margin-bottom:14px;font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:14px;}
+.secnav a{padding:4px 12px;text-decoration:none;color:#3a372f;}
+.secnav a:hover{background:#f1ede1;}
+.secnav a.on{background:var(--ink);color:#fff;}
+.secnav .sp{flex:1 1 auto;}
+.secnav .prog{align-self:center;font-size:12.5px;color:var(--gray);padding:0 8px;font-family:"SimSun","NSimSun",serif;}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:10px 0 6px;}
+.links a{display:block;border:1px solid var(--rule);background:#fff;padding:8px 12px;text-decoration:none;color:#2a2822;font-size:13.5px;line-height:1.6;}
+.links a:hover{border-color:var(--red);}
+.links a b{display:block;color:var(--ink);font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+.links a small{color:var(--gray);}
+.foot{border-top:3px double var(--ink);margin-top:26px;padding-top:8px;text-align:center;font-size:13px;color:var(--gray);}
+/* ---- 实验台 ---- */
+.js .secwrap{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;}
+.js .secwrap.in{opacity:1;transform:none;}
+@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.25);}100%{transform:scale(1);}}
+.lab{border:1px solid var(--rule);background:#f7f4ea;padding:10px 14px 12px;margin:10px 0;}
+.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px;font-size:14px;}
+.lab-head b{font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;color:var(--ink);font-size:15px;}
+.sub{font-size:13px;color:var(--gray);}
+.lab-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:6px 0;}
+.lab-btn{border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:2px;padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit;line-height:1.6;transition:background .15s,color .15s,transform .1s;}
+.lab-btn:hover{border-color:var(--red);color:var(--red);}
+.lab-btn:active{transform:scale(.96);}
+.lab-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.lab-btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;}
+.lab-btn.primary:hover{background:#000;color:#fff;}
+.readout{font-family:Consolas,"Courier New",monospace;font-size:13.5px;background:#fff;border:1px solid var(--faint);padding:2px 10px;}
+.badge{display:inline-block;padding:0 9px;border:1px solid var(--rule);border-radius:2px;font-size:13px;font-weight:700;background:#fff;color:var(--ink);}
+.badge.good{border-color:var(--red);color:var(--red);}
+.pile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;min-height:56px;}
+.bundle{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:86px;height:48px;border:2px solid var(--ink);border-radius:24px;background:#fff;font-size:12px;color:#3a372f;line-height:1.3;}
+.bundle b{font-family:Consolas,"Courier New",monospace;font-size:15px;color:var(--ink);}
+.bundle.fresh{animation:pop .5s;}
+.loose{display:flex;flex-wrap:wrap;gap:4px;max-width:340px;}
+.dot{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e2e8f0,#64748b);border:1px solid #475569;}
+.dot.fresh{animation:pop .4s;}
+.numshow{font-family:Consolas,"Courier New",monospace;font-size:20px;font-weight:700;background:#fff;border:1px solid var(--rule);padding:2px 14px;}
+.numshow i{font-style:normal;font-size:12px;color:var(--gray);font-family:"SimSun","NSimSun",serif;font-weight:400;}
+.numshow .hot{color:var(--red);}
+@media (max-width:640px){
+ .secnav{overflow-x:auto;flex-wrap:nowrap;}
+ .secnav .prog{display:none;}
+ .sheet{padding:18px 14px 36px 74px;margin:10px 6px 40px;}
+ .seal{left:22px;}
+ .seal .st{left:6px;letter-spacing:8px;}
+ .paper-head h1{font-size:22px;}
+ .topbar .sp{display:none;}
+}
+@media print{
+ body{background:#fff;font-size:12.5px;line-height:1.7;}
+ .sheet{max-width:none;margin:0;border:0;box-shadow:none;padding:0 0 0 104px;background:#fff;}
+ .topbar,.secnav,.lab,details.labbox,.links{display:none!important;}
+ .scr-only{display:none!important;}
+ .secwrap{opacity:1!important;transform:none!important;}
+ .paper-head{border-color:#000;}
+ .paper-head h1{font-size:20px;}
+ .sec{font-size:14.5px;margin:14px 0 6px;break-after:avoid;page-break-after:avoid;}
+ .q{margin:10px 0 3px;}
+ .ansbox{min-height:88px;background:repeating-linear-gradient(#fff 0 25px,#c9c4b6 25px 26px);}
+ .ansbox.sm{min-height:64px;}
+ .why{height:22px;}
+ details{border:0;padding:0;font-size:11.5px;color:#4a463e;margin:2px 0;}
+ details>summary{display:none;}
+ details .body{display:block!important;padding:0 0 3px;}
+ details.hint .body:before{content:"提示（先自己想 2 分钟再看）：";color:#7a7466;font-weight:700;}
+ details.ans{display:none;}
+ a{color:inherit;text-decoration:none;}
+ pre.code{font-size:11px;}
+ table.mark,.notice{break-inside:avoid;}
+ .q,.ansbox{break-inside:avoid;}
+ @page{size:A4;margin:12mm 12mm 14mm;}
+ .scores{font-size:11.5px;}
+ .notice{font-size:11.5px;}
+ .foot{font-size:11px;}
+}
+@media (prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important;}
+ .js .secwrap{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="seal" aria-hidden="true"><span class="st">密　封　线　内　不　要　答　题</span></div>
+
+<div class="topbar">
+  <a href="../../../门户/index.html">总入口</a><a href="../roadmap.html">数学原理路线图</a><a href="../elementary-math/week-01.html">周页 · 第 1 阶第 1 周</a><a href="学习单06_质数与筛法_2026-12-09.html">上一单 · 06 质数与筛法</a>
+  <span class="sp"></span>
+  <button type="button" id="btn-hints">展开全部提示</button>
+  <button type="button" id="btn-print">打印试卷</button>
+</div>
+
+<header class="paper-head">
+  <p class="kick">数学原理 · 午间训练（七） · 培训计划第 1 周 · 2026 年 12 月 15 日（星期二）</p>
+  <h1>十个一和一个十</h1>
+  <p class="sub kai">十个一能换成一个十：两位数左边的数字表示几个十，右边的数字表示几个一</p>
+  <p class="who"><span><b>班级：</b><span class="u"></span></span><span><b>姓名：</b><span class="u"></span></span><span><b>考号：</b><span class="u" style="min-width:80px"></span></span><span><b>得分：</b><span class="u" style="min-width:80px"></span></span></p>
+  <table class="scores">
+    <tr><th>题号</th><td>一 例题</td><td>二 周三</td><td>三 周四</td><td>四 挑战</td><td>总分</td></tr>
+    <tr><th>满分</th><td>20</td><td>40</td><td>40</td><td>加 20</td><td>100</td></tr>
+    <tr><th>得分</th><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</header>
+
+<div class="notice">
+  <p><strong>考试说明</strong>：本卷对齐培训计划第 1 周的节奏——周二一例、周三 2 题、周四 2 题、周末挑战选做，建议 30 到 40 分钟完成，也可拆到一周三天各做一段。每题先用摆一摆或画一画验证，再写算式，最后对照 <code># =&gt;</code> 后的预期输出。答案不随卷下发，做完交给老师；提示分两级，先自己想 2 分钟再看。</p>
+</div>
+
+<nav class="secnav" aria-label="小节导航">
+  <a href="#li" data-nav="li">一 例题</a><a href="#wed" data-nav="wed">二 周三</a><a href="#thu" data-nav="thu">三 周四</a><a href="#wk" data-nav="wk">四 挑战</a><a href="#end" data-nav="end">小结</a><span class="sp"></span><span class="prog" id="prog">培训计划 · 小学数学原理 第 1 周</span>
+</nav>
+
+<section class="secwrap" id="li">
+  <table class="mark"><tr><th>得分</th><td></td></tr><tr><th>评卷人</th><td></td></tr></table>
+  <h2 class="sec">一、例题重做 <span class="pts">周二的例子 · 20 分 · 先摆一摆，再写算式</span></h2>
+
+  <p class="q"><span class="no">例.</span> 桌上有一捆铅笔和 4 支散的。每捆恰好 10 支，怎样一眼看出总数？</p>
+  <p class="kai">十个一能换成一个十。两位数左边的数字表示几个十，右边的数字表示几个一。先照样子圈一圈：画 10 个点圈在一起，旁边再画 4 个，指着图读——1 个十和 4 个一，合起来是 14。</p>
+
+  <p class="q"><span class="no">1.</span>（8 分）把你的圈画在下面，再填表：</p>
+  <table class="tests">
+    <thead><tr><th>一捆（十位）</th><th>散支（个位）</th><th>合起来</th></tr></thead>
+    <tbody>
+      <tr><td style="min-width:150px"><span style="letter-spacing:3px">●●●●●●●●●●</span>（圈起来）</td><td style="min-width:90px"><span style="letter-spacing:3px">●●●●</span></td><td class="blank" style="min-width:60px"></td></tr>
+    </tbody>
+  </table>
+
+  <p class="q"><span class="no">2.</span>（12 分）写算式并在运行后核对：</p>
+<pre class="code"><code>print(10 + 4)
+# =&gt; 14</code></pre>
+  <p>追问：把 4 改成 0，屏幕会显示多少？先猜，再写在横线上。</p>
+  <div class="why"></div>
+  <details class="hint"><summary>提示</summary><div class="body">第 1 题：一捆就是 1 个十，填 14。第 2 题：10 + 0 还是 10——1 个十和 0 个一，个位写 0 占位。</div></details>
+
+  <details class="labbox"><summary>实验台：满十个，捆成一捆</summary>
+    <div class="lab" id="lab-bundle" data-ui>
+      <div class="lab-head"><b>动手玩一玩：从 19 支开始</b><span class="sub">点「添 1 支」，看散支满十时怎样捆成新的一捆。对照挑战题。</span><span class="badge" id="bd-num" style="margin-left:auto">19</span></div>
+      <div class="pile" id="bd-pile"></div>
+      <div class="lab-row">
+        <button type="button" class="lab-btn primary" id="bd-add">添 1 支</button>
+        <button type="button" class="lab-btn" id="bd-tie">满十个，捆成一捆</button>
+        <button type="button" class="lab-btn" id="bd-reset">回到 19 支</button>
+      </div>
+      <div class="lab-row"><span class="sub">读作：</span><span class="readout" id="bd-read">1 个十和 9 个一</span><span class="sub">写作：</span><span class="numshow" id="bd-write"></span></div>
+      <div class="sub" id="bd-note">十位上的数字就是捆数，个位上的数字就是散支数。</div>
+    </div>
+  </details>
+</section>
+
+<section class="secwrap" id="wed">
+  <table class="mark"><tr><th>得分</th><td></td></tr><tr><th>评卷人</th><td></td></tr></table>
+  <h2 class="sec">二、周三 · 变式 <span class="pts">每题 20 分：算式 10 分，输出与理由 10 分</span></h2>
+
+  <p class="q"><span class="no">3.</span> 换一捆（★）：1 捆和 7 支散铅笔，共有多少支？写出算式和输出。</p>
+<pre class="code"><code>print(10 + 7)
+# =&gt; 　　　</code></pre>
+  <div class="why"></div>
+
+  <p class="q"><span class="no">4.</span> 添一支（★★）：1 捆和 9 支散铅笔，再添 1 支，共多少支？</p>
+  <p><strong>追问</strong>：这时的散支刚好满十，捆成新的一捆后，个位写几？为什么？</p>
+<pre class="code"><code>print(10 + 9 + 1)
+# =&gt; 　　　</code></pre>
+  <div class="why"></div>
+  <div class="why"></div>
+  <details class="hint"><summary>提示</summary><div class="body">第 4 题：从 10 接着数 9 个一是 19，再添 1 支，9 支散铅笔正好凑满 10 支，捆成第二捆。20 = 2 个十和 0 个一，个位的 0 表示「一个一也没有」，但不能不写。</div></details>
+</section>
+
+<section class="secwrap" id="thu">
+  <table class="mark"><tr><th>得分</th><td></td></tr><tr><th>评卷人</th><td></td></tr></table>
+  <h2 class="sec">三、周四 · 迁移 <span class="pts">每题 20 分：换一个情境，道理不变</span></h2>
+
+  <p class="q"><span class="no">5.</span> 报游戏分数（★）：2 枚十分牌和 3 枚一分牌合起来是多少分？先写出两枚十分牌的分值，再写算式。</p>
+<pre class="code"><code>print(10 + 10 + 3)
+# =&gt; 　　　</code></pre>
+  <div class="why"></div>
+
+  <p class="q"><span class="no">6.</span> 空着的个位（★★）：计数板的十位有 3 颗珠，个位空着，显示的数是多少？</p>
+  <p><strong>追问</strong>：如果个位再拨上 1 颗珠，显示多少？这时左边的数字是几、右边的是几？</p>
+<pre class="code"><code>print(10 + 10 + 10)
+# =&gt; 　　　</code></pre>
+  <div class="why"></div>
+  <div class="why"></div>
+  <details class="hint"><summary>提示</summary><div class="body">第 6 题：每颗十位珠都代表 10，三颗就是 30。再拨 1 颗个位珠：3 个十和 1 个一，写作 31——左边 3、右边 1。</div></details>
+</section>
+
+<section class="secwrap" id="wk">
+  <table class="mark"><tr><th>得分</th><td></td></tr><tr><th>评卷人</th><td></td></tr></table>
+  <h2 class="sec">四、周末挑战（选做） <span class="pts">做对加 20 分 · 给计数板当显示器</span></h2>
+
+  <p class="q"><span class="no">7.</span> 给计数板写显示器：告诉它几个十和几个一，它算出显示的数。</p>
+  <ol style="margin:4px 0 0">
+    <li>2 个十和 4 个一，显示多少？写成 <code>10 + 10 + 4</code> 的算式并核对输出。</li>
+    <li>1 个十和 0 个一，显示多少？个位写什么？</li>
+    <li>19 支再添 1 支：在下面的框里画一画，圈出新捆成的十，说说 20 的个位为什么写 0。</li>
+  </ol>
+  <div class="ansbox"></div>
+  <details class="hint"><summary>提示</summary><div class="body">(1) 10 + 10 + 4 = 24。(2) 10 + 0 = 10，个位写 0 占位。(3) 用上面的实验台点一遍：19 → 添 1 支 → 散支满十 → 捆成第二捆 → 2 个十和 0 个一。</div></details>
+</section>
+
+<section class="secwrap" id="end">
+  <h2 class="sec">考后小结 <span class="pts">3 分钟 · 合上卷子，自己写</span></h2>
+  <table class="mark" style="width:auto;float:none;margin:2px 0 10px;"><tr><th>基础得分（一至三）</th><td style="min-width:56px"></td><th>挑战加分</th><td style="min-width:56px"></td></tr></table>
+  <p><strong>1. 一句话写出「十个一和一个十」的道理：</strong></p>
+  <div class="ansbox sm"></div>
+  <p><strong>2. 我把第 4 题或挑战题讲给同桌听了吗？同桌说清了吗：</strong></p>
+  <div class="ansbox sm"></div>
+
+  <h2 class="sec" style="font-size:15.5px">延伸学习（课后选读）</h2>
+  <div class="scr-only">
+  <div class="links">
+    <a href="../elementary-math/week-01.html"><b>第 1 阶 · 第 1 周 十个一和一个十</b><small>本周周页：原理、动笔验证、编程实现与挑战任务</small></a>
+    <a href="../elementary-math/week-02.html"><b>第 1 阶 · 第 2 周 数的分与合</b><small>下一周：10 可以分成几和几</small></a>
+    <a href="学习单06_质数与筛法_2026-12-09.html"><b>午间试卷 06 · 质数与筛法</b><small>上一单（提高档，按需选做）</small></a>
+    <a href="../../../门户/practice.html"><b>学生练习目录</b><small>全部赛道的基础练习与模拟</small></a>
+  </div>
+  </div>
+  <p class="foot">数学原理 · 午间训练（七）· 十个一和一个十 · 2026-12-15 · 答案不随卷下发，做完交给老师</p>
+</section>
+</div>
+
+<script>
+var hints = document.querySelectorAll("details.hint");
+var btnHints = document.getElementById("btn-hints");
+function anyClosed(){ return Array.prototype.some.call(hints, function (d) { return !d.open; }); }
+function syncHintButton(){ if (btnHints) { btnHints.textContent = anyClosed() ? "展开全部提示" : "收起全部提示"; } }
+if (btnHints) {
+  btnHints.addEventListener("click", function () {
+    var open = anyClosed();
+    Array.prototype.forEach.call(hints, function (d) { d.open = open; });
+    syncHintButton();
+  });
+}
+var btnPrint = document.getElementById("btn-print");
+if (btnPrint) { btnPrint.addEventListener("click", function () { window.print(); }); }
+var beforePrint = {};
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(hints, function (d, i) { beforePrint[i] = d.open; d.open = true; });
+});
+window.addEventListener("afterprint", function () {
+  Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; });
+  syncHintButton();
+});
+
+/* ---------- 小节淡入与导航高亮 ---------- */
+var wraps = document.querySelectorAll(".secwrap");
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.04 });
+  Array.prototype.forEach.call(wraps, function (c) { io.observe(c); });
+} else {
+  Array.prototype.forEach.call(wraps, function (c) { c.classList.add("in"); });
+}
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(wraps, function (c) { c.classList.add("in"); });
+});
+var navs = document.querySelectorAll(".secnav a[data-nav]");
+if ("IntersectionObserver" in window && navs.length) {
+  var nio = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (!en.isIntersecting) { return; }
+      var id = en.target.id;
+      Array.prototype.forEach.call(navs, function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === id); });
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll("section[id]"), function (s) { nio.observe(s); });
+}
+
+/* ---------- 捆十实验台 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-bundle"); if (!wrap) { return; }
+  var pileEl = document.getElementById("bd-pile"), numEl = document.getElementById("bd-num"), readEl = document.getElementById("bd-read"), writeEl = document.getElementById("bd-write"), noteEl = wrap.querySelector("#bd-note");
+  var total = 19, bundles = 1, loose = 9;
+  function render(freshBundle) {
+    pileEl.innerHTML = "";
+    for (var b = 0; b < bundles; b++) {
+      var d = document.createElement("span"); d.className = "bundle" + (freshBundle && b === bundles - 1 ? " fresh" : "");
+      d.innerHTML = "<b>10</b>一捆（十位）";
+      pileEl.appendChild(d);
+    }
+    var box = document.createElement("span"); box.className = "loose";
+    for (var i = 0; i < loose; i++) { var s = document.createElement("span"); s.className = "dot"; box.appendChild(s); }
+    pileEl.appendChild(box);
+    numEl.textContent = total;
+    readEl.textContent = bundles + " 个十和 " + loose + " 个一";
+    writeEl.innerHTML = "<i>十位 </i>" + bundles + "<i> 个位 </i>" + loose + " <i>→ </i>" + total;
+    document.getElementById("bd-tie").disabled = loose < 10;
+  }
+  function addOne() {
+    if (total >= 30) { return; }
+    total += 1; loose += 1;
+    render();
+    noteEl.innerHTML = loose === 10 ? "散支满十了！点「满十个，捆成一捆」试试——捆完就是 <b>" + (bundles + 1) + " 个十和 0 个一</b>。" : "十位上的数字就是捆数，个位上的数字就是散支数。";
+  }
+  function tieOne() {
+    if (loose < 10) { return; }
+    bundles += 1; loose -= 10;
+    total = bundles * 10 + loose;
+    noteEl.innerHTML = "捆好了：<b>" + bundles + " 个十和 " + loose + " 个一，写作 " + total + "</b>" + (loose === 0 ? "，个位写 0 占位。" : "。");
+    render(true);
+  }
+  function reset() { total = 19; bundles = 1; loose = 9; noteEl.textContent = "十位上的数字就是捆数，个位上的数字就是散支数。"; render(); }
+  document.getElementById("bd-add").addEventListener("click", addOne);
+  document.getElementById("bd-tie").addEventListener("click", tieOne);
+  document.getElementById("bd-reset").addEventListener("click", reset);
+  render();
+})();
+</script>
+</body>
+</html>

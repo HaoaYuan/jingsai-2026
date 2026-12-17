@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
+<title>I1 费马小定理 · 专题页</title>
+<!-- 专题页样板 v2（按 engineering/templates/专题页规范.md）：预备知识 → 多种表述 → 三种证法 → 推论 → 推广 → 应用 → 历史；七个 HTML/CSS/JS 数学演示 -->
+<style>
+:root{--ink:#0f172a;--text:#1f2937;--mut:#64748b;--line:#e2e8f0;--bg:#f3f5f8;--card:#fff;--brand:#1d4ed8;--brand-2:#0f2b5c;--red:#b91c1c;--ok:#15803d;--amber:#b45309;--rose:#be123c;--code:#0f172a;--soft:#f5f8ff;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:15.5px;line-height:1.85;}
+a{color:var(--brand);}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;padding:24px 20px 60px;}
+.side{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 14px;}
+.side .brand{font-size:12px;letter-spacing:2px;color:var(--mut);margin:0 0 4px;}
+.side-title{display:block;font-size:19px;font-weight:700;color:var(--brand-2);text-decoration:none;margin-bottom:12px;}
+.side-nav a{display:block;padding:5px 10px;border-radius:8px;font-size:13.5px;color:#334155;text-decoration:none;border-left:2px solid transparent;}
+.side-nav a:hover{background:#eef2ff;color:var(--brand);}
+.side-nav a.on{background:#eef2ff;color:var(--brand);border-left-color:var(--brand);font-weight:700;}
+.side-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.6;}
+.main{min-width:0;}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;margin-bottom:12px;color:var(--mut);}
+.topbar a{color:#475569;text-decoration:none;}
+.topbar a:hover{color:var(--brand);}
+.topbar button{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:3px 12px;font-size:13px;font-family:inherit;cursor:pointer;}
+.topbar .sp{flex:1 1 auto;}
+.hero{background:linear-gradient(135deg,#0f2b5c 0%,#1d4ed8 100%);color:#fff;border-radius:16px;padding:22px 28px 18px;margin-bottom:14px;}
+.hero .kick{font-size:13px;letter-spacing:3px;opacity:.85;margin:0 0 6px;}
+.hero h1{font-size:30px;margin:0 0 6px;line-height:1.25;font-weight:700;}
+.hero .sub{font-size:14px;opacity:.88;margin:0;}
+.hero .who{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:14px;font-size:15px;}
+.hero .who label{opacity:.85;}
+.hero .who input{font:inherit;border:0;border-bottom:1px solid #fff;background:transparent;width:120px;text-align:center;color:#fff;}
+.notice{border:1px solid #bfdbfe;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;color:#1e3a5f;margin:12px 0;}
+.sec{font-size:20px;font-weight:700;color:var(--brand-2);margin:36px 0 10px;padding-left:12px;border-left:4px solid var(--brand);line-height:1.4;}
+.sec .pts{display:block;font-size:13.5px;font-weight:400;color:var(--mut);margin-top:2px;}
+h3{font-size:16.5px;font-weight:700;color:var(--brand-2);margin:20px 0 6px;}
+p{margin:8px 0;}
+.kai{font-family:"KaiTi","STKaiti","FangSong",serif;font-size:16.5px;}
+.big{font-weight:700;color:var(--brand-2);}
+.story{border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:10px;background:#fff;padding:10px 16px;margin:10px 0;}
+.box{border:1px solid var(--line);border-left-width:5px;border-radius:10px;background:#fff;padding:12px 16px;margin:10px 0;}
+.box .ttl{font-size:13px;letter-spacing:1px;font-weight:700;margin:0 0 4px;}
+.box.def{border-left-color:var(--brand);background:var(--soft);}.box.def .ttl{color:var(--brand);}
+.box.thm{border-left-color:var(--red);background:#fff7f7;}.box.thm .ttl{color:var(--red);}
+p.math{font-family:"Times New Roman","SimSun",serif;font-size:16px;}
+p.math i{font-style:italic;}
+p.proof{border-left:3px solid #cbd5e1;padding:6px 14px;background:#fafafa;border-radius:0 8px 8px 0;}
+.frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.9em;margin:0 3px;line-height:1.25;}
+.frac>span{display:block;padding:0 4px;}
+.frac>span:first-child{border-bottom:1px solid var(--text);}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eef2f7;padding:1px 5px;border-radius:4px;color:#9d174d;}
+pre.code{margin:8px 0 10px;padding:14px 16px;border:0;border-radius:10px;background:var(--code);color:#e2e8f0;font-size:13.5px;line-height:1.65;font-family:Consolas,"Courier New",monospace;overflow-x:auto;tab-size:4;}
+.impl{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.impl h4{display:inline-block;background:#eef2ff;color:var(--brand);padding:1px 12px;border-radius:999px;font-size:13px;font-weight:700;margin:0 0 6px;}
+table{border-collapse:collapse;width:100%;font-size:14px;}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;}
+th{background:#f8fafc;color:var(--brand-2);font-weight:700;}
+.lab{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin:14px 0;}
+.lab-head{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;background:var(--brand-2);color:#fff;margin:0;padding:10px 14px;font-size:13.5px;}
+.lab-head b{color:#fff;font-size:14.5px;font-weight:700;}
+.lab-head .sub{color:#cbd5e1;font-size:12.5px;}
+.lab>*:not(.lab-head){margin-left:14px;margin-right:14px;}
+.lab>.lab-row:first-of-type{margin-top:10px;}
+.lab .lab-row:last-child{margin-bottom:12px;}
+.sub{font-size:13px;color:var(--mut);}
+.lab-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:6px 0;}
+.lab-btn{border:1px solid #cbd5e1;background:#fff;color:var(--text);border-radius:8px;padding:5px 13px;font-size:13.5px;cursor:pointer;font-family:inherit;line-height:1.6;transition:background .15s,color .15s;}
+.lab-btn:hover{border-color:var(--brand);color:var(--brand);}
+.lab-btn:disabled{opacity:.45;cursor:not-allowed;}
+.lab-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;}
+.lab-btn.primary:hover{background:#1a47c9;color:#fff;}
+.lab-btn.on{background:var(--brand-2);border-color:var(--brand-2);color:#fff;}
+.explain{border-left:3px solid var(--brand);background:var(--soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;min-height:44px;font-size:14.5px;}
+.explain b{color:var(--brand);}
+.eq{font-family:"Times New Roman","SimSun",serif;font-size:15.5px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0;line-height:1.7;}
+.eq .hl{background:#fde68a;font-weight:700;padding:0 3px;border-radius:3px;}
+.eq code{font-size:.92em;}
+svg{display:block;margin:6px auto;max-width:100%;}
+.seat{fill:#fff;stroke:#94a3b8;stroke-width:1.2;}
+.seat.hit{fill:#dcfce7;stroke:var(--ok);}
+.seat.now{fill:#fde68a;stroke:#d97706;stroke-width:2.4;}
+.seat.zero{fill:#fee2e2;stroke:var(--red);}
+.lbl{font-family:Consolas,monospace;font-size:12px;fill:var(--text);text-anchor:middle;dominant-baseline:middle;}
+.lbl.hit{fill:var(--ok);font-weight:700;}
+.chord{stroke:#94a3b8;stroke-width:1.2;fill:none;opacity:.5;}
+.chord.now{stroke:var(--red);stroke-width:2.6;opacity:1;}
+.gram{display:grid;gap:3px;width:max-content;max-width:100%;margin:10px 0;}
+.g{width:34px;height:30px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:6px;font-family:Consolas,monospace;font-size:13px;transition:background .2s,transform .2s;}
+.g.h{background:#dbeafe;border-color:var(--brand);font-weight:700;}
+.g.one{background:#dcfce7;border-color:var(--ok);color:var(--ok);font-weight:700;}
+.g.zero{background:#fee2e2;color:var(--red);font-weight:700;}
+.g.p0{background:#e2e8f0;color:#94a3b8;}
+.g.now{transform:scale(1.15);box-shadow:0 0 0 3px #f59e0b;z-index:1;}
+.bars{display:grid;grid-template-columns:54px 1fr 60px;gap:4px 10px;align-items:center;font-size:13.5px;margin:6px 0;padding:6px 0;border-bottom:1px dashed var(--line);}
+.bars .n{font-family:Consolas,monospace;text-align:right;color:var(--brand-2);font-weight:700;}
+.q{margin:14px 0 6px;padding:14px 16px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04);}
+.q .no{display:inline-block;min-width:28px;padding:0 8px;border-radius:8px;background:var(--brand-2);color:#fff;font-size:13.5px;text-align:center;margin-right:8px;font-weight:700;}
+.q .tag{display:inline-block;font-size:12px;color:#475569;background:#f1f5f9;border-radius:999px;padding:0 9px;margin-left:6px;vertical-align:2px;}
+.q .stars{color:#d97706;font-size:12.5px;margin-left:4px;letter-spacing:1px;}
+.q textarea{width:100%;min-height:90px;font-family:Consolas,"Courier New",monospace;font-size:14px;line-height:1.6;border:1px solid var(--line);border-radius:8px;background:#f8fafc;padding:8px;margin-top:6px;}
+.q textarea.plain{font-family:inherit;}
+.q input[type=text]{font:inherit;border:0;border-bottom:1px solid var(--text);background:transparent;width:160px;}
+details{margin-top:6px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:#f8fafc;}
+details summary{cursor:pointer;color:#475569;font-weight:700;font-size:13.5px;padding:5px 0;}
+details .body{padding:0 0 6px;color:#334155;}
+table.tests{border-collapse:collapse;width:auto;margin:8px 0;font-size:13.5px;}
+.tests th,.tests td{border:1px solid var(--line);padding:4px 10px;}
+pre.io{margin:0;padding:0;border:0;background:none;font-family:Consolas,"Courier New",monospace;font-size:13px;white-space:pre;}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0;}
+.links a{display:block;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--text);font-size:13.5px;line-height:1.6;}
+.links a:hover{border-color:var(--brand);}
+.links a b{display:block;color:var(--brand-2);}
+.links a small{color:var(--mut);}
+.foot{border-top:1px solid var(--line);margin-top:28px;padding-top:10px;text-align:center;font-size:13px;color:var(--mut);}
+@media (max-width:960px){.wrap{grid-template-columns:1fr;padding:12px;gap:12px;}.side{position:static;max-height:none;}.impl{grid-template-columns:1fr;}.hero h1{font-size:24px;}}
+@media print{body{background:#fff;}.wrap{display:block;padding:0;}.side,.topbar,.lab,.hero .who,.links,details>summary{display:none!important;}.hero{background:none;color:var(--brand-2);padding:0 0 8px;border-bottom:3px double var(--brand-2);border-radius:0;}.hero .kick,.hero .sub{opacity:1;color:var(--mut);}details{border:0;background:#fff;}details .body{display:block!important;}.q,.box{break-inside:avoid;}.sec{break-after:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side"><p class="brand">内功 · 数学原理 · I1</p><a class="side-title" href="#top">费马小定理</a>
+<nav class="side-nav">
+<a href="#s1" data-nav="s1">场景</a>
+<a href="#s2" data-nav="s2">预备知识</a>
+<a href="#s3" data-nav="s3">定理的三种表述</a>
+<a href="#s4" data-nav="s4">证法一 排列</a>
+<a href="#s5" data-nav="s5">证法二 归纳与二项式</a>
+<a href="#s6" data-nav="s6">证法三 群与阶</a>
+<a href="#s7" data-nav="s7">推论</a>
+<a href="#s8" data-nav="s8">推广</a>
+<a href="#s9" data-nav="s9">应用</a>
+<a href="#s10" data-nav="s10">算法</a>
+<a href="#s11" data-nav="s11">实现</a>
+<a href="#s12" data-nav="s12">题目</a>
+<a href="#s13" data-nav="s13">整理与历史</a>
+</nav><div class="side-foot">90 分钟 · 6 题 70 分<br>答案不随页下发</div></aside>
+<main class="main" id="top">
+<div class="topbar">
+  <a href="../../../归档/2026/门户/index.html">总入口</a><a href="index.html">专题目录</a><a href="../../../内功/数学原理/培训计划/内功内容全景图.md">全景图</a><a href="../../../归档/2026/数学原理/内容/每周一页/第03周_取模运算与快速幂.html">上一专题 · 快速幂</a>
+  <span class="sp"></span><button type="button" id="btn-hints">展开全部提示</button><button type="button" id="btn-print">打印</button>
+</div>
+<header class="hero">
+  <p class="kick">内功 · 数学原理 · I 系列 定理与证明 · I1</p>
+  <h1>费马小定理</h1>
+  <p class="sub">依赖：第 4 阶 W1 质数、W2 最大公约数、W3 取模与快速幂 · 建议 90 分钟 · 后续：I2 欧拉定理、E20 逆元与 Lucas</p>
+  <div class="who"><label>班级 <input id="cls" type="text" autocomplete="off"></label><label>姓名 <input id="name" type="text" autocomplete="off"></label></div>
+</header>
+<div class="notice">先填班级姓名。本页把费马小定理从「为什么成立」讲起，六个演示都请亲手点一遍；每题先自己想 2 分钟再看提示。做完点「导出学习记录」，文件保存到桌面：<b>作答_I1_姓名.json</b>。</div>
+
+<h2 class="sec" id="s1">一、场景 <span class="pts">先看它解决什么真问题</span></h2>
+<div class="story">
+<p class="kai">你每次打开一个 <code>https</code> 网站，浏览器都要和服务器「握手」。握手用的钥匙，是两个几百位的大质数相乘得到的。问题是：<b>几百位的数，怎么在几毫秒里判断它是不是质数？</b>一个一个试除到它的平方根，宇宙毁灭也算不完。</p>
+<p class="kai">数学家的办法：随便挑一个与它互质的数 a，算 a 的「p 减 1 次方」除以 p 的余数。<b>如果 p 是质数，余数一定是 1</b>；余数不是 1，p 肯定不是质数，直接淘汰。算这个余数只要几十次乘法。这条规律是<strong>费马小定理</strong>，它还是密码学 RSA 能「加密后能解回来」的全部理由。</p>
+</div>
+<p><strong>写成数学问题</strong>：p 是质数，a 与 p 互质，a<sup>p−1</sup> 除以 p 的余数是多少？为什么一定是它？它还能推出什么？反过来成立吗？</p>
+
+<h2 class="sec" id="s2">二、预备知识 <span class="pts">五个工具：同余、剩余类、消去律、欧几里得引理、逆元</span></h2>
+<div class="box def"><p class="ttl">定义 · 同余</p><p class="math">a ≡ b (mod m) 的意思是 m 整除 (a − b)，也就是 a、b 除以 m 的余数相同。同余式可以像等式一样<strong>相加、相减、相乘</strong>：若 a ≡ b、c ≡ d，则 a + c ≡ b + d，a·c ≡ b·d (mod m)。</p></div>
+<div class="box def"><p class="ttl">定义 · 剩余类：模 m 的世界只有 m 个数</p><p class="math">模 7 把全体整数分成 7 类 {0, 1, 2, 3, 4, 5, 6}，每类里的数彼此同余。两个类相乘，结果是「任取代表相乘再取余」所在的类，与选哪个代表无关——所以可以在「模 7 的世界」里做加法和乘法。</p></div>
+<div class="box def"><p class="ttl">定义 · 消去律（除法的前一步）</p><p class="math">若 gcd(a, m) = 1 且 a·x ≡ a·y (mod m)，则 x ≡ y (mod m)。<br><strong>证明</strong>：m 整除 a(x − y)，而 m 与 a 没有公因数，m 的每个质因数都只能整除 (x − y)，所以 m 整除 (x − y)。</p></div>
+<div class="box def"><p class="ttl">定义 · 欧几里得引理（质数最重要的性质）</p><p class="math">p 是质数且 p 整除 a·b，则 p 整除 a 或 p 整除 b。取 m = p 时，消去律变成：只要 p 不整除 a，就能从 a·x ≡ a·y 约掉 a。</p></div>
+<div class="box def"><p class="ttl">定义 · 逆元</p><p class="math">若 a·x ≡ 1 (mod m)，称 x 是 a 的逆元，记作 a<sup>−1</sup>。有了逆元才能「做除法」。<strong>本页的推论会告诉你：模质数 p 时，每个非零的 a 都有逆元，而且逆元就是 a<sup>p−2</sup>。</strong></p></div>
+
+<div class="lab" id="lab-ring">
+  <div class="lab-head"><b>演示 1 · 模 p 的世界是一个环：乘法就是一步一步跳</b><span class="sub">从 0 出发，每步跳 a 格，跳 k 次落在 a·k mod p。</span></div>
+  <div class="lab-row"><span class="sub">质数 p：</span><button type="button" class="lab-btn on" data-p="7">7</button><button type="button" class="lab-btn" data-p="11">11</button><span class="sub">每步跳 a 格：</span><button type="button" class="lab-btn" data-a="2">2</button><button type="button" class="lab-btn on" data-a="3">3</button><button type="button" class="lab-btn" data-a="5">5</button></div>
+  <svg id="ring" width="300" height="300" viewBox="0 0 300 300"></svg>
+  <div class="eq" id="ring-eq">还没开始。</div>
+  <div class="explain" id="ring-ex"><b>说明：</b>红圈是 0。按「跳一步」，黄圈是当前落点，绿圈是走过的落点。数一数跳了几步回到 1：那一步数就是「a 的逆元」所在的位置。</div>
+  <div class="lab-row"><button type="button" class="lab-btn primary" id="ring-step">跳一步</button><button type="button" class="lab-btn" id="ring-all">跳到回到 1 或 0</button><button type="button" class="lab-btn" id="ring-reset">重来</button><span class="sub" id="ring-count"></span></div>
+</div>
+
+<h2 class="sec" id="s3">三、定理的三种表述 <span class="pts">同一件事的三种说法，用途不同</span></h2>
+<div class="box thm"><p class="ttl">定理 · 费马小定理（Pierre de Fermat，1640 年在信中陈述）</p>
+<p class="math"><strong>表述一</strong>　若 p 是质数且 gcd(a, p) = 1，则 <span class="big">a<sup>p−1</sup> ≡ 1 (mod p)</span>。<br>
+<strong>表述二</strong>　对<strong>任何</strong>整数 a，<span class="big">a<sup>p</sup> ≡ a (mod p)</span>。<br>
+<strong>表述三</strong>（群论语言，选读）　模 p 的非零剩余类在乘法下构成一个有 p − 1 个元素的群，其中每个元素的阶都整除 p − 1。</p></div>
+<p class="math">表述一和表述二等价：表述二两边约去 a（a 与 p 互质时）得表述一；表述一两边乘 a 并注意 a 是 p 的倍数时两边都 ≡ 0，得表述二。表述一是用来「算」的，表述二是用来「证」的（它对所有 a 成立，便于归纳），表述三告诉你它为什么是更普遍规律（拉格朗日定理）的特例。</p>
+
+<h2 class="sec" id="s4">四、证法一 · 排列（双射） <span class="pts">最经典的证明：乘以 a 只是把 1…p−1 重新排列</span></h2>
+<p class="math proof"><strong>命题</strong>：p 质数，gcd(a, p) = 1。考察映射 <i>f</i>(x) = a·x mod p，x 取 1, 2, …, p − 1。</p>
+<p class="math"><strong>第 1 步（不重复，单射）</strong>：若 <i>f</i>(x) = <i>f</i>(y)，则 a·x ≡ a·y，由消去律 x ≡ y；x、y 都在 1 到 p − 1 之间，所以 x = y。<br>
+<strong>第 2 步（不遗漏，满射）</strong>：p − 1 个不同的像，全部落在 1 到 p − 1 这 p − 1 个位置上，所以每个位置恰好一个。于是 <i>f</i>(1), <i>f</i>(2), …, <i>f</i>(p − 1) 是 1, 2, …, p − 1 的一个排列。<br>
+<strong>第 3 步（整体相乘）</strong>：排列的乘积等于原集合的乘积：</p>
+<p class="math" style="text-align:center">a·1 · a·2 ··· a·(p−1) ≡ 1 · 2 ··· (p−1)　(mod p)，即　<span class="big">a<sup>p−1</sup> · (p−1)! ≡ (p−1)!　(mod p)</span></p>
+<p class="math"><strong>第 4 步（约去 (p−1)!）</strong>：(p−1)! 的每个因数都小于 p，质数 p 一个也整除不了，所以 gcd((p−1)!, p) = 1，由消去律两边约去 (p−1)!，得 <span class="big">a<sup>p−1</sup> ≡ 1 (mod p)</span>。∎</p>
+<p>证明里「质数」只用在了一处：<strong>让 a 可以被约掉</strong>。这就是为什么 p 必须是质数——换成合数，消去律可能失效。</p>
+
+<div class="lab" id="lab-chord">
+  <div class="lab-head"><b>演示 2 · 把「乘 a 取余」画成弦：每条弦连 x 和 a·x mod p</b><span class="sub">p − 1 个点排成圆，逐条画弦；画完看每个点是否恰好被连到一次。</span></div>
+  <div class="lab-row"><span class="sub">质数 p：</span><button type="button" class="lab-btn on" data-p="7">7</button><button type="button" class="lab-btn" data-p="11">11</button><span class="sub">a：</span><button type="button" class="lab-btn" data-a="2">2</button><button type="button" class="lab-btn on" data-a="3">3</button><button type="button" class="lab-btn" data-a="5">5</button></div>
+  <svg id="chord" width="320" height="320" viewBox="0 0 320 320"></svg>
+  <div class="eq" id="chord-eq">还没开始。</div>
+  <div class="explain" id="chord-ex"><b>说明：</b>前 p−1 步每步画一条弦 x → a·x mod p；后 4 步把两行乘起来、比较、约掉阶乘。</div>
+  <div class="lab-row"><button type="button" class="lab-btn primary" id="chord-step">下一步</button><button type="button" class="lab-btn" id="chord-all">演示到底</button><button type="button" class="lab-btn" id="chord-reset">重来</button><span class="sub" id="chord-count"></span></div>
+</div>
+
+<h2 class="sec" id="s5">五、证法二 · 归纳法与二项式定理 <span class="pts">欧拉 1736 年的证明：证表述二</span></h2>
+<p class="math proof"><strong>关键引理</strong>：p 是质数时，对 0 &lt; k &lt; p，<span class="big">C(p, k) ≡ 0 (mod p)</span>。<br>
+<strong>证明</strong>：<span class="math">C(p, k) = <span class="frac"><span>p!</span><span>k! (p − k)!</span></span></span>。把式子两边乘 k!(p − k)!：C(p, k) · k!(p − k)! = p!。右边是 p 的倍数；左边 k!(p − k)! 的每个因数都小于 p，不含质因数 p。于是 p 整除左边的另一个因数 C(p, k)。∎</p>
+<p class="math proof"><strong>定理（表述二）的归纳证明</strong>：对 a 归纳。a = 0 时两边都是 0。设 a<sup>p</sup> ≡ a，则由二项式定理</p>
+<p class="math" style="text-align:center">(a + 1)<sup>p</sup> = C(p,0)a<sup>p</sup> + C(p,1)a<sup>p−1</sup> + … + C(p,p−1)a + C(p,p)</p>
+<p class="math">中间各项的系数 C(p, k)（0 &lt; k &lt; p）都是 p 的倍数，模 p 下全部消失，只剩 (a + 1)<sup>p</sup> ≡ a<sup>p</sup> + 1 ≡ a + 1。∎</p>
+
+<div class="lab" id="lab-binom">
+  <div class="lab-head"><b>演示 3 · 杨辉三角的第 p 行，除以 p 全是 0（除了两端）</b><span class="sub">每一格是 C(n, k) mod p，红色表示被 p 整除。</span></div>
+  <div class="lab-row"><span class="sub">质数 p：</span><button type="button" class="lab-btn on" data-p="7">7</button><button type="button" class="lab-btn" data-p="11">11</button><span class="sub" id="binom-note"></span></div>
+  <div class="gram" id="binom-gram" style="grid-template-columns:repeat(13,42px)"></div>
+  <div class="explain" id="binom-ex"><b>说明：</b>按「下一步」逐行生成。前 p − 1 行里有红有白；到第 p 行，中间全红——这就是「C(p, k) ≡ 0」。</div>
+  <div class="lab-row"><button type="button" class="lab-btn primary" id="binom-step">下一行</button><button type="button" class="lab-btn" id="binom-reset">重来</button><span class="sub" id="binom-count"></span></div>
+</div>
+
+<h2 class="sec" id="s6">六、证法三 · 群与元素的阶（选读） <span class="pts">把定理看成「对称性」的必然结果</span></h2>
+<p class="math proof"><strong>乘法群</strong>：{1, 2, …, p − 1} 在「乘法 mod p」下满足：封闭（乘出来还在里面）、结合律、有单位元 1、每个元素有逆元（第 2 节的消去律 + 鸽笼：x, 2x, …, (p−1)x 两两不同，其中必有一个是 1）。这样的集合叫<strong>群</strong>，记作 𝔽<sub>p</sub><sup>×</sup>，元素个数（阶）为 p − 1。</p>
+<p class="math proof"><strong>元素的阶</strong>：对 a ∈ 𝔽<sub>p</sub><sup>×</sup>，使 a<sup>d</sup> ≡ 1 的最小正整数 d 叫 a 的阶。幂 1, a, a², … 一定会回到 1（因为取值只有 p − 1 种，某两个相等 a<sup>i</sup> = a<sup>j</sup>，约掉 a<sup>i</sup> 得 a<sup>j−i</sup> = 1），并且从那以后周期性重复。这 p − 1 个幂里恰好 d 个不同的值 {1, a, …, a<sup>d−1</sup>}，它们本身构成一个子群。</p>
+<p class="math proof"><strong>拉格朗日定理</strong>：子群的阶整除群的阶。所以 d 整除 p − 1，于是 a<sup>p−1</sup> = (a<sup>d</sup>)<sup>(p−1)/d</sup> ≡ 1。∎</p>
+<p>这个观点的好处：它解释了<strong>为什么是 p − 1</strong>——因为模 p 的非零数恰好 p − 1 个；换成任意 m，群的阶是 φ(m)（欧拉函数），定理就变成<strong>欧拉定理</strong> a<sup>φ(m)</sup> ≡ 1（下一专题 I2）。</p>
+
+<div class="lab" id="lab-order">
+  <div class="lab-head"><b>演示 4 · 每个元素的幂循环多长？所有长度都整除 p − 1</b><span class="sub">每一行是一个 a 的幂序列，长度就是它的阶。</span></div>
+  <div class="lab-row"><span class="sub">质数 p：</span><button type="button" class="lab-btn on" data-p="7">7</button><button type="button" class="lab-btn" data-p="11">11</button><button type="button" class="lab-btn" data-p="13">13</button></div>
+  <div id="order-rows"></div>
+  <div class="explain" id="order-ex"><b>说明：</b>阶恰好等于 p − 1 的元素叫<strong>原根</strong>（高亮）。p = 7 时 3 和 5 都是原根；其他元素的阶 1、2、3 都整除 6。</div>
+</div>
+
+<h2 class="sec" id="s7">七、推论 <span class="pts">定理立刻告诉我们的四件事</span></h2>
+<ol>
+<li class="math"><strong>逆元公式</strong>：gcd(a, p) = 1 时，<span class="big">a<sup>−1</sup> ≡ a<sup>p−2</sup> (mod p)</span>，因为 a · a<sup>p−2</sup> = a<sup>p−1</sup> ≡ 1。模质数时「除法」总能做，这是第 4 题编程的依据。</li>
+<li class="math"><strong>大指数化小</strong>：a<sup>n</sup> mod p 只看 n mod (p − 1)，因为 a<sup>p−1</sup> ≡ 1 可以整块整块地约掉。</li>
+<li class="math"><strong>威尔逊定理</strong>（顺带得到）：(p − 1)! ≡ −1 (mod p)。把 1…p−1 按逆元两两配对，只有 1 和 p − 1 的逆元是自己，乘起来就是 1 · (−1)。</li>
+<li class="math"><strong>模 p 的世界是一个「域」</strong>：加减乘除都有，除法 = 乘逆元。多项式在这世界里和实数一样有性质，例如 d 次多项式最多 d 个根。</li>
+</ol>
+
+<h2 class="sec" id="s8">八、推广 <span class="pts">从质数到任意整数，从一个定理到一族定理</span></h2>
+<table>
+<tr><th>定理</th><th>内容</th><th>和费马小定理的关系</th></tr>
+<tr><td>欧拉定理（1760）</td><td class="math">gcd(a, m) = 1 ⇒ a<sup>φ(m)</sup> ≡ 1 (mod m)，φ(m) 是 1…m 中与 m 互质的数的个数</td><td>φ(p) = p − 1，取 m = p 就是费马小定理 → I2</td></tr>
+<tr><td>阶与原根</td><td class="math">存在 g，其阶恰为 p − 1；每个非零数都是 g 的幂</td><td>解释了为什么所有循环长度都整除 p − 1 → J2</td></tr>
+<tr><td>威尔逊定理</td><td class="math">(p − 1)! ≡ −1 (mod p)</td><td>同一配对思想的产物 → I3</td></tr>
+<tr><td>卢卡斯定理</td><td class="math">C(n, k) mod p 按 p 进制逐位计算</td><td>二项式系数 mod p 的进一步规律 → E20</td></tr>
+<tr><td>循环小数</td><td class="math">1/p 的小数循环节长度 = 10 mod p 的阶</td><td>1/7 = 0.142857…，长度 6，因为 10 ≡ 3 mod 7 的阶是 6 → J7</td></tr>
+</table>
+
+<h2 class="sec" id="s9">九、应用 <span class="pts">素性检测、RSA、卡迈克尔数</span></h2>
+<h3>应用一 · 素性检测：定理只能「淘汰」</h3>
+<p class="math">随机取 a，若 a<sup>n−1</sup> ≢ 1 (mod n)，n 一定是合数。但反过来不成立：<strong>341 = 11 × 31</strong>，却满足 2<sup>340</sup> ≡ 1 (mod 341)，它骗过了底数 2。换底数 3 就能识破（3<sup>340</sup> ≡ 56）。更狡猾的是<strong>卡迈克尔数</strong>：<strong>561 = 3 × 11 × 17</strong>，对<strong>所有</strong>与它互质的底数 a 都满足 a<sup>560</sup> ≡ 1。所以真正的素性检测用更强的米勒–拉宾方法。</p>
+<h3>应用二 · RSA：为什么加密后能解回来</h3>
+<p class="math">取两个质数 p、q，n = pq，φ(n) = (p − 1)(q − 1)。选 e 与 φ(n) 互质，取 d 为 e 模 φ(n) 的逆元（e·d ≡ 1）。公开 n 和 e；加密 c = m<sup>e</sup> mod n，解密 m = c<sup>d</sup> mod n。正确性：c<sup>d</sup> = m<sup>ed</sup> = m<sup>1 + kφ(n)</sup> ≡ m · (m<sup>φ(n)</sup>)<sup>k</sup> ≡ m (mod n)，用的正是欧拉定理（费马小定理的推广）。小例子：p = 3，q = 11，n = 33，φ = 20，e = 3，d = 7（3 × 7 = 21 ≡ 1）。</p>
+
+<div class="lab" id="lab-rsa">
+  <div class="lab-head"><b>演示 5 · RSA 小例子：p = 3，q = 11，e = 3，d = 7</b><span class="sub">看着明文 m 怎样变成密文再变回来，每一步都显示数字。</span></div>
+  <div class="lab-row"><span class="sub">明文 m：</span><button type="button" class="lab-btn on" data-m="2">2</button><button type="button" class="lab-btn" data-m="5">5</button><button type="button" class="lab-btn" data-m="7">7</button></div>
+  <div class="eq" id="rsa-eq">还没开始。</div>
+  <div class="explain" id="rsa-ex"><b>说明：</b>四步：建钥 → 加密 → 解密 → 为什么对。</div>
+  <div class="lab-row"><button type="button" class="lab-btn primary" id="rsa-step">下一步</button><button type="button" class="lab-btn" id="rsa-reset">重来</button><span class="sub" id="rsa-count"></span></div>
+</div>
+
+<div class="lab" id="lab-pseudo">
+  <div class="lab-head"><b>演示 6 · 伪素数与卡迈克尔数：换底数也未必识破</b><span class="sub">对 n = 341 和 561，逐个底数算 a<sup>n−1</sup> mod n。</span></div>
+  <div class="lab-row"><span class="sub">n：</span><button type="button" class="lab-btn on" data-n="341">341</button><button type="button" class="lab-btn" data-n="561">561</button><span class="sub" id="pseudo-note"></span></div>
+  <div class="eq" id="pseudo-eq">还没开始。</div>
+  <div class="explain" id="pseudo-ex"><b>说明：</b>每按一次，换一个底数 a（与 n 互质）检测。余数不是 1 → 识破为合数；一直是 1 → 被骗。</div>
+  <div class="lab-row"><button type="button" class="lab-btn primary" id="pseudo-step">换一个底数</button><button type="button" class="lab-btn" id="pseudo-all">测到底数 20</button><button type="button" class="lab-btn" id="pseudo-reset">重来</button><span class="sub" id="pseudo-count"></span></div>
+</div>
+
+<h2 class="sec" id="s10">十、算法描述 <span class="pts">快速幂取模：O(log p) 次乘法算 a<sup>e</sup> mod m</span></h2>
+<p><strong>输入</strong>：整数 a、指数 e、模 m。<strong>输出</strong>：a<sup>e</sup> mod m。</p>
+<ol>
+<li>result = 1，base = a mod m。</li>
+<li>当 e &gt; 0：若 e 是奇数，result = result × base mod m；然后 base = base × base mod p，e = ⌊e / 2⌋。</li>
+<li>输出 result。</li>
+</ol>
+<p class="math proof"><strong>为什么对</strong>：把 e 写成二进制 e = Σ b<sub>i</sub> 2<sup>i</sup>，则 a<sup>e</sup> = Π (a<sup>2<sup>i</sup></sup>)<sup>b<sub>i</sub></sup>；循环第 i 轮时 base = a<sup>2<sup>i</sup></sup> mod m，e 的当前最低位就是 b<sub>i</sub>。<strong>复杂度</strong> O(log e)。边界：每一步都取余，中间数小于 m<sup>2</sup>。</p>
+<pre class="code">function power_mod(a, e, m):
+    result ← 1; base ← a mod m
+    while e &gt; 0:
+        if e 是奇数: result ← result × base mod m
+        base ← base × base mod m
+        e ← ⌊e / 2⌋
+    return result</pre>
+
+<h2 class="sec" id="s11">十一、实现 <span class="pts">Python 与 C++ 并排</span></h2>
+<div class="impl">
+<div><h4>Python</h4>
+<pre class="code"><code>def power_mod(a, e, m):
+    result = 1
+    base = a % m
+    while e &gt; 0:
+        if e % 2 == 1:
+            result = result * base % m
+        base = base * base % m
+        e //= 2
+    return result
+
+def inverse(a, p):          # 费马小定理求逆元
+    return power_mod(a, p - 2, p)
+
+print(power_mod(3, 100, 7))        # =&gt; 4
+print(power_mod(2, 340, 341))      # =&gt; 1  341 是伪素数
+print(inverse(5, 13), 5 * 8 % 13)  # =&gt; 8 1
+print(pow(3, 100, 7))              # =&gt; 4  Python 内置</code></pre></div>
+<div><h4>C++</h4>
+<pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+long long power_mod(long long a, long long e, long long m) {
+    long long result = 1, base = a % m;
+    while (e &gt; 0) {
+        if (e % 2 == 1) result = result * base % m;
+        base = base * base % m;
+        e /= 2;
+    }
+    return result;
+}
+
+long long inverse(long long a, long long p) {
+    return power_mod(a, p - 2, p);
+}
+
+int main() {
+    cout &lt;&lt; power_mod(3, 100, 7) &lt;&lt; endl;      // 4
+    cout &lt;&lt; power_mod(2, 340, 341) &lt;&lt; endl;    // 1
+    cout &lt;&lt; inverse(5, 13) &lt;&lt; " " &lt;&lt; 5 * 8 % 13 &lt;&lt; endl;  // 8 1
+    return 0;
+}</code></pre></div>
+</div>
+<table>
+<tr><th>对比点</th><th>Python</th><th>C++</th></tr>
+<tr><td>整数大小</td><td>任意大，不会溢出</td><td><code>long long</code> 上限约 9.2 × 10<sup>18</sup>，m ≤ 3 × 10<sup>9</sup> 时 <code>base × base</code> 才安全</td></tr>
+<tr><td>幂与逆元</td><td>内置 <code>pow(a, e, m)</code></td><td>没有，手写 <code>power_mod</code></td></tr>
+<tr><td>整除</td><td><code>e //= 2</code></td><td>整数除法 <code>e /= 2</code> 自动向下</td></tr>
+</table>
+
+<h2 class="sec" id="s12">十二、题目 <span class="pts">6 题：变式 3 题、迁移 3 题（含 1 道证明、1 道编程）</span></h2>
+
+<div class="q" data-q="q1"><span class="no">1.</span>求 2<sup>2026</sup> 除以 11 的余数。<span class="tag">变式 · 计算</span><span class="stars">★</span><span class="tag" style="margin-left:10px">10 分</span>
+  <div>答：<input type="text" data-fill="q1" placeholder="余数">　　理由（2026 怎样拆？）：</div>
+  <textarea data-code="q1b" placeholder="写理由"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">11 是质数，2 与 11 互质，所以 2<sup>10</sup> ≡ 1 (mod 11)。把 2026 写成 10 的倍数加余数。</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">2026 = 10 × 202 + 6，所以 2<sup>2026</sup> ≡ 2<sup>6</sup> = 64 ≡ 9 (mod 11)。</div></details>
+</div>
+
+<div class="q" data-q="q2"><span class="no">2.</span>用费马小定理求 5 模 13 的逆元（即 5<sup>11</sup> mod 13），并验证 5 × 结果 ≡ 1 (mod 13)。<span class="tag">变式 · 逆元</span><span class="stars">★★</span><span class="tag" style="margin-left:10px">10 分</span>
+  <div>答：<input type="text" data-fill="q2" placeholder="余数"></div>
+  <textarea data-code="q2b" placeholder="写过程：先算 5²、5⁴、5⁸ 的余数，再拼出 5¹¹"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">13 是质数，5<sup>12</sup> ≡ 1，所以 5<sup>11</sup> × 5 ≡ 1。算 5<sup>11</sup> 时用 11 = 8 + 2 + 1。</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">5<sup>2</sup> = 25 ≡ 12 ≡ −1；5<sup>4</sup> ≡ 1；5<sup>8</sup> ≡ 1；5<sup>11</sup> ≡ 1 × (−1) × 5 = −5 ≡ 8。验证：5 × 8 = 40 = 39 + 1。</div></details>
+</div>
+
+<div class="q" data-q="q3"><span class="no">3.</span>求 2 模 11 的阶（最小的 d 使 2<sup>d</sup> ≡ 1），并判断 2 是不是模 11 的原根；再求 3 模 11 的阶。<span class="tag">变式 · 阶</span><span class="stars">★★</span><span class="tag" style="margin-left:10px">10 分</span>
+  <textarea data-code="q3" placeholder="把 2 的各次幂 mod 11 依次写出来"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">依次算 2, 4, 8, 16, 32, … mod 11，直到出现 1。阶一定整除 10。</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">2, 4, 8, 5, 10, 9, 7, 3, 6, 1 → 阶 10 = 11 − 1，2 是原根。3, 9, 5, 4, 1 → 阶 5。</div></details>
+</div>
+
+<div class="q" data-q="q4"><span class="no">4.</span>证明：对任何质数 p 和 0 &lt; k &lt; p，C(p, k) 是 p 的倍数。<span class="tag">迁移 · 证明</span><span class="stars">★★★</span><span class="tag" style="margin-left:10px">10 分</span>
+  <textarea data-code="q4" class="plain" placeholder="从 C(p,k) · k!(p−k)! = p! 出发"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">p! 里有质因数 p；k!(p − k)! 的每个因数都小于 p，所以不含 p。p 整除乘积 C(p, k) · k!(p − k)!，而 p 不整除后一个因数……</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">由欧几里得引理，p 整除 C(p, k)。写清楚「C(p, k) 是整数」这一点（组合意义或归纳）。</div></details>
+</div>
+
+<div class="q" data-q="q5"><span class="no">5.</span>找错：小华写「if pow(2, n − 1, n) == 1: 质数」，输入 341 得到「质数」。于是他改成「对 2、3、5、7、11 五个底数都通过才算质数」。<span class="tag">迁移 · 找错</span><span class="stars">★★</span><span class="tag" style="margin-left:10px">10 分</span>
+  <ol style="margin:4px 0 0">(1) 341 为什么能骗过底数 2？(2) 改进后的程序能不能识破 341？(3) 有没有一个合数，能骗过这五个底数？给出一个例子并说明理由。</ol>
+  <textarea data-code="q5" placeholder="分三小问写"></textarea>
+  <details class="hint"><summary>提示</summary><div class="body">2<sup>10</sup> = 1024 = 3 × 341 + 1，所以 2<sup>340</sup> ≡ 1；但 3<sup>340</sup> ≡ 56，改进后能识破。卡迈克尔数 561 = 3 × 11 × 17 对所有与它互质的底数都通过。</div></details>
+</div>
+
+<div class="q" data-q="q6"><span class="no">6.</span>编程：读入 a 和 p（2 ≤ a &lt; p ≤ 10<sup>9</sup>，p 是质数），输出 a 模 p 的逆元 a<sup>p−2</sup> mod p。<strong>Python 和 C++ 各写一版。</strong><span class="tag">迁移 · 编程</span><span class="stars">★★★</span><span class="tag" style="margin-left:10px">20 分</span>
+  <table class="tests"><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr>
+    <tr><td>1</td><td><pre class="io">3 7</pre></td><td><pre class="io">5</pre></td></tr>
+    <tr><td>2</td><td><pre class="io">5 13</pre></td><td><pre class="io">8</pre></td></tr>
+    <tr><td>3</td><td><pre class="io">2 1000000007</pre></td><td><pre class="io">500000004</pre></td></tr>
+    <tr><td>4</td><td><pre class="io">123456789 998244353</pre></td><td><pre class="io">25170271</pre></td></tr>
+  </table>
+  <div>Python：</div><textarea data-code="q6py" style="font-family:Consolas,monospace" placeholder="a, p = map(int, input().split())&#10;# 从这里写"></textarea>
+  <div>C++：</div><textarea data-code="q6cpp" style="font-family:Consolas,monospace" placeholder="#include &lt;iostream&gt;&#10;using namespace std;&#10;// 从这里写"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">为什么是 p − 2：a × a<sup>p−2</sup> = a<sup>p−1</sup> ≡ 1。直接用快速幂，指数换成 p − 2。</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">Python：<code>print(pow(a, p - 2, p))</code>。C++：<code>long long</code>，读入 <code>cin &gt;&gt; a &gt;&gt; p</code>。第 4 组别用循环乘 p − 2 次。</div></details>
+</div>
+
+<h2 class="sec" id="s13">十三、整理与历史 <span class="pts">合上页面，自己写</span></h2>
+<p><strong>一句话写出费马小定理的条件与结论，并说出它的一种证法思路：</strong></p>
+<textarea data-code="sum1" class="plain" style="width:100%;min-height:60px;border:1px solid var(--rule);background:#fbfaf5;padding:6px" placeholder="作答区"></textarea>
+<p><strong>我还没弄懂的：</strong></p>
+<textarea data-code="sum2" class="plain" style="width:100%;min-height:60px;border:1px solid var(--rule);background:#fbfaf5;padding:6px" placeholder="作答区"></textarea>
+<div class="lab-row" style="margin-top:10px"><button type="button" class="lab-btn primary" id="btn-export">导出学习记录 JSON</button><span class="sub" id="export-msg"></span></div>
+<h3>一点历史</h3>
+<p class="kai" style="font-size:15px">1640 年 10 月 18 日，费马在给友人德贝西克的信里写下这条结论，照例没有给证明（「要不是怕太长，我可以证明给你看」）。莱布尼茨大约在 1680 年前后找到了证明，却没有发表。第一个公开证明是欧拉 1736 年给出的，用的正是第五节的归纳法；1760 年欧拉又把它推广成欧拉定理。1801 年高斯在《算术研究》里给出了排列证明，并把它放进同余的框架。「小定理」这个名字是为了和「费马大定理」（x<sup>n</sup> + y<sup>n</sup> = z<sup>n</sup> 没有正整数解）区分。</p>
+<div class="links">
+  <a href="../../../归档/2026/数学原理/内容/每周一页/第03周_取模运算与快速幂.html"><b>第 4 阶 · 第 3 周 取模与快速幂</b><small>本页算法的来源</small></a>
+  <a href="../../../归档/2026/数学原理/内容/每周一页/补充B3_欧拉函数与中国剩余定理.html"><b>补充 B3 · 欧拉函数与 CRT</b><small>推广：把 p 换成任意 n</small></a>
+  <a href="../../../归档/2026/数学原理/内容/每周一页/第13周_计数原理与杨辉三角.html"><b>第 4 阶 · 第 13 周 计数与杨辉三角</b><small>证法二的工具</small></a>
+  <a href="../../../归档/2026/大数分解/内容/index.html"><b>赛项 · 大数分解</b><small>素性检测与分解的实战</small></a>
+  <a href="index.html"><b>专题目录</b><small>下一个：I2 欧拉定理、I5 算术基本定理</small></a>
+</div>
+<p class="foot">内功 · 数学原理 · I1 费马小定理 · 答案不随页下发，做完交给老师</p>
+</main>
+</div>
+
+<script>
+/* ===== 记录与导出 ===== */
+var PAGE = { id: "I1", title: "费马小定理", project: "数学原理", planDate: "", durationMin: 90, kind: "专题" };
+var QUESTIONS = [{ id: "q1", type: "fill", maxScore: 10 }, { id: "q2", type: "fill", maxScore: 10 }, { id: "q3", type: "written", maxScore: 10 }, { id: "q4", type: "written", maxScore: 10 }, { id: "q5", type: "written", maxScore: 10 }, { id: "q6", type: "code", maxScore: 20 }];
+var $ = function (id) { return document.getElementById(id); };
+var started = Date.now(), active = 0, lastTick = Date.now(), qState = {};
+QUESTIONS.forEach(function (q) { qState[q.id] = { firstSeconds: null, seconds: 0, attempts: 0, hintUsed: false, focus: null }; });
+document.addEventListener("visibilitychange", function () { lastTick = Date.now(); });
+setInterval(function () { var now = Date.now(); if (!document.hidden) { active += now - lastTick; } lastTick = now; }, 1000);
+function qidOf(k) { return k ? k.replace(/(b|py|cpp)$/, "") : null; }
+document.body.addEventListener("input", function (e) { var id = qidOf(e.target.getAttribute("data-fill") || e.target.getAttribute("data-code")); if (id && qState[id]) { if (qState[id].firstSeconds === null) { qState[id].firstSeconds = Math.round((Date.now() - started) / 1000); } qState[id].attempts += 1; } });
+document.body.addEventListener("focusin", function (e) { var id = qidOf(e.target.getAttribute("data-fill") || e.target.getAttribute("data-code")); if (id && qState[id]) { qState[id].focus = Date.now(); } });
+document.body.addEventListener("focusout", function (e) { var id = qidOf(e.target.getAttribute("data-fill") || e.target.getAttribute("data-code")); if (id && qState[id] && qState[id].focus) { qState[id].seconds += Math.round((Date.now() - qState[id].focus) / 1000); qState[id].focus = null; } });
+document.body.addEventListener("click", function (e) { var d = e.target.closest("details.hint"); if (d && e.target.tagName === "SUMMARY") { var box = d.closest(".q"); var id = box ? box.getAttribute("data-q") : null; if (id && qState[id]) { qState[id].hintUsed = true; } } });
+function val(k) { var el = document.querySelector('[data-fill="' + k + '"],[data-code="' + k + '"]'); return el ? el.value : ""; }
+$("btn-export").addEventListener("click", function () {
+  var name = $("name").value.trim(), cls = $("cls").value.trim();
+  if (!name || !cls) { $("export-msg").textContent = "请先填班级和姓名。"; return; }
+  var now = new Date(), tz = -now.getTimezoneOffset(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + (tz >= 0 ? "+" : "-") + pad(Math.floor(Math.abs(tz) / 60)) + ":" + pad(Math.abs(tz) % 60); };
+  var qs = QUESTIONS.map(function (q) { var a = q.type === "code" ? [val(q.id + "py"), val(q.id + "cpp")].join("\n\n----- C++ -----\n\n") : (val(q.id) + (q.id === "q1" ? "\n" + val("q1b") : q.id === "q2" ? "\n" + val("q2b") : "")); var s = qState[q.id]; return { id: q.id, type: q.type, answer: a, correct: null, score: null, maxScore: q.maxScore, firstSeconds: s.firstSeconds, seconds: s.seconds, attempts: s.attempts, hintUsed: s.hintUsed }; });
+  var rec = { schema: "jiaoxue-xunlian/v1", page: { id: PAGE.id, title: PAGE.title, project: PAGE.project, planDate: PAGE.planDate, durationMin: PAGE.durationMin, kind: PAGE.kind }, student: { name: name, class: cls, id: "" }, session: { start: iso(new Date(started)), end: iso(now), totalSeconds: Math.round((now - started) / 1000), activeSeconds: Math.round(active / 1000) }, questions: qs, summary: { oneSentence: val("sum1"), unknown: val("sum2") }, client: { exportedAt: iso(now), version: "1" } };
+  var fname = "作答_" + PAGE.id + "_" + name.replace(/[\\/:*?"<>|\s]/g, "") + ".json";
+  var blob = new Blob([JSON.stringify(rec, null, 2)], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  $("export-msg").textContent = "已导出 " + fname + "，请确认在桌面。";
+});
+var hints = document.querySelectorAll("details.hint");
+$("btn-hints").addEventListener("click", function () { var open = Array.prototype.some.call(hints, function (d) { return !d.open; }); Array.prototype.forEach.call(hints, function (d) { d.open = open; }); this.textContent = open ? "收起全部提示" : "展开全部提示"; });
+$("btn-print").addEventListener("click", function () { window.print(); });
+var sideLinks = document.querySelectorAll(".side-nav a[data-nav]");
+if ("IntersectionObserver" in window && sideLinks.length) {
+  var sio = new IntersectionObserver(function (es) { Array.prototype.forEach.call(es, function (en) { if (!en.isIntersecting) { return; } var id = en.target.id; Array.prototype.forEach.call(sideLinks, function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === id); }); }); }, { rootMargin: "-10% 0px -80% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll("h2.sec[id]"), function (h) { sio.observe(h); });
+}
+
+/* ===== 工具 ===== */
+var NS = ["http", "//www.w3.org/2000/svg"].join(":"); // SVG 命名空间（协议名拆开写，避免被当成外部请求）
+function svgEl(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) { e.setAttribute(k, attrs[k]); } if (parent) { parent.appendChild(e); } return e; }
+function pm(a, e, m) { var r = 1, b = ((a % m) + m) % m; e = e; while (e > 0) { if (e % 2) { r = r * b % m; } b = b * b % m; e = Math.floor(e / 2); } return r; }
+function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+function order(a, p) { var x = a % p, d = 1; while (x !== 1) { x = x * a % p; d += 1; } return d; }
+function group(sel, attr, fn) { var bs = document.querySelectorAll(sel); Array.prototype.forEach.call(bs, function (b) { b.addEventListener("click", function () { Array.prototype.forEach.call(bs, function (x) { x.classList.toggle("on", x === b); }); fn(parseInt(b.getAttribute(attr), 10)); }); }); }
+function ringLayout(n, R, cx, cy) { var pts = []; for (var i = 0; i < n; i++) { var ang = -Math.PI / 2 + 2 * Math.PI * i / n; pts.push([cx + R * Math.cos(ang), cy + R * Math.sin(ang)]); } return pts; }
+
+/* ===== 演示 1：模 p 的环 ===== */
+(function () {
+  var p = 7, a = 3, k = 0, pos = 0, visited = {}, seats = [], pts;
+  function build() {
+    var svg = $("ring"); svg.innerHTML = ""; visited = {}; k = 0; pos = 0;
+    svgEl("circle", { cx: 150, cy: 150, r: 95, fill: "none", stroke: "#cfcab9", "stroke-dasharray": "4 4" }, svg);
+    pts = ringLayout(p, 95, 150, 150); seats = [];
+    for (var i = 0; i < p; i++) {
+      var c = svgEl("circle", { cx: pts[i][0], cy: pts[i][1], r: 16, "class": "seat" + (i === 0 ? " zero" : "") }, svg);
+      var t = svgEl("text", { x: pts[i][0], y: pts[i][1], "class": "lbl" }, svg); t.textContent = i; t.setAttribute("y", parseFloat(t.getAttribute("y")) + 4);
+      seats.push({ c: c, t: t });
+    }
+    $("ring-eq").innerHTML = "还没开始。"; $("ring-count").textContent = ""; $("ring-step").disabled = false;
+    $("ring-ex").innerHTML = "<b>说明：</b>红圈是 0。按「跳一步」，黄圈是当前落点，绿圈是走过的落点。数一数跳了几步回到 1：那一步数就是「a 的逆元」所在的位置。";
+  }
+  function step() {
+    var from = pos; pos = (pos + a) % p; k += 1;
+    seats.forEach(function (s, i) { s.c.setAttribute("class", "seat" + (i === 0 ? " zero" : "") + (visited[i] ? " hit" : "") + (i === pos ? " now" : "")); s.t.setAttribute("class", "lbl" + (visited[i] ? " hit" : "")); });
+    $("ring-eq").innerHTML = "第 " + k + " 步：" + from + " + " + a + " = " + (from + a) + (from + a >= p ? " = " + Math.floor((from + a) / p) + " × " + p + " + " + pos : "") + " → 落在 <span class='hl'>" + pos + "</span>，即 " + a + " × " + k + " ≡ " + pos + " (mod " + p + ")";
+    $("ring-ex").innerHTML = "<b>第 " + k + " 步：</b>从 " + from + " 起跳 " + a + " 格" + (from + a >= p ? "，越过 0 回到 " + pos : "，到 " + pos) + "。" + (pos === 1 ? " <b>落到 1 了：" + k + " 步 × " + a + " 格 ≡ 1，所以 " + k + " 是 " + a + " 的逆元。</b>" : pos === 0 ? " <b>回到 0：p 是质数时这只会在第 p 步发生（0 不可逆）。</b>" : "");
+    visited[pos] = true; $("ring-count").textContent = "已跳 " + k + " 步";
+    if (pos === 1 || (pos === 0 && k > 1)) { $("ring-step").disabled = true; }
+  }
+  $("ring-step").addEventListener("click", step); $("ring-all").addEventListener("click", function () { var guard = 0; while (!$("ring-step").disabled && guard++ < 200) { step(); } }); $("ring-reset").addEventListener("click", build);
+  group("#lab-ring button[data-p]", "data-p", function (v) { p = v; build(); }); group("#lab-ring button[data-a]", "data-a", function (v) { a = v; build(); });
+  build();
+})();
+
+/* ===== 演示 2：弦图 ===== */
+(function () {
+  var p = 7, a = 3, st = -1, chords = [], pts, dots = [], used = [];
+  function build() {
+    var svg = $("chord"); svg.innerHTML = ""; st = -1; chords = []; used = [];
+    svgEl("circle", { cx: 160, cy: 160, r: 125, fill: "none", stroke: "#cfcab9" }, svg);
+    pts = ringLayout(p - 1, 125, 160, 160); dots = [];
+    for (var i = 0; i < p - 1; i++) { svgEl("circle", { cx: pts[i][0], cy: pts[i][1], r: 14, "class": "seat", id: "cd" + (i + 1) }, svg); var t = svgEl("text", { x: pts[i][0], y: pts[i][1] + 4, "class": "lbl" }, svg); t.textContent = i + 1; dots.push(t); }
+    $("chord-eq").innerHTML = "还没开始。"; $("chord-count").textContent = ""; $("chord-step").disabled = false;
+    $("chord-ex").innerHTML = "<b>说明：</b>前 p−1 步每步画一条弦 x → a·x mod p；后 4 步把两行乘起来、比较、约掉阶乘。";
+  }
+  function step() {
+    var n = p - 1, total = n + 4; if (st >= total - 1) { return; } st += 1;
+    chords.forEach(function (c) { c.setAttribute("class", "chord"); });
+    if (st < n) {
+      var x = st + 1, r = a * x % p, line = svgEl("line", { x1: pts[x - 1][0], y1: pts[x - 1][1], x2: pts[r - 1][0], y2: pts[r - 1][1], "class": "chord now" }, $("chord")); chords.push(line);
+      dots.forEach(function (d, i) { d.setAttribute("class", "lbl" + (used.indexOf(i + 1) >= 0 ? " hit" : "")); }); used.push(r);
+      $("chord-eq").innerHTML = "x = " + x + "：" + a + " × " + x + " = " + a * x + " ≡ <span class='hl'>" + r + "</span> (mod " + p + ")";
+      $("chord-ex").innerHTML = "<b>第 " + (st + 1) + " 步：</b>" + x + " 乘 " + a + " 除以 " + p + " 余 " + r + "，画一条弦从 " + x + " 到 " + r + "。" + (used.slice(0, -1).indexOf(r) >= 0 ? "（重复了！p 不是质数时会发生）" : "" + r + " 这个点之前没有被连到过。");
+    } else if (st === n) {
+      dots.forEach(function (d) { d.setAttribute("class", "lbl hit"); }); chords.forEach(function (c) { c.setAttribute("class", "chord"); });
+      $("chord-eq").innerHTML = "p − 1 条弦，终点 1…p−1 每个恰好一次：是排列 → " + a + " × 1 · " + a + " × 2 ··· " + a + " × " + n + " ≡ 1 · 2 ··· " + n;
+      $("chord-ex").innerHTML = "<b>第 " + (n + 1) + " 步：</b>每个终点恰好一条弦连入：不重复靠消去律，不遗漏靠「终点数等于弦数」。所以两边乘积相等。";
+    } else if (st === n + 1) {
+      $("chord-eq").innerHTML = a + "<sup>" + n + "</sup> × " + n + "! ≡ " + n + "! (mod " + p + ")";
+      $("chord-ex").innerHTML = "<b>第 " + (n + 2) + " 步：</b>左边提出 " + n + " 个 " + a + "，右边是 " + n + "!。";
+    } else if (st === n + 2) {
+      $("chord-eq").innerHTML = "gcd(" + n + "!, " + p + ") = 1 → 约掉 " + n + "! → <span class='hl'>" + a + "<sup>" + n + "</sup> ≡ 1 (mod " + p + ")</span>";
+      $("chord-ex").innerHTML = "<b>第 " + (n + 3) + " 步：</b>" + n + "! 的因数全都小于 p，质数 p 一个也整除不了，由消去律两边约去。";
+    } else {
+      $("chord-eq").innerHTML = "费马小定理：对任何质数 p 和与 p 互质的 a，a<sup>p−1</sup> ≡ 1 (mod p)。";
+      $("chord-ex").innerHTML = "<b>第 " + (n + 4) + " 步：</b>换 p = 11、a = 2 再演示一遍；再试试把 p 换成合数（例如 6）会在第几步出问题——这就是页面不提供合数选项的原因。";
+      $("chord-step").disabled = true;
+    }
+    $("chord-count").textContent = "第 " + (st + 1) + " / " + total + " 步";
+  }
+  $("chord-step").addEventListener("click", step); $("chord-all").addEventListener("click", function () { while (st < p + 2) { step(); } }); $("chord-reset").addEventListener("click", build);
+  group("#lab-chord button[data-p]", "data-p", function (v) { p = v; build(); }); group("#lab-chord button[data-a]", "data-a", function (v) { a = v; build(); });
+  build();
+})();
+
+/* ===== 演示 3：杨辉三角 mod p ===== */
+(function () {
+  var p = 7, row = [1], n = 0, maxN = 8;
+  function build() { row = [1]; n = 0; maxN = p + 1; $("binom-gram").innerHTML = ""; $("binom-note").textContent = "红 = C(n,k) 是 " + p + " 的倍数"; $("binom-ex").innerHTML = "<b>说明：</b>按「下一行」逐行生成（每个数 = 上一行左右两数之和，再除以 p 取余）。前 p − 1 行里有红有白；到第 p 行，中间全红——这就是「C(p, k) ≡ 0」。"; $("binom-count").textContent = ""; $("binom-step").disabled = false; render(); }
+  function render() {
+    var g = $("binom-gram"); g.innerHTML = ""; var cells = [];
+    for (var r = 0; r <= n; r++) { var c = []; for (var k = 0; k <= r; k++) { var v = C(r, k) % p; var d = document.createElement("div"); d.className = "g" + (v === 0 ? " zero" : "") + (r === p && v !== 0 ? " one" : "") + (r === n ? " now" : ""); d.textContent = v; g.appendChild(d); c.push(d); } cells.push(c); }
+    $("binom-count").textContent = "已到第 " + n + " 行" + (n >= p ? "　第 p 行：" + rowText(p) : "");
+  }
+  function C(n, k) { var r = 1; for (var i = 0; i < k; i++) { r = r * (n - i) / (i + 1); } return r; }
+  function rowText(r) { var s = []; for (var k = 0; k <= r; k++) { s.push(C(r, k) % p); } return s.join(" "); }
+  $("binom-step").addEventListener("click", function () { if (n >= maxN) { this.disabled = true; return; } n += 1; render(); if (n === p) { $("binom-ex").innerHTML = "<b>第 " + p + " 行：</b>" + rowText(p) + "——两端是 1，中间全是 0（原值：" + (function () { var s = []; for (var k = 0; k <= p; k++) { s.push(C(p, k)); } return s.join(", "); })() + "），每个中间数都是 " + p + " 的倍数。"; } else if (n > p) { $("binom-ex").innerHTML = "<b>第 " + n + " 行：</b>过了第 p 行，红色不再连成一片；卢卡斯定理（E20）解释了它们的分布规律。"; } });
+  $("binom-reset").addEventListener("click", build);
+  group("#lab-binom button[data-p]", "data-p", function (v) { p = v; build(); });
+  build();
+})();
+
+/* ===== 演示 4：元素的阶 ===== */
+(function () {
+  var p = 7;
+  function build() {
+    var box = $("order-rows"); box.innerHTML = "";
+    for (var a = 1; a < p; a++) {
+      var seq = [], x = 1; for (var i = 0; i < p - 1; i++) { x = x * a % p; seq.push(x); } var d = order(a, p);
+      var div = document.createElement("div"); div.className = "bars";
+      div.innerHTML = "<span>a = " + a + "</span><span style='font-family:Consolas,monospace;font-size:13px'>" + seq.slice(0, d).join(" → ") + " → 1</span><span class='n'>阶 " + d + (d === p - 1 ? "（原根）" : " ｜ " + (p - 1) + " ÷ " + d + " = " + ((p - 1) / d)) + "</span>";
+      box.appendChild(div);
+    }
+    $("order-ex").innerHTML = "<b>说明：</b>阶恰好等于 p − 1 的元素叫<strong>原根</strong>。p = 7 时 3 和 5 是原根；所有阶 1、2、3、6 都整除 6，这正是拉格朗日定理：子群的阶整除群的阶。";
+  }
+  group("#lab-order button[data-p]", "data-p", function (v) { p = v; build(); }); build();
+})();
+
+/* ===== 演示 5：RSA ===== */
+(function () {
+  var m = 2, st = -1; var p = 3, q = 11, n = 33, phi = 20, e = 3, d = 7;
+  function build() { st = -1; $("rsa-eq").innerHTML = "还没开始。"; $("rsa-count").textContent = ""; $("rsa-step").disabled = false; $("rsa-ex").innerHTML = "<b>说明：</b>四步：建钥 → 加密 → 解密 → 为什么对。"; }
+  function step() {
+    if (st >= 3) { return; } st += 1; var c = pm(m, e, n), back = pm(c, d, n);
+    var S = [
+      ["n = p·q = 3 × 11 = 33；φ(n) = 2 × 10 = 20；e = 3 与 20 互质；d = 7（3 × 7 = 21 ≡ 1 mod 20）", "公钥 (n, e) = (33, 3) 公开；私钥 d = 7 保密。d 就是 e 模 φ(n) 的逆元。"],
+      ["c = m<sup>e</sup> mod n = " + m + "<sup>3</sup> mod 33 = " + (m * m * m) + " mod 33 = <span class='hl'>" + c + "</span>", "发送方只知道公钥，把明文 " + m + " 加密成 " + c + " 发出去。"],
+      ["m = c<sup>d</sup> mod n = " + c + "<sup>7</sup> mod 33 = <span class='hl'>" + back + "</span>", "接收方用私钥 7 把 " + c + " 解回 " + back + (back === m ? "，和原文一致。" : "。")],
+      ["c<sup>d</sup> = m<sup>ed</sup> = m<sup>1 + k·φ(n)</sup> ≡ m · (m<sup>φ(n)</sup>)<sup>k</sup> ≡ m · 1 = m　（k = " + ((e * d - 1) / phi) + "）", "为什么对：ed ≡ 1 (mod φ(n))，所以 ed = 1 + kφ(n)；由欧拉定理 m<sup>φ(n)</sup> ≡ 1。没有费马–欧拉这条线，RSA 解不回来。"]
+    ];
+    $("rsa-eq").innerHTML = S[st][0]; $("rsa-ex").innerHTML = "<b>第 " + (st + 1) + " 步：</b>" + S[st][1]; $("rsa-count").textContent = "第 " + (st + 1) + " / 4 步"; if (st >= 3) { $("rsa-step").disabled = true; }
+  }
+  $("rsa-step").addEventListener("click", step); $("rsa-reset").addEventListener("click", build); group("#lab-rsa button[data-m]", "data-m", function (v) { m = v; build(); }); build();
+})();
+
+/* ===== 演示 6：伪素数与卡迈克尔数 ===== */
+(function () {
+  var n = 341, st = -1, passed = [];
+  function build() { st = -1; passed = []; $("pseudo-eq").innerHTML = "还没开始。"; $("pseudo-count").textContent = ""; $("pseudo-step").disabled = false; $("pseudo-note").textContent = n === 341 ? "341 = 11 × 31（伪素数）" : "561 = 3 × 11 × 17（卡迈克尔数）"; $("pseudo-ex").innerHTML = "<b>说明：</b>每按一次，换一个底数 a（与 n 互质）检测。余数不是 1 → 识破为合数；一直是 1 → 被骗。"; }
+  function step() {
+    var a = st + 3; if (a > 20) { $("pseudo-step").disabled = true; return; } if (gcd(a, n) !== 1) { st += 1; return step(); } st += 1;
+    var r = pm(a, n - 1, n);
+    $("pseudo-eq").innerHTML = "a = " + a + "：" + a + "<sup>" + (n - 1) + "</sup> mod " + n + " = <span class='hl'>" + r + "</span>" + (r === 1 ? "　→ 通过检测（被骗）" : "　→ <b>识破：n 是合数</b>");
+    passed.push(a + ":" + r);
+    $("pseudo-ex").innerHTML = "<b>第 " + (st + 1) + " 次检测（底数 " + a + "）：</b>" + (r === 1 ? "余数是 1，费马检测认为 " + n + " 像质数。" : "余数 " + r + " ≠ 1，" + n + " 一定是合数。") + (n === 561 && a >= 20 ? "　底数 2 到 20 全部通过：卡迈克尔数骗过了所有这些底数，费马检测对它无能为力。" : "");
+    $("pseudo-count").textContent = "已测底数：" + passed.map(function (s) { return s.split(":")[0] + (s.split(":")[1] === "1" ? "✓" : "✗"); }).join(" ");
+    if (r !== 1) { $("pseudo-step").disabled = true; }
+  }
+  $("pseudo-step").addEventListener("click", step); $("pseudo-all").addEventListener("click", function () { var g = 0; while (!$("pseudo-step").disabled && g++ < 40) { step(); } }); $("pseudo-reset").addEventListener("click", build);
+  group("#lab-pseudo button[data-n]", "data-n", function (v) { n = v; build(); }); build();
+})();
+</script>
+</body>
+</html>
