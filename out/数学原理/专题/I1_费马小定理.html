@@ -196,13 +196,26 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .route button.on .n{background:var(--acc);border-color:var(--acc);color:#fff;}
 .keyline{font-size:15px;line-height:1.9;color:var(--ink);}
 .keyline .big{font-size:17px;}
-.iso-t{font-family:Consolas,monospace;font-size:13px;fill:#1f2733;}
+.iso-t{font-family:Consolas,monospace;font-size:13px;fill:#1f2733;user-select:none;}
 .iso-t.hot{fill:#ffffff;font-weight:700;}
 .iso-t.now{fill:#c2410c;font-weight:700;}
-.iso-t.dim{fill:#8b97a8;}
+.iso-t.blue{fill:#1d4ed8;font-weight:700;}
+.iso-t.dim{fill:#7a8799;}
 .iso-t.ok{fill:#15803d;font-weight:700;}
 .iso-t.bad{fill:#dc2626;font-weight:700;}
-.iso-pill{font-size:13px;fill:#ffffff;font-weight:700;}
+.iso-pill{font-size:12.5px;fill:#ffffff;font-weight:700;user-select:none;}
+.iso-pill.sm{font-size:11px;}
+.iso-hit{cursor:pointer;transition:opacity .15s ease;}
+.iso-hit:hover{filter:brightness(.97);}
+.iso-draw{stroke-dasharray:100;stroke-dashoffset:100;animation:isoDraw .38s ease-out forwards;}
+@keyframes isoDraw{to{stroke-dashoffset:0;}}
+.iso-tip{margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);font-size:12.5px;line-height:1.5;text-align:center;max-width:92%;transition:background .15s,border-color .15s,color .15s;}
+.iso-tip.hot{background:var(--accsoft);border-color:#fed7aa;color:var(--ink);}
+.iso-tip b{color:var(--acc-ink);}
+.cv-btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:7px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;}
+.cv-btn:hover{border-color:var(--acc);color:var(--acc-ink);}
+.cv-btn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;}
+.cv-sep{width:1px;height:16px;background:var(--line);margin:0 2px;}
 .iso-cap{margin-top:10px;font-size:12.5px;color:var(--mut);}
 
 .timeline{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 18px 12px;}
@@ -230,7 +243,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 
 @media (max-width:1180px){.stage-grid{grid-template-columns:1fr;} .rail{flex-direction:row;} .rail .card{flex:1 1 0;min-width:0;} .search{width:150px;} .who{display:none;}}
 @media (max-width:900px){.app{height:auto;min-height:0;} .app-body{grid-template-columns:1fr;} .side{border-right:0;border-bottom:1px solid var(--line);} .main{overflow:visible;} .canvas{min-height:420px;} .tl-st{display:none;} .rail{flex-direction:column;} .tabs{display:none;}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;} .iso-draw{animation:none;stroke-dashoffset:0;}}
 @media print{.app{display:none!important;} #src{display:block!important;} #src .content{display:block;max-width:none;padding:0;} body{background:#fff;color:#111;font-size:12.5px;} .sec{color:#000;} .q,.box,.story{break-inside:avoid;border-color:#bbb;background:#fff;} .q textarea,.q input{border-color:#999;color:#111;background:#fff;}}
 
 </style>
@@ -632,6 +645,26 @@ function homeWraps() {
     if (w.__mark && w.__mark.parentNode) { w.__mark.parentNode.insertBefore(w, w.__mark); } else { $("src").appendChild(w); }
   });
 }
+var playTimer = null;
+function stopPlay() {
+  if (playTimer) { clearInterval(playTimer); playTimer = null; }
+  var b = $("btn-play");
+  if (b) { b.classList.remove("on"); b.textContent = "▶ 播放"; }
+}
+function togglePlay() {
+  var L = LESSONS[S.li];
+  if (!L || !L.demo) { return; }
+  if (playTimer) { stopPlay(); return; }
+  if (S.si >= L.steps.length - 1) { S.si = 0; render(); }
+  var b = $("btn-play");
+  if (b) { b.classList.add("on"); b.textContent = "⏸ 暂停"; }
+  playTimer = setInterval(function () {
+    var cur = LESSONS[S.li];
+    if (!cur || !cur.demo || S.tab === "progress") { stopPlay(); return; }
+    if (S.si < cur.steps.length - 1) { S.si += 1; render(); }
+    else { stopPlay(); }
+  }, 1150);
+}
 function renderParams(L) {
   var box = $("cv-params"); box.innerHTML = "";
   if (!L.demo) { return; }
@@ -639,9 +672,20 @@ function renderParams(L) {
     var lab = document.createElement("label"); lab.textContent = p.name + " ";
     var sel = document.createElement("select");
     p.values.forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; if (L.params[p.key] === v) { o.selected = true; } sel.appendChild(o); });
-    sel.addEventListener("change", function () { L.params[p.key] = parseInt(this.value, 10); buildDemo(L); S.si = 0; render(); });
+    sel.addEventListener("change", function () { stopPlay(); L.params[p.key] = parseInt(this.value, 10); buildDemo(L); S.si = 0; render(); });
     lab.appendChild(sel); box.appendChild(lab);
   });
+  var sep = document.createElement("span"); sep.className = "cv-sep"; box.appendChild(sep);
+  var bp = document.createElement("button"); bp.type = "button"; bp.id = "btn-play";
+  bp.className = "cv-btn" + (playTimer ? " on" : "");
+  bp.textContent = playTimer ? "⏸ 暂停" : "▶ 播放";
+  bp.title = "自动逐步播放（空格键）";
+  bp.addEventListener("click", togglePlay);
+  box.appendChild(bp);
+  var br = document.createElement("button"); br.type = "button"; br.id = "btn-reset"; br.className = "cv-btn";
+  br.textContent = "↺ 重头";
+  br.addEventListener("click", function () { stopPlay(); go(L.idx, 0); });
+  box.appendChild(br);
 }
 function renderCode(L, st) {
   var tabs = $("code-tabs"); tabs.innerHTML = "";
@@ -694,7 +738,7 @@ function renderRail(L, st) {
     L.steps.forEach(function (x, i) {
       var b = document.createElement("button"); b.type = "button"; b.className = i === S.si ? "on" : "";
       b.innerHTML = '<span class="n">' + (i + 1) + "</span><span>" + esc(x.t) + "</span>";
-      b.addEventListener("click", function () { go(L.idx, i); });
+      b.addEventListener("click", function () { stopPlay(); go(L.idx, i); });
       route.appendChild(b);
     });
   }
@@ -707,7 +751,7 @@ function renderTimeline(L) {
     b.className = "tl-col" + (i === S.si ? " on" : "") + (i < S.si ? " done" : "");
     b.innerHTML = '<span class="tl-dot">' + (i + 1) + '</span><span class="tl-st">' + esc(x.t) + "</span>";
     b.title = x.t;
-    b.addEventListener("click", function () { go(L.idx, i); });
+    b.addEventListener("click", function () { stopPlay(); go(L.idx, i); });
     box.appendChild(b);
   });
 }
@@ -734,6 +778,7 @@ function fromHash() {
   return L ? L.idx : -1;
 }
 function go(li, si) {
+  if (li !== S.li) { stopPlay(); }
   S.li = li; S.si = si;
   S.open[LESSONS[li].ch] = true;
   if (S.tab !== "progress") {
@@ -789,6 +834,7 @@ function load() { try { S.done = JSON.parse(localStorage.getItem(KEY) || "{}") |
 
 /* ===== 标签页 ===== */
 function setTab(t, keep) {
+  if (t === "progress") { stopPlay(); }
   S.tab = t;
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); });
   var learn = (t === "learn" || t === "practice");
@@ -838,28 +884,78 @@ function circleDots(svg, pts, labels, cls) { for (var i = 0; i < pts.length; i++
       cpp: ["int pos = 0;", "for (int k = 1; k < p; k++) {", "    pos = (pos + a) % p;", "    if (pos == 1) break;", "}", "cout << k << endl;"] } };
   }
   function drawRing(v, p, a, k) {
-    var s = isoSvg(v, 900, 700), R = 3.1, r = 0.62, d = (R + r) * 0.7071;
-    var g = isoFrame(s, [[d, -d, 1.1], [-d, d, 1.1], [d, d, 0], [-d, -d, 0]], 800);
-    var pos = 0, from = 0, seen = {};
-    for (var i = 0; i < k; i++) { from = pos; pos = (pos + a) % p; seen[pos] = true; }
+    var s = isoSvg(v, 900, 700), R = 3.2, r = p > 9 ? 0.54 : 0.62, ang0 = -3 * Math.PI / 4;
+    var bounds = [];
+    for (var b0 = 0; b0 < p; b0++) {
+      var ba = ang0 + 2 * Math.PI * b0 / p, bx = R * Math.cos(ba), by = R * Math.sin(ba);
+      bounds.push([bx - r, by - r, 0], [bx + r, by + r, 0], [bx - r, by + r, 1.5], [bx + r, by - r, 1.5]);
+    }
+    var g = isoFrame(s, bounds, 800, 44, 44);
+    var pos = 0, from = 0, seen = {}, firstStep = { 0: 0 }, hops = [];
+    for (var i = 1; i <= k; i++) {
+      from = pos; pos = (pos + a) % p; seen[pos] = true;
+      if (firstStep[pos] === undefined) { firstStep[pos] = i; }
+      hops.push({ from: from, to: pos, step: i });
+    }
     var c0 = ip(0, 0, 0);
     svgEl("ellipse", { cx: c0[0], cy: c0[1], rx: R * ISO.w * 0.7071, ry: R * ISO.h * 0.7071, fill: "none", stroke: "#d7dde6", "stroke-dasharray": "4 5" }, g);
+    var tip = isoTip(v, "提示：悬停任意圆盘查看算式；点击已走过的圆盘直接跳到该步");
     var arr = [];
-    for (var j = 0; j < p; j++) { var an = -Math.PI / 2 + 2 * Math.PI * j / p; arr.push([j, R * Math.cos(an), R * Math.sin(an)]); }
+    for (var j = 0; j < p; j++) { var an = ang0 + 2 * Math.PI * j / p; arr.push([j, R * Math.cos(an), R * Math.sin(an)]); }
     arr.sort(function (u, w) { return (u[1] + u[2]) - (w[1] + w[2]); });
     arr.forEach(function (it) {
-      var j = it[0], cur = (k > 0 && j === pos), hit = !!seen[j], zero = (j === 0);
-      isoDisc(g, it[1], it[2], r, 0, cur ? 0.66 : 0.3, {
-        top: cur ? "#ea580c" : (hit ? "#fed7aa" : "#ffffff"),
-        side: cur ? "#c2410c" : (hit ? "#f9b28a" : "#c7d2e0"),
-        stroke: zero ? "#dc2626" : (cur ? "#c2410c" : "#94a3b8"), sw: zero ? 2.5 : 1,
-        label: j, tcls: cur ? "hot" : "" });
+      var j = it[0], cur = (k > 0 && j === pos), isFrom = (k > 0 && j === from && from !== pos), hit = !!seen[j], zero = (j === 0);
+      var h = cur ? 0.64 : (isFrom ? 0.42 : 0.28);
+      var disc = isoDisc(g, it[1], it[2], r, 0, h, {
+        cls: firstStep[j] !== undefined ? "iso-hit" : "iso-node",
+        top: cur ? "#ea580c" : (isFrom ? "#eff6ff" : (hit ? "#fed7aa" : "#ffffff")),
+        side: cur ? "#c2410c" : (isFrom ? "#93c5fd" : (hit ? "#f9b28a" : "#c7d2e0")),
+        stroke: cur ? "#c2410c" : (isFrom ? "#2563eb" : (zero ? "#dc2626" : "#94a3b8")),
+        sw: (zero || cur || isFrom) ? 2.2 : 1,
+        label: j, tcls: cur ? "hot" : (isFrom ? "blue" : "") });
+      disc.addEventListener("mouseenter", function () {
+        if (firstStep[j] !== undefined) {
+          tip.show("位置 <b>" + j + "</b>：第 " + firstStep[j] + " 步到达（" + a + " × " + firstStep[j] + " ≡ " + j + " mod " + p + "）" + (j === 1 ? " · <b>" + firstStep[j] + " 是 " + a + " 的逆元</b>" : "") + " — 点击跳至第 " + (firstStep[j] + 1) + " 步");
+        } else {
+          tip.show("位置 <b>" + j + "</b>：前 " + k + " 步尚未到达");
+        }
+      });
+      disc.addEventListener("mouseleave", function () { tip.reset(); });
+      if (firstStep[j] !== undefined) {
+        disc.addEventListener("click", function () { stopPlay(); go(S.li, firstStep[j]); });
+      }
     });
-    if (k > 0) {
-      var a0 = -Math.PI / 2 + 2 * Math.PI * from / p, a1 = a0 + 2 * Math.PI * a / p, arc = [];
-      for (var t = 0; t <= 24; t++) { var an2 = a0 + (a1 - a0) * t / 24; arc.push(ip(R * Math.cos(an2), R * Math.sin(an2), 1.0)); }
-      svgEl("polyline", { points: pts(arc), fill: "none", stroke: "#ea580c", "stroke-width": 2.6, "stroke-linecap": "round", "marker-end": "url(#iso-ar)" }, g);
-    }
+    // 连线层画在圆盘之上：历史虚线弧 + 当前实线抛物拱弧
+    var gArc = svgEl("g", { "pointer-events": "none" }, g);
+    hops.forEach(function (hp, idx) {
+      var isNow = idx === hops.length - 1;
+      var a0 = ang0 + 2 * Math.PI * hp.from / p, a1 = a0 + 2 * Math.PI * a / p;
+      var h0 = isNow ? 0.44 : 0.30, h1 = isNow ? 0.68 : 0.30;
+      var lift = isNow ? 0.92 : 0.42;
+      var d = "", mid = null, N = 28;
+      // 起止从圆盘顶面出发，沿环弧精准停在终点顶面边缘外侧
+      var trim0 = 0.07, trim1 = 0.935;
+      for (var t = 0; t <= N; t++) {
+        var frac = t / N, u = trim0 + (trim1 - trim0) * frac;
+        var ang = a0 + (a1 - a0) * u;
+        var z = h0 * (1 - frac) + (h1 + 0.04) * frac + 4 * frac * (1 - frac) * lift;
+        var q = ip(R * Math.cos(ang), R * Math.sin(ang), z);
+        if (t === 14) { mid = q; }
+        d += (t === 0 ? "M" : " L") + q[0].toFixed(1) + "," + q[1].toFixed(1);
+      }
+      var attrs = {
+        d: d, fill: "none",
+        stroke: isNow ? "#ea580c" : "#f59e0b",
+        "stroke-width": isNow ? 2.8 : 1.5,
+        "stroke-linecap": "round",
+        opacity: isNow ? 1 : 0.42,
+        "marker-end": isNow ? "url(#iso-ar)" : "url(#iso-ar-dim)"
+      };
+      if (!isNow) { attrs["stroke-dasharray"] = "5 4"; }
+      else { attrs["class"] = "iso-draw"; attrs.pathLength = "100"; }
+      svgEl("path", attrs, gArc);
+      if (isNow && mid) { isoPill(gArc, mid[0], mid[1] - 18, "+" + a, { sm: true, bg: "#ea580c" }); }
+    });
   }
   AlgoPlayer.mount({ el: "pl-ring", title: "演示 1 · 模 p 的世界是一个环：乘法就是一步一步跳", params: [{ key: "p", name: "质数 p", values: [7, 11] }, { key: "a", name: "每步跳 a 格", values: [2, 3, 5], def: 3 }], build: build });
 })();
@@ -885,25 +981,135 @@ function circleDots(svg, pts, labels, cls) { for (var i = 0; i < pts.length; i++
       cpp: ["set<int> seen;", "for (int x = 1; x < p; x++) {", "    int r = a * x % p;", "    // r 不在 seen 中", "    seen.insert(r);", "}", "// 两行乘积相等", "// 约去 (p-1)!", "cout << power_mod(a, p - 1, p) << endl;  // 1"] } };
   }
   function drawChord(v, p, a, st) {
-    var n = p - 1, s = isoSvg(v, 900, 700), R = 3.3, r = 0.5, d = (R + r) * 0.7071;
-    var g = isoFrame(s, [[d, -d, 0.5], [-d, d, 0.5], [d, d, 0], [-d, -d, 0], [0, 0, 1.8]], 800);
-    var c0 = ip(0, 0, 0), P = [];
-    svgEl("ellipse", { cx: c0[0], cy: c0[1], rx: R * ISO.w * 0.7071, ry: R * ISO.h * 0.7071, fill: "none", stroke: "#d7dde6" }, g);
-    for (var j = 0; j < n; j++) { var an = -Math.PI / 2 + 2 * Math.PI * j / n; P.push([R * Math.cos(an), R * Math.sin(an)]); }
-    var cnt = Math.min(st + 1, n);
-    for (var x = 1; x <= cnt; x++) {
-      var rr = a * x % p, now = (x === cnt && st < n);
-      var A = ip(P[x - 1][0], P[x - 1][1], 0.34), B = ip(P[rr - 1][0], P[rr - 1][1], 0.34);
-      svgEl("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: now ? "#ea580c" : "#b6c2d2", "stroke-width": now ? 2.8 : 1.5, "stroke-linecap": "round" }, g);
+    var n = p - 1, s = isoSvg(v, 900, 700), R = 3.35, r = n > 8 ? 0.46 : 0.54, ang0 = -3 * Math.PI / 4;
+    var P = [], bounds = [];
+    for (var j = 0; j < n; j++) {
+      var an = ang0 + 2 * Math.PI * j / n, px = R * Math.cos(an), py = R * Math.sin(an);
+      P.push([px, py]);
+      bounds.push([px - r, py - r, 0], [px + r, py + r, 0], [px - r, py + r, 1.3], [px + r, py - r, 1.3]);
     }
+    bounds.push([0, 0, 1.55]);
+    var g = isoFrame(s, bounds, 800, 44, 44);
+    var c0 = ip(0, 0, 0);
+    svgEl("ellipse", { cx: c0[0], cy: c0[1], rx: R * ISO.w * 0.7071, ry: R * ISO.h * 0.7071, fill: "none", stroke: "#d7dde6", "stroke-dasharray": "4 5" }, g);
+    var tip = isoTip(v, "提示：悬停圆盘或弦线高亮该条映射 x → a·x mod p；点击圆盘直接跳到对应步骤");
+    var cnt = Math.min(st + 1, n), curX = st < n ? cnt : -1, curR = curX > 0 ? (a * curX % p) : -1;
+    var discMap = {}, chordEls = [];
+
+    // 1. 先按画家顺序画圆盘
     var arr = [];
-    for (var q = 0; q < n; q++) { arr.push([q, P[q][0], P[q][1]]); }
+    for (var q = 0; q < n; q++) { arr.push([q + 1, P[q][0], P[q][1]]); }
     arr.sort(function (u, w) { return (u[1] + u[2]) - (w[1] + w[2]); });
     arr.forEach(function (it) {
-      var hit = st >= n;
-      isoDisc(g, it[1], it[2], r, 0, 0.26, { top: hit ? "#fed7aa" : "#ffffff", side: hit ? "#f9b28a" : "#c7d2e0", label: it[0] + 1, tcls: "" });
+      var num = it[0], isStart = (num === curX), isEnd = (num === curR), allHit = (st >= n);
+      var h = isEnd ? 0.52 : (isStart ? 0.38 : 0.26);
+      var disc = isoDisc(g, it[1], it[2], r, 0, h, {
+        cls: "iso-hit",
+        top: allHit ? "#fed7aa" : (isEnd ? "#ea580c" : (isStart ? "#eff6ff" : "#ffffff")),
+        side: allHit ? "#f9b28a" : (isEnd ? "#c2410c" : (isStart ? "#93c5fd" : "#c7d2e0")),
+        stroke: allHit ? "#ea580c" : (isEnd ? "#c2410c" : (isStart ? "#2563eb" : "#94a3b8")),
+        sw: (isStart || isEnd) ? 2.2 : 1,
+        label: num, tcls: isEnd ? "hot" : (isStart ? "blue" : "") });
+      discMap[num] = disc;
     });
-    if (st >= n + 1) { var c1 = ip(0, 0, 1.3); isoPill(g, c1[0], c1[1], a + "^(p-1) = 1"); }
+
+    // 2. 再在圆盘上方专设连线层，避免穿模和遮挡
+    var gLines = svgEl("g", {}, g);
+    var gHot = svgEl("g", { "pointer-events": "none" }, g);
+    for (var x = 1; x <= cnt; x++) {
+      var rr = a * x % p, isNow = (x === cnt && st < n);
+      var z0 = (x === curX ? 0.40 : (x === curR ? 0.54 : 0.28));
+      var z1 = (rr === curR ? 0.54 : (rr === curX ? 0.40 : 0.28));
+      var res;
+      if (x === rr) {
+        // 不动点自环（以防任意参数）
+        var sp = P[x - 1], dlen = Math.sqrt(sp[0] * sp[0] + sp[1] * sp[1]) || 1;
+        var ox = sp[0] / dlen * r * 1.15, oy = sp[1] / dlen * r * 1.15;
+        res = isoArc3D(gLines, [sp[0] + ox * 0.5, sp[1] + oy * 0.5, z0 + 0.05], [sp[0] + oy * 0.5, sp[1] - ox * 0.5, z0 + 0.05], 0.9, 0.7, {
+          stroke: isNow ? "#ea580c" : "#94a3b8", sw: isNow ? 2.8 : 1.6, marker: isNow ? "iso-ar" : "iso-ar-dim", anim: isNow, cls: isNow ? "iso-draw" : ""
+        });
+      } else {
+        var ed = discEdge(P[x - 1], P[rr - 1], r, z0, z1);
+        // 统一右手侧微弯 0.36，使 x->r 与 r->x 自然分成双轨不重合
+        var bend = Math.min(0.45, ed.len * 0.12);
+        var lift = isNow ? 0.72 : (st >= n ? 0.44 : 0.38);
+        res = isoArc3D(gLines, ed.a, ed.b, lift, bend, {
+          stroke: isNow ? "#ea580c" : (st >= n ? "#f97316" : "#94a3b8"),
+          sw: isNow ? 2.8 : (st >= n ? 1.9 : 1.5),
+          opacity: isNow ? 1 : (st >= n ? 0.72 : 0.58),
+          marker: isNow ? "iso-ar" : (st >= n ? "iso-ar" : "iso-ar-dim"),
+          anim: isNow, cls: isNow ? "iso-draw" : ""
+        });
+      }
+      // 透明宽热区，方便鼠标悬停某条弦
+      var hit = svgEl("path", { d: res.el.getAttribute("d"), fill: "none", stroke: "transparent", "stroke-width": 14, "class": "iso-hit" }, gLines);
+      // 计算胶囊安全放置点：若中点离起止圆盘过近（如相邻两点），向圆环内侧推开，避免压住圆柱和箭头
+      var pillPt = res.mid ? [res.mid[0], res.mid[1] - 16] : null;
+      if (pillPt) {
+        var pEnd = ip(P[rr - 1][0], P[rr - 1][1], z1);
+        var pSt = ip(P[x - 1][0], P[x - 1][1], z0);
+        var dEnd = Math.hypot(pillPt[0] - pEnd[0], pillPt[1] - pEnd[1]);
+        var dSt = Math.hypot(pillPt[0] - pSt[0], pillPt[1] - pSt[1]);
+        if (dEnd < 68 || dSt < 68) {
+          var toCx = c0[0] - res.mid[0], toCy = c0[1] - res.mid[1], toLen = Math.hypot(toCx, toCy) || 1;
+          pillPt = [res.mid[0] + toCx / toLen * 56, res.mid[1] + toCy / toLen * 36];
+        }
+      }
+      chordEls.push({ x: x, r: rr, el: res.el, hit: hit, mid: res.mid, pill: pillPt, isNow: isNow });
+      if (isNow && pillPt) {
+        isoPill(gHot, pillPt[0], pillPt[1], x + " × " + a + " → " + rr, { sm: true, bg: "#ea580c" });
+      }
+    }
+
+    // 悬停高亮与点击跳步交互
+    var hoverLayer = svgEl("g", { "pointer-events": "none" }, g);
+    function focusX(x) {
+      hoverLayer.innerHTML = "";
+      gHot.setAttribute("opacity", "0.12");
+      var rr = a * x % p, qv = Math.floor(a * x / p);
+      tip.show("映射：<b>" + x + " × " + a + " = " + (a * x) + " = " + qv + " × " + p + " + " + rr + "</b> ⇒ " + x + " → <b>" + rr + "</b>（点击跳至第 " + x + " 步）");
+      chordEls.forEach(function (c) {
+        c.el.setAttribute("opacity", c.x === x ? "1" : "0.14");
+        if (c.x === x) {
+          c.el.setAttribute("stroke", "#2563eb");
+          c.el.setAttribute("stroke-width", "3.2");
+          c.el.setAttribute("marker-end", "url(#iso-ar-blue)");
+          if (c.pill) { isoPill(hoverLayer, c.pill[0], c.pill[1], x + " × " + a + " → " + rr, { sm: true, bg: "#2563eb" }); }
+        }
+      });
+      if (x > cnt) {
+        var ed2 = discEdge(P[x - 1], P[rr - 1], r, 0.30, 0.30);
+        var tmp = isoArc3D(hoverLayer, ed2.a, ed2.b, 0.75, Math.min(0.45, ed2.len * 0.12), { stroke: "#2563eb", sw: 2.6, dash: "6 4", marker: "iso-ar-blue" });
+        if (tmp.mid) { isoPill(hoverLayer, tmp.mid[0], tmp.mid[1] - 16, x + " × " + a + " → " + rr + "（预告）", { sm: true, bg: "#2563eb" }); }
+      }
+    }
+    function blurAll() {
+      hoverLayer.innerHTML = "";
+      gHot.setAttribute("opacity", "1");
+      tip.reset();
+      chordEls.forEach(function (c) {
+        c.el.setAttribute("stroke", c.isNow ? "#ea580c" : (st >= n ? "#f97316" : "#94a3b8"));
+        c.el.setAttribute("stroke-width", c.isNow ? "2.8" : (st >= n ? "1.9" : "1.5"));
+        c.el.setAttribute("opacity", c.isNow ? "1" : (st >= n ? "0.72" : "0.58"));
+        c.el.setAttribute("marker-end", c.isNow ? "url(#iso-ar)" : (st >= n ? "url(#iso-ar)" : "url(#iso-ar-dim)"));
+      });
+    }
+    Object.keys(discMap).forEach(function (kstr) {
+      var num = parseInt(kstr, 10), el = discMap[num];
+      el.addEventListener("mouseenter", function () { focusX(num); });
+      el.addEventListener("mouseleave", blurAll);
+      el.addEventListener("click", function () { stopPlay(); go(S.li, num - 1); });
+    });
+    chordEls.forEach(function (c) {
+      c.hit.addEventListener("mouseenter", function () { focusX(c.x); });
+      c.hit.addEventListener("mouseleave", blurAll);
+      c.hit.addEventListener("click", function () { stopPlay(); go(S.li, c.x - 1); });
+    });
+
+    if (st >= n + 1) {
+      var c1 = ip(0, 0, 1.38);
+      isoPill(gHot, c1[0], c1[1], a + "^(" + n + ") ≡ 1 (mod " + p + ")", { bg: "#1f2733" });
+    }
   }
   AlgoPlayer.mount({ el: "pl-chord", title: "演示 2 · 为什么成立：乘 a 取余后还是那几个数", params: [{ key: "p", name: "质数 p", values: [7, 11] }, { key: "a", name: "a", values: [2, 3, 5], def: 3 }], build: build });
 })();
@@ -927,21 +1133,65 @@ function circleDots(svg, pts, labels, cls) { for (var i = 0; i < pts.length; i++
       cpp: ["vector<int> row = {1};", "for (int n = 1; n <= p + 1; n++) {", "    vector<int> nxt(n + 1, 1);", "    for (int k = 1; k < n; k++) nxt[k] = (row[k - 1] + row[k]) % p;", "    row = nxt;", "}"] } };
   }
   function drawBinom(v, p, n) {
-    var s = isoSvg(v, 900, 700), items = [], tiles = [], N = p + 1;
-    for (var r0 = 0; r0 <= N; r0++) { for (var k0 = 0; k0 <= r0; k0++) { items.push([k0 - r0 / 2, r0, 0.5]); } }
-    var g = isoFrame(s, items, 800);
-    for (var r = 0; r <= N; r++) { for (var k = 0; k <= r; k++) { tiles.push({ r: r, x: k - r / 2, y: r, val: r <= n ? C(r, k) % p : null }); } }
+    var s = isoSvg(v, 900, 700), items = [], tiles = [], tileMap = {}, N = p + 1;
+    for (var r0 = 0; r0 <= N; r0++) {
+      for (var k0 = 0; k0 <= r0; k0++) {
+        var cx0 = k0 - r0 / 2;
+        items.push([cx0 - 0.45, r0 - 0.45, 0], [cx0 + 0.45, r0 + 0.45, 0], [cx0 - 0.45, r0 - 0.45, 0.7], [cx0 + 0.45, r0 + 0.45, 0.7]);
+      }
+    }
+    var g = isoFrame(s, items, 800, 36, 36);
+    var tip = isoTip(v, "红 = 是 " + p + " 的倍数　灰 = 还没算到　｜　悬停任意格子看「上一行两数相加」，点击跳至该行");
+    for (var r = 0; r <= N; r++) {
+      for (var k = 0; k <= r; k++) {
+        var obj = { r: r, k: k, x: k - r / 2, y: r, val: r <= n ? C(r, k) % p : null, raw: C(r, k) };
+        tiles.push(obj);
+        tileMap[r + "," + k] = obj;
+      }
+    }
     tiles.sort(function (u, w) { return (u.x + u.y) - (w.x + w.y) || u.y - w.y; });
+    var gLink = svgEl("g", { "pointer-events": "none" }, g);
+    function showParents(t, isHover) {
+      gLink.innerHTML = "";
+      if (!t || t.val === null || t.r < 2 || t.k <= 0 || t.k >= t.r) { return; }
+      var L = tileMap[(t.r - 1) + "," + (t.k - 1)], R = tileMap[(t.r - 1) + "," + t.k];
+      if (!L || !R) { return; }
+      var hC = (t.r === n ? 0.52 : 0.26), hP = ((t.r - 1) === n ? 0.52 : 0.26);
+      var col = isHover ? "#2563eb" : "#ea580c", mk = isHover ? "iso-ar-blue" : "iso-ar";
+      isoArc3D(gLink, [L.x, L.y + 0.18, hP + 0.04], [t.x - 0.14, t.y - 0.24, hC + 0.06], 0.42, 0, { stroke: col, sw: 2.2, marker: mk, anim: !isHover, cls: !isHover ? "iso-draw" : "" });
+      isoArc3D(gLink, [R.x, R.y + 0.18, hP + 0.04], [t.x + 0.14, t.y - 0.24, hC + 0.06], 0.42, 0, { stroke: col, sw: 2.2, marker: mk, anim: !isHover, cls: !isHover ? "iso-draw" : "" });
+    }
     tiles.forEach(function (t) {
       var fu = t.val === null, zero = !fu && t.val === 0, now = (t.r === n);
-      isoBox(g, t.x - 0.42, t.y - 0.42, 0.84, 0.84, now ? 0.5 : (fu ? 0.12 : 0.24), 0, {
+      var box = isoBox(g, t.x - 0.42, t.y - 0.42, 0.84, 0.84, now ? 0.5 : (fu ? 0.12 : 0.24), 0, {
+        cls: "iso-hit",
         top: fu ? "#f1f4f8" : (zero ? "#fff1f1" : (now ? "#ffe3d1" : "#ffffff")),
         left: fu ? "#e3e8ef" : (zero ? "#f3c1c1" : (now ? "#f9b28a" : "#c7d2e0")),
         right: fu ? "#d5dce6" : (zero ? "#e9a9a9" : (now ? "#f08a54" : "#aebccd")),
         stroke: fu ? "#d5dce6" : (zero ? "#dc2626" : (now ? "#ea580c" : "#94a3b8")),
         label: fu ? "" : t.val, tcls: zero ? "bad" : "" });
+      box.addEventListener("mouseenter", function () {
+        if (fu) {
+          tip.show("第 " + t.r + " 行第 " + t.k + " 格（尚未展开）— 点击跳至第 " + t.r + " 行");
+          gLink.innerHTML = "";
+        } else if (t.r >= 2 && t.k > 0 && t.k < t.r) {
+          var L = tileMap[(t.r - 1) + "," + (t.k - 1)], R = tileMap[(t.r - 1) + "," + t.k];
+          tip.show("C(" + t.r + ", " + t.k + ") = " + t.raw + "：上行 <b>" + L.val + " + " + R.val + " ≡ " + t.val + "</b> (mod " + p + ")" + (t.val === 0 ? " · <b>被 " + p + " 整除</b>" : ""));
+          showParents(t, true);
+        } else {
+          tip.show("C(" + t.r + ", " + t.k + ") = 1（边缘恒为 1）");
+          gLink.innerHTML = "";
+        }
+      });
+      box.addEventListener("mouseleave", function () {
+        tip.reset();
+        if (n >= 2) { showParents(tileMap[n + "," + Math.floor(n / 2)], false); } else { gLink.innerHTML = ""; }
+      });
+      box.addEventListener("click", function () { stopPlay(); go(S.li, t.r); });
     });
-    dom("div", "iso-cap", "红 = 是 " + p + " 的倍数　灰 = 还没算到", v);
+    // 把连线层放到所有砖块之后，确保永远在最上层
+    g.appendChild(gLink);
+    if (n >= 2) { showParents(tileMap[n + "," + Math.floor(n / 2)], false); }
   }
   AlgoPlayer.mount({ el: "pl-binom", title: "演示 3 · 杨辉三角的第 p 行，除以 p 全是 0（除两端）", params: [{ key: "p", name: "质数 p", values: [7, 11] }], build: build });
 })();
@@ -963,24 +1213,62 @@ function circleDots(svg, pts, labels, cls) { for (var i = 0; i < pts.length; i++
   }
   function drawOrder(v, p, a) {
     var s = isoSvg(v, 900, 700), items = [];
-    for (var b0 = 1; b0 < p; b0++) { var d0 = order(b0, p); for (var j0 = 0; j0 < d0; j0++) { items.push([j0, b0, 0.5]); } }
-    items.push([-4, p - 1, 0.3]);
-    var g = isoFrame(s, items, 800);
+    for (var b0 = 1; b0 < p; b0++) {
+      var d0 = order(b0, p);
+      for (var j0 = 0; j0 < d0; j0++) {
+        items.push([j0 - 0.45, b0 - 0.45, 0], [j0 + 0.45, b0 + 0.45, 0], [j0 - 0.45, b0 - 0.45, 0.7], [j0 + 0.45, b0 + 0.45, 0.7]);
+      }
+    }
+    items.push([-3.4, p - 1, 0.3], [-3.4, 1, 0.3], [p - 2 + 0.5, 0.1, 0.3], [p - 2 + 0.5, p - 0.4, 0]);
+    var g = isoFrame(s, items, 800, 38, 36);
+    var tip = isoTip(v, "提示：悬停任意格子看幂次值，点击任意一行跳到对应 a 的步骤");
+
+    // 标出「p - 1」列参考虚线，直观看出每行阶整除 p - 1
+    var refA = ip(p - 2 + 0.52, 0.45, 0.05), refB = ip(p - 2 + 0.52, p - 0.45, 0.05);
+    svgEl("line", { x1: refA[0], y1: refA[1], x2: refB[0], y2: refB[1], stroke: "#cbd5e1", "stroke-width": 1.6, "stroke-dasharray": "5 4" }, g);
+    var refLab = ip(p - 2 + 0.52, 0.15, 0.15);
+    var rtx = svgEl("text", { x: refLab[0], y: refLab[1], "text-anchor": "middle", "class": "iso-t dim" }, g);
+    rtx.textContent = "p−1=" + (p - 1);
+
+    // 顶部幂次小标（1 次方、2 次方…）
+    for (var col = 0; col < p - 1; col++) {
+      var cl = ip(col, 0.25, 0.15);
+      var ctx = svgEl("text", { x: cl[0], y: cl[1], "text-anchor": "middle", "class": "iso-t dim" }, g);
+      ctx.textContent = "a^" + (col + 1);
+    }
+
+    var gArc = svgEl("g", { "pointer-events": "none" }, g);
     for (var b = 1; b < p; b++) {
       var d = order(b, p), seq = [], x = 1, now = (b === a), fu = (b > a);
       for (var i = 0; i < d; i++) { x = x * b % p; seq.push(x); }
-      seq.forEach(function (val, j) {
-        isoBox(g, j - 0.42, b - 0.42, 0.84, 0.84, now ? 0.5 : (fu ? 0.12 : 0.22), 0, {
-          top: fu ? "#f1f4f8" : (now ? "#ffe3d1" : "#ffffff"),
-          left: fu ? "#e3e8ef" : (now ? "#f9b28a" : "#c7d2e0"),
-          right: fu ? "#d5dce6" : (now ? "#f08a54" : "#aebccd"),
-          stroke: fu ? "#d5dce6" : (now ? "#ea580c" : "#94a3b8"),
-          label: fu ? "" : val, tcls: "" });
-      });
-      var lab = ip(-0.75, b, 0.3);
-      var tx = svgEl("text", { x: lab[0], y: lab[1] + 4, "text-anchor": "end", "class": "iso-t" + (now ? " now" : " dim") }, g);
-      tx.textContent = "a=" + b + "  阶 " + d + (d === p - 1 ? "  原根" : "");
+      (function (b, d, seq, now, fu) {
+        seq.forEach(function (val, j) {
+          var isOne = (!fu && j === d - 1);
+          var h = now ? 0.5 : (fu ? 0.12 : 0.22);
+          var box = isoBox(g, j - 0.42, b - 0.42, 0.84, 0.84, h, 0, {
+            cls: "iso-hit",
+            top: fu ? "#f1f4f8" : (isOne && now ? "#ea580c" : (now ? "#ffe3d1" : (isOne ? "#eaf7ee" : "#ffffff"))),
+            left: fu ? "#e3e8ef" : (isOne && now ? "#c2410c" : (now ? "#f9b28a" : (isOne ? "#a7d9b6" : "#c7d2e0"))),
+            right: fu ? "#d5dce6" : (isOne && now ? "#9a3412" : (now ? "#f08a54" : (isOne ? "#8cc79f" : "#aebccd"))),
+            stroke: fu ? "#d5dce6" : (isOne && now ? "#9a3412" : (now ? "#ea580c" : (isOne ? "#16a34a" : "#94a3b8"))),
+            label: fu ? "" : val, tcls: (isOne && now) ? "hot" : (isOne ? "ok" : "") });
+          box.addEventListener("mouseenter", function () {
+            tip.show("<b>" + b + "<sup>" + (j + 1) + "</sup> ≡ " + val + " (mod " + p + ")</b> · a = " + b + " 的阶 = " + d + (d === p - 1 ? "（原根）" : "（" + (p - 1) + " ÷ " + d + " = " + ((p - 1) / d) + "）") + " — 点击跳至 a = " + b);
+          });
+          box.addEventListener("mouseleave", function () { tip.reset(); });
+          box.addEventListener("click", function () { stopPlay(); go(S.li, b - 1); });
+          // 当前行相邻砖块间用精致小橙弧连起来，表示每步「× a」
+          if (now && j < d - 1) {
+            isoArc3D(gArc, [j + 0.18, b, 0.54], [j + 0.72, b, 0.54], 0.34, 0, { stroke: "#ea580c", sw: 2, marker: "iso-ar", anim: true, cls: "iso-draw" });
+          }
+        });
+        var lab = ip(-0.8, b, 0.25);
+        var tx = svgEl("text", { x: lab[0], y: lab[1] + 4, "text-anchor": "end", "class": "iso-t iso-hit" + (now ? " now" : " dim") }, g);
+        tx.textContent = "a=" + b + "  阶 " + d + (d === p - 1 ? " · 原根" : "");
+        tx.addEventListener("click", function () { stopPlay(); go(S.li, b - 1); });
+      })(b, d, seq, now, fu);
     }
+    g.appendChild(gArc);
   }
   AlgoPlayer.mount({ el: "pl-order", title: "演示 4 · 每个元素的幂循环多长？所有长度都整除 p − 1", params: [{ key: "p", name: "质数 p", values: [7, 11, 13] }], build: build });
 })();
@@ -1003,27 +1291,50 @@ function circleDots(svg, pts, labels, cls) { for (var i = 0; i < pts.length; i++
   }
   function drawRSA(v, m, c, back, st) {
     var s = isoSvg(v, 900, 700);
-    var g = isoFrame(s, [[-3.5, -1.6, 2.1], [3.5, 1.6, 0], [3.5, -1.6, 2.1], [-3.5, 1.6, 0], [0, 2.7, 0.3]], 800);
-    isoBox(g, -3.5, -1.6, 7.0, 3.2, 0.2, 0, { top: "#f6f7f9", left: "#d5dbe4", right: "#c3cbd6", stroke: "#b6c2d2" });
+    var g = isoFrame(s, [[-3.9, -1.65, 2.35], [3.9, 1.65, 0], [3.9, -1.65, 2.35], [-3.9, 1.65, 0]], 800, 40, 28);
+    var tip = isoTip(v, "提示：点击「明文 / 密文 / 解出」方块可直接跳到对应步骤");
+    isoBox(g, -3.8, -1.55, 7.6, 3.1, 0.2, 0, { top: "#f6f7f9", left: "#d5dbe4", right: "#c3cbd6", stroke: "#b6c2d2" });
     var cells = [
-      { x: -2.7, t: "明文 m", v: m, hot: st === 0 || st === 1 },
-      { x: -0.45, t: "密文 c", v: st >= 1 ? c : "?", hot: st === 1 },
-      { x: 1.8, t: "解出 m", v: st >= 2 ? back : "?", hot: st >= 2 }
+      { x: -3.0, t: "明文 m", v: m, hot: st === 0 || st === 1 || st === 3, step: 0, desc: "原始明文 m = " + m },
+      { x: -0.7, t: "密文 c", v: st >= 1 ? c : "?", hot: st === 1 || st === 2, step: 1, desc: "加密密文 c = " + m + "³ mod 33 = " + c },
+      { x: 1.6, t: "解出 m", v: st >= 2 ? back : "?", hot: st >= 2, step: 2, desc: "解密还原 m = " + c + "⁷ mod 33 = " + back }
     ];
-    cells.forEach(function (ce) {
-      var h = ce.hot ? 0.95 : 0.5;
-      isoBox(g, ce.x, -0.75, 1.5, 1.5, h, 0.2, {
+    var hs = cells.map(function (ce) { return ce.hot ? 0.90 : 0.48; });
+    cells.forEach(function (ce, idx) {
+      var h = hs[idx];
+      var box = isoBox(g, ce.x, -0.7, 1.4, 1.4, h, 0.2, {
+        cls: "iso-hit",
         top: ce.hot ? "#ffe3d1" : "#ffffff", left: ce.hot ? "#f9b28a" : "#c7d2e0", right: ce.hot ? "#f08a54" : "#aebccd",
-        stroke: ce.hot ? "#ea580c" : "#94a3b8", label: ce.v, tcls: "" });
-      var q = ip(ce.x + 0.75, 0, 0.2 + h + 0.42);
-      var tx = svgEl("text", { x: q[0], y: q[1], "text-anchor": "middle", "class": "iso-t dim" }, g);
+        stroke: ce.hot ? "#ea580c" : "#94a3b8", sw: ce.hot ? 1.8 : 1, label: ce.v, tcls: ce.hot ? "now" : "" });
+      box.addEventListener("mouseenter", function () { tip.show(ce.desc + " — 点击跳至第 " + (ce.step + 1) + " 步"); });
+      box.addEventListener("mouseleave", function () { tip.reset(); });
+      box.addEventListener("click", function () { stopPlay(); go(S.li, ce.step); });
+      // 标签稳稳放在底座正前缘，永不遮挡方块顶面或连线
+      var q = ip(ce.x + 0.7, 1.18, 0.22);
+      var tx = svgEl("text", { x: q[0], y: q[1] + 4, "text-anchor": "middle", "class": "iso-t" + (ce.hot ? " now" : " dim") }, g);
       tx.textContent = ce.t;
     });
-    [[-1.1, 0], [1.15, 0]].forEach(function (ar) {
-      var A = ip(ar[0], ar[1], 0.75), B = ip(ar[0] + 0.85, ar[1], 0.75);
-      svgEl("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: "#ea580c", "stroke-width": 2.6, "stroke-linecap": "round", "marker-end": "url(#iso-ar)" }, g);
+    // 连线层：3D 拱桥箭头，端点精准落在方块边缘顶面，彻底不穿模
+    var gArc = svgEl("g", { "pointer-events": "none" }, g);
+    var encOn = st >= 1, decOn = st >= 2;
+    var a1 = isoArc3D(gArc, [-1.58, 0, 0.2 + hs[0]], [-0.74, 0, 0.2 + hs[1] + 0.04], 0.65, 0, {
+      stroke: encOn ? "#ea580c" : "#cbd5e1", sw: encOn ? 2.8 : 1.8, dash: encOn ? "" : "5 4",
+      marker: encOn ? "iso-ar" : "iso-ar-fade", anim: st === 1, cls: st === 1 ? "iso-draw" : ""
     });
-    if (st === 3) { var q2 = ip(0, 2.1, 0.3); isoPill(g, q2[0], q2[1], "m^ed = m * (m^phi)^k = m"); }
+    if (a1.mid) { isoPill(gArc, a1.mid[0] + 6, a1.mid[1] - 18, "^e mod n", { sm: true, bg: encOn ? "#ea580c" : "#94a3b8" }); }
+
+    var a2 = isoArc3D(gArc, [0.72, 0, 0.2 + hs[1]], [1.56, 0, 0.2 + hs[2] + 0.04], 0.65, 0, {
+      stroke: decOn ? "#ea580c" : "#cbd5e1", sw: decOn ? 2.8 : 1.8, dash: decOn ? "" : "5 4",
+      marker: decOn ? "iso-ar" : "iso-ar-fade", anim: st === 2, cls: st === 2 ? "iso-draw" : ""
+    });
+    if (a2.mid) { isoPill(gArc, a2.mid[0] + 6, a2.mid[1] - 18, "^d mod n", { sm: true, bg: decOn ? "#ea580c" : "#94a3b8" }); }
+
+    if (st === 3) {
+      var a3 = isoArc3D(gArc, [-2.3, -0.35, 0.2 + hs[0] + 0.06], [2.3, -0.35, 0.2 + hs[2] + 0.08], 1.75, -0.85, {
+        stroke: "#2563eb", sw: 2.6, marker: "iso-ar-blue", anim: true, cls: "iso-draw"
+      });
+      if (a3.mid) { isoPill(gArc, a3.mid[0], a3.mid[1] - 18, "m^(ed) = m · (m^φ)^k ≡ m", { bg: "#1f2733" }); }
+    }
   }
   AlgoPlayer.mount({ el: "pl-rsa", title: "演示 5 · RSA：加密后为什么解得回来（p = 3，q = 11）", params: [{ key: "m", name: "明文 m", values: [2, 5, 7], def: 2 }], build: build });
 })();
@@ -1050,22 +1361,65 @@ function circleDots(svg, pts, labels, cls) { for (var i = 0; i < pts.length; i++
   function drawPseudo(v, n, a, r) {
     var s = isoSvg(v, 900, 700), items = [], all = [], lim = (a || 20);
     for (var b = 2; b <= 20; b++) { if (gcd(b, n) === 1) { all.push(b); } }
-    all.forEach(function (bb, i) { items.push([-0.45, i, 0.45]); items.push([3.05, i, 0.45]); });
-    var g = isoFrame(s, items, 800);
+    items.push([-0.55, -1.5, 0.5], [3.15, -1.5, 0.5]);
+    all.forEach(function (bb, i) {
+      items.push([-0.55, i - 0.45, 0], [3.15, i + 0.45, 0], [-0.55, i - 0.45, 0.55], [3.15, i + 0.45, 0.55]);
+    });
+    var g = isoFrame(s, items, 800, 38, 36);
+    var tip = isoTip(v, "提示：只测与 n=" + n + " 互质的底数；悬停或点击前面已测行查看/跳转");
+
+    // 清晰三列等距列头（与第 0 行留足呼吸空间）
+    [[0, "底数 a"], [1.0, "余数"], [2.3, "判定"]].forEach(function (hd) {
+      var q = ip(hd[0], -1.25, 0.25);
+      var tx = svgEl("text", { x: q[0], y: q[1] + 4, "text-anchor": "middle", "class": "iso-t dim" }, g);
+      tx.textContent = hd[1];
+    });
+
+    // 计算每个底数对应的可跳转步骤号（停机前的行可跳）
+    var stepOf = {}, stopped = false, sc = 0;
+    all.forEach(function (bb) {
+      if (stopped) { return; }
+      stepOf[bb] = sc++;
+      if (pm(bb, n - 1, n) !== 1) { stopped = true; }
+    });
+
+    var gArc = svgEl("g", { "pointer-events": "none" }, g);
     all.forEach(function (bb, i) {
       var fu = bb > lim, rr = fu ? null : pm(bb, n - 1, n), hot = (bb === a);
       var base = fu ? { top: "#f1f4f8", left: "#e3e8ef", right: "#d5dce6", stroke: "#d5dce6" }
         : { top: hot ? "#ffe3d1" : "#ffffff", left: hot ? "#f9b28a" : "#c7d2e0", right: hot ? "#f08a54" : "#aebccd", stroke: hot ? "#ea580c" : "#94a3b8" };
-      var hgt = hot ? 0.4 : (fu ? 0.12 : 0.22);
-      isoBox(g, -0.45, i - 0.4, 0.9, 0.8, hgt, 0, { top: base.top, left: base.left, right: base.right, stroke: base.stroke, label: bb, tcls: fu ? "dim" : "" });
-      isoBox(g, 0.55, i - 0.4, 0.9, 0.8, hgt, 0, { top: base.top, left: base.left, right: base.right, stroke: base.stroke, label: fu ? "" : rr, tcls: "" });
-      isoBox(g, 1.55, i - 0.4, 1.5, 0.8, hgt, 0, {
+      var hgt = hot ? 0.44 : (fu ? 0.12 : 0.22);
+      var canClick = stepOf[bb] !== undefined;
+      var cls = canClick ? "iso-hit" : "iso-node";
+      var b1 = isoBox(g, -0.45, i - 0.4, 0.9, 0.8, hgt, 0, { cls: cls, top: base.top, left: base.left, right: base.right, stroke: base.stroke, label: bb, tcls: fu ? "dim" : (hot ? "now" : "") });
+      var b2 = isoBox(g, 0.55, i - 0.4, 0.9, 0.8, hgt, 0, { cls: cls, top: base.top, left: base.left, right: base.right, stroke: base.stroke, label: fu ? "" : rr, tcls: hot ? "now" : "" });
+      var b3 = isoBox(g, 1.55, i - 0.4, 1.5, 0.8, hgt, 0, {
+        cls: cls,
         top: fu ? "#f1f4f8" : (rr === 1 ? "#eaf7ee" : "#fdecec"),
         left: fu ? "#e3e8ef" : (rr === 1 ? "#a7d9b6" : "#f0b4b4"),
         right: fu ? "#d5dce6" : (rr === 1 ? "#8cc79f" : "#e39a9a"),
         stroke: fu ? "#d5dce6" : (rr === 1 ? "#16a34a" : "#dc2626"),
         label: fu ? "" : (rr === 1 ? "通过" : "识破"), tcls: fu ? "" : (rr === 1 ? "ok" : "bad") });
+      if (hot) {
+        isoArc3D(gArc, [0.22, i, hgt + 0.04], [0.76, i, hgt + 0.04], 0.36, 0, { stroke: "#ea580c", sw: 2, marker: "iso-ar", anim: true, cls: "iso-draw" });
+        isoArc3D(gArc, [1.22, i, hgt + 0.04], [1.76, i, hgt + 0.04], 0.36, 0, { stroke: "#ea580c", sw: 2, marker: "iso-ar", anim: true, cls: "iso-draw" });
+      }
+      [b1, b2, b3].forEach(function (el) {
+        el.addEventListener("mouseenter", function () {
+          var rval = pm(bb, n - 1, n);
+          if (!fu) {
+            tip.show("底数 <b>a = " + bb + "</b>：" + bb + "<sup>" + (n - 1) + "</sup> mod " + n + " = <b>" + rval + "</b>（" + (rval === 1 ? "通过检测" : "识破为合数") + "）" + (canClick ? " — 点击跳至该步" : ""));
+          } else {
+            tip.show("底数 <b>a = " + bb + "</b>（尚未测到" + (canClick ? "，点击可跳到该步" : "，前面已识破提前终止") + "）");
+          }
+        });
+        el.addEventListener("mouseleave", function () { tip.reset(); });
+        if (canClick) {
+          el.addEventListener("click", function () { stopPlay(); go(S.li, stepOf[bb]); });
+        }
+      });
     });
+    g.appendChild(gArc);
   }
   AlgoPlayer.mount({ el: "pl-pseudo", title: "演示 6 · 伪素数与卡迈克尔数：换底数也未必识破", params: [{ key: "n", name: "n", values: [341, 561] }], build: build });
 })();
@@ -1082,8 +1436,10 @@ function isoSvg(v, W, H) {
   var p = svgEl("pattern", { id: "iso-hx", width: 7, height: 7, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, d);
   svgEl("rect", { width: 7, height: 7, fill: "#ffffff" }, p);
   svgEl("rect", { width: 3.5, height: 7, fill: "#f97316" }, p);
-  var m = svgEl("marker", { id: "iso-ar", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, d);
-  svgEl("path", { d: "M0,1 L9,5 L0,9 z", fill: "#ea580c" }, m);
+  [["iso-ar", "#ea580c", 7], ["iso-ar-dim", "#94a3b8", 6], ["iso-ar-blue", "#2563eb", 7], ["iso-ar-fade", "#cbd5e1", 6]].forEach(function (it) {
+    var m = svgEl("marker", { id: it[0], viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: it[2], markerHeight: it[2], orient: "auto" }, d);
+    svgEl("path", { d: "M0,1.2 L9.2,5 L0,8.8 L2.1,5 z", fill: it[1] }, m);
+  });
   return s;
 }
 function isoPoly(s, a, fill, stroke, sw) {
@@ -1091,17 +1447,19 @@ function isoPoly(s, a, fill, stroke, sw) {
 }
 function isoBox(s, x, y, w, d, h, z, o) {
   o = o || {}; z = z || 0;
+  var grp = svgEl("g", o.cls ? { "class": o.cls } : {}, s);
   var t = [ip(x, y, z + h), ip(x + w, y, z + h), ip(x + w, y + d, z + h), ip(x, y + d, z + h)];
   var l = [ip(x, y + d, z + h), ip(x + w, y + d, z + h), ip(x + w, y + d, z), ip(x, y + d, z)];
   var r = [ip(x + w, y, z + h), ip(x + w, y + d, z + h), ip(x + w, y + d, z), ip(x + w, y, z)];
-  isoPoly(s, l, o.left || "#c7d2e0", o.stroke, o.sw);
-  isoPoly(s, r, o.right || "#aebccd", o.stroke, o.sw);
-  isoPoly(s, t, o.top || "#ffffff", o.stroke, o.sw);
-  if (o.label !== undefined) {
+  isoPoly(grp, l, o.left || "#c7d2e0", o.stroke, o.sw);
+  isoPoly(grp, r, o.right || "#aebccd", o.stroke, o.sw);
+  isoPoly(grp, t, o.top || "#ffffff", o.stroke, o.sw);
+  if (o.label !== undefined && o.label !== "") {
     var c = ip(x + w / 2, y + d / 2, z + h);
-    var tx = svgEl("text", { x: c[0], y: c[1] + 4.5, "text-anchor": "middle", "class": "iso-t" + (o.tcls ? " " + o.tcls : "") }, s);
+    var tx = svgEl("text", { x: c[0], y: c[1] + 4.5, "text-anchor": "middle", "class": "iso-t" + (o.tcls ? " " + o.tcls : "") }, grp);
     tx.textContent = o.label;
   }
+  return grp;
 }
 function ell(cx, cy, rx, ry, a0, a1, n) {
   var o = [];
@@ -1110,42 +1468,86 @@ function ell(cx, cy, rx, ry, a0, a1, n) {
 }
 function isoDisc(s, cx, cy, r, z, h, o) {
   o = o || {}; z = z || 0;
+  var grp = svgEl("g", o.cls ? { "class": o.cls } : {}, s);
   var c = ip(cx, cy, z + h), b = ip(cx, cy, z), rx = r * ISO.w * 0.7071, ry = r * ISO.h * 0.7071;
   var side = [[c[0] - rx, c[1]]].concat(ell(b[0], b[1], rx, ry, Math.PI, 0, 18), [[c[0] + rx, c[1]]], ell(c[0], c[1], rx, ry, 0, Math.PI, 18));
-  isoPoly(s, side, o.side || "#c7d2e0", o.stroke, o.sw);
-  svgEl("ellipse", { cx: c[0], cy: c[1], rx: rx, ry: ry, fill: o.top || "#ffffff", stroke: o.stroke || "#94a3b8", "stroke-width": o.sw || 1 }, s);
-  if (o.label !== undefined) {
-    var tx = svgEl("text", { x: c[0], y: c[1] + 4.5, "text-anchor": "middle", "class": "iso-t" + (o.tcls ? " " + o.tcls : "") }, s);
+  isoPoly(grp, side, o.side || "#c7d2e0", o.stroke, o.sw);
+  svgEl("ellipse", { cx: c[0], cy: c[1], rx: rx, ry: ry, fill: o.top || "#ffffff", stroke: o.stroke || "#94a3b8", "stroke-width": o.sw || 1 }, grp);
+  if (o.label !== undefined && o.label !== "") {
+    var tx = svgEl("text", { x: c[0], y: c[1] + 4.5, "text-anchor": "middle", "class": "iso-t" + (o.tcls ? " " + o.tcls : "") }, grp);
     tx.textContent = o.label;
   }
+  return grp;
 }
-function isoPill(s, x, y, text) {
-  var w = text.length * 8.6 + 30;
-  svgEl("rect", { x: x - w / 2, y: y - 15, width: w, height: 30, rx: 9, fill: "#1f2733" }, s);
-  var tx = svgEl("text", { x: x, y: y + 5, "text-anchor": "middle", "class": "iso-pill" }, s);
+function isoPill(s, x, y, text, o) {
+  o = o || {};
+  var cw = 0;
+  for (var i = 0; i < text.length; i++) { cw += text.charCodeAt(i) > 255 ? 12.5 : 7.8; }
+  var h = o.sm ? 22 : 28, w = cw + (o.sm ? 16 : 26);
+  var grp = svgEl("g", o.cls ? { "class": o.cls } : {}, s);
+  svgEl("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: o.sm ? 7 : 9, fill: o.bg || "#1f2733", stroke: o.stroke || "none", "stroke-width": o.stroke ? 1.2 : 0 }, grp);
+  var tx = svgEl("text", { x: x, y: y + (o.sm ? 4 : 4.5), "text-anchor": "middle", "class": o.sm ? "iso-pill sm" : "iso-pill" }, grp);
+  if (o.fg) { tx.setAttribute("fill", o.fg); }
   tx.textContent = text;
+  return grp;
 }
-function isoGroup(s, W, H, items) {
-  var xs = [], ys = [];
-  items.forEach(function (it) { var q = ip(it[0], it[1], it[2] || 0); xs.push(q[0]); ys.push(q[1]); });
-  var ox = W / 2 - (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
-  var oy = H / 2 - (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
-  return svgEl("g", { transform: "translate(" + ox.toFixed(1) + "," + oy.toFixed(1) + ")" }, s);
+function discEdge(p0, p1, r, z0, z1) {
+  var dx = p1[0] - p0[0], dy = p1[1] - p0[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+  var ux = dx / len, uy = dy / len;
+  return {
+    a: [p0[0] + ux * r * 0.94, p0[1] + uy * r * 0.94, z0],
+    b: [p1[0] - ux * r * 1.1, p1[1] - uy * r * 1.1, z1],
+    nx: -uy, ny: ux, len: len
+  };
 }
-function isoMid(s, W, H) { return svgEl("g", { transform: "translate(" + (W / 2) + "," + (H / 2) + ")" }, s); }
-
+function isoArc3D(g, p0, p1, lift, bend, o) {
+  o = o || {};
+  var dx = p1[0] - p0[0], dy = p1[1] - p0[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+  var nx = -dy / len, ny = dx / len;
+  var mx = (p0[0] + p1[0]) / 2 + nx * (bend || 0);
+  var my = (p0[1] + p1[1]) / 2 + ny * (bend || 0);
+  var mz = (p0[2] + p1[2]) / 2 + (lift || 0);
+  var n = 24, d = "", mid = null;
+  for (var i = 0; i <= n; i++) {
+    var t = i / n, u = 1 - t;
+    var wx = u * u * p0[0] + 2 * u * t * mx + t * t * p1[0];
+    var wy = u * u * p0[1] + 2 * u * t * my + t * t * p1[1];
+    var wz = u * u * p0[2] + 2 * u * t * mz + t * t * p1[2];
+    var q = ip(wx, wy, wz);
+    if (i === 12) { mid = q; }
+    d += (i === 0 ? "M" : " L") + q[0].toFixed(1) + "," + q[1].toFixed(1);
+  }
+  var attrs = { d: d, fill: "none", stroke: o.stroke || "#ea580c", "stroke-width": o.sw || 2.4, "stroke-linecap": "round" };
+  if (o.dash) { attrs["stroke-dasharray"] = o.dash; }
+  if (o.marker) { attrs["marker-end"] = "url(#" + o.marker + ")"; }
+  if (o.opacity !== undefined) { attrs.opacity = o.opacity; }
+  if (o.cls) { attrs["class"] = o.cls; }
+  if (o.anim) { attrs.pathLength = "100"; }
+  var path = svgEl("path", attrs, g);
+  return { el: path, mid: mid };
+}
+function isoTip(v, defText) {
+  var bar = dom("div", "iso-tip", defText, v);
+  bar.setAttribute("data-def", defText);
+  return {
+    show: function (html) { bar.innerHTML = html; bar.classList.add("hot"); },
+    reset: function () { bar.innerHTML = bar.getAttribute("data-def"); bar.classList.remove("hot"); }
+  };
+}
 function setIso(k) { ISO.w = 46 * k; ISO.h = 23 * k; ISO.z = 26 * k; }
-function isoFrame(s, items, W) {
+function isoFrame(s, items, W, padX, padY) {
+  padX = padX === undefined ? 48 : padX;
+  padY = padY === undefined ? 40 : padY;
   setIso(1);
   var xs = [], ys = [], i, q;
   for (i = 0; i < items.length; i++) { q = ip(items[i][0], items[i][1], items[i][2] || 0); xs.push(q[0]); ys.push(q[1]); }
-  var bw = Math.max.apply(null, xs) - Math.min.apply(null, xs) + 60;
-  setIso(W / bw);
+  var bw = Math.max.apply(null, xs) - Math.min.apply(null, xs);
+  setIso((W - padX * 2) / (bw || 1));
   xs = []; ys = [];
   for (i = 0; i < items.length; i++) { q = ip(items[i][0], items[i][1], items[i][2] || 0); xs.push(q[0]); ys.push(q[1]); }
   var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
   var miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
-  var H = maxy - miny + 60;
+  var H = (maxy - miny) + padY * 2;
   s.setAttribute("viewBox", "0 0 " + W + " " + H.toFixed(1));
   s.removeAttribute("width"); s.removeAttribute("height");
   s.style.width = "100%"; s.style.height = "auto";
@@ -1161,8 +1563,9 @@ function isoFrame(s, items, W) {
     b.addEventListener("click", function () { setTab(b.getAttribute("data-tab"), false); });
   });
   $("q").addEventListener("input", function () { S.q = this.value.trim(); renderTree(); });
-  $("btn-prev").addEventListener("click", function () { if (S.si > 0) { go(S.li, S.si - 1); } });
+  $("btn-prev").addEventListener("click", function () { stopPlay(); if (S.si > 0) { go(S.li, S.si - 1); } });
   $("btn-next").addEventListener("click", function () {
+    stopPlay();
     var L = LESSONS[S.li];
     if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } else { finish(); }
   });
@@ -1178,8 +1581,9 @@ function isoFrame(s, items, W) {
   document.addEventListener("keydown", function (e) {
     var t = e.target.tagName;
     if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") { return; }
-    if (e.key === "ArrowLeft" && S.si > 0) { go(S.li, S.si - 1); }
-    if (e.key === "ArrowRight") { var L = LESSONS[S.li]; if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } }
+    if (e.key === "ArrowLeft" && S.si > 0) { stopPlay(); go(S.li, S.si - 1); }
+    if (e.key === "ArrowRight") { stopPlay(); var L = LESSONS[S.li]; if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } }
+    if (e.key === " " && LESSONS[S.li] && LESSONS[S.li].demo && S.tab !== "progress") { e.preventDefault(); togglePlay(); }
   });
   S.open[0] = true;
   window.addEventListener("hashchange", function () { var h = fromHash(); if (h >= 0) { go(h, 0); } });

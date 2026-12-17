@@ -28,7 +28,7 @@ engineering/     workflows · templates · 分析工具 · json规范.md · scri
 官方文件 → 培训计划（按天） → 产出页（out/） → 学生作答导出 JSON → 极域回收 → 学情分析器 → 培训记录 / 学情卡 / 备赛看板 → 复盘。
 
 - 新赛项：复制 `赛项/_模板/`，先收齐启动清单，再填台账第 1、2 节，再排计划。
-- 做产出页：练习页从 `engineering/templates/单页练习模板.html` 复制；原理专题页按 `engineering/templates/专题页规范.md` 做（真实场景、预备知识、多种证法、HTML/CSS/JS 数学演示、Python 与 C++ 双实现、4 到 6 题）；都放到 `out/<项目>/`，导出必须符合 `engineering/json规范.md`。
+- 做产出页：**所有新建与 `out/` 下的学生单（专题页 / 练习页 / 午间学习单）与教师讲义 / 参考解答，统一采用「一屏一课」模板体系**。专题页走 `engineering/workflows/做专题页.md`（从 `engineering/templates/专题页模板.html` 复制）；练习页 / 午间学习单走 `engineering/workflows/做学生网页.md`（从 `engineering/templates/单页练习模板.html` 复制）；教师讲义 / 参考解答统一从 `engineering/templates/教师讲义模板.html` 复制。都放到 `out/<项目>/`，学生页导出必须符合 `engineering/json规范.md`。新专题按 `内功/数学原理/培训计划/内功内容全景图.md` 第六节「三年排期」从简单（第 1 年上）起推进。
 - 收 JSON：极域按「桌面 `*.json`」回收；一人一文件，文件名 `作答_<网页编号>_<姓名>.json`。
 - 出文档：`engineering/分析工具/学情分析器.html`，原始 JSON 只存项目 `学情/`，入库的只有匿名汇总。
 
@@ -45,8 +45,9 @@ engineering/     workflows · templates · 分析工具 · json规范.md · scri
 ## 4. 验证命令
 
 ```bash
-python engineering/scripts/check_all.py               # 全仓链接与无入口页面
+python engineering/scripts/check_all.py               # 全仓链接、无入口页面与一屏一课全页体检
 python engineering/scripts/check_links.py --orphans
+python engineering/scripts/check_topic.py             # 学生单、教师讲义与三份模板专项体检
 ```
 
 归档区的生成器与自检已冻结，不纳入日常检查，也不要重新运行（它们按 2026 年的目录布局输出链接）。新写生成器时，自检命令写进对应工作流并加入 `check_all.py`。

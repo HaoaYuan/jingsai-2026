@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
+<!-- ===== 替换区 0：页面标题（改成：<编号> <主题> · 专题页）===== -->
+<title>I18 树的性质与握手定理 · 专题页</title>
+<!--
+  专题页空白模板 v3（一屏一课 + 等距 3D 交互演示）
+  适用：out/数学原理/专题/<编号>_<主题>.html
+  工作流：engineering/workflows/做专题页.md
+  规范与接口速查：engineering/templates/专题页规范.md
+  用法：复制本文件到 out/数学原理/专题/<编号>_<主题>.html，仅修改标有「替换区 0--4」的片段，
+        不要改动「骨架禁改区」的样式、应用壳、导出/打印逻辑与等距 3D 基元。
+-->
+<style>
+/* ===== 骨架禁改区：内容样式与一屏一课应用壳（请勿修改）===== */
+:root{--bg:#f4f5f7;--panel:#ffffff;--panel2:#f6f7f9;--line:#e4e8ee;--ink:#1f2733;--text:#3e4857;--mut:#66707f;--acc:#ea580c;--acc2:#f97316;--acc-ink:#c2410c;--accsoft:#fff3ea;--ok:#16a34a;--red:#dc2626;--code-bg:#1f2630;--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04);}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.8;}
+a{color:var(--acc-ink);text-decoration:none;}
+a:hover{text-decoration:underline;}
+::selection{background:#fed7aa;color:#7c2d12;}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;}
+[hidden]{display:none!important;}
+
+.notice{border:1px solid #ffd9bd;border-radius:12px;background:var(--accsoft);padding:11px 16px;font-size:13.5px;color:var(--text);margin:14px 0;}
+.notice b{color:var(--acc-ink);}
+.sec:before{content:"";width:22px;height:3px;background:linear-gradient(90deg,#f97316,#ea580c);border-radius:2px;display:inline-block;align-self:center;flex:none;}
+.sec .pts{font-size:12.5px;letter-spacing:0;color:var(--mut);font-weight:400;}
+h3{font-size:16px;font-weight:700;color:var(--ink);margin:20px 0 8px;}
+p{margin:10px 0;}
+.kai{font-family:"KaiTi","STKaiti","FangSong",serif;color:#57534e;}
+.big{font-weight:800;color:var(--ink);font-size:16.5px;}
+.story,.box{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 20px;margin:12px 0;}
+.story p{margin:8px 0;color:var(--text);}
+.box.def{border-left:4px solid #d8dde5;}
+.box.thm{border-left:4px solid var(--acc);}
+.box .ttl{font-size:13.5px;font-weight:800;color:var(--acc-ink);margin:0 0 6px;display:flex;align-items:center;gap:7px;}
+.box .ttl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc);flex:none;}
+.box.def .ttl{color:var(--text);}
+.box.def .ttl::before{background:#b6bfcc;}
+.math{font-family:"Times New Roman","Cambria Math","SimSun",serif;font-size:16.5px;}
+.math i{font-style:italic;}
+p.proof{border-left:3px solid var(--acc);padding:8px 14px;background:var(--panel2);border-radius:0 8px 8px 0;margin:10px 0;}
+.frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.85em;margin:0 3px;line-height:1.3;}
+.frac>span{display:block;padding:0 4px;}
+.frac>span:first-child{border-bottom:1px solid var(--mut);}
+pre.code{margin:10px 0;padding:14px 16px;border-radius:12px;background:var(--code-bg);color:#e2e8f0;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:13px;line-height:1.7;overflow-x:auto;tab-size:4;}
+.impl{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.impl h4{font-size:12px;letter-spacing:2px;color:var(--acc-ink);font-weight:800;margin:0 0 6px;}
+table{border-collapse:collapse;width:100%;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;}
+th{background:var(--panel2);color:var(--ink);font-weight:700;}
+td.ok{color:var(--ok);font-weight:700;}
+td.bad{color:var(--red);font-weight:700;}
+tr.now td{background:var(--accsoft);}
+table.tests{width:auto;}
+pre.io{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;white-space:pre;margin:0;}
+.q{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 20px;margin:12px 0;box-shadow:var(--shadow);}
+.q .no{display:inline-flex;min-width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-right:10px;}
+.q .tag{display:inline-block;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 10px;margin-left:8px;vertical-align:2px;background:var(--panel2);}
+.q .stars{color:var(--acc2);font-size:12px;margin-left:6px;letter-spacing:2px;}
+.q input[type=text]{font:inherit;border:0;border-bottom:1.5px solid var(--acc);background:transparent;width:170px;padding:2px;color:var(--ink);}
+.q textarea{width:100%;min-height:90px;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.6;border:1px solid var(--line);border-radius:10px;background:#fffdf9;padding:10px;margin-top:8px;color:var(--ink);}
+.q textarea.plain{font-family:inherit;font-size:14.5px;}
+details{margin-top:8px;font-size:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:0 12px;}
+details.hint{border-left:3px solid var(--acc2);background:#fffbf7;}
+details summary{cursor:pointer;color:var(--acc-ink);font-weight:700;font-size:13px;padding:6px 0;}
+details .body{padding:0 0 8px;color:var(--text);}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0;}
+.links a{display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;font-size:13.5px;line-height:1.6;color:var(--text);}
+.links a:hover{border-color:var(--acc);text-decoration:none;}
+.links a b{display:block;color:var(--ink);}
+.links a small{color:var(--mut);}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding-top:10px;text-align:center;font-size:12.5px;color:var(--mut);}
+.lab-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:5px 12px;font-size:12.5px;font-family:inherit;cursor:pointer;}
+.lab-btn:hover{border-color:var(--acc);color:var(--acc-ink);}
+.lab-btn.primary{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;font-weight:700;}
+.lab-btn:disabled{opacity:.45;cursor:default;}
+.lab-btn:disabled:hover{border-color:var(--line);color:var(--text);}
+
+/* ===== 应用壳 ===== */
+.app{display:flex;flex-direction:column;height:100vh;min-height:660px;}
+.topbar{flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;height:60px;background:var(--panel);border-bottom:1px solid var(--line);}
+.logo{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:800;color:var(--ink);text-decoration:none;flex:none;}
+.logo:hover{text-decoration:none;}
+.logo .ico{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;}
+.logo i{font-style:normal;color:var(--acc);}
+.tabs{display:flex;gap:4px;margin-left:6px;flex:none;}
+.tab{border:0;background:none;font:inherit;font-size:14px;color:var(--text);padding:7px 15px;border-radius:10px;cursor:pointer;}
+.tab:hover{background:var(--panel2);}
+.tab.on{background:var(--acc);color:#fff;font-weight:700;}
+.sp{flex:1 1 auto;}
+.search{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;width:210px;flex:none;}
+.search span{color:var(--mut);font-size:13px;}
+.search input{border:0;background:none;font:inherit;font-size:13px;color:var(--ink);width:100%;outline:0;}
+.who{display:inline-flex;gap:8px;font-size:13px;color:var(--mut);flex:none;}
+.who input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:5px 8px;width:86px;}
+.tb-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;flex:none;}
+.tb-btn:hover{border-color:var(--acc);color:var(--acc-ink);}
+.tb-btn.pri{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;font-weight:700;}
+.tb-btn.pri:hover{filter:brightness(1.06);color:#fff;}
+.toast{font-size:12.5px;color:var(--ok);flex:none;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+.app-body{flex:1 1 auto;display:grid;grid-template-columns:268px minmax(0,1fr);min-height:0;}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;}
+.side-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-size:12.5px;color:var(--mut);font-weight:700;}
+.tree{flex:1 1 auto;overflow:auto;padding:0 8px 10px;}
+.ch{margin-bottom:2px;}
+.ch-h{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);padding:8px;border-radius:9px;cursor:pointer;text-align:left;}
+.ch-h:hover{background:var(--panel2);}
+.ch-h .caret{width:12px;flex:none;color:var(--mut);transition:transform .15s;}
+.ch.open .ch-h .caret{transform:rotate(90deg);}
+.ch-h .cnt{margin-left:auto;font-size:12px;font-weight:400;color:var(--mut);}
+.ch-l{display:none;padding:2px 0 6px 14px;}
+.ch.open .ch-l{display:block;}
+.ls{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;color:var(--text);padding:7px 10px;border-radius:9px;cursor:pointer;text-align:left;}
+.ls:hover{background:var(--panel2);}
+.ls.on{background:var(--accsoft);color:var(--acc-ink);font-weight:700;}
+.ls .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #c9d1db;flex:none;}
+.ls.done .dot{border-color:var(--ok);background:var(--ok);}
+.ls .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.side-foot{flex:none;border-top:1px solid var(--line);padding:12px 16px;}
+.side-foot .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:6px;}
+.pbar{height:6px;background:var(--panel2);border-radius:999px;overflow:hidden;}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:999px;transition:width .3s;}
+
+.main{min-width:0;display:flex;flex-direction:column;padding:16px 22px 14px;gap:12px;min-height:0;overflow:hidden;}
+.title-row{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;}
+.title-row h1{margin:0;font-size:28px;line-height:1.25;font-weight:800;}
+.title-row .sub{margin:4px 0 0;font-size:13px;color:var(--mut);}
+.badge{display:flex;align-items:center;gap:10px;flex:none;}
+.badge .chip{background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:7px;padding:3px 10px;}
+.badge .pos{font-size:12.5px;color:var(--mut);}
+
+.stage-grid{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:12px;min-height:0;}
+.canvas{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:auto;padding:52px 20px 24px;display:flex;flex-direction:column;align-items:center;min-height:0;}
+.grid-bg{position:absolute;inset:0;background-image:radial-gradient(#dfe4ec 1px,transparent 1.2px);background-size:20px 20px;opacity:.8;pointer-events:none;}
+.cv-step{position:absolute;top:14px;left:16px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px;letter-spacing:1px;z-index:2;}
+.cv-params{position:absolute;top:12px;right:14px;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--mut);z-index:2;}
+.cv-params select{font:inherit;font-size:12px;padding:3px 7px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--text);}
+.viz{position:relative;z-index:1;width:100%;margin:auto 0;display:flex;flex-direction:column;align-items:center;}
+.stepwrap{width:100%;max-width:1120px;font-size:21px;line-height:1.95;}
+.stepwrap>.box,.stepwrap>.story{box-shadow:var(--shadow);padding:20px 26px;}
+.stepwrap>.q{padding:22px 26px 18px;}
+.stepwrap .math{font-size:1.06em;}
+.stepwrap .big{font-size:1.1em;}
+.stepwrap table{font-size:.9em;}
+.stepwrap pre.code{font-size:.7em;}
+.stepwrap code{font-size:.86em;}
+.stepwrap .box .ttl{font-size:.8em;}
+.stepwrap .q .no{font-size:.76em;}
+.stepwrap .q .tag{font-size:.7em;}
+.stepwrap .q .stars{font-size:.7em;}
+.stepwrap .q textarea{font-size:.82em;}
+.stepwrap .q input[type=text]{font-size:.9em;width:12em;}
+.stepwrap details{font-size:.88em;}
+.stepwrap details summary{font-size:.82em;}
+.stepwrap pre.io{font-size:.72em;}
+.stepwrap .links a{font-size:.8em;}
+.stepwrap .foot{font-size:.72em;}
+.stepwrap .sec{font-size:.8em;}
+
+.rail{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);}
+.card-h{display:flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:2px;color:var(--mut);font-weight:800;margin-bottom:8px;}
+.card-h::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc);flex:none;}
+.card-h .tag{margin-left:auto;letter-spacing:0;font-size:11.5px;color:var(--acc-ink);border:1px solid #fed7aa;background:var(--accsoft);border-radius:999px;padding:1px 9px;}
+.step-meta{font-size:12px;color:var(--mut);margin-bottom:4px;}
+.step-title{font-size:17px;font-weight:800;line-height:1.45;margin-bottom:6px;}
+.step-why{font-size:13.5px;color:var(--text);line-height:1.8;}
+.callout{display:flex;gap:9px;margin-top:10px;background:var(--accsoft);border:1px solid #ffd9bd;border-radius:10px;padding:9px 12px;font-size:13px;color:var(--text);}
+.callout b{color:var(--acc-ink);display:block;margin-bottom:2px;}
+.nav-btns{display:flex;gap:8px;margin-top:12px;}
+.nav-btns .prev{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer;flex:none;}
+.nav-btns .prev:hover{border-color:var(--acc);color:var(--acc-ink);}
+.nav-btns .next{flex:1 1 auto;background:linear-gradient(135deg,var(--acc2),var(--acc));border:0;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-btns .next:hover{filter:brightness(1.06);}
+.nav-btns button:disabled{opacity:.45;cursor:not-allowed;}
+.code-tabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;}
+.code-tab{font:inherit;font-size:12px;padding:3px 12px;border-radius:999px;background:var(--panel2);color:var(--mut);border:1px solid var(--line);cursor:pointer;}
+.code-tab.on{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;border-color:transparent;font-weight:700;}
+.code{margin:0;border-radius:10px;background:var(--code-bg);color:#dfe6ef;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.75;overflow-x:auto;tab-size:4;}
+.code .ln{display:block;padding:0 12px;}
+.code .ln i{display:inline-block;width:2em;color:#5c6b80;font-style:normal;}
+.code .hl{background:#3a2b1e;color:#ffcf9e;}
+.code .hl i{color:#f97316;}
+.stats{display:flex;flex-direction:column;}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 2px;border-bottom:1px dashed var(--line);font-size:13px;}
+.stat:last-child{border-bottom:0;}
+.stat small{font-size:12px;color:var(--mut);}
+.stat b{font-family:"JetBrains Mono",Consolas,monospace;font-size:13.5px;color:var(--acc-ink);}
+.route{display:flex;flex-direction:column;gap:3px;}
+.route button{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13px;color:var(--text);padding:4px 6px;border-radius:7px;cursor:pointer;text-align:left;}
+.route button:hover{background:var(--panel2);}
+.route button.on{color:var(--acc-ink);font-weight:700;}
+.route .n{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--mut);}
+.route button.on .n{background:var(--acc);border-color:var(--acc);color:#fff;}
+.keyline{font-size:15px;line-height:1.9;color:var(--ink);}
+.keyline .big{font-size:17px;}
+.iso-t{font-family:Consolas,monospace;font-size:13px;fill:#1f2733;user-select:none;}
+.iso-t.hot{fill:#ffffff;font-weight:700;}
+.iso-t.now{fill:#c2410c;font-weight:700;}
+.iso-t.blue{fill:#1d4ed8;font-weight:700;}
+.iso-t.dim{fill:#7a8799;}
+.iso-t.ok{fill:#15803d;font-weight:700;}
+.iso-t.bad{fill:#dc2626;font-weight:700;}
+.iso-pill{font-size:12.5px;fill:#ffffff;font-weight:700;user-select:none;}
+.iso-pill.sm{font-size:11px;}
+.iso-hit{cursor:pointer;transition:opacity .15s ease;}
+.iso-hit:hover{filter:brightness(.97);}
+.iso-draw{stroke-dasharray:100;stroke-dashoffset:100;animation:isoDraw .38s ease-out forwards;}
+@keyframes isoDraw{to{stroke-dashoffset:0;}}
+.iso-tip{margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);font-size:12.5px;line-height:1.5;text-align:center;max-width:92%;transition:background .15s,border-color .15s,color .15s;}
+.iso-tip.hot{background:var(--accsoft);border-color:#fed7aa;color:var(--ink);}
+.iso-tip b{color:var(--acc-ink);}
+.cv-btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:7px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;}
+.cv-btn:hover{border-color:var(--acc);color:var(--acc-ink);}
+.cv-btn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;}
+.cv-sep{width:1px;height:16px;background:var(--line);margin:0 2px;}
+.iso-cap{margin-top:10px;font-size:12.5px;color:var(--mut);}
+
+.timeline{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 18px 12px;}
+.tl-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:8px;}
+.tl-head kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--panel2);margin:0 2px;}
+.tl-dots{display:flex;justify-content:center;}
+.tl-col{flex:0 1 118px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;border:0;background:none;padding:0;font-family:inherit;cursor:pointer;}
+.tl-col::before{content:"";position:absolute;top:12px;left:calc(-50% + 14px);right:calc(50% + 14px);height:2px;background:var(--line);}
+.tl-col:first-child::before{display:none;}
+.tl-col.done::before{background:#f9b28a;}
+.tl-dot{width:24px;height:24px;border-radius:50%;background:var(--panel);border:2px solid var(--line);color:var(--mut);font-family:Consolas,monospace;font-size:12px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+.tl-col.done .tl-dot{border-color:#f97316;color:var(--acc-ink);}
+.tl-col:hover .tl-dot{border-color:var(--acc);}
+.tl-col.on .tl-dot{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:var(--acc);color:#fff;font-weight:700;box-shadow:0 0 0 4px #ffe3d1;}
+.tl-st{font-size:11.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;}
+.tl-col.on .tl-st{color:var(--ink);font-weight:700;}
+.tl-col.done .tl-st{color:var(--acc-ink);}
+
+.panel{flex:1 1 auto;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;}
+.panel h2{font-size:18px;margin:0 0 12px;}
+.panel .pg{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:14px;}
+.panel .pg b{width:150px;flex:none;}
+.panel .pg .pbar{flex:1 1 auto;}
+.panel .pg span{width:56px;text-align:right;color:var(--mut);font-size:13px;flex:none;}
+
+@media (max-width:1180px){.stage-grid{grid-template-columns:1fr;} .rail{flex-direction:row;} .rail .card{flex:1 1 0;min-width:0;} .search{width:150px;} .who{display:none;}}
+@media (max-width:900px){.app{height:auto;min-height:0;} .app-body{grid-template-columns:1fr;} .side{border-right:0;border-bottom:1px solid var(--line);} .main{overflow:visible;} .canvas{min-height:420px;} .tl-st{display:none;} .rail{flex-direction:column;} .tabs{display:none;}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;} .iso-draw{animation:none;stroke-dashoffset:0;}}
+@media print{.app{display:none!important;} #src{display:block!important;} #src .content{display:block;max-width:none;padding:0;} body{background:#fff;color:#111;font-size:12.5px;} .sec{color:#000;} .q,.box,.story{break-inside:avoid;border-color:#bbb;background:#fff;} .q textarea,.q input{border-color:#999;color:#111;background:#fff;}}
+</style>
+</head>
+<body>
+<!-- ===== 骨架禁改区：应用壳 HTML（请勿修改 id 与结构）===== -->
+<div class="app">
+<header class="topbar">
+  <a class="logo" href="#top"><span class="ico">∑</span><b>内功</b><i>实验室</i></a>
+  <nav class="tabs">
+    <button type="button" class="tab on" data-tab="learn">学习</button>
+    <button type="button" class="tab" data-tab="practice">练习</button>
+    <button type="button" class="tab" data-tab="progress">进度</button>
+  </nav>
+  <span class="sp"></span>
+  <label class="search"><span>⌕</span><input id="q" type="search" placeholder="搜索课题、步骤…" autocomplete="off"></label>
+  <span class="who"><label>班级 <input id="cls" type="text" autocomplete="off"></label><label>姓名 <input id="name" type="text" autocomplete="off"></label></span>
+  <button type="button" class="tb-btn" id="btn-hints">展开全部提示</button>
+  <button type="button" class="tb-btn" id="btn-print">打印</button>
+  <button type="button" class="tb-btn pri" id="btn-export2">导出学习记录</button>
+  <span class="toast" id="toast"></span>
+</header>
+<div class="app-body">
+  <aside class="side">
+    <div class="side-head"><span>课程</span><span id="lesson-total"></span></div>
+    <nav class="tree" id="tree"></nav>
+    <div class="side-foot"><div class="row"><span>进度</span><span id="prog-num"></span></div><div class="pbar"><i id="prog-bar"></i></div></div>
+  </aside>
+  <main class="main" id="top">
+    <div class="title-row" id="title-row">
+      <div><h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
+      <div class="badge"><span class="chip" id="ch-chip"></span><span class="pos" id="ch-pos"></span></div>
+    </div>
+    <div class="stage-grid" id="stage">
+      <section class="canvas">
+        <span class="cv-step" id="cv-step"></span>
+        <div class="cv-params" id="cv-params"></div>
+        <div class="grid-bg"></div>
+        <div class="viz pl-viz" id="viz"></div>
+      </section>
+      <aside class="rail">
+        <div class="card">
+          <div class="card-h">步骤<span class="tag" id="step-tag"></span></div>
+          <div class="step-meta" id="step-meta"></div>
+          <div class="step-title" id="step-title"></div>
+          <div class="step-why" id="step-why"></div>
+          <div class="callout" id="callout" hidden></div>
+          <div class="nav-btns"><button type="button" class="prev" id="btn-prev">← 上一步</button><button type="button" class="next" id="btn-next"></button></div>
+        </div>
+        <div class="card" id="card-code">
+          <div class="card-h" id="code-h">伪代码</div>
+          <div class="code-tabs" id="code-tabs"></div>
+          <pre class="code" id="code"></pre>
+          <div class="keyline" id="keyline" hidden></div>
+        </div>
+        <div class="card">
+          <div class="card-h" id="data-h">数据</div>
+          <div class="stats" id="stats"></div>
+          <div class="route" id="route"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="timeline" id="tl">
+      <div class="tl-head"><span>本课内容</span><span><kbd>←</kbd><kbd>→</kbd> 切换步骤　<span id="tl-pos"></span></span></div>
+      <div class="tl-dots" id="tl-dots"></div>
+    </div>
+    <div class="panel" id="panel" hidden></div>
+  </main>
+</div>
+</div>
+
+<!-- ===== 替换区 1：正文与题目（保留在 #src 供步骤搬运与打印展开）===== -->
+<div id="src" hidden><div class="content">
+
+<h2 class="sec" id="s1">一、场景与问题 <span class="pts">从握手聚会与校园布线出发</span></h2>
+
+<div class="story" data-step="两个真实谜题" data-why="把生活中的两个常见疑问直接翻译成图论问题。">
+  <p><strong>谜题一 · 联欢会握手</strong>：班里 15 位同学参加联欢会，主持人提议「大家互相握手，但<strong>每个人必须恰好握 3 次手</strong>」。同学们试了半天总差一个人对不上——是大家没排好，还是这件事<strong>本来就不可能</strong>？</p>
+  <p><strong>谜题二 · 校园铺网线</strong>：学校有 8 栋教学楼，想用光纤把它们全部连成一个能互相通信的网络，又不想多花冤枉钱。最少需要铺几根光纤？多铺一根会怎样？少铺一根又会怎样？</p>
+</div>
+
+<p data-step="写成数学问题" data-why="把「人 / 楼」抽象成顶点，把「握手 / 光纤」抽象成边。">把每位同学（或每栋楼）看作一个<strong>顶点</strong>，把每一次握手（或每一根光纤）看作一条连接两点的<strong>边</strong>，我们就得到了一张<strong>图</strong>。两个谜题归结为两个最基本的图论规律：</p>
+<div class="box thm">
+  <p class="ttl">本页核心问题</p>
+  <p class="big">① 每个顶点连出的边数之和，和总边数有什么固定关系？<br>② 把 n 个顶点连成一片且不兜圈子，边数为什么一定是 n − 1？</p>
+</div>
+
+<h2 class="sec" id="s2">二、预备知识 <span class="pts">先把图论的 5 个基本词说清楚</span></h2>
+
+<div class="box def" data-step="图、顶点与边" data-why="图只关心「谁和谁相连」，不关心点画在哪、线画多长。">
+  <p class="ttl">定义 · 无向简单图 G = (V, E)</p>
+  <p>一张<strong>图</strong>由有限个<strong>顶点</strong>组成的集合 V（顶点数记作 n = |V|）和若干连接两个顶点的<strong>边</strong>组成的集合 E（边数记作 m = |E|）构成。</p>
+  <p>本页默认讨论<strong>无向简单图</strong>：边没有箭头（A 连 B 就等于 B 连 A），不允许自己连自己（无<strong>自环</strong>），也不允许两点之间连多条边（无<strong>重边</strong>）。</p>
+</div>
+
+<div class="box def" data-step="顶点的度数" data-why="度数就是「这个点身上连了几条边」，握手场景里就是「握了几次手」。">
+  <p class="ttl">定义 · 度数 deg(v)</p>
+  <p class="math">与顶点 v 直接相连的边数，叫做 v 的<strong>度数</strong>，记作 <b>deg(v)</b>。</p>
+  <p>度数为 0 的点叫<strong>孤立点</strong>；度数为 1 的点（只连着一条边）在树里叫<strong>叶子</strong>；度数为奇数的点叫<strong>奇度点</strong>，度数为偶数的点叫<strong>偶度点</strong>。</p>
+</div>
+
+<div class="box def" data-step="路径与连通" data-why="能沿着边走到，就叫连通；整张图分成几块互不相连的，就叫几个连通分量。">
+  <p class="ttl">定义 · 路径、连通与连通分量</p>
+  <p>从点 u 出发，沿着一条条边依次经过若干不重复的顶点走到点 v，这条路线叫一条<strong>简单路径</strong>。</p>
+  <p>如果图里<strong>任意两点之间</strong>都能找到路径相连，就说这张图是<strong>连通的</strong>。如果不连通，图会自然分成若干个彼此独立的连通块，每一块叫一个<strong>连通分量</strong>。</p>
+</div>
+
+<div class="box def" data-step="环" data-why="从某点出发不走回头路绕一圈回到起点，就是环；布线时成环说明多铺了冗余线路。">
+  <p class="ttl">定义 · 环（回路）</p>
+  <p>沿着不重复的边走至少 3 步，最后又回到起点（中间不重复经过其他点），就形成了一个<strong>环</strong>。没有环的图叫<strong>无环图</strong>。</p>
+</div>
+
+<div class="box def" data-step="树与森林" data-why="树是「刚好连通、没有一丝多余」的极简网络。">
+  <p class="ttl">定义 · 树与森林</p>
+  <p class="big"><strong>树</strong> = 连通且无环的无向图。</p>
+  <p>由若干棵互不相连的树组成的无环图叫做<strong>森林</strong>（一棵树可以看成只有 1 个连通分量的森林）。</p>
+</div>
+
+<h2 class="sec" id="s3">三、握手定理与奇偶推论 <span class="pts">每条边都长着两只手</span></h2>
+
+<div class="box thm" data-step="握手定理" data-why="所有顶点的度数相加，不多不少，永远等于总边数的 2 倍。">
+  <p class="ttl">定理一 · 握手定理（Handshaking Lemma）</p>
+  <p class="big math">对任意无向图 G = (V, E)，所有顶点的度数之和等于边数的 2 倍：<br>∑<sub>v∈V</sub> deg(v) = 2|E|</p>
+  <p>不管是连通图、不连通图、树还是带环的图，甚至允许重边和自环（自环对度数贡献 2），这条定理<strong>无一例外全部成立</strong>。</p>
+</div>
+
+<div class="box thm" data-step="奇度点必有偶数个" data-why="奇数个奇数相加得奇数，不可能等于偶数 2|E|，立刻解开联欢会握手谜题。">
+  <p class="ttl">核心推论 · 奇度点个数一定是偶数</p>
+  <p class="big">在任意无向图中，度数为<strong>奇数</strong>的顶点个数一定是<strong>偶数</strong>（0、2、4、…）。</p>
+  <p class="math">回到谜题一：15 位同学每人握 3 次手，度数之和是 15 × 3 = 45，是一个<strong>奇数</strong>！而 2|E| 必然是偶数，矛盾——所以 15 人每人握 3 次手<strong>绝对做不到</strong>，不是没排好，是数学不允许。</p>
+</div>
+
+<h2 class="sec" id="s4">四、握手定理的两种证法 <span class="pts">双计数法与数学归纳法，不跳步</span></h2>
+
+<p class="math proof" data-step="证法一 · 双计数" data-why="同一个总量从「点」和「边」两个方向各数一遍，结果必然相等。"><strong>证法一（双计数法）</strong>：考虑所有形如「(边 e, 它的一个端点 v)」的关联对，记总数为 S。</p>
+<p class="math"><strong>按顶点统计</strong>：每个顶点 v 连着 deg(v) 条边，所以它贡献了 deg(v) 个关联对，总计 S = ∑<sub>v∈V</sub> deg(v)。</p>
+<p class="math"><strong>按边统计</strong>：每条边 e 恰好有 2 个端点（连着一头一尾两只手），所以每条边贡献 2 个关联对，总计 S = 2|E|。</p>
+<p class="math">两次统计的是同一批关联对，因此 ∑<sub>v∈V</sub> deg(v) = 2|E|。∎</p>
+
+<p class="math proof" data-step="证法二 · 数学归纳" data-why="从 0 条边起步，每次添 1 条边，左边 +2、右边也 +2。"><strong>证法二（对边数 m 归纳）</strong>：固定顶点数 n，对边数 m = |E| 做数学归纳。</p>
+<p class="math"><strong>奠基（m = 0）</strong>：图里一条边也没有，每个顶点的度数都是 0，左边 = 0 = 2 × 0 = 右边，成立。</p>
+<p class="math"><strong>归纳步</strong>：假设有 k 条边时度数之和等于 2k。现在任加第 k + 1 条边 (u, v)：顶点 u 的度数加 1，顶点 v 的度数加 1，其余顶点度数不变。于是新的度数之和 = 2k + 1 + 1 = 2(k + 1)。由数学归纳法，对任意边数 m 都成立。∎</p>
+
+<p class="math proof" data-step="奇度点推论的证明" data-why="把总和拆成「偶度点之和 + 奇度点之和」，两边模 2 立刻得证。"><strong>推论证明</strong>：把顶点集合 V 拆成偶度点集合 V<sub>偶</sub> 和奇度点集合 V<sub>奇</sub>：</p>
+<p class="math" style="text-align:center">∑<sub>v∈V<sub>偶</sub></sub> deg(v) + ∑<sub>v∈V<sub>奇</sub></sub> deg(v) = 2|E|</p>
+<p class="math">右边 2|E| 是偶数；左边第一项全是偶数相加，也是偶数。因此第二项 ∑<sub>v∈V<sub>奇</sub></sub> deg(v) 必须是偶数。若干个奇数相加要得到偶数，<strong>奇数的个数（即 |V<sub>奇</sub>|）只能是偶数</strong>。∎</p>
+
+<h2 class="sec" id="s5">五、树的性质与四种等价说法 <span class="pts">刚好连通、一丝不多、一丝不少</span></h2>
+
+<div class="box thm" data-step="树的边数定理" data-why="不管树的形状是一条长链、一朵菊花还是分叉大树，只要 n 个点，边数永远锁死在 n − 1。">
+  <p class="ttl">定理二 · 树的边数定理</p>
+  <p class="big math">任何一棵有 n（n ≥ 1）个顶点的树，恰好有 <b>n − 1</b> 条边。</p>
+  <p>回到谜题二：8 栋教学楼要全部连通，最少需要铺 8 − 1 = <b>7 根光纤</b>。少于 7 根一定有楼断网；多于 7 根一定会出现环（冗余回路）。</p>
+</div>
+
+<div class="box def" data-step="四种等价刻画" data-why="「连通」「无环」「边数 = n − 1」三条里任意两条成立，第三条就自动成立。">
+  <p class="ttl">树的四个等价条件（对 n 个顶点的无向图 G）</p>
+  <ol>
+    <li><strong>定义刻画</strong>：G 连通且无环。</li>
+    <li><strong>极小连通</strong>：G 连通，且边数 |E| = n − 1（删去任意一条边就不连通）。</li>
+    <li><strong>极大无环</strong>：G 无环，且边数 |E| = n − 1（添上任意一条新边就必成环）。</li>
+    <li><strong>唯一路径</strong>：G 中任意两个顶点之间，<strong>恰好只有 1 条</strong>简单路径。</li>
+  </ol>
+  <p class="notice"><b>常见陷阱</b>：只看「|E| = n − 1」<strong>不能</strong>推出它是树！比如 4 个点 3 条边，可以是「1 个三角形 + 1 个孤立点」——既有环又不连通。</p>
+</div>
+
+<h2 class="sec" id="s6">六、树边数证法一 · 逐叶剥离 <span class="pts">先找叶子，再一片一片剥掉</span></h2>
+
+<p class="math proof" data-step="引理：树必有至少 2 片叶子" data-why="要想归纳「删一个点、删一条边」，必须先保证树里一定找得到度为 1 的叶子！"><strong>关键引理</strong>：任何有 n ≥ 2 个顶点的树，至少有 2 个度数为 1 的顶点（叶子）。</p>
+<p class="math"><strong>证明（最长路径法）</strong>：树里顶点数有限，所以一定存在一条边数最多的简单路径 P：v<sub>0</sub> — v<sub>1</sub> — … — v<sub>k</sub>（k ≥ 1，因为图连通且 n ≥ 2）。</p>
+<p class="math">考察起点 v<sub>0</sub>：它已经连着 v<sub>1</sub>，所以 deg(v<sub>0</sub>) ≥ 1。假设 v<sub>0</sub> 还连着另一个顶点 w（w ≠ v<sub>1</sub>）：</p>
+<ul>
+  <li class="math">若 w 在路径 P 上，那么 v<sub>0</sub> — … — w — v<sub>0</sub> 就围成了一个<strong>环</strong>，与「树无环」矛盾；</li>
+  <li class="math">若 w 不在路径 P 上，把 w 接到 v<sub>0</sub> 前面就得到一条更长的简单路径 w — v<sub>0</sub> — … — v<sub>k</sub>，与「P 最长」矛盾！</li>
+</ul>
+<p class="math">两种情况都矛盾，所以 v<sub>0</sub> 只连着 v<sub>1</sub>，即 deg(v<sub>0</sub>) = 1。同理终点 v<sub>k</sub> 也有 deg(v<sub>k</sub>) = 1。因为 k ≥ 1，v<sub>0</sub> ≠ v<sub>k</sub>，树至少有 2 片叶子。∎</p>
+
+<p class="math proof" data-step="逐叶剥离归纳证明" data-why="删掉一片叶子和它唯一相连的边，剩下的依然是一棵小一号的树。"><strong>对顶点数 n 做数学归纳</strong>：</p>
+<p class="math"><strong>奠基（n = 1）</strong>：1 个顶点的树不能有自环，边数 = 0 = 1 − 1，成立。</p>
+<p class="math"><strong>归纳步</strong>：假设所有 k 个顶点的树都有 k − 1 条边。现在任取一棵 k + 1 个顶点的树 T（k + 1 ≥ 2）。由上面的引理，T 里必有一片叶子 u（deg(u) = 1），它只通过一条边 e 连到树中其余部分。</p>
+<p class="math">把叶子 u 和边 e 一起删去，得到新图 T'：因为 u 只有 1 条边，其他任意两点间的路径都不可能穿过 u，所以 T' 依然<strong>连通</strong>；删点删边不会产生新环，所以 T' 依然<strong>无环</strong>——T' 是一棵 k 个顶点的树！</p>
+<p class="math">由归纳假设，T' 有 k − 1 条边；加上刚才删掉的那 1 条边 e，原树 T 恰好有 (k − 1) + 1 = k = (k + 1) − 1 条边。∎</p>
+
+<p data-step="为什么要先证引理？" data-why="删掉度数 ≥ 2 的点会把树劈成两半，不再连通；只有删叶子才能保住「仍是树」。">如果随手删一个度数为 2 或 3 的内部顶点，树就会断成好几块（不连通），归纳假设就用不上了。<strong>先用最长路径保证叶子存在，再专挑叶子下手</strong>，是图论归纳证明最经典的手法。</p>
+
+<h2 class="sec" id="s7">七、树边数证法二 · 连通分量 <span class="pts">一条边减少一个连通块</span></h2>
+
+<p class="math proof" data-step="逐边加边看连通分量" data-why="把树看成从 n 个孤立点出发，一条条添边组装而成，每添一条边连通块数恰好减 1。"><strong>证法二（连通分量计数法）</strong>：取一棵 n 个顶点、m 条边的树 T。先把它的 m 条边全部拿走，只留下 n 个孤立顶点，此时图中有 <b>c = n</b> 个连通分量。</p>
+<p class="math">现在把 T 原来的 m 条边一条一条放回去，观察每放回一条边 (u, v) 时连通分量个数 c 的变化：</p>
+<ul>
+  <li class="math">u 和 v 不可能已经在同一个连通分量里——否则之前就已经有一条从 u 到 v 的路径，再放回边 (u, v) 就会围出一个<strong>环</strong>，与「T 是树（无环）」矛盾；</li>
+  <li class="math">因此 u 和 v 必然属于两个不同的连通分量，放回边 (u, v) 会把这两个分量合并成 1 个，于是 <b>c 恰好减 1</b>。</li>
+</ul>
+<p class="math">放回全部 m 条边后，连通分量总数变成 n − m。又因为树 T 最终是连通的（c = 1），所以 n − m = 1，即 <b>m = n − 1</b>。∎</p>
+
+<div class="box thm" data-step="顺手推出森林公式" data-why="不用重证！如果最后停在 k 个连通块（k 棵树），立刻得到森林的边数公式。">
+  <p class="ttl">直接推广 · 森林的边数公式</p>
+  <p class="big math">由 k 棵树组成的森林（n 个顶点、无环、k 个连通分量），边数恰好为 <b>m = n − k</b>。</p>
+  <p>同样是每条无环边让连通分量数减 1：从 n 减到 k，正好需要 n − k 条边。当 k = 1 时，就是树的 m = n − 1。</p>
+</div>
+
+<h2 class="sec" id="s8">八、推论、推广与应用 <span class="pts">从聚会谜题到网络布线与有向图</span></h2>
+
+<div class="box def" data-step="三个立即可用的推论" data-why="把握手定理与树边数定理合起来，还能推出几个常考的漂亮结论。">
+  <p class="ttl">推论汇总</p>
+  <ol>
+    <li class="math"><strong>树的度数和</strong>：n 点树的度数之和恒为 2(n − 1) = 2n − 2；平均度数 = 2 − 2/n &lt; 2，所以必然存在度数 &lt; 2 的点（连通故无 0 度点，即必有叶子）。</li>
+    <li class="math"><strong>聚会同度定理（配抽屉原理）</strong>：任意 n ≥ 2 人的简单聚会里，必然至少有 2 人握手次数相同。（每人度数在 0..n−1，但 0 和 n−1 不能同时出现——有人全握了就没人握 0 次——所以实际最多只有 n − 1 种度数，放 n 个人必重复！）</li>
+    <li class="math"><strong>树的临界性</strong>：删去树上任意一条边，连通块从 1 变 2（断网）；添上任意一条新边，两端已连通，必成唯一一个环。</li>
+  </ol>
+</div>
+
+<table data-step="推广到有向图与多面体" data-why="同一个「双计数」思想，换个场景一样威力无穷。">
+  <tr><th>推广方向</th><th>结论</th><th>背后还是同一件事</th></tr>
+  <tr><td><strong>有向图</strong></td><td class="math">∑ 入度 = ∑ 出度 = |E|</td><td>每条有向边有 1 个起点（出度 +1）和 1 个终点（入度 +1）</td></tr>
+  <tr><td><strong>森林</strong></td><td class="math">|E| = |V| − k</td><td>k 个连通分量的无环图，每条边少 1 个块</td></tr>
+  <tr><td><strong>生成树</strong></td><td class="math">任何连通图都含 n − 1 条边的生成树</td><td>删去环上多余边，保留连通性即得最省布线方案（见 B7 最小生成树）</td></tr>
+  <tr><td><strong>平面图与多面体</strong></td><td class="math">∑ 面边数 = 2|E|</td><td>每条棱被左右 2 个面共用，是欧拉公式 V − E + F = 2（I16）的基石</td></tr>
+</table>
+
+<div class="box def" data-step="生活与竞赛应用" data-why="判定度数序列是否合法、检查局域网布线、判断程序输入是不是树。">
+  <p class="ttl">三大高频应用场景</p>
+  <ul>
+    <li><strong>快速淘汰不可能的度数方案</strong>：给一组度数（如 3, 3, 3, 3, 3），先算和是不是偶数、奇度点是不是偶数个，一眼排雷。</li>
+    <li><strong>校园与机房最小布线</strong>：n 台交换机连成无环局域网需要 n − 1 根网线；如果出现环路，网络会产生「广播风暴」，交换机生成树协议（STP）正是自动剪环成树。</li>
+    <li><strong>信息学判树模板</strong>：竞赛题里判断输入图是不是树，用「<code>m == n - 1</code> 且一次 BFS / DFS 访问到全部 <code>n</code> 个点」即可 O(n + m) 判定。</li>
+  </ul>
+</div>
+
+<h2 class="sec" id="s9">九、算法与双语实现 <span class="pts">O(n + m) 统计度数、验证握手并判树</span></h2>
+
+<div class="box def" data-step="判树思路与常见陷阱" data-why="千万不能只判断 m == n − 1！必须再做一次 BFS 或 DFS 确认连通。">
+  <p class="ttl">算法步骤（输入 n 个点、m 条无向边）</p>
+  <ol>
+    <li>用邻接表 <code>adj[1..n]</code> 存每条无向边 <code>(u, v)</code>（双向各加一次）。</li>
+    <li>遍历 <code>i = 1..n</code>：<code>deg(i) = len(adj[i])</code>，累加度数和 <code>deg_sum</code>（必然等于 <code>2m</code>），顺便统计奇度点个数 <code>odd_cnt</code>。</li>
+    <li>从 1 号点出发做一次 BFS，数出能走到的顶点数 <code>seen</code>。</li>
+    <li>同时满足 <code>m == n - 1</code> 且 <code>seen == n</code>，才是树（输出 <code>YES</code>），否则输出 <code>NO</code>。</li>
+  </ol>
+</div>
+
+<div class="impl" data-step="Python 与 C++ 并排" data-why="同一道例题（6 点树 + 4 点不连通反例），两版实跑输出完全一致：10 4 YES / 6 0 NO。">
+  <div>
+    <h4>Python 3</h4>
+    <pre class="code"><code>from collections import deque
+
+def analyze_graph(n, edges):
+    adj = [[] for _ in range(n + 1)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    deg = [len(adj[i]) for i in range(1, n + 1)]
+    deg_sum = sum(deg)
+    odd_cnt = sum(1 for d in deg if d % 2 == 1)
+
+    vis = [False] * (n + 1)
+    q = deque([1])
+    vis[1] = True
+    seen = 0
+    while q:
+        x = q.popleft()
+        seen += 1
+        for y in adj[x]:
+            if not vis[y]:
+                vis[y] = True
+                q.append(y)
+
+    is_tree = (len(edges) == n - 1) and (seen == n)
+    print(deg_sum, odd_cnt, "YES" if is_tree else "NO")
+
+analyze_graph(6, [(1,2),(2,3),(2,4),(3,5),(5,6)])  # => 10 4 YES
+analyze_graph(4, [(1,2),(2,3),(1,3)])              # => 6 0 NO</code></pre>
+  </div>
+  <div>
+    <h4>C++ 11</h4>
+    <pre class="code"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+void analyze_graph(int n, const vector&lt;pair&lt;int,int&gt;&gt;&amp; edges) {
+    vector&lt;vector&lt;int&gt;&gt; adj(n + 1);
+    for (size_t i = 0; i &lt; edges.size(); i++) {
+        int u = edges[i].first, v = edges[i].second;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+    int deg_sum = 0, odd_cnt = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        int d = (int)adj[i].size();
+        deg_sum += d;
+        if (d % 2 == 1) odd_cnt++;
+    }
+    vector&lt;bool&gt; vis(n + 1, false);
+    queue&lt;int&gt; q; q.push(1); vis[1] = true;
+    int seen = 0;
+    while (!q.empty()) {
+        int x = q.front(); q.pop(); seen++;
+        for (size_t i = 0; i &lt; adj[x].size(); i++) {
+            int y = adj[x][i];
+            if (!vis[y]) { vis[y] = true; q.push(y); }
+        }
+    }
+    bool is_tree = ((int)edges.size() == n - 1) &amp;&amp; (seen == n);
+    cout &lt;&lt; deg_sum &lt;&lt; " " &lt;&lt; odd_cnt &lt;&lt; " " &lt;&lt; (is_tree ? "YES" : "NO") &lt;&lt; endl;
+}
+int main() {
+    analyze_graph(6, {{1,2},{2,3},{2,4},{3,5},{5,6}}); // 10 4 YES
+    analyze_graph(4, {{1,2},{2,3},{1,3}});             // 6 0 NO
+}</code></pre>
+  </div>
+</div>
+
+<table data-step="差异对照" data-why="只看本题用到的三处写法差异：邻接表、队列、逻辑与。">
+  <tr><th>对比点</th><th>Python</th><th>C++</th></tr>
+  <tr><td>邻接表</td><td><code>[[] for _ in range(n + 1)]</code></td><td><code>vector&lt;vector&lt;int&gt;&gt; adj(n + 1)</code></td></tr>
+  <tr><td>BFS 队列</td><td><code>deque</code>，出队用 <code>popleft()</code></td><td><code>queue&lt;int&gt;</code>，先 <code>front()</code> 再 <code>pop()</code></td></tr>
+  <tr><td>逻辑与</td><td><code>and</code></td><td><code>&amp;&amp;</code></td></tr>
+</table>
+
+<h2 class="sec" id="s12">十二、题目 <span class="pts">5 题：变式 2 题、迁移 3 题（含找错、证明与双语编程）</span></h2>
+
+<div class="q" data-q="q1" data-step="第 1 题" data-why="先想 2 分钟再看提示：盯住度数之和的奇偶性。"><span class="no">1.</span>某社团 9 名同学举办棋类交流赛，能否让每位同学恰好下 3 盘棋（每盘两两对弈、不重复对局）？如果改为 8 名同学呢？若可行，一共要下几盘棋？<span class="tag">变式 · 握手定理</span><span class="stars">★</span><span class="tag" style="margin-left:10px">10 分</span>
+  <div>答（8 人时共需几盘）：<input type="text" data-fill="q1" placeholder="盘数"></div>
+  <textarea data-code="q1b" class="plain" placeholder="分别说明 9 人可行与否的理由，并写出 8 人时的算式"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">把同学看作顶点、每盘棋看作一条边，先分别算出 9 人和 8 人时的总度数。</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">9 × 3 = 27 是奇数，违反握手定理（总度数 = 2 × 边数必为偶数）；8 × 3 = 24 是偶数，总盘数 = 24 ÷ 2 = 12（例如把 8 人围成一圈，每人与左右邻居及正对面各下 1 盘）。</div></details>
+</div>
+
+<div class="q" data-q="q2" data-step="第 2 题" data-why="用森林公式 m = n − k，一步算清有几棵树。"><span class="no">2.</span>一片森林共有 25 个顶点、21 条边。(1) 这片森林包含几棵树？(2) 如果想把它们连成一棵大树，最少还要添几条边？<span class="tag">变式 · 森林公式</span><span class="stars">★</span><span class="tag" style="margin-left:10px">10 分</span>
+  <div>答（包含几棵树）：<input type="text" data-fill="q2" placeholder="棵数"></div>
+  <textarea data-code="q2b" class="plain" placeholder="写出两小问的算式与理由"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">回顾森林公式：k 棵树组成的森林满足「边数 = 顶点数 − k」。</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">25 − 21 = 4 棵树；把 4 个连通块合并成 1 个连通块，每次添 1 条跨块边减少 1 个块，最少还要添 4 − 1 = 3 条边（总边数达到 24 = 25 − 1）。</div></details>
+</div>
+
+<div class="q" data-q="q3" data-step="第 3 题" data-why="找反例是检验定理条件是否遗漏的最好办法。"><span class="no">3.</span>找错：小宇写程序判断无向简单图是不是树时，只写了 <code>if m == n - 1: print("YES")</code>。请举出一个 <b>n = 4</b> 的具体反例（写出所有边）说明它为什么会判错，并补充还缺哪一个条件。<span class="tag">迁移 · 找错</span><span class="stars">★★</span><span class="tag" style="margin-left:10px">10 分</span>
+  <textarea data-code="q3" class="plain" placeholder="写出 n = 4 时的 3 条边、说明为什么不是树，并补全正确判定条件"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">让前 3 个点自己围成一个圈，把第 4 个点晾在一边当孤立点。</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">边为 (1, 2)、(2, 3)、(1, 3)，点 4 孤立。它满足 m = 3 = 4 − 1，但既含环又不连通。必须补充「图连通」（或「图无环」）。</div></details>
+</div>
+
+<div class="q" data-q="q4" data-step="第 4 题" data-why="把握手定理和树边数定理联立，再用反证法推出至少 2 片叶子。"><span class="no">4.</span>证明：对任意一棵有 n ≥ 2 个顶点的树，(1) 所有顶点度数之和为 2n − 2；(2) 用反证法证明这棵树中<strong>至少有 2 个叶子</strong>（度数为 1 的顶点）。<span class="tag">迁移 · 证明</span><span class="stars">★★★</span><span class="tag" style="margin-left:10px">15 分</span>
+  <textarea data-code="q4" class="plain" placeholder="先说明为什么没有度为 0 的点，再假设叶子数 ≤ 1 推出度数之和的矛盾"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">(1) 联立握手定理与 m = n − 1。(2) 因为树连通且 n ≥ 2，每个点度数至少是 1；如果度为 1 的点最多只有 1 个，其余 n − 1 个点度数都 ≥ 2，把所有度数加起来看看至少是多少？</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">若叶子数 ≤ 1，则度数之和 ≥ 1 + 2(n − 1) = 2n − 1 &gt; 2n − 2，与 (1) 矛盾！故至少有 2 个叶子。</div></details>
+</div>
+
+<div class="q" data-q="q5" data-step="第 5 题" data-why="Python 与 C++ 各写一版，特别留意第 4 组单点树边界。"><span class="no">5.</span>编程：读入无向简单图的顶点数 n、边数 m（1 ≤ n ≤ 10<sup>5</sup>，0 ≤ m ≤ 2 × 10<sup>5</sup>）及 m 条边 u v，输出两行：第 1 行依次输出「度数之和 奇度点个数 叶子个数（度为 1 的点）」；第 2 行若是树输出 <code>YES</code>，否则输出 <code>NO</code>。<strong>Python 和 C++ 各写一版。</strong><span class="tag">迁移 · 编程</span><span class="stars">★★★</span><span class="tag" style="margin-left:10px">20 分</span>
+  <table class="tests"><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr>
+    <tr><td>1</td><td><pre class="io">5 4
+1 2
+2 3
+2 4
+4 5</pre></td><td><pre class="io">8 4 3
+YES</pre></td></tr>
+    <tr><td>2</td><td><pre class="io">4 3
+1 2
+2 3
+1 3</pre></td><td><pre class="io">6 0 0
+NO</pre></td></tr>
+    <tr><td>3</td><td><pre class="io">4 4
+1 2
+2 3
+3 4
+4 1</pre></td><td><pre class="io">8 0 0
+NO</pre></td></tr>
+    <tr><td>4</td><td><pre class="io">1 0</pre></td><td><pre class="io">0 0 0
+YES</pre></td></tr>
+  </table>
+  <div>Python：</div><textarea data-code="q5py" style="font-family:Consolas,monospace" placeholder="from collections import deque&#10;n, m = map(int, input().split())&#10;# 从这里写"></textarea>
+  <div>C++：</div><textarea data-code="q5cpp" style="font-family:Consolas,monospace" placeholder="#include &lt;iostream&gt;&#10;#include &lt;vector&gt;&#10;#include &lt;queue&gt;&#10;using namespace std;&#10;// 从这里写"></textarea>
+  <details class="hint"><summary>提示 1</summary><div class="body">建无向邻接表统计每个点度数，再用 BFS 从 1 号点出发数能到达的点数 <code>seen</code>。</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">当 n = 1、m = 0 时，点 1 的度数是 0（不是叶子），<code>seen = 1 == n</code> 且 <code>m = 0 == n - 1</code>，因此是树，输出 <code>0 0 0</code> 与 <code>YES</code>。</div></details>
+</div>
+
+<h2 class="sec" id="s13">十三、整理与历史 <span class="pts">合上页面，自己复述</span></h2>
+<p data-step="一句话总结" data-why="合上页面，用自己的话把两条定理和证法说清楚。"><strong>一句话写出握手定理与树的边数定理，并分别说出它们的一种证明思路：</strong></p>
+<textarea data-code="sum1" class="plain" style="width:100%;min-height:60px;border:1px solid var(--line);background:#fbfaf5;padding:6px" placeholder="作答区"></textarea>
+<p data-step="还没弄懂的" data-why="写下来交给老师，点击下方或顶栏按钮导出学习记录。"><strong>我还没弄懂的：</strong></p>
+<textarea data-code="sum2" class="plain" style="width:100%;min-height:60px;border:1px solid var(--line);background:#fbfaf5;padding:6px" placeholder="作答区"></textarea>
+<div class="lab-row" style="margin-top:10px"><button type="button" class="lab-btn primary" id="btn-export">导出学习记录 JSON</button><span class="sub" id="export-msg"></span></div>
+<h3 data-step="一点历史" data-why="欧拉 1736 年奠基图论，凯莱 1857 年把「树」带进数学与化学。">一点历史</h3>
+<p class="kai" style="font-size:15px">1736 年，瑞士数学家欧拉在解决「柯尼斯堡七桥问题」的著名论文中，首次点出了「各区域所连桥梁数之和必为桥梁总数的 2 倍，故奇度区域必有偶数个」——这正是握手定理的诞生，也标志着图论学科的起点。一个多世纪后的 1857 年，英国数学家阿瑟·凯莱（Arthur Cayley）在研究微分算子与有机化学烷烃同分异构体时，正式提出了「树」的概念，并系统研究了树的计数与结构性质。今天从互联网路由生成树、数据库 B+ 树到 AI 决策树，背后都站着这两条简洁而坚固的定理。</p>
+<div class="links">
+  <a href="../../../归档/2026/数学原理/内容/每周一页/第10周_连通区域与洪水填充.html"><b>第 4 阶 · 第 10 周 连通区域与洪水填充</b><small>BFS / DFS 判定连通的实战</small></a>
+  <a href="../../../归档/2026/数学原理/内容/每周一页/补充B7_并查集与最小生成树.html"><b>补充 B7 · 并查集与最小生成树</b><small>连通分量合并与最省布线的算法版</small></a>
+  <a href="../../../归档/2026/数学原理/内容/每周一页/补充B5_最短路.html"><b>补充 B5 · 最短路</b><small>图论进阶：带权图上的路径优化</small></a>
+  <a href="I1_费马小定理.html"><b>I1 · 费马小定理</b><small>数论线起点专题</small></a>
+  <a href="index.html"><b>专题目录</b><small>更多图论专题：I17 欧拉路径、I16 欧拉公式</small></a>
+</div>
+<p class="foot">内功 · 数学原理 · I18 树的性质与握手定理 · 答案不随页下发，做完交给老师</p>
+
+</div></div>
+<script>
+/* ===== 替换区 2：页面元数据、题目清单与存档键（每个新专题必须修改！）===== */
+var PAGE = { id: "I18", title: "树的性质与握手定理", project: "数学原理", planDate: "", durationMin: 90, kind: "专题" };
+var QUESTIONS = [
+  { id: "q1", type: "fill", maxScore: 10 },
+  { id: "q2", type: "fill", maxScore: 10 },
+  { id: "q3", type: "written", maxScore: 10 },
+  { id: "q4", type: "written", maxScore: 15 },
+  { id: "q5", type: "code", maxScore: 20 }
+];
+var KEY = "algo_I18_progress";
+
+/* ===== 替换区 3：课程树（每节课的 id 对应 #src 里的 h2.sec[id]，演示课 demo: 1 对应 AlgoPlayer.mount 的 el）===== */
+var COURSE = [
+  { name: "引入", lessons: [
+    { id: "s1", t: "场景" },
+    { id: "s2", t: "预备知识" }
+  ] },
+  { name: "握手定理与奇偶性", lessons: [
+    { id: "s3", t: "握手定理与推论" },
+    { id: "s4", t: "两种证法" },
+    { id: "pl-handshake", t: "演示 · 握手双计数", demo: 1 },
+    { id: "pl-parity", t: "演示 · 奇度点成对变化", demo: 1 }
+  ] },
+  { name: "树的性质与证法", lessons: [
+    { id: "s5", t: "树的等价刻画" },
+    { id: "s6", t: "证法一 · 逐叶剥离" },
+    { id: "pl-peel", t: "演示 · 逐叶剥树", demo: 1 },
+    { id: "s7", t: "证法二 · 连通分量" },
+    { id: "pl-forest", t: "演示 · 加边与成环", demo: 1 }
+  ] },
+  { name: "推论与应用实现", lessons: [
+    { id: "s8", t: "推论、推广与应用" },
+    { id: "s9", t: "算法与双语实现" }
+  ] },
+  { name: "练习与整理", lessons: [
+    { id: "s12", t: "题目" },
+    { id: "s13", t: "整理与历史" }
+  ] }
+];
+
+/* ===== 骨架禁改区：记录与导出（遵循 engineering/json规范.md）===== */
+function $(id) { return document.getElementById(id); }
+var started = Date.now(), active = 0, lastTick = Date.now(), qState = {};
+QUESTIONS.forEach(function (q) { qState[q.id] = { firstSeconds: null, seconds: 0, attempts: 0, hintUsed: false, focus: null }; });
+document.addEventListener("visibilitychange", function () { lastTick = Date.now(); });
+setInterval(function () { var now = Date.now(); if (!document.hidden) { active += now - lastTick; } lastTick = now; }, 1000);
+function qidOf(k) { return k ? k.replace(/(b|py|cpp)$/, "") : null; }
+document.body.addEventListener("input", function (e) { var id = qidOf(e.target.getAttribute("data-fill") || e.target.getAttribute("data-code")); if (id && qState[id]) { if (qState[id].firstSeconds === null) { qState[id].firstSeconds = Math.round((Date.now() - started) / 1000); } qState[id].attempts += 1; } });
+document.body.addEventListener("focusin", function (e) { var id = qidOf(e.target.getAttribute("data-fill") || e.target.getAttribute("data-code")); if (id && qState[id]) { qState[id].focus = Date.now(); } });
+document.body.addEventListener("focusout", function (e) { var id = qidOf(e.target.getAttribute("data-fill") || e.target.getAttribute("data-code")); if (id && qState[id] && qState[id].focus) { qState[id].seconds += Math.round((Date.now() - qState[id].focus) / 1000); qState[id].focus = null; } });
+document.body.addEventListener("click", function (e) { var d = e.target.closest("details.hint"); if (d && e.target.tagName === "SUMMARY") { var box = d.closest(".q"); var id = box ? box.getAttribute("data-q") : null; if (id && qState[id]) { qState[id].hintUsed = true; } } });
+function val(k) { var el = document.querySelector('[data-fill="' + k + '"],[data-code="' + k + '"]'); return el ? el.value : ""; }
+$("btn-export").addEventListener("click", function () {
+  var name = $("name").value.trim(), cls = $("cls").value.trim();
+  if (!name || !cls) { $("export-msg").textContent = "请先填班级和姓名。"; return; }
+  var now = new Date(), tz = -now.getTimezoneOffset(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + (tz >= 0 ? "+" : "-") + pad(Math.floor(Math.abs(tz) / 60)) + ":" + pad(Math.abs(tz) % 60); };
+  var qs = QUESTIONS.map(function (q) {
+    var a;
+    if (q.type === "code") { a = [val(q.id + "py"), val(q.id + "cpp")].join("\n\n----- C++ -----\n\n"); }
+    else { var b = val(q.id + "b"); a = b ? (val(q.id) + "\n" + b) : val(q.id); }
+    var s = qState[q.id];
+    return { id: q.id, type: q.type, answer: a, correct: null, score: null, maxScore: q.maxScore, firstSeconds: s.firstSeconds, seconds: s.seconds, attempts: s.attempts, hintUsed: s.hintUsed };
+  });
+  var rec = { schema: "jiaoxue-xunlian/v1", page: { id: PAGE.id, title: PAGE.title, project: PAGE.project, planDate: PAGE.planDate, durationMin: PAGE.durationMin, kind: PAGE.kind }, student: { name: name, class: cls, id: "" }, session: { start: iso(new Date(started)), end: iso(now), totalSeconds: Math.round((now - started) / 1000), activeSeconds: Math.round(active / 1000) }, questions: qs, summary: { oneSentence: val("sum1"), unknown: val("sum2") }, client: { exportedAt: iso(now), version: "1" } };
+  var fname = "作答_" + PAGE.id + "_" + name.replace(/[\\/:*?"<>|\s]/g, "") + ".json";
+  var blob = new Blob([JSON.stringify(rec, null, 2)], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  $("export-msg").textContent = "已导出 " + fname + "，请确认在桌面。";
+});
+var hints = document.querySelectorAll("details.hint");
+$("btn-hints").addEventListener("click", function () { var open = Array.prototype.some.call(hints, function (d) { return !d.open; }); Array.prototype.forEach.call(hints, function (d) { d.open = open; }); this.textContent = open ? "收起全部提示" : "展开全部提示"; });
+$("btn-print").addEventListener("click", function () { window.print(); });
+
+/* ===== 骨架禁改区：通用数学与 DOM 工具 ===== */
+var NS = ["http", "//www.w3.org/2000/svg"].join(":");
+function svgEl(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) { e.setAttribute(k, attrs[k]); } if (parent) { parent.appendChild(e); } return e; }
+function dom(tag, cls, html, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (html !== undefined) { e.innerHTML = html; } if (parent) { parent.appendChild(e); } return e; }
+function pm(a, e, m) { var r = 1, b = ((a % m) + m) % m; while (e > 0) { if (e % 2) { r = r * b % m; } b = b * b % m; e = Math.floor(e / 2); } return r; }
+function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+
+/* ===== 骨架禁改区：一屏一课引擎与播放控制 ===== */
+var DEMOS = {}, LESSONS = [];
+var S = { tab: "learn", li: 0, si: 0, codeTab: "ps", q: "", open: {}, done: {} };
+var playTimer = null;
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function byId(id) { var r = null; LESSONS.forEach(function (L) { if (L.id === id) { r = L; } }); return r; }
+var AlgoPlayer = { mount: function (cfg) { DEMOS[cfg.el] = cfg; } };
+
+function sectionNodes(id) {
+  var kids = Array.prototype.slice.call(document.querySelectorAll("#src .content > *")), out = [], on = false;
+  kids.forEach(function (k) {
+    if (k.tagName === "H2" && k.className.indexOf("sec") >= 0) { on = (k.id === id); return; }
+    if (on) { out.push(k); }
+  });
+  return out;
+}
+function proseSteps(id) {
+  var steps = [], cur = null;
+  sectionNodes(id).forEach(function (n) {
+    if (n.hasAttribute("data-step")) {
+      cur = { t: n.getAttribute("data-step"), why: n.getAttribute("data-why") || "", wrap: document.createElement("div") };
+      cur.wrap.className = "stepwrap";
+      cur.mark = document.createComment("step");
+      n.parentNode.insertBefore(cur.mark, n);
+      n.parentNode.insertBefore(cur.wrap, cur.mark);
+      cur.wrap.__mark = cur.mark;
+      steps.push(cur);
+    }
+    if (cur) { cur.wrap.appendChild(n); }
+  });
+  return steps;
+}
+function buildDemo(L) { var b = L.cfg.build(L.params); L.steps = b.steps; L.codes = b.codes; }
+function flat() {
+  var idx = 0;
+  COURSE.forEach(function (ch, ci) {
+    ch.lessons.forEach(function (l) {
+      var L = { id: l.id, t: l.t, demo: !!l.demo, ch: ci, chName: ch.name, idx: idx++, steps: null, codes: null, params: {} };
+      if (L.demo) {
+        L.cfg = DEMOS[l.id];
+        (L.cfg.params || []).forEach(function (p) { L.params[p.key] = p.def !== undefined ? p.def : p.values[0]; });
+        buildDemo(L);
+      } else {
+        L.steps = proseSteps(l.id);
+        var h2 = document.querySelector('#src .content h2.sec[id="' + l.id + '"] .pts');
+        L.sub = h2 ? h2.textContent : "";
+      }
+      LESSONS.push(L);
+    });
+  });
+  var total = 0;
+  COURSE.forEach(function (ch) { total += ch.lessons.length; });
+  $("lesson-total").textContent = total + " 课";
+}
+function homeWraps() {
+  var viz = $("viz");
+  Array.prototype.forEach.call(viz.querySelectorAll(".stepwrap"), function (w) {
+    if (w.__mark && w.__mark.parentNode) { w.__mark.parentNode.insertBefore(w, w.__mark); } else { $("src").appendChild(w); }
+  });
+}
+function stopPlay() {
+  if (playTimer) { clearInterval(playTimer); playTimer = null; }
+  var b = $("btn-play");
+  if (b) { b.classList.remove("on"); b.textContent = "▶ 播放"; }
+}
+function togglePlay() {
+  var L = LESSONS[S.li];
+  if (!L || !L.demo) { return; }
+  if (playTimer) { stopPlay(); return; }
+  if (S.si >= L.steps.length - 1) { S.si = 0; render(); }
+  var b = $("btn-play");
+  if (b) { b.classList.add("on"); b.textContent = "⏸ 暂停"; }
+  playTimer = setInterval(function () {
+    var cur = LESSONS[S.li];
+    if (!cur || !cur.demo || S.tab === "progress") { stopPlay(); return; }
+    if (S.si < cur.steps.length - 1) { S.si += 1; render(); }
+    else { stopPlay(); }
+  }, 1150);
+}
+function renderParams(L) {
+  var box = $("cv-params"); box.innerHTML = "";
+  if (!L.demo) { return; }
+  (L.cfg.params || []).forEach(function (p) {
+    var lab = document.createElement("label"); lab.textContent = p.name + " ";
+    var sel = document.createElement("select");
+    p.values.forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; if (L.params[p.key] === v) { o.selected = true; } sel.appendChild(o); });
+    sel.addEventListener("change", function () { stopPlay(); L.params[p.key] = parseInt(this.value, 10); buildDemo(L); S.si = 0; render(); });
+    lab.appendChild(sel); box.appendChild(lab);
+  });
+  var sep = document.createElement("span"); sep.className = "cv-sep"; box.appendChild(sep);
+  var bp = document.createElement("button"); bp.type = "button"; bp.id = "btn-play";
+  bp.className = "cv-btn" + (playTimer ? " on" : "");
+  bp.textContent = playTimer ? "⏸ 暂停" : "▶ 播放";
+  bp.title = "自动逐步播放（空格键）";
+  bp.addEventListener("click", togglePlay);
+  box.appendChild(bp);
+  var br = document.createElement("button"); br.type = "button"; br.id = "btn-reset"; br.className = "cv-btn";
+  br.textContent = "↺ 重头";
+  br.addEventListener("click", function () { stopPlay(); go(L.idx, 0); });
+  box.appendChild(br);
+}
+function renderCode(L, st) {
+  var tabs = $("code-tabs"); tabs.innerHTML = "";
+  [["ps", "伪代码"], ["py", "Python"], ["cpp", "C++"]].forEach(function (t) {
+    if (!L.codes[t[0]]) { return; }
+    var b = document.createElement("button"); b.type = "button"; b.className = "code-tab" + (S.codeTab === t[0] ? " on" : ""); b.textContent = t[1];
+    b.addEventListener("click", function () { S.codeTab = t[0]; renderCode(L, st); });
+    tabs.appendChild(b);
+  });
+  if (!L.codes[S.codeTab]) { S.codeTab = "ps"; }
+  var lines = L.codes[S.codeTab] || [], hl = (st.code && st.code[S.codeTab]) || [];
+  $("code").innerHTML = lines.map(function (ln, i) {
+    return '<span class="ln' + (hl.indexOf(i + 1) >= 0 ? " hl" : "") + '"><i>' + (i + 1) + "</i>" + esc(ln) + "</span>";
+  }).join("");
+}
+function renderRail(L, st) {
+  $("step-meta").textContent = "步骤 " + (S.si + 1) + " / " + L.steps.length;
+  $("step-tag").textContent = L.demo ? "演示" : "讲解";
+  $("step-title").innerHTML = st.t;
+  $("step-why").innerHTML = st.d || st.why || "";
+  var co = $("callout");
+  if (st.callout) { co.hidden = false; co.innerHTML = "<div><b>" + st.callout.t + "</b>" + st.callout.d + "</div>"; } else { co.hidden = true; }
+  $("btn-prev").disabled = S.si === 0;
+  var last = S.si >= L.steps.length - 1;
+  $("btn-next").textContent = last ? "完成本课 ✓" : "下一步：" + L.steps[S.si + 1].t;
+  if (L.codes) {
+    $("card-code").hidden = false;
+    $("code-h").firstChild.nodeValue = "伪代码";
+    $("code-tabs").hidden = false; $("code").hidden = false; $("keyline").hidden = true;
+    renderCode(L, st);
+  } else {
+    $("code-h").firstChild.nodeValue = "要点";
+    $("code-tabs").hidden = true; $("code").hidden = true;
+    var key = $("keyline"), big = st.wrap.querySelector(".big"), ttl = st.wrap.querySelector(".ttl");
+    $("card-code").hidden = !(big || ttl);
+    if (big) { key.hidden = false; key.innerHTML = big.outerHTML; }
+    else if (ttl) { key.hidden = false; key.textContent = ttl.textContent; }
+    else { key.hidden = true; }
+  }
+  var stats = $("stats"), route = $("route");
+  if (st.stats) {
+    $("data-h").firstChild.nodeValue = "数据";
+    stats.hidden = false; route.hidden = true;
+    stats.innerHTML = Object.keys(st.stats).map(function (k) { return '<div class="stat"><small>' + k + "</small><b>" + st.stats[k] + "</b></div>"; }).join("");
+  } else {
+    $("data-h").firstChild.nodeValue = "本课路线";
+    stats.hidden = true; route.hidden = false; route.innerHTML = "";
+    L.steps.forEach(function (x, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = i === S.si ? "on" : "";
+      b.innerHTML = '<span class="n">' + (i + 1) + "</span><span>" + esc(x.t) + "</span>";
+      b.addEventListener("click", function () { stopPlay(); go(L.idx, i); });
+      route.appendChild(b);
+    });
+  }
+}
+function renderTimeline(L) {
+  $("tl-pos").textContent = "第 " + (S.si + 1) + " 步，共 " + L.steps.length + " 步";
+  var box = $("tl-dots"); box.innerHTML = "";
+  L.steps.forEach(function (x, i) {
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "tl-col" + (i === S.si ? " on" : "") + (i < S.si ? " done" : "");
+    b.innerHTML = '<span class="tl-dot">' + (i + 1) + '</span><span class="tl-st">' + esc(x.t) + "</span>";
+    b.title = x.t;
+    b.addEventListener("click", function () { stopPlay(); go(L.idx, i); });
+    box.appendChild(b);
+  });
+}
+function render() {
+  var L = LESSONS[S.li], st = L.steps[S.si];
+  if (!st) { return; }
+  $("ttl").textContent = L.t;
+  $("sub").textContent = L.sub || "";
+  $("ch-chip").textContent = pad2(L.ch + 1) + " " + L.chName;
+  $("ch-pos").textContent = "第 " + (L.idx + 1) + " 课，共 " + LESSONS.length + " 课";
+  homeWraps();
+  var viz = $("viz"); viz.innerHTML = "";
+  if (viz.parentNode) { viz.parentNode.scrollTop = 0; }
+  if (st.wrap) { viz.appendChild(st.wrap); } else if (st.draw) { st.draw(viz); }
+  $("cv-step").textContent = "第 " + (S.si + 1) + " 步";
+  renderParams(L);
+  renderRail(L, st);
+  renderTimeline(L);
+  renderTree(); renderProgress();
+}
+function fromHash() { var L = byId((location.hash || "").replace(/^#/, "")); return L ? L.idx : -1; }
+function go(li, si) {
+  if (li !== S.li) { stopPlay(); }
+  S.li = li; S.si = si;
+  S.open[LESSONS[li].ch] = true;
+  if (S.tab !== "progress") {
+    S.tab = LESSONS[li].id === "s12" ? "practice" : "learn";
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === S.tab); });
+  }
+  render();
+}
+function finish() {
+  var L = LESSONS[S.li];
+  S.done[L.id] = true; save();
+  if (S.li < LESSONS.length - 1) { go(S.li + 1, 0); } else { render(); }
+}
+function match(L) {
+  if (!S.q) { return true; }
+  var q = S.q.toLowerCase();
+  if (L.t.toLowerCase().indexOf(q) >= 0) { return true; }
+  return L.steps.some(function (x) { return String(x.t).toLowerCase().indexOf(q) >= 0; });
+}
+function renderTree() {
+  var box = $("tree"); box.innerHTML = "";
+  COURSE.forEach(function (ch, ci) {
+    var ls = ch.lessons.filter(function (l) { return match(byId(l.id)); });
+    if (!ls.length) { return; }
+    var open = S.q ? true : !!S.open[ci];
+    var d = document.createElement("div"); d.className = "ch" + (open ? " open" : "");
+    var done = ch.lessons.filter(function (l) { return S.done[l.id]; }).length;
+    var h = document.createElement("button"); h.type = "button"; h.className = "ch-h";
+    h.innerHTML = '<span class="caret">▸</span><span>' + pad2(ci + 1) + ". " + ch.name + '</span><span class="cnt">' + done + "/" + ch.lessons.length + "</span>";
+    h.addEventListener("click", function () { S.open[ci] = !S.open[ci]; renderTree(); });
+    d.appendChild(h);
+    var ul = document.createElement("div"); ul.className = "ch-l";
+    ls.forEach(function (l) {
+      var L = byId(l.id);
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "ls" + (L.idx === S.li ? " on" : "") + (S.done[L.id] ? " done" : "");
+      b.innerHTML = '<span class="dot"></span><span class="nm">' + esc(L.t) + "</span>";
+      b.addEventListener("click", function () { setTab("learn", true); go(L.idx, 0); });
+      ul.appendChild(b);
+    });
+    d.appendChild(ul); box.appendChild(d);
+  });
+}
+function renderProgress() {
+  var total = LESSONS.length, done = LESSONS.filter(function (L) { return S.done[L.id]; }).length;
+  $("prog-num").textContent = done + " / " + total;
+  $("prog-bar").style.width = Math.round(done * 100 / total) + "%";
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S.done)); } catch (e) {} }
+function load() { try { S.done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S.done = {}; } }
+function setTab(t, keep) {
+  if (t === "progress") { stopPlay(); }
+  S.tab = t;
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); });
+  var learn = (t === "learn" || t === "practice");
+  $("title-row").hidden = !learn;
+  $("stage").hidden = !learn; $("tl").hidden = !learn; $("panel").hidden = learn;
+  if (t === "practice") {
+    var pL = byId("s12");
+    if (pL) { go(pL.idx, S.li === pL.idx ? S.si : 0); }
+  } else if (t === "progress") {
+    var box = $("panel"), html = "<h2>学习进度</h2>";
+    COURSE.forEach(function (ch, ci) {
+      var d = ch.lessons.filter(function (l) { return S.done[l.id]; }).length;
+      html += '<div class="pg"><b>' + pad2(ci + 1) + ". " + ch.name + '</b><div class="pbar"><i style="width:' + Math.round(d * 100 / ch.lessons.length) + '%"></i></div><span>' + d + " / " + ch.lessons.length + "</span></div>";
+    });
+    box.innerHTML = html;
+    renderTree(); renderProgress();
+  } else if (!keep) { render(); }
+}
+
+/* ===== 骨架禁改区：等距 3D 投影与交互基元 ===== */
+var ISO = { w: 46, h: 23, z: 26 };
+function ip(x, y, z) { return [ (x - y) * ISO.w / 2, (x + y) * ISO.h / 2 - (z || 0) * ISO.z ]; }
+function pts(a) { return a.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "); }
+function isoSvg(v, W, H) {
+  var s = svgEl("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H }, v);
+  s.style.maxWidth = "100%"; s.style.height = "auto";
+  var d = svgEl("defs", {}, s);
+  [["iso-ar", "#ea580c", 7], ["iso-ar-dim", "#94a3b8", 6], ["iso-ar-blue", "#2563eb", 7], ["iso-ar-fade", "#cbd5e1", 6]].forEach(function (it) {
+    var m = svgEl("marker", { id: it[0], viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: it[2], markerHeight: it[2], orient: "auto" }, d);
+    svgEl("path", { d: "M0,1.2 L9.2,5 L0,8.8 L2.1,5 z", fill: it[1] }, m);
+  });
+  return s;
+}
+function isoPoly(s, a, fill, stroke, sw) { return svgEl("polygon", { points: pts(a), fill: fill, stroke: stroke || "#94a3b8", "stroke-width": sw || 1, "stroke-linejoin": "round" }, s); }
+function isoBox(s, x, y, w, d, h, z, o) {
+  o = o || {}; z = z || 0;
+  var grp = svgEl("g", o.cls ? { "class": o.cls } : {}, s);
+  var t = [ip(x, y, z + h), ip(x + w, y, z + h), ip(x + w, y + d, z + h), ip(x, y + d, z + h)];
+  var l = [ip(x, y + d, z + h), ip(x + w, y + d, z + h), ip(x + w, y + d, z), ip(x, y + d, z)];
+  var r = [ip(x + w, y, z + h), ip(x + w, y + d, z + h), ip(x + w, y + d, z), ip(x + w, y, z)];
+  isoPoly(grp, l, o.left || "#c7d2e0", o.stroke, o.sw);
+  isoPoly(grp, r, o.right || "#aebccd", o.stroke, o.sw);
+  isoPoly(grp, t, o.top || "#ffffff", o.stroke, o.sw);
+  if (o.label !== undefined && o.label !== "") {
+    var c = ip(x + w / 2, y + d / 2, z + h);
+    var tx = svgEl("text", { x: c[0], y: c[1] + 4.5, "text-anchor": "middle", "class": "iso-t" + (o.tcls ? " " + o.tcls : "") }, grp);
+    tx.textContent = o.label;
+  }
+  return grp;
+}
+function ell(cx, cy, rx, ry, a0, a1, n) {
+  var o = [];
+  for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; o.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); }
+  return o;
+}
+function isoDisc(s, cx, cy, r, z, h, o) {
+  o = o || {}; z = z || 0;
+  var grp = svgEl("g", o.cls ? { "class": o.cls } : {}, s);
+  var c = ip(cx, cy, z + h), b = ip(cx, cy, z), rx = r * ISO.w * 0.7071, ry = r * ISO.h * 0.7071;
+  var side = [[c[0] - rx, c[1]]].concat(ell(b[0], b[1], rx, ry, Math.PI, 0, 18), [[c[0] + rx, c[1]]], ell(c[0], c[1], rx, ry, 0, Math.PI, 18));
+  isoPoly(grp, side, o.side || "#c7d2e0", o.stroke, o.sw);
+  svgEl("ellipse", { cx: c[0], cy: c[1], rx: rx, ry: ry, fill: o.top || "#ffffff", stroke: o.stroke || "#94a3b8", "stroke-width": o.sw || 1 }, grp);
+  if (o.label !== undefined && o.label !== "") {
+    var tx = svgEl("text", { x: c[0], y: c[1] + 4.5, "text-anchor": "middle", "class": "iso-t" + (o.tcls ? " " + o.tcls : "") }, grp);
+    tx.textContent = o.label;
+  }
+  return grp;
+}
+function isoPill(s, x, y, text, o) {
+  o = o || {};
+  var cw = 0;
+  for (var i = 0; i < text.length; i++) { cw += text.charCodeAt(i) > 255 ? 12.5 : 7.8; }
+  var h = o.sm ? 22 : 28, w = cw + (o.sm ? 16 : 26);
+  var grp = svgEl("g", o.cls ? { "class": o.cls } : {}, s);
+  svgEl("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: o.sm ? 7 : 9, fill: o.bg || "#1f2733", stroke: o.stroke || "none", "stroke-width": o.stroke ? 1.2 : 0 }, grp);
+  var tx = svgEl("text", { x: x, y: y + (o.sm ? 4 : 4.5), "text-anchor": "middle", "class": o.sm ? "iso-pill sm" : "iso-pill" }, grp);
+  if (o.fg) { tx.setAttribute("fill", o.fg); }
+  tx.textContent = text;
+  return grp;
+}
+function discEdge(p0, p1, r, z0, z1) {
+  var dx = p1[0] - p0[0], dy = p1[1] - p0[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+  var ux = dx / len, uy = dy / len;
+  return { a: [p0[0] + ux * r * 0.94, p0[1] + uy * r * 0.94, z0], b: [p1[0] - ux * r * 1.1, p1[1] - uy * r * 1.1, z1], nx: -uy, ny: ux, len: len };
+}
+function isoArc3D(g, p0, p1, lift, bend, o) {
+  o = o || {};
+  var dx = p1[0] - p0[0], dy = p1[1] - p0[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+  var nx = -dy / len, ny = dx / len;
+  var mx = (p0[0] + p1[0]) / 2 + nx * (bend || 0), my = (p0[1] + p1[1]) / 2 + ny * (bend || 0), mz = (p0[2] + p1[2]) / 2 + (lift || 0);
+  var n = 24, d = "", mid = null;
+  for (var i = 0; i <= n; i++) {
+    var t = i / n, u = 1 - t;
+    var q = ip(u * u * p0[0] + 2 * u * t * mx + t * t * p1[0], u * u * p0[1] + 2 * u * t * my + t * t * p1[1], u * u * p0[2] + 2 * u * t * mz + t * t * p1[2]);
+    if (i === 12) { mid = q; }
+    d += (i === 0 ? "M" : " L") + q[0].toFixed(1) + "," + q[1].toFixed(1);
+  }
+  var attrs = { d: d, fill: "none", stroke: o.stroke || "#ea580c", "stroke-width": o.sw || 2.4, "stroke-linecap": "round" };
+  if (o.dash) { attrs["stroke-dasharray"] = o.dash; }
+  if (o.marker) { attrs["marker-end"] = "url(#" + o.marker + ")"; }
+  if (o.opacity !== undefined) { attrs.opacity = o.opacity; }
+  if (o.cls) { attrs["class"] = o.cls; }
+  if (o.anim) { attrs.pathLength = "100"; }
+  return { el: svgEl("path", attrs, g), mid: mid };
+}
+function isoTip(v, defText) {
+  var bar = dom("div", "iso-tip", defText, v);
+  bar.setAttribute("data-def", defText);
+  return {
+    show: function (html) { bar.innerHTML = html; bar.classList.add("hot"); },
+    reset: function () { bar.innerHTML = bar.getAttribute("data-def"); bar.classList.remove("hot"); }
+  };
+}
+function setIso(k) { ISO.w = 46 * k; ISO.h = 23 * k; ISO.z = 26 * k; }
+function isoFrame(s, items, W, padX, padY) {
+  padX = padX === undefined ? 48 : padX; padY = padY === undefined ? 40 : padY;
+  setIso(1);
+  var xs = [], ys = [], i, q;
+  for (i = 0; i < items.length; i++) { q = ip(items[i][0], items[i][1], items[i][2] || 0); xs.push(q[0]); ys.push(q[1]); }
+  setIso((W - padX * 2) / ((Math.max.apply(null, xs) - Math.min.apply(null, xs)) || 1));
+  xs = []; ys = [];
+  for (i = 0; i < items.length; i++) { q = ip(items[i][0], items[i][1], items[i][2] || 0); xs.push(q[0]); ys.push(q[1]); }
+  var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs), miny = Math.min.apply(null, ys), maxy = Math.max.apply(null, ys);
+  var H = (maxy - miny) + padY * 2;
+  s.setAttribute("viewBox", "0 0 " + W + " " + H.toFixed(1));
+  s.removeAttribute("width"); s.removeAttribute("height");
+  s.style.width = "100%"; s.style.height = "auto";
+  return svgEl("g", { transform: "translate(" + (W / 2 - (minx + maxx) / 2).toFixed(1) + "," + (H / 2 - (miny + maxy) / 2).toFixed(1) + ")" }, s);
+}
+
+/* ===== 替换区 4：等距 3D 演示（4 个完整等距 3D 交互演示）===== */
+
+/* ===== 演示 1 · 握手双计数 ===== */
+(function () {
+  var CASES = {
+    4: [[0, 1], [1, 2], [2, 3], [0, 2], [1, 3]],
+    5: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [1, 3]],
+    6: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 3]]
+  };
+  function drawHandshake(v, n, edges, cnt) {
+    var s = isoSvg(v, 900, 700), R = 3.1, r = n > 5 ? 0.52 : 0.58, ang0 = -3 * Math.PI / 4;
+    var P = [], bounds = [], deg = [];
+    for (var i = 0; i < n; i++) {
+      var an = ang0 + 2 * Math.PI * i / n, px = R * Math.cos(an), py = R * Math.sin(an);
+      P.push([px, py]); deg.push(0);
+      bounds.push([px - r, py - r, 0], [px + r, py + r, 0], [px - r, py + r, 1.85], [px + r, py - r, 1.85]);
+    }
+    var g = isoFrame(s, bounds, 800, 44, 42);
+    var c0 = ip(0, 0, 0);
+    svgEl("ellipse", { cx: c0[0], cy: c0[1], rx: R * ISO.w * 0.7071, ry: R * ISO.h * 0.7071, fill: "none", stroke: "#d7dde6", "stroke-dasharray": "4 5" }, g);
+    var tip = isoTip(v, "提示：柱高代表度数；悬停任意顶点看它连了几条边，点击边可跳至加入该边的步骤");
+
+    for (var e = 0; e < cnt; e++) { deg[edges[e][0]] += 1; deg[edges[e][1]] += 1; }
+    var last = cnt > 0 ? edges[cnt - 1] : null;
+    var hs = deg.map(function (d) { return 0.24 + d * 0.22; });
+    var arr = P.map(function (pt, idx) { return [idx, pt[0], pt[1]]; });
+    arr.sort(function (u, w) { return (u[1] + u[2]) - (w[1] + w[2]); });
+
+    var discEls = {};
+    arr.forEach(function (it) {
+      var idx = it[0], hot = last && (idx === last[0] || idx === last[1]);
+      var disc = isoDisc(g, it[1], it[2], r, 0, hs[idx], {
+        cls: "iso-hit",
+        top: hot ? "#ea580c" : (deg[idx] > 0 ? "#fed7aa" : "#f1f4f8"),
+        side: hot ? "#c2410c" : (deg[idx] > 0 ? "#f9b28a" : "#e3e8ef"),
+        stroke: hot ? "#c2410c" : (deg[idx] > 0 ? "#ea580c" : "#cbd5e1"),
+        sw: hot ? 2.2 : 1,
+        label: (idx + 1) + " (度" + deg[idx] + ")", tcls: hot ? "hot" : (deg[idx] > 0 ? "" : "dim")
+      });
+      discEls[idx] = disc;
+    });
+
+    var gLines = svgEl("g", {}, g);
+    var gHot = svgEl("g", { "pointer-events": "none" }, g);
+    var lineObjs = [];
+    for (var k = 0; k < cnt; k++) {
+      var u = edges[k][0], w = edges[k][1], isNow = (k === cnt - 1);
+      var ed = discEdge(P[u], P[w], r, hs[u], hs[w]);
+      var arc = isoArc3D(gLines, ed.a, ed.b, isNow ? 0.78 : 0.44, Math.min(0.32, ed.len * 0.08), {
+        stroke: isNow ? "#ea580c" : "#94a3b8", sw: isNow ? 2.8 : 1.7,
+        opacity: isNow ? 1 : 0.65, anim: isNow, cls: isNow ? "iso-draw" : ""
+      });
+      // 在当前新边两端点上标出两个端点小圆点，直观看到「1 条边 = 2 个端点」
+      if (isNow) {
+        var pa = ip(ed.a[0], ed.a[1], ed.a[2]), pb = ip(ed.b[0], ed.b[1], ed.b[2]);
+        svgEl("circle", { cx: pa[0], cy: pa[1], r: 4.5, fill: "#ea580c", stroke: "#fff", "stroke-width": 1.5 }, gHot);
+        svgEl("circle", { cx: pb[0], cy: pb[1], r: 4.5, fill: "#ea580c", stroke: "#fff", "stroke-width": 1.5 }, gHot);
+        if (arc.mid) {
+          var px0 = arc.mid[0], py0 = arc.mid[1] - 18;
+          var du = Math.hypot(px0 - pa[0], py0 - pa[1]), dw = Math.hypot(px0 - pb[0], py0 - pb[1]);
+          if (du < 72 || dw < 72) {
+            var tx = c0[0] - arc.mid[0], ty = c0[1] - arc.mid[1], tl = Math.hypot(tx, ty) || 1;
+            px0 = arc.mid[0] + tx / tl * 64; py0 = arc.mid[1] + ty / tl * 38;
+          }
+          isoPill(gHot, px0, py0, "两端各 +1（总和 +2）", { sm: true, bg: "#ea580c" });
+        }
+      }
+      var hit = svgEl("path", { d: arc.el.getAttribute("d"), fill: "none", stroke: "transparent", "stroke-width": 14, "class": "iso-hit" }, gLines);
+      lineObjs.push({ idx: k, u: u, w: w, el: arc.el, hit: hit, isNow: isNow });
+    }
+
+    function resetLines() {
+      gHot.setAttribute("opacity", "1");
+      tip.reset();
+      lineObjs.forEach(function (lo) {
+        lo.el.setAttribute("stroke", lo.isNow ? "#ea580c" : "#94a3b8");
+        lo.el.setAttribute("stroke-width", lo.isNow ? "2.8" : "1.7");
+        lo.el.setAttribute("opacity", lo.isNow ? "1" : "0.65");
+      });
+    }
+    Object.keys(discEls).forEach(function (ks) {
+      var idx = parseInt(ks, 10);
+      discEls[idx].addEventListener("mouseenter", function () {
+        gHot.setAttribute("opacity", "0.18");
+        var nb = [];
+        lineObjs.forEach(function (lo) {
+          var hit = (lo.u === idx || lo.w === idx);
+          lo.el.setAttribute("opacity", hit ? "1" : "0.14");
+          if (hit) { lo.el.setAttribute("stroke", "#2563eb"); lo.el.setAttribute("stroke-width", "3"); nb.push((lo.u === idx ? lo.w : lo.u) + 1); }
+        });
+        tip.show("顶点 <b>" + (idx + 1) + "</b>：当前度数 = <b>" + deg[idx] + "</b>" + (nb.length ? "（相连顶点：" + nb.join("、") + "）" : "（尚无连边）"));
+      });
+      discEls[idx].addEventListener("mouseleave", resetLines);
+    });
+    lineObjs.forEach(function (lo) {
+      lo.hit.addEventListener("mouseenter", function () {
+        gHot.setAttribute("opacity", "0.18");
+        lineObjs.forEach(function (x) {
+          x.el.setAttribute("opacity", x === lo ? "1" : "0.14");
+          if (x === lo) { x.el.setAttribute("stroke", "#2563eb"); x.el.setAttribute("stroke-width", "3.2"); }
+        });
+        tip.show("第 " + (lo.idx + 1) + " 条边 <b>(" + (lo.u + 1) + " — " + (lo.w + 1) + ")</b>：为两端各贡献 1 度 — 点击跳至该步");
+      });
+      lo.hit.addEventListener("mouseleave", resetLines);
+      lo.hit.addEventListener("click", function () { stopPlay(); go(S.li, lo.idx + 1); });
+    });
+  }
+
+  AlgoPlayer.mount({
+    el: "pl-handshake",
+    title: "演示 1 · 握手双计数：每添 1 条边，两头度数各 +1",
+    params: [{ key: "n", name: "顶点数 n", values: [4, 5, 6], def: 5 }],
+    build: function (pr) {
+      var n = pr.n, edges = CASES[n], steps = [];
+      steps.push({
+        t: "0 条边起步", d: "n = " + n + " 个孤立顶点，每个度数都是 0，度数之和 = 0 = 2 × 0。",
+        code: { ps: [1], py: [1, 2], cpp: [1, 2] },
+        stats: { "边数 |E|": 0, "度数之和": 0, "2 × |E|": 0 },
+        draw: function (v) { drawHandshake(v, n, edges, 0); }
+      });
+      for (var k = 1; k <= edges.length; k++) {
+        (function (k) {
+          var u = edges[k - 1][0] + 1, w = edges[k - 1][1] + 1;
+          steps.push({
+            t: "添边 " + u + "—" + w,
+            d: "加入第 " + k + " 条边 <b>(" + u + ", " + w + ")</b>：点 " + u + " 和点 " + w + " 的柱子各长高一格（度数各 +1），度数之和 +2 = <b>" + (2 * k) + "</b>，正好等于 2 × " + k + "。",
+            code: { ps: [2, 3, 4], py: [3, 4, 5], cpp: [3, 4, 5] },
+            stats: { "边数 |E|": k, "度数之和": 2 * k, "2 × |E|": 2 * k },
+            draw: function (v) { drawHandshake(v, n, edges, k); }
+          });
+        })(k);
+      }
+      return {
+        steps: steps,
+        codes: {
+          ps: ["初始化每个顶点 deg[v] ← 0", "对每条边 (u, v):", "    deg[u] ← deg[u] + 1", "    deg[v] ← deg[v] + 1", "总度数之和恒等于 2 × 边数"],
+          py: ["deg = [0] * (n + 1)", "for u, v in edges:", "    deg[u] += 1", "    deg[v] += 1", "assert sum(deg) == 2 * len(edges)"],
+          cpp: ["vector<int> deg(n + 1, 0);", "for (auto e : edges) {", "    deg[e.first]++;", "    deg[e.second]++;", "} // sum(deg) == 2 * edges.size()"]
+        }
+      };
+    }
+  });
+})();
+
+/* ===== 演示 2 · 奇度点成对变化 ===== */
+(function () {
+  var CASES = {
+    5: [[0, 1], [1, 2], [2, 0], [2, 3], [3, 4]],
+    6: [[0, 1], [2, 3], [1, 2], [3, 4], [4, 5], [0, 5]]
+  };
+  function drawParity(v, n, edges, cnt) {
+    var s = isoSvg(v, 900, 700), R = 3.1, r = n > 5 ? 0.52 : 0.58, ang0 = -3 * Math.PI / 4;
+    var P = [], bounds = [], deg = [];
+    for (var i = 0; i < n; i++) {
+      var an = ang0 + 2 * Math.PI * i / n, px = R * Math.cos(an), py = R * Math.sin(an);
+      P.push([px, py]); deg.push(0);
+      bounds.push([px - r, py - r, 0], [px + r, py + r, 0], [px - r, py + r, 1.7], [px + r, py - r, 1.7]);
+    }
+    var g = isoFrame(s, bounds, 800, 44, 42);
+    var tip = isoTip(v, "红柱 = 奇度点　绿柱 = 偶度点　｜　悬停顶点看奇偶状态，点击边跳至该步");
+
+    var prevDeg = deg.slice();
+    for (var e = 0; e < cnt; e++) {
+      if (e === cnt - 1) { prevDeg = deg.slice(); }
+      deg[edges[e][0]] += 1; deg[edges[e][1]] += 1;
+    }
+    var last = cnt > 0 ? edges[cnt - 1] : null;
+    var arr = P.map(function (pt, idx) { return [idx, pt[0], pt[1]]; });
+    arr.sort(function (u, w) { return (u[1] + u[2]) - (w[1] + w[2]); });
+
+    arr.forEach(function (it) {
+      var idx = it[0], odd = (deg[idx] % 2 === 1), hot = last && (idx === last[0] || idx === last[1]);
+      var h = odd ? 0.58 : 0.30;
+      var disc = isoDisc(g, it[1], it[2], r, 0, h, {
+        cls: "iso-hit",
+        top: odd ? (hot ? "#dc2626" : "#fee2e2") : (hot ? "#16a34a" : "#eaf7ee"),
+        side: odd ? (hot ? "#991b1b" : "#fca5a5") : (hot ? "#15803d" : "#86efac"),
+        stroke: odd ? "#dc2626" : "#16a34a",
+        sw: hot ? 2.4 : 1.3,
+        label: (idx + 1) + (odd ? " 奇" : " 偶"), tcls: hot ? "hot" : (odd ? "bad" : "ok")
+      });
+      disc.addEventListener("mouseenter", function () {
+        tip.show("顶点 <b>" + (idx + 1) + "</b>：度数 = <b>" + deg[idx] + "</b>（" + (odd ? "奇数" : "偶数") + "）");
+      });
+      disc.addEventListener("mouseleave", function () { tip.reset(); });
+    });
+
+    var gLines = svgEl("g", {}, g);
+    for (var k = 0; k < cnt; k++) {
+      var u = edges[k][0], w = edges[k][1], isNow = (k === cnt - 1);
+      var hu = (deg[u] % 2 === 1 ? 0.60 : 0.32), hw = (deg[w] % 2 === 1 ? 0.60 : 0.32);
+      var ed = discEdge(P[u], P[w], r, hu, hw);
+      var arc = isoArc3D(gLines, ed.a, ed.b, isNow ? 0.78 : 0.42, Math.min(0.32, ed.len * 0.08), {
+        stroke: isNow ? "#ea580c" : "#94a3b8", sw: isNow ? 2.8 : 1.6,
+        opacity: isNow ? 1 : 0.55, anim: isNow, cls: isNow ? "iso-draw" : ""
+      });
+      if (isNow && arc.mid) {
+        var ou = prevDeg[u] % 2, ow = prevDeg[w] % 2;
+        var tag = (!ou && !ow) ? "偶+偶 → 奇度点 +2" : (ou && ow) ? "奇+奇 → 奇度点 −2" : "奇+偶 → 奇度点不变";
+        isoPill(gLines, arc.mid[0], arc.mid[1] - 18, tag, { sm: true, bg: "#1f2733" });
+      }
+      var hit = svgEl("path", { d: arc.el.getAttribute("d"), fill: "none", stroke: "transparent", "stroke-width": 14, "class": "iso-hit" }, gLines);
+      (function (k) { hit.addEventListener("click", function () { stopPlay(); go(S.li, k + 1); }); })(k);
+    }
+  }
+
+  AlgoPlayer.mount({
+    el: "pl-parity",
+    title: "演示 2 · 奇度点个数为什么永远是偶数？",
+    params: [{ key: "n", name: "顶点数 n", values: [5, 6], def: 5 }],
+    build: function (pr) {
+      var n = pr.n, edges = CASES[n], steps = [], deg = [];
+      for (var i = 0; i < n; i++) { deg.push(0); }
+      steps.push({
+        t: "全是偶度点", d: "开始时每个点度数都是 0（偶数），奇度点个数 = <b>0</b>（偶数）。",
+        code: { ps: [1], py: [1], cpp: [1] },
+        stats: { "已添边数": 0, "奇度点个数": 0, "奇偶性": "偶数" },
+        draw: function (v) { drawParity(v, n, edges, 0); }
+      });
+      for (var k = 1; k <= edges.length; k++) {
+        var u = edges[k - 1][0], w = edges[k - 1][1];
+        var ou = deg[u] % 2, ow = deg[w] % 2;
+        deg[u] += 1; deg[w] += 1;
+        var oddCnt = deg.filter(function (x) { return x % 2 === 1; }).length;
+        var msg = (!ou && !ow) ? "两个<b>偶度点</b>连边，双双变成奇度点，奇度点个数 <b>+2</b>。"
+          : (ou && ow) ? "两个<b>奇度点</b>连边，双双变成偶度点，奇度点个数 <b>−2</b>。"
+          : "一个奇度点连一个偶度点，奇偶互换，奇度点个数 <b>不变（+0）</b>。";
+        var hl = (!ou && !ow) ? [2] : (ou && ow) ? [4] : [3];
+        (function (k, u, w, oddCnt, msg, hl) {
+          steps.push({
+            t: "添边 " + (u + 1) + "—" + (w + 1),
+            d: "加入边 (" + (u + 1) + ", " + (w + 1) + ")：" + msg + "当前奇度点共 <b>" + oddCnt + "</b> 个，仍是偶数。",
+            code: { ps: hl, py: hl, cpp: hl },
+            stats: { "已添边数": k, "奇度点个数": oddCnt, "奇偶性": "偶数" },
+            draw: function (v) { drawParity(v, n, edges, k); }
+          });
+        })(k, u, w, oddCnt, msg, hl);
+      }
+      return {
+        steps: steps,
+        codes: {
+          ps: ["初始：奇度点数 odd ← 0（偶数）", "若连 偶—偶：odd ← odd + 2", "若连 奇—偶：odd 不变", "若连 奇—奇：odd ← odd − 2", "无论加多少条边，odd 始终是偶数"],
+          py: ["odd = 0  # 初始全为 0 度", "# 偶-偶连边 -> odd += 2", "# 奇-偶连边 -> odd += 0", "# 奇-奇连边 -> odd -= 2", "assert odd % 2 == 0"],
+          cpp: ["int odd = 0;", "// 偶-偶连边: odd += 2;", "// 奇-偶连边: odd += 0;", "// 奇-奇连边: odd -= 2;", "// 始终有 odd % 2 == 0"]
+        }
+      };
+    }
+  });
+})();
+
+/* ===== 演示 3 · 逐叶剥树 ===== */
+(function () {
+  // 按等距投影屏幕竖直轴 (x = y) 排布，使根节点 1 居中正上方、左右子树对称展开
+  var TREES = {
+    5: {
+      pos: [[-2.0, -2.0], [-1.3, 0.5], [0.5, -1.3], [-0.4, 2.7], [1.4, 1.4]],
+      edges: [[0, 1], [0, 2], [1, 3], [1, 4]],
+      peel: [3, 4, 1, 2]
+    },
+    7: {
+      pos: [[-2.3, -2.3], [-1.7, 0.3], [0.3, -1.7], [-1.1, 2.8], [0.7, 1.3], [1.3, 0.7], [2.8, -1.1]],
+      edges: [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]],
+      peel: [3, 4, 5, 6, 1, 2]
+    }
+  };
+  function drawPeel(v, n, st) {
+    var T = TREES[n], P = T.pos, edges = T.edges, peel = T.peel;
+    var s = isoSvg(v, 900, 700), r = n > 5 ? 0.48 : 0.54, bounds = [];
+    P.forEach(function (pt) {
+      bounds.push([pt[0] - r, pt[1] - r, 0], [pt[0] + r, pt[1] + r, 0], [pt[0] - r, pt[1] + r, 1.05], [pt[0] + r, pt[1] - r, 1.05]);
+    });
+    var g = isoFrame(s, bounds, 800, 44, 30);
+    var tip = isoTip(v, "亮橙 = 当前剥离的叶子　灰矮砖 = 已剥离　｜　悬停节点看当前剩余度数，点击叶子跳步");
+
+    var gone = {};
+    for (var i = 0; i < st; i++) { gone[peel[i]] = true; }
+    var curLeaf = st > 0 ? peel[st - 1] : -1;
+    // 计算剩余图的度数（未剥离的边）
+    var deg = P.map(function () { return 0; });
+    edges.forEach(function (e) { if (!gone[e[0]] && !gone[e[1]]) { deg[e[0]] += 1; deg[e[1]] += 1; } });
+
+    var arr = P.map(function (pt, idx) { return [idx, pt[0], pt[1]]; });
+    arr.sort(function (u, w) { return (u[1] + u[2]) - (w[1] + w[2]); });
+
+    arr.forEach(function (it) {
+      var idx = it[0], isGone = !!gone[idx], isNow = (idx === curLeaf), isLeafNow = (!isGone && deg[idx] === 1);
+      var h = isNow ? 0.58 : (isGone ? 0.14 : (isLeafNow ? 0.42 : 0.30));
+      var pStep = peel.indexOf(idx);
+      var disc = isoDisc(g, it[1], it[2], r, 0, h, {
+        cls: pStep >= 0 ? "iso-hit" : "iso-node",
+        top: isNow ? "#ea580c" : (isGone ? "#f1f4f8" : (isLeafNow ? "#ffe3d1" : "#ffffff")),
+        side: isNow ? "#c2410c" : (isGone ? "#e3e8ef" : (isLeafNow ? "#f9b28a" : "#c7d2e0")),
+        stroke: isNow ? "#c2410c" : (isGone ? "#d5dce6" : (isLeafNow ? "#ea580c" : "#94a3b8")),
+        sw: (isNow || isLeafNow) ? 2 : 1,
+        label: idx + 1, tcls: isNow ? "hot" : (isGone ? "dim" : (isLeafNow ? "now" : ""))
+      });
+      disc.addEventListener("mouseenter", function () {
+        if (isNow) { tip.show("节点 <b>" + (idx + 1) + "</b>：刚刚剥离的叶子（连同它的唯一连边一起移除，点数与边数同时 −1）"); }
+        else if (isGone) { tip.show("节点 <b>" + (idx + 1) + "</b>：已在第 " + (pStep + 1) + " 步剥离 — 点击回看该步"); }
+        else { tip.show("节点 <b>" + (idx + 1) + "</b>：剩余度数 = <b>" + deg[idx] + "</b>" + (deg[idx] === 1 ? "（当前是叶子！）" : (deg[idx] === 0 ? "（最后剩下的 1 个顶点！）" : "")) + (pStep >= 0 ? " — 点击跳至剥离此点" : "")); }
+      });
+      disc.addEventListener("mouseleave", function () { tip.reset(); });
+      if (pStep >= 0) { disc.addEventListener("click", function () { stopPlay(); go(S.li, pStep + 1); }); }
+    });
+
+    var gLines = svgEl("g", { "pointer-events": "none" }, g);
+    edges.forEach(function (e) {
+      var u = e[0], w = e[1];
+      var edgeNow = (u === curLeaf && !gone[w]) || (w === curLeaf && !gone[u]);
+      var edgeGone = gone[u] || gone[w];
+      if (edgeGone && !edgeNow) {
+        var ed0 = discEdge(P[u], P[w], r, 0.16, 0.16);
+        isoArc3D(gLines, ed0.a, ed0.b, 0.12, 0, { stroke: "#d5dce6", sw: 1.4, dash: "4 4", opacity: 0.65 });
+      } else if (edgeNow) {
+        var ed1 = discEdge(P[u], P[w], r, u === curLeaf ? 0.58 : 0.32, w === curLeaf ? 0.58 : 0.32);
+        var arc = isoArc3D(gLines, ed1.a, ed1.b, 0.52, 0, { stroke: "#dc2626", sw: 2.6, dash: "6 4", anim: true, cls: "iso-draw" });
+        // 胶囊放在弧线偏向叶子一侧，彻底避开父节点数字
+        if (arc.mid) {
+          var pLeaf = ip(P[curLeaf][0], P[curLeaf][1], 0.58);
+          var pPar = ip(P[u === curLeaf ? w : u][0], P[u === curLeaf ? w : u][1], 0.32);
+          var lx = arc.mid[0] * 0.65 + pLeaf[0] * 0.35 + (pLeaf[0] >= pPar[0] ? 26 : -26);
+          var ly = arc.mid[1] * 0.65 + pLeaf[1] * 0.35;
+          isoPill(gLines, lx, ly, "剪掉 1 点 1 边", { sm: true, bg: "#dc2626" });
+        }
+      } else {
+        var ed2 = discEdge(P[u], P[w], r, 0.32, 0.32);
+        isoArc3D(gLines, ed2.a, ed2.b, 0.30, 0, { stroke: "#64748b", sw: 2.1 });
+      }
+    });
+  }
+
+  AlgoPlayer.mount({
+    el: "pl-peel",
+    title: "演示 3 · 逐叶剥树：每次剪 1 片叶子和 1 条边，直到剩 1 点 0 边",
+    params: [{ key: "n", name: "树规模 n", values: [5, 7], def: 5 }],
+    build: function (pr) {
+      var n = pr.n, T = TREES[n], steps = [];
+      steps.push({
+        t: "完整树", d: "n = " + n + " 个顶点的树，橙边节点是目前度数为 1 的叶子（至少有 2 片）。",
+        code: { ps: [1], py: [1], cpp: [1] },
+        stats: { "剩余顶点 V": n, "剩余边数 E": n - 1, "V − E": 1 },
+        draw: function (v) { drawPeel(v, n, 0); }
+      });
+      T.peel.forEach(function (leaf, i) {
+        var remV = n - (i + 1), remE = remV - 1;
+        steps.push({
+          t: "剥叶子 " + (leaf + 1),
+          d: "节点 <b>" + (leaf + 1) + "</b> 度数为 1（叶子），删去它和它唯一相连的边。剩余 <b>" + remV + " 点 " + remE + " 边</b>，依然是一棵树，且 V − E 始终等于 1" + (remV === 1 ? "——最后剩 1 点 0 边，证明原树必有 n − 1 条边！" : "。"),
+          code: { ps: remV === 1 ? [4] : [2, 3], py: remV === 1 ? [4] : [2, 3], cpp: remV === 1 ? [4] : [2, 3] },
+          stats: { "剩余顶点 V": remV, "剩余边数 E": remE, "V − E": 1 },
+          draw: function (v) { drawPeel(v, n, i + 1); }
+        });
+      });
+      return {
+        steps: steps,
+        codes: {
+          ps: ["只要顶点数 V > 1:", "    找一个度为 1 的叶子 u", "    删去 u 和它唯一相连的边（V−1，E−1）", "停在 V = 1, E = 0 ⇒ 原树 E = n − 1"],
+          py: ["while len(V) > 1:", "    u = next(v for v in V if deg[v] == 1)", "    remove_leaf(u)  # V -= 1, E -= 1", "# 结束时 V=1, E=0 => 初始 E = n - 1"],
+          cpp: ["while (V > 1) {", "    int u = find_leaf(); // deg[u] == 1", "    remove_leaf(u);      // V--, E--;", "} // 结束时 V=1, E=0 => 初始 E = n - 1"]
+        }
+      };
+    }
+  });
+})();
+
+/* ===== 演示 4 · 加边合并连通块与成环 ===== */
+(function () {
+  var CASES = {
+    4: { tree: [[0, 1], [2, 3], [1, 2]], extra: [0, 3] },
+    6: { tree: [[0, 1], [1, 2], [3, 4], [4, 5], [2, 3]], extra: [0, 5] }
+  };
+  var PAL = [
+    ["#dbeafe", "#93c5fd", "#2563eb"],
+    ["#dcfce7", "#86efac", "#16a34a"],
+    ["#fef3c7", "#fcd34d", "#d97706"],
+    ["#f3e8ff", "#d8b4fe", "#9333ea"],
+    ["#fce7f3", "#f9a8d4", "#db2777"],
+    ["#e0f2fe", "#7dd3fc", "#0284c7"]
+  ];
+  function drawForest(v, n, st) {
+    var C = CASES[n], edges = C.tree, extra = C.extra, isExtra = (st > edges.length);
+    var s = isoSvg(v, 900, 700), R = 3.1, r = n > 5 ? 0.50 : 0.58, ang0 = -3 * Math.PI / 4;
+    var P = [], bounds = [], comp = [];
+    for (var i = 0; i < n; i++) {
+      var an = ang0 + 2 * Math.PI * i / n, px = R * Math.cos(an), py = R * Math.sin(an);
+      P.push([px, py]); comp.push(i);
+      bounds.push([px - r, py - r, 0], [px + r, py + r, 0], [px - r, py + r, 1.65], [px + r, py - r, 1.65]);
+    }
+    var g = isoFrame(s, bounds, 800, 44, 42);
+    var tip = isoTip(v, "同色圆盘 = 同一个连通分量　｜　每加 1 条树边合并两块（连通块 −1），再多加 1 条必成红环");
+
+    var used = Math.min(st, edges.length);
+    for (var k = 0; k < used; k++) {
+      var a = comp[edges[k][0]], b = comp[edges[k][1]];
+      var keep = Math.min(a, b), drop = Math.max(a, b);
+      for (var t = 0; t < n; t++) { if (comp[t] === drop) { comp[t] = keep; } }
+    }
+    var lastEdge = isExtra ? extra : (used > 0 ? edges[used - 1] : null);
+    var arr = P.map(function (pt, idx) { return [idx, pt[0], pt[1]]; });
+    arr.sort(function (u, w) { return (u[1] + u[2]) - (w[1] + w[2]); });
+
+    arr.forEach(function (it) {
+      var idx = it[0], cid = comp[idx], col = PAL[cid % PAL.length];
+      var hot = lastEdge && (idx === lastEdge[0] || idx === lastEdge[1]);
+      var disc = isoDisc(g, it[1], it[2], r, 0, hot ? 0.54 : 0.30, {
+        cls: "iso-hit",
+        top: isExtra && hot ? "#fee2e2" : col[0],
+        side: isExtra && hot ? "#fca5a5" : col[1],
+        stroke: isExtra && hot ? "#dc2626" : col[2],
+        sw: hot ? 2.4 : 1.3,
+        label: idx + 1, tcls: isExtra && hot ? "bad" : ""
+      });
+      disc.addEventListener("mouseenter", function () {
+        tip.show("顶点 <b>" + (idx + 1) + "</b>：当前属于连通块 #" + (cid + 1));
+      });
+      disc.addEventListener("mouseleave", function () { tip.reset(); });
+    });
+
+    var gLines = svgEl("g", { "pointer-events": "none" }, g);
+    for (var j = 0; j < used; j++) {
+      var u = edges[j][0], w = edges[j][1], isNow = (!isExtra && j === used - 1);
+      var hu = (lastEdge && (u === lastEdge[0] || u === lastEdge[1])) ? 0.56 : 0.32;
+      var hw = (lastEdge && (w === lastEdge[0] || w === lastEdge[1])) ? 0.56 : 0.32;
+      var ed = discEdge(P[u], P[w], r, hu, hw);
+      var arc = isoArc3D(gLines, ed.a, ed.b, isNow ? 0.72 : 0.38, Math.min(0.28, ed.len * 0.08), {
+        stroke: isNow ? "#ea580c" : (isExtra ? "#fca5a5" : "#64748b"),
+        sw: isNow ? 2.8 : 2, anim: isNow, cls: isNow ? "iso-draw" : ""
+      });
+      if (isNow && arc.mid) { isoPill(gLines, arc.mid[0], arc.mid[1] - 18, "合并两块（连通块 −1）", { sm: true, bg: "#ea580c" }); }
+    }
+    if (isExtra) {
+      var edE = discEdge(P[extra[0]], P[extra[1]], r, 0.56, 0.56);
+      var arcE = isoArc3D(gLines, edE.a, edE.b, 0.85, 0.34, { stroke: "#dc2626", sw: 3, anim: true, cls: "iso-draw" });
+      if (arcE.mid) { isoPill(gLines, arcE.mid[0], arcE.mid[1] - 18, "同块连边 → 立刻成环！", { sm: true, bg: "#dc2626" }); }
+    }
+  }
+
+  AlgoPlayer.mount({
+    el: "pl-forest",
+    title: "演示 4 · 连通分量合并：添 n − 1 条边成树，第 n 条必成环",
+    params: [{ key: "n", name: "顶点数 n", values: [4, 6], def: 4 }],
+    build: function (pr) {
+      var n = pr.n, C = CASES[n], steps = [];
+      steps.push({
+        t: n + " 个孤立块", d: "开始没有边，每个顶点自成 1 个连通块，共 <b>" + n + "</b> 个连通分量（不同颜色）。",
+        code: { ps: [1], py: [1], cpp: [1] },
+        stats: { "已添边数": 0, "连通块数": n, "状态": "森林" },
+        draw: function (v) { drawForest(v, n, 0); }
+      });
+      C.tree.forEach(function (e, i) {
+        var comps = n - (i + 1);
+        steps.push({
+          t: "合并 " + (e[0] + 1) + "—" + (e[1] + 1),
+          d: "边 (" + (e[0] + 1) + ", " + (e[1] + 1) + ") 连接两个不同颜色的连通块，合并为同色，连通块数减到 <b>" + comps + "</b>" + (comps === 1 ? "——全部连成一片，恰好用了 <b>" + (n - 1) + "</b> 条边，成为一棵树！" : "。"),
+          code: { ps: [2, 3], py: [2, 3, 4], cpp: [2, 3, 4] },
+          stats: { "已添边数": i + 1, "连通块数": comps, "状态": comps === 1 ? "成为一棵树" : "森林" },
+          draw: function (v) { drawForest(v, n, i + 1); }
+        });
+      });
+      steps.push({
+        t: "再多加 1 条边",
+        d: "尝试再添第 " + n + " 条边 (" + (C.extra[0] + 1) + ", " + (C.extra[1] + 1) + ")：两端已经同色（在同一连通块内），新边立刻与原路径围成<b>红环</b>！这说明树是「极大无环图」。",
+        code: { ps: [4], py: [5], cpp: [5] },
+        stats: { "已添边数": n, "连通块数": 1, "状态": "出现环（不是树）" },
+        draw: function (v) { drawForest(v, n, C.tree.length + 1); }
+      });
+      return {
+        steps: steps,
+        codes: {
+          ps: ["初始：连通块数 c ← n", "对每条新边 (u, v):", "    若 u、v 不在同一块：合并两块，c ← c − 1", "    若 u、v 已在同一块：形成环！"],
+          py: ["c = n  # 每个点自成一块", "for u, v in edges:", "    if find(u) != find(v):", "        union(u, v); c -= 1", "    else: print('成环！')"],
+          cpp: ["int c = n;", "for (auto e : edges) {", "    if (find(u) != find(v)) {", "        unite(u, v); c--;", "    } else cout << \"成环！\"; }"]
+        }
+      };
+    }
+  });
+})();
+
+/* ===== 骨架禁改区：启动绑定（放在所有 AlgoPlayer.mount 之后）===== */
+(function () {
+  flat();
+  load();
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+    b.addEventListener("click", function () { setTab(b.getAttribute("data-tab"), false); });
+  });
+  $("q").addEventListener("input", function () { S.q = this.value.trim(); renderTree(); });
+  $("btn-prev").addEventListener("click", function () { stopPlay(); if (S.si > 0) { go(S.li, S.si - 1); } });
+  $("btn-next").addEventListener("click", function () {
+    stopPlay();
+    var L = LESSONS[S.li];
+    if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } else { finish(); }
+  });
+  var toastTimer = null;
+  $("btn-export2").addEventListener("click", function () {
+    $("btn-export").click();
+    $("toast").textContent = $("export-msg").textContent;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $("toast").textContent = ""; }, 5000);
+  });
+  window.addEventListener("beforeprint", function () { homeWraps(); });
+  window.addEventListener("afterprint", function () { if (S.tab !== "progress") { render(); } });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") { return; }
+    if (e.key === "ArrowLeft" && S.si > 0) { stopPlay(); go(S.li, S.si - 1); }
+    if (e.key === "ArrowRight") { stopPlay(); var L = LESSONS[S.li]; if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } }
+    if (e.key === " " && LESSONS[S.li] && LESSONS[S.li].demo && S.tab !== "progress") { e.preventDefault(); togglePlay(); }
+  });
+  S.open[0] = true;
+  window.addEventListener("hashchange", function () { var h = fromHash(); if (h >= 0) { go(h, 0); } });
+  var h0 = fromHash();
+  go(h0 >= 0 ? h0 : 0, 0);
+})();
+</script>
+</body>
+</html>
