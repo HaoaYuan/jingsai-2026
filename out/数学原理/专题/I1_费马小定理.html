@@ -7,115 +7,164 @@
 <title>I1 费马小定理 · 专题页</title>
 <!-- 专题页样板 v2（按 engineering/templates/专题页规范.md）：预备知识 → 多种表述 → 三种证法 → 推论 → 推广 → 应用 → 历史；七个 HTML/CSS/JS 数学演示 -->
 <style>
-:root{--ink:#0f172a;--text:#1f2937;--mut:#64748b;--line:#e2e8f0;--bg:#f3f5f8;--card:#fff;--brand:#1d4ed8;--brand-2:#0f2b5c;--red:#b91c1c;--ok:#15803d;--amber:#b45309;--rose:#be123c;--code:#0f172a;--soft:#f5f8ff;}
+:root{--bg:#eef1f5;--panel:#ffffff;--panel2:#f1f5f9;--line:#d8e0ea;--ink:#0f172a;--text:#334155;--mut:#64748b;--acc:#2563eb;--acc2:#3b82f6;--ok:#16a34a;--red:#dc2626;--code-bg:#0f172a;}
 *{box-sizing:border-box;}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:15.5px;line-height:1.85;}
-a{color:var(--brand);}
-.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;padding:24px 20px 60px;}
-.side{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 14px;}
-.side .brand{font-size:12px;letter-spacing:2px;color:var(--mut);margin:0 0 4px;}
-.side-title{display:block;font-size:19px;font-weight:700;color:var(--brand-2);text-decoration:none;margin-bottom:12px;}
-.side-nav a{display:block;padding:5px 10px;border-radius:8px;font-size:13.5px;color:#334155;text-decoration:none;border-left:2px solid transparent;}
-.side-nav a:hover{background:#eef2ff;color:var(--brand);}
-.side-nav a.on{background:#eef2ff;color:var(--brand);border-left-color:var(--brand);font-weight:700;}
-.side-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut);line-height:1.6;}
-.main{min-width:0;}
-.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;margin-bottom:12px;color:var(--mut);}
-.topbar a{color:#475569;text-decoration:none;}
-.topbar a:hover{color:var(--brand);}
-.topbar button{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:3px 12px;font-size:13px;font-family:inherit;cursor:pointer;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.8;}
+a{color:var(--acc2);text-decoration:none;}a:hover{text-decoration:underline;}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;}
+/* 左侧课程树 */
+.side{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto;}
+.side .brand{font-size:11px;letter-spacing:3px;color:var(--acc);font-weight:700;margin:0 0 10px;}
+.side-title{display:block;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.side-sub{font-size:12px;color:var(--mut);margin:0 0 16px;line-height:1.6;}
+.side .pbar{height:5px;background:#e2e8f0;border-radius:3px;overflow:hidden;margin:0 0 4px;}
+.side .pbar i{display:block;height:100%;background:var(--acc);}
+.side .pnum{font-size:11px;color:var(--mut);margin-bottom:14px;}
+.side-cap{font-size:11px;letter-spacing:2px;color:var(--mut);margin:0 0 8px;}
+.side-nav{display:flex;flex-direction:column;gap:1px;}
+.side-nav a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:7px;color:var(--text);font-size:13.5px;text-decoration:none;}
+.side-nav a:hover{background:#e8effb;color:#1d4ed8;}
+.side-nav a.on{background:var(--acc);color:#fff;font-weight:600;}
+.side-nav a .n{font-family:Consolas,monospace;font-size:11px;color:var(--mut);width:20px;flex:none;}
+.side-nav a.on .n{color:#fff;}
+.side-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.7;}
+.side-foot b{color:var(--acc);}
+/* 主区 */
+.main{min-width:0;padding:20px 26px 40px;}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:16px;}
+.topbar a{color:var(--mut);}.topbar a:hover{color:var(--acc);}
 .topbar .sp{flex:1 1 auto;}
-.hero{background:linear-gradient(135deg,#0f2b5c 0%,#1d4ed8 100%);color:#fff;border-radius:16px;padding:22px 28px 18px;margin-bottom:14px;}
-.hero .kick{font-size:13px;letter-spacing:3px;opacity:.85;margin:0 0 6px;}
-.hero h1{font-size:30px;margin:0 0 6px;line-height:1.25;font-weight:700;}
-.hero .sub{font-size:14px;opacity:.88;margin:0;}
-.hero .who{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:14px;font-size:15px;}
-.hero .who label{opacity:.85;}
-.hero .who input{font:inherit;border:0;border-bottom:1px solid #fff;background:transparent;width:120px;text-align:center;color:#fff;}
-.notice{border:1px solid #bfdbfe;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;color:#1e3a5f;margin:12px 0;}
-.sec{font-size:20px;font-weight:700;color:var(--brand-2);margin:36px 0 10px;padding-left:12px;border-left:4px solid var(--brand);line-height:1.4;}
-.sec .pts{display:block;font-size:13.5px;font-weight:400;color:var(--mut);margin-top:2px;}
-h3{font-size:16.5px;font-weight:700;color:var(--brand-2);margin:20px 0 6px;}
-p{margin:8px 0;}
-.kai{font-family:"KaiTi","STKaiti","FangSong",serif;font-size:16.5px;}
-.big{font-weight:700;color:var(--brand-2);}
-.story{border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:10px;background:#fff;padding:10px 16px;margin:10px 0;}
-.box{border:1px solid var(--line);border-left-width:5px;border-radius:10px;background:#fff;padding:12px 16px;margin:10px 0;}
-.box .ttl{font-size:13px;letter-spacing:1px;font-weight:700;margin:0 0 4px;}
-.box.def{border-left-color:var(--brand);background:var(--soft);}.box.def .ttl{color:var(--brand);}
-.box.thm{border-left-color:var(--red);background:#fff7f7;}.box.thm .ttl{color:var(--red);}
-p.math{font-family:"Times New Roman","SimSun",serif;font-size:16px;}
-p.math i{font-style:italic;}
-p.proof{border-left:3px solid #cbd5e1;padding:6px 14px;background:#fafafa;border-radius:0 8px 8px 0;}
-.frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.9em;margin:0 3px;line-height:1.25;}
+.topbar button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:6px;padding:3px 12px;font-size:12px;font-family:inherit;cursor:pointer;}
+.topbar button:hover{color:var(--acc);border-color:var(--acc);}
+.hero{margin-bottom:8px;}
+.hero .kick{font-size:12px;letter-spacing:3px;color:var(--acc);font-weight:700;margin:0 0 8px;}
+.hero h1{font-size:34px;margin:0 0 8px;line-height:1.25;font-weight:700;color:var(--ink);}
+.hero .sub{font-size:14px;color:var(--mut);margin:0;}
+.hero .who{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:16px;font-size:14px;}
+.hero .who label{color:var(--mut);}
+.hero .who input{font:inherit;border:0;border-bottom:1px solid var(--mut);background:transparent;width:110px;text-align:center;color:var(--ink);padding:2px;}
+.notice{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 14px;font-size:13.5px;color:var(--text);margin:14px 0;}
+.notice b{color:var(--acc);}
+.sec{font-size:12px;letter-spacing:3px;color:var(--acc);font-weight:700;margin:34px 0 12px;display:flex;align-items:center;gap:10px;}
+.sec:before{content:"";width:22px;height:2px;background:var(--acc);display:inline-block;}
+.sec .pts{display:none;}
+h3{font-size:16px;font-weight:700;color:var(--ink);margin:20px 0 8px;}
+p{margin:10px 0;}
+.kai{font-family:"KaiTi","STKaiti","FangSong",serif;color:#475569;}
+.big{font-weight:700;color:var(--ink);font-size:16px;}
+.story{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px;margin:12px 0;}
+.story p{margin:8px 0;color:var(--text);}
+.thm{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;background:var(--panel);padding:12px 16px;margin:12px 0;}
+.thm .ttl{font-size:12px;letter-spacing:2px;color:var(--acc);font-weight:700;margin:0 0 6px;}
+.math{font-family:"Times New Roman","Cambria Math","SimSun",serif;font-size:16px;}
+.math i{font-style:italic;}
+p.proof{border-left:3px solid var(--acc);padding:8px 14px;background:var(--panel);border-radius:0 8px 8px 0;margin:10px 0;}
+.frac{display:inline-block;vertical-align:middle;text-align:center;font-size:.85em;margin:0 3px;line-height:1.3;}
 .frac>span{display:block;padding:0 4px;}
-.frac>span:first-child{border-bottom:1px solid var(--text);}
-code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#eef2f7;padding:1px 5px;border-radius:4px;color:#9d174d;}
-pre.code{margin:8px 0 10px;padding:14px 16px;border:0;border-radius:10px;background:var(--code);color:#e2e8f0;font-size:13.5px;line-height:1.65;font-family:Consolas,"Courier New",monospace;overflow-x:auto;tab-size:4;}
+.frac>span:first-child{border-bottom:1px solid var(--mut);}
+.big{font-weight:700;color:var(--ink);font-size:16px;}
+code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.88em;background:var(--panel2);padding:2px 6px;border-radius:5px;color:#9a3412;}
+pre.code{margin:10px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--code-bg);color:#e5e5ea;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:13px;line-height:1.7;overflow-x:auto;tab-size:4;}
 .impl{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.impl h4{display:inline-block;background:#eef2ff;color:var(--brand);padding:1px 12px;border-radius:999px;font-size:13px;font-weight:700;margin:0 0 6px;}
+.impl h4{font-size:12px;letter-spacing:2px;color:var(--acc);font-weight:700;margin:0 0 6px;}
 table{border-collapse:collapse;width:100%;font-size:14px;}
 th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;}
-th{background:#f8fafc;color:var(--brand-2);font-weight:700;}
-.lab{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin:14px 0;}
-.lab-head{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;background:var(--brand-2);color:#fff;margin:0;padding:10px 14px;font-size:13.5px;}
-.lab-head b{color:#fff;font-size:14.5px;font-weight:700;}
-.lab-head .sub{color:#cbd5e1;font-size:12.5px;}
-.lab>*:not(.lab-head){margin-left:14px;margin-right:14px;}
-.lab>.lab-row:first-of-type{margin-top:10px;}
-.lab .lab-row:last-child{margin-bottom:12px;}
-.sub{font-size:13px;color:var(--mut);}
-.lab-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:6px 0;}
-.lab-btn{border:1px solid #cbd5e1;background:#fff;color:var(--text);border-radius:8px;padding:5px 13px;font-size:13.5px;cursor:pointer;font-family:inherit;line-height:1.6;transition:background .15s,color .15s;}
-.lab-btn:hover{border-color:var(--brand);color:var(--brand);}
-.lab-btn:disabled{opacity:.45;cursor:not-allowed;}
-.lab-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;}
-.lab-btn.primary:hover{background:#1a47c9;color:#fff;}
-.lab-btn.on{background:var(--brand-2);border-color:var(--brand-2);color:#fff;}
-.explain{border-left:3px solid var(--brand);background:var(--soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;min-height:44px;font-size:14.5px;}
-.explain b{color:var(--brand);}
-.eq{font-family:"Times New Roman","SimSun",serif;font-size:15.5px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0;line-height:1.7;}
-.eq .hl{background:#fde68a;font-weight:700;padding:0 3px;border-radius:3px;}
-.eq code{font-size:.92em;}
-svg{display:block;margin:6px auto;max-width:100%;}
-.seat{fill:#fff;stroke:#94a3b8;stroke-width:1.2;}
-.seat.hit{fill:#dcfce7;stroke:var(--ok);}
-.seat.now{fill:#fde68a;stroke:#d97706;stroke-width:2.4;}
-.seat.zero{fill:#fee2e2;stroke:var(--red);}
-.lbl{font-family:Consolas,monospace;font-size:12px;fill:var(--text);text-anchor:middle;dominant-baseline:middle;}
-.lbl.hit{fill:var(--ok);font-weight:700;}
-.chord{stroke:#94a3b8;stroke-width:1.2;fill:none;opacity:.5;}
-.chord.now{stroke:var(--red);stroke-width:2.6;opacity:1;}
-.gram{display:grid;gap:3px;width:max-content;max-width:100%;margin:10px 0;}
-.g{width:34px;height:30px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:6px;font-family:Consolas,monospace;font-size:13px;transition:background .2s,transform .2s;}
-.g.h{background:#dbeafe;border-color:var(--brand);font-weight:700;}
-.g.one{background:#dcfce7;border-color:var(--ok);color:var(--ok);font-weight:700;}
-.g.zero{background:#fee2e2;color:var(--red);font-weight:700;}
-.g.p0{background:#e2e8f0;color:#94a3b8;}
-.g.now{transform:scale(1.15);box-shadow:0 0 0 3px #f59e0b;z-index:1;}
-.bars{display:grid;grid-template-columns:54px 1fr 60px;gap:4px 10px;align-items:center;font-size:13.5px;margin:6px 0;padding:6px 0;border-bottom:1px dashed var(--line);}
-.bars .n{font-family:Consolas,monospace;text-align:right;color:var(--brand-2);font-weight:700;}
-.q{margin:14px 0 6px;padding:14px 16px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04);}
-.q .no{display:inline-block;min-width:28px;padding:0 8px;border-radius:8px;background:var(--brand-2);color:#fff;font-size:13.5px;text-align:center;margin-right:8px;font-weight:700;}
-.q .tag{display:inline-block;font-size:12px;color:#475569;background:#f1f5f9;border-radius:999px;padding:0 9px;margin-left:6px;vertical-align:2px;}
-.q .stars{color:#d97706;font-size:12.5px;margin-left:4px;letter-spacing:1px;}
-.q textarea{width:100%;min-height:90px;font-family:Consolas,"Courier New",monospace;font-size:14px;line-height:1.6;border:1px solid var(--line);border-radius:8px;background:#f8fafc;padding:8px;margin-top:6px;}
-.q textarea.plain{font-family:inherit;}
-.q input[type=text]{font:inherit;border:0;border-bottom:1px solid var(--text);background:transparent;width:160px;}
-details{margin-top:6px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:#f8fafc;}
-details summary{cursor:pointer;color:#475569;font-weight:700;font-size:13.5px;padding:5px 0;}
-details .body{padding:0 0 6px;color:#334155;}
-table.tests{border-collapse:collapse;width:auto;margin:8px 0;font-size:13.5px;}
-.tests th,.tests td{border:1px solid var(--line);padding:4px 10px;}
-pre.io{margin:0;padding:0;border:0;background:none;font-family:Consolas,"Courier New",monospace;font-size:13px;white-space:pre;}
+th{background:var(--panel2);color:var(--ink);font-weight:600;}
+td.ok{color:var(--ok);font-weight:700;}
+td.bad{color:var(--red);font-weight:700;}
+tr.now td{background:var(--panel2);}
+/* 题目 */
+.q{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px 10px;margin:16px 0;}
+.q .no{display:inline-flex;min-width:26px;height:26px;border-radius:8px;background:var(--acc);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-right:10px;}
+.q .tag{display:inline-block;font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 10px;margin-left:8px;vertical-align:2px;}
+.q .stars{color:var(--acc2);font-size:12px;margin-left:6px;letter-spacing:2px;}
+.q input[type=text]{font:inherit;border:0;border-bottom:1px solid var(--acc);background:transparent;width:170px;padding:2px;color:var(--ink);}
+.q textarea{width:100%;min-height:90px;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.6;border:1px solid var(--line);border-radius:10px;background:#fbfaf5;padding:10px;margin-top:8px;color:var(--ink);}
+.q textarea.plain{font-family:inherit;font-size:14.5px;}
+details{margin-top:8px;font-size:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:0 12px;}
+details summary{cursor:pointer;color:var(--acc2);font-weight:600;font-size:13px;padding:5px 0;}
+details .body{padding:0 0 8px;color:var(--text);}
+table.tests{width:auto;}
+.tests th{background:var(--panel2);}
+pre.io{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;white-space:pre;}
+/* 演示播放器 */
+.player{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:18px 0;overflow:hidden;}
+.pl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);}
+.pl-head b{font-size:15px;font-weight:700;color:var(--ink);}
+.pl-count{font-size:12px;color:var(--mut);background:var(--panel2);border-radius:6px;padding:2px 10px;}
+.pl-sp{flex:1 1 auto;}
+.pl-params{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.pl-params .sub{font-size:12px;color:var(--mut);}
+.pl-params .lab-btn{border-radius:7px;padding:2px 10px;font-size:12px;border-color:var(--line);background:var(--panel2);color:var(--text);}
+.pl-params .lab-btn.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;}
+.pl-tabs{display:flex;gap:4px;}
+.pl-tabs button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:7px;padding:2px 12px;font-size:12px;font-family:inherit;cursor:pointer;}
+.pl-tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;}
+.pl-tabs .prog{align-self:center;font-size:12px;color:var(--mut);margin-left:6px;}
+.pl-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+.pl-viz{padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;background:#f8fafc;border-right:1px solid var(--line);}
+.pl-viz svg{margin:0;}
+.pl-right{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+.pl-steptitle{font-size:17px;font-weight:700;color:var(--ink);padding-left:10px;border-left:3px solid var(--acc);}
+.pl-explain{font-size:14px;color:#334155;line-height:1.75;}
+.pl-explain b{color:var(--acc);}
+.pl-stats{display:flex;flex-wrap:wrap;gap:8px;}
+.pl-stat{border:1px solid var(--line);border-radius:10px;padding:4px 12px;min-width:78px;background:var(--panel2);}
+.pl-stat small{display:block;font-size:11px;color:var(--mut);line-height:1.4;}
+.pl-stat b{font-family:"JetBrains Mono",Consolas,monospace;font-size:15px;color:var(--acc);}
+.pl-codebar{display:flex;gap:4px;margin:12px 14px 0;}
+.pl-code-tab{font-size:11.5px;padding:2px 12px;border-radius:7px;background:var(--panel2);color:var(--mut);border:1px solid var(--line);cursor:pointer;font-family:inherit;}
+.pl-code-tab.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600;}
+.pl-code{margin:0 14px 12px;border-radius:10px;background:var(--code-bg);color:#e2e8f0;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:13px;line-height:1.7;overflow-x:auto;tab-size:4;}
+.pl-code .ln{display:block;padding:0 14px;}.pl-code .ln i{display:inline-block;width:2.2em;color:#64748b;font-style:normal;}
+.pl-code .hl{background:#1e3a5f;color:#bfdbfe;}
+.pl-code .hl i{color:#93c5fd;}
+.pl-dots{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;border-bottom:1px solid var(--line);}
+.pl-dot{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--mut);font-family:"JetBrains Mono",Consolas,monospace;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+.pl-dot:hover{border-color:var(--acc);color:var(--acc);}
+.pl-dot.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;}
+.pl-dot.done{color:var(--acc);border-color:var(--acc);font-weight:600;}
+.pl-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-top:1px solid var(--line);}
+.pl-ctrl .lab-btn{border-radius:9px;padding:6px 16px;}
+.pl-ctrl .lab-btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;}
+.pl-ctrl .lab-btn.primary:hover{background:#1d4ed8;color:#fff;}
+.pl-total{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;color:var(--mut);margin-left:auto;}
+/* 链接 / 页脚 */
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0;}
-.links a{display:block;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--text);font-size:13.5px;line-height:1.6;}
-.links a:hover{border-color:var(--brand);}
-.links a b{display:block;color:var(--brand-2);}
+.links a{display:block;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 14px;font-size:13.5px;line-height:1.6;color:var(--text);}
+.links a:hover{border-color:var(--acc);}
+.links a b{display:block;color:var(--ink);}
 .links a small{color:var(--mut);}
-.foot{border-top:1px solid var(--line);margin-top:28px;padding-top:10px;text-align:center;font-size:13px;color:var(--mut);}
-@media (max-width:960px){.wrap{grid-template-columns:1fr;padding:12px;gap:12px;}.side{position:static;max-height:none;}.impl{grid-template-columns:1fr;}.hero h1{font-size:24px;}}
-@media print{body{background:#fff;}.wrap{display:block;padding:0;}.side,.topbar,.lab,.hero .who,.links,details>summary{display:none!important;}.hero{background:none;color:var(--brand-2);padding:0 0 8px;border-bottom:3px double var(--brand-2);border-radius:0;}.hero .kick,.hero .sub{opacity:1;color:var(--mut);}details{border:0;background:#fff;}details .body{display:block!important;}.q,.box{break-inside:avoid;}.sec{break-after:avoid;}}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding-top:10px;text-align:center;font-size:12.5px;color:var(--mut);}
+@media (max-width:1100px){.pl-cols{grid-template-columns:1fr;}.pl-viz{border-right:0;border-bottom:1px solid var(--line);}}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;padding:12px;gap:12px;}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);}.impl{grid-template-columns:1fr;}.hero h1{font-size:26px;}}
+@media print{body{background:#fff;color:#111;}.wrap{display:block;padding:0;}.side,.topbar,.player,.links,details>summary,.pl-codebar{display:none!important;}.pl-cols{display:block;}.hero{color:var(--brand-2);padding:0 0 8px;border-bottom:3px double var(--brand-2);border-radius:0;}.hero h1,.hero .sub{color:var(--brand-2);}.hero .who{display:flex!important;color:var(--brand-2);}.hero .who input{border-bottom-color:var(--brand-2);color:var(--brand-2);}.hero .who label{color:var(--brand-2);}.sec{color:var(--red);}.sec:before{background:var(--red);}.q,.thm,.story{break-inside:avoid;background:#fff;border-color:#bbb;}.thm .ttl{color:var(--red);}.q textarea,.q input{border-color:#999;color:#111;}.sec{break-after:avoid;}}
+.lab-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:7px;padding:3px 12px;font-size:12.5px;font-family:inherit;cursor:pointer;}
+.lab-btn:hover{border-color:var(--acc);color:var(--acc);}
+.pl-ctrl select.pl-speed{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:7px;padding:3px 8px;font-size:12px;font-family:inherit;}
+.pl-ctrl .lab-btn:disabled{opacity:.45;cursor:default;}
+.pl-ctrl .lab-btn:disabled:hover{border-color:var(--line);color:var(--text);}
+/* 演示 SVG / 网格元素（亮色画布） */
+.pl-viz .seat{fill:#ffffff;stroke:#94a3b8;stroke-width:1.5;}
+.pl-viz .seat.hit{fill:var(--acc);stroke:var(--acc);}
+.pl-viz .seat.zero{stroke:var(--red);stroke-width:2;}
+.pl-viz .seat.now{fill:#dbeafe;stroke:var(--acc);stroke-width:2.5;}
+.pl-viz .lbl{fill:var(--ink);font-size:12px;text-anchor:middle;font-family:Consolas,monospace;}
+.pl-viz .lbl.hit{fill:#ffffff;font-weight:700;}
+.pl-viz .chord{stroke:#94a3b8;stroke-width:1.5;}
+.pl-viz .chord.now{stroke:var(--acc);stroke-width:2.5;}
+.pl-viz .gram{display:grid;gap:2px;justify-content:center;}
+.pl-viz .g{display:flex;align-items:center;justify-content:center;width:34px;height:34px;font-family:Consolas,monospace;font-size:13px;color:var(--ink);}
+.pl-viz .g.zero{color:var(--red);font-weight:700;}
+.pl-viz .g.one{background:#dbeafe;border-radius:6px;}
+.pl-viz .g.now{outline:2px solid var(--acc);outline-offset:-2px;border-radius:6px;}
+.pl-viz .bars{display:flex;align-items:center;gap:10px;width:100%;padding:2px 6px;}
+.pl-viz .bars .n{font-family:Consolas,monospace;font-size:12px;color:#475569;flex:none;}
+.pl-viz .node{border:1px solid var(--line);background:#ffffff;border-radius:10px;padding:10px 16px;font-size:14.5px;color:var(--ink);}
+.pl-viz .node.hot{border-color:var(--acc);background:#eff6ff;font-weight:700;}
+.pl-viz .arrow{color:var(--mut);font-size:13.5px;padding:2px 0;}
+.pl-viz .pl-flow{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;}
+.pl-viz .pl-big{font-size:16px;font-weight:700;color:#1d4ed8;font-family:"Times New Roman","Cambria Math",serif;padding:6px 0;}
 </style>
 </head>
 <body>
@@ -163,14 +212,7 @@ pre.io{margin:0;padding:0;border:0;background:none;font-family:Consolas,"Courier
 <div class="box def"><p class="ttl">定义 · 欧几里得引理（质数最重要的性质）</p><p class="math">p 是质数且 p 整除 a·b，则 p 整除 a 或 p 整除 b。取 m = p 时，消去律变成：只要 p 不整除 a，就能从 a·x ≡ a·y 约掉 a。</p></div>
 <div class="box def"><p class="ttl">定义 · 逆元</p><p class="math">若 a·x ≡ 1 (mod m)，称 x 是 a 的逆元，记作 a<sup>−1</sup>。有了逆元才能「做除法」。<strong>本页的推论会告诉你：模质数 p 时，每个非零的 a 都有逆元，而且逆元就是 a<sup>p−2</sup>。</strong></p></div>
 
-<div class="lab" id="lab-ring">
-  <div class="lab-head"><b>演示 1 · 模 p 的世界是一个环：乘法就是一步一步跳</b><span class="sub">从 0 出发，每步跳 a 格，跳 k 次落在 a·k mod p。</span></div>
-  <div class="lab-row"><span class="sub">质数 p：</span><button type="button" class="lab-btn on" data-p="7">7</button><button type="button" class="lab-btn" data-p="11">11</button><span class="sub">每步跳 a 格：</span><button type="button" class="lab-btn" data-a="2">2</button><button type="button" class="lab-btn on" data-a="3">3</button><button type="button" class="lab-btn" data-a="5">5</button></div>
-  <svg id="ring" width="300" height="300" viewBox="0 0 300 300"></svg>
-  <div class="eq" id="ring-eq">还没开始。</div>
-  <div class="explain" id="ring-ex"><b>说明：</b>红圈是 0。按「跳一步」，黄圈是当前落点，绿圈是走过的落点。数一数跳了几步回到 1：那一步数就是「a 的逆元」所在的位置。</div>
-  <div class="lab-row"><button type="button" class="lab-btn primary" id="ring-step">跳一步</button><button type="button" class="lab-btn" id="ring-all">跳到回到 1 或 0</button><button type="button" class="lab-btn" id="ring-reset">重来</button><span class="sub" id="ring-count"></span></div>
-</div>
+<div class="player" id="pl-ring"></div>
 
 <h2 class="sec" id="s3">三、定理的三种表述 <span class="pts">同一件事的三种说法，用途不同</span></h2>
 <div class="box thm"><p class="ttl">定理 · 费马小定理（Pierre de Fermat，1640 年在信中陈述）</p>
@@ -188,14 +230,7 @@ pre.io{margin:0;padding:0;border:0;background:none;font-family:Consolas,"Courier
 <p class="math"><strong>第 4 步（约去 (p−1)!）</strong>：(p−1)! 的每个因数都小于 p，质数 p 一个也整除不了，所以 gcd((p−1)!, p) = 1，由消去律两边约去 (p−1)!，得 <span class="big">a<sup>p−1</sup> ≡ 1 (mod p)</span>。∎</p>
 <p>证明里「质数」只用在了一处：<strong>让 a 可以被约掉</strong>。这就是为什么 p 必须是质数——换成合数，消去律可能失效。</p>
 
-<div class="lab" id="lab-chord">
-  <div class="lab-head"><b>演示 2 · 把「乘 a 取余」画成弦：每条弦连 x 和 a·x mod p</b><span class="sub">p − 1 个点排成圆，逐条画弦；画完看每个点是否恰好被连到一次。</span></div>
-  <div class="lab-row"><span class="sub">质数 p：</span><button type="button" class="lab-btn on" data-p="7">7</button><button type="button" class="lab-btn" data-p="11">11</button><span class="sub">a：</span><button type="button" class="lab-btn" data-a="2">2</button><button type="button" class="lab-btn on" data-a="3">3</button><button type="button" class="lab-btn" data-a="5">5</button></div>
-  <svg id="chord" width="320" height="320" viewBox="0 0 320 320"></svg>
-  <div class="eq" id="chord-eq">还没开始。</div>
-  <div class="explain" id="chord-ex"><b>说明：</b>前 p−1 步每步画一条弦 x → a·x mod p；后 4 步把两行乘起来、比较、约掉阶乘。</div>
-  <div class="lab-row"><button type="button" class="lab-btn primary" id="chord-step">下一步</button><button type="button" class="lab-btn" id="chord-all">演示到底</button><button type="button" class="lab-btn" id="chord-reset">重来</button><span class="sub" id="chord-count"></span></div>
-</div>
+<div class="player" id="pl-chord"></div>
 
 <h2 class="sec" id="s5">五、证法二 · 归纳法与二项式定理 <span class="pts">欧拉 1736 年的证明：证表述二</span></h2>
 <p class="math proof"><strong>关键引理</strong>：p 是质数时，对 0 &lt; k &lt; p，<span class="big">C(p, k) ≡ 0 (mod p)</span>。<br>
@@ -204,13 +239,7 @@ pre.io{margin:0;padding:0;border:0;background:none;font-family:Consolas,"Courier
 <p class="math" style="text-align:center">(a + 1)<sup>p</sup> = C(p,0)a<sup>p</sup> + C(p,1)a<sup>p−1</sup> + … + C(p,p−1)a + C(p,p)</p>
 <p class="math">中间各项的系数 C(p, k)（0 &lt; k &lt; p）都是 p 的倍数，模 p 下全部消失，只剩 (a + 1)<sup>p</sup> ≡ a<sup>p</sup> + 1 ≡ a + 1。∎</p>
 
-<div class="lab" id="lab-binom">
-  <div class="lab-head"><b>演示 3 · 杨辉三角的第 p 行，除以 p 全是 0（除了两端）</b><span class="sub">每一格是 C(n, k) mod p，红色表示被 p 整除。</span></div>
-  <div class="lab-row"><span class="sub">质数 p：</span><button type="button" class="lab-btn on" data-p="7">7</button><button type="button" class="lab-btn" data-p="11">11</button><span class="sub" id="binom-note"></span></div>
-  <div class="gram" id="binom-gram" style="grid-template-columns:repeat(13,42px)"></div>
-  <div class="explain" id="binom-ex"><b>说明：</b>按「下一步」逐行生成。前 p − 1 行里有红有白；到第 p 行，中间全红——这就是「C(p, k) ≡ 0」。</div>
-  <div class="lab-row"><button type="button" class="lab-btn primary" id="binom-step">下一行</button><button type="button" class="lab-btn" id="binom-reset">重来</button><span class="sub" id="binom-count"></span></div>
-</div>
+<div class="player" id="pl-binom"></div>
 
 <h2 class="sec" id="s6">六、证法三 · 群与元素的阶（选读） <span class="pts">把定理看成「对称性」的必然结果</span></h2>
 <p class="math proof"><strong>乘法群</strong>：{1, 2, …, p − 1} 在「乘法 mod p」下满足：封闭（乘出来还在里面）、结合律、有单位元 1、每个元素有逆元（第 2 节的消去律 + 鸽笼：x, 2x, …, (p−1)x 两两不同，其中必有一个是 1）。这样的集合叫<strong>群</strong>，记作 𝔽<sub>p</sub><sup>×</sup>，元素个数（阶）为 p − 1。</p>
@@ -218,12 +247,7 @@ pre.io{margin:0;padding:0;border:0;background:none;font-family:Consolas,"Courier
 <p class="math proof"><strong>拉格朗日定理</strong>：子群的阶整除群的阶。所以 d 整除 p − 1，于是 a<sup>p−1</sup> = (a<sup>d</sup>)<sup>(p−1)/d</sup> ≡ 1。∎</p>
 <p>这个观点的好处：它解释了<strong>为什么是 p − 1</strong>——因为模 p 的非零数恰好 p − 1 个；换成任意 m，群的阶是 φ(m)（欧拉函数），定理就变成<strong>欧拉定理</strong> a<sup>φ(m)</sup> ≡ 1（下一专题 I2）。</p>
 
-<div class="lab" id="lab-order">
-  <div class="lab-head"><b>演示 4 · 每个元素的幂循环多长？所有长度都整除 p − 1</b><span class="sub">每一行是一个 a 的幂序列，长度就是它的阶。</span></div>
-  <div class="lab-row"><span class="sub">质数 p：</span><button type="button" class="lab-btn on" data-p="7">7</button><button type="button" class="lab-btn" data-p="11">11</button><button type="button" class="lab-btn" data-p="13">13</button></div>
-  <div id="order-rows"></div>
-  <div class="explain" id="order-ex"><b>说明：</b>阶恰好等于 p − 1 的元素叫<strong>原根</strong>（高亮）。p = 7 时 3 和 5 都是原根；其他元素的阶 1、2、3 都整除 6。</div>
-</div>
+<div class="player" id="pl-order"></div>
 
 <h2 class="sec" id="s7">七、推论 <span class="pts">定理立刻告诉我们的四件事</span></h2>
 <ol>
@@ -249,21 +273,9 @@ pre.io{margin:0;padding:0;border:0;background:none;font-family:Consolas,"Courier
 <h3>应用二 · RSA：为什么加密后能解回来</h3>
 <p class="math">取两个质数 p、q，n = pq，φ(n) = (p − 1)(q − 1)。选 e 与 φ(n) 互质，取 d 为 e 模 φ(n) 的逆元（e·d ≡ 1）。公开 n 和 e；加密 c = m<sup>e</sup> mod n，解密 m = c<sup>d</sup> mod n。正确性：c<sup>d</sup> = m<sup>ed</sup> = m<sup>1 + kφ(n)</sup> ≡ m · (m<sup>φ(n)</sup>)<sup>k</sup> ≡ m (mod n)，用的正是欧拉定理（费马小定理的推广）。小例子：p = 3，q = 11，n = 33，φ = 20，e = 3，d = 7（3 × 7 = 21 ≡ 1）。</p>
 
-<div class="lab" id="lab-rsa">
-  <div class="lab-head"><b>演示 5 · RSA 小例子：p = 3，q = 11，e = 3，d = 7</b><span class="sub">看着明文 m 怎样变成密文再变回来，每一步都显示数字。</span></div>
-  <div class="lab-row"><span class="sub">明文 m：</span><button type="button" class="lab-btn on" data-m="2">2</button><button type="button" class="lab-btn" data-m="5">5</button><button type="button" class="lab-btn" data-m="7">7</button></div>
-  <div class="eq" id="rsa-eq">还没开始。</div>
-  <div class="explain" id="rsa-ex"><b>说明：</b>四步：建钥 → 加密 → 解密 → 为什么对。</div>
-  <div class="lab-row"><button type="button" class="lab-btn primary" id="rsa-step">下一步</button><button type="button" class="lab-btn" id="rsa-reset">重来</button><span class="sub" id="rsa-count"></span></div>
-</div>
+<div class="player" id="pl-rsa"></div>
 
-<div class="lab" id="lab-pseudo">
-  <div class="lab-head"><b>演示 6 · 伪素数与卡迈克尔数：换底数也未必识破</b><span class="sub">对 n = 341 和 561，逐个底数算 a<sup>n−1</sup> mod n。</span></div>
-  <div class="lab-row"><span class="sub">n：</span><button type="button" class="lab-btn on" data-n="341">341</button><button type="button" class="lab-btn" data-n="561">561</button><span class="sub" id="pseudo-note"></span></div>
-  <div class="eq" id="pseudo-eq">还没开始。</div>
-  <div class="explain" id="pseudo-ex"><b>说明：</b>每按一次，换一个底数 a（与 n 互质）检测。余数不是 1 → 识破为合数；一直是 1 → 被骗。</div>
-  <div class="lab-row"><button type="button" class="lab-btn primary" id="pseudo-step">换一个底数</button><button type="button" class="lab-btn" id="pseudo-all">测到底数 20</button><button type="button" class="lab-btn" id="pseudo-reset">重来</button><span class="sub" id="pseudo-count"></span></div>
-</div>
+<div class="player" id="pl-pseudo"></div>
 
 <h2 class="sec" id="s10">十、算法描述 <span class="pts">快速幂取模：O(log p) 次乘法算 a<sup>e</sup> mod m</span></h2>
 <p><strong>输入</strong>：整数 a、指数 e、模 m。<strong>输出</strong>：a<sup>e</sup> mod m。</p>
@@ -382,9 +394,9 @@ int main() {
 
 <h2 class="sec" id="s13">十三、整理与历史 <span class="pts">合上页面，自己写</span></h2>
 <p><strong>一句话写出费马小定理的条件与结论，并说出它的一种证法思路：</strong></p>
-<textarea data-code="sum1" class="plain" style="width:100%;min-height:60px;border:1px solid var(--rule);background:#fbfaf5;padding:6px" placeholder="作答区"></textarea>
+<textarea data-code="sum1" class="plain" style="width:100%;min-height:60px;border:1px solid var(--line);background:#fbfaf5;padding:6px" placeholder="作答区"></textarea>
 <p><strong>我还没弄懂的：</strong></p>
-<textarea data-code="sum2" class="plain" style="width:100%;min-height:60px;border:1px solid var(--rule);background:#fbfaf5;padding:6px" placeholder="作答区"></textarea>
+<textarea data-code="sum2" class="plain" style="width:100%;min-height:60px;border:1px solid var(--line);background:#fbfaf5;padding:6px" placeholder="作答区"></textarea>
 <div class="lab-row" style="margin-top:10px"><button type="button" class="lab-btn primary" id="btn-export">导出学习记录 JSON</button><span class="sub" id="export-msg"></span></div>
 <h3>一点历史</h3>
 <p class="kai" style="font-size:15px">1640 年 10 月 18 日，费马在给友人德贝西克的信里写下这条结论，照例没有给证明（「要不是怕太长，我可以证明给你看」）。莱布尼茨大约在 1680 年前后找到了证明，却没有发表。第一个公开证明是欧拉 1736 年给出的，用的正是第五节的归纳法；1760 年欧拉又把它推广成欧拉定理。1801 年高斯在《算术研究》里给出了排列证明，并把它放进同余的框架。「小定理」这个名字是为了和「费马大定理」（x<sup>n</sup> + y<sup>n</sup> = z<sup>n</sup> 没有正整数解）区分。</p>
@@ -443,140 +455,257 @@ function order(a, p) { var x = a % p, d = 1; while (x !== 1) { x = x * a % p; d 
 function group(sel, attr, fn) { var bs = document.querySelectorAll(sel); Array.prototype.forEach.call(bs, function (b) { b.addEventListener("click", function () { Array.prototype.forEach.call(bs, function (x) { x.classList.toggle("on", x === b); }); fn(parseInt(b.getAttribute(attr), 10)); }); }); }
 function ringLayout(n, R, cx, cy) { var pts = []; for (var i = 0; i < n; i++) { var ang = -Math.PI / 2 + 2 * Math.PI * i / n; pts.push([cx + R * Math.cos(ang), cy + R * Math.sin(ang)]); } return pts; }
 
-/* ===== 演示 1：模 p 的环 ===== */
-(function () {
-  var p = 7, a = 3, k = 0, pos = 0, visited = {}, seats = [], pts;
-  function build() {
-    var svg = $("ring"); svg.innerHTML = ""; visited = {}; k = 0; pos = 0;
-    svgEl("circle", { cx: 150, cy: 150, r: 95, fill: "none", stroke: "#cfcab9", "stroke-dasharray": "4 4" }, svg);
-    pts = ringLayout(p, 95, 150, 150); seats = [];
-    for (var i = 0; i < p; i++) {
-      var c = svgEl("circle", { cx: pts[i][0], cy: pts[i][1], r: 16, "class": "seat" + (i === 0 ? " zero" : "") }, svg);
-      var t = svgEl("text", { x: pts[i][0], y: pts[i][1], "class": "lbl" }, svg); t.textContent = i; t.setAttribute("y", parseFloat(t.getAttribute("y")) + 4);
-      seats.push({ c: c, t: t });
+/* ===== 步骤播放器组件 ===== */
+var AlgoPlayer = (function () {
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function mount(cfg) {
+    var el = document.getElementById(cfg.el); if (!el) { return null; }
+    var cur = 0, timer = null, speed = 1400, tab = "ps", steps = [], codes = {}, params = {};
+    el.innerHTML = '<div class="pl-head"><b class="pl-title"></b><span class="pl-count"></span><span class="pl-sp"></span><span class="pl-params"></span><div class="pl-tabs"></div></div>'
+      + '<div class="pl-cols"><div class="pl-viz"></div>'
+      + '<div class="pl-right">'
+      +   '<div class="pl-steptitle"></div>'
+      +   '<div class="pl-explain"></div>'
+      +   '<div class="pl-stats"></div>'
+      +   '<div class="pl-codebar"><span class="pl-code-tab" data-t="ps">伪代码</span><span class="pl-code-tab" data-t="py">Python</span><span class="pl-code-tab" data-t="cpp">C++</span></div>'
+      +   '<pre class="pl-code"><code></code></pre>'
+      + '</div></div>'
+      + '<div class="pl-ctrl"><button type="button" class="lab-btn pl-prev">‹</button><div class="pl-dots"></div><button type="button" class="lab-btn pl-next">›</button><span class="pl-total"></span><button type="button" class="lab-btn pl-play">▶</button><select class="pl-speed"><option value="1400">1×</option><option value="1000">1.5×</option><option value="700">2×</option></select></div>';
+    var q = function (c) { return el.querySelector(c); };var q = function (c) { return el.querySelector(c); };
+    q(".pl-title").textContent = cfg.title;
+    var tabsEl = q(".pl-tabs");
+    function initTabs() {
+      tabsEl.innerHTML = "";
+      [["ps", "伪代码"], ["py", "Python"], ["cpp", "C++"]].forEach(function (t) {
+        if (!codes[t[0]]) { return; }
+        var b = document.createElement("span"); b.className = "pl-code-tab" + (tab === t[0] ? " on" : ""); b.textContent = t[1];
+        b.addEventListener("click", function () { tab = t[0]; Array.prototype.forEach.call(tabsEl.children, function (x) { x.classList.toggle("on", x === b); }); render(); });
+        tabsEl.appendChild(b);
+      });
+      if (!codes[tab]) { tab = "ps"; }
     }
-    $("ring-eq").innerHTML = "还没开始。"; $("ring-count").textContent = ""; $("ring-step").disabled = false;
-    $("ring-ex").innerHTML = "<b>说明：</b>红圈是 0。按「跳一步」，黄圈是当前落点，绿圈是走过的落点。数一数跳了几步回到 1：那一步数就是「a 的逆元」所在的位置。";
-  }
-  function step() {
-    var from = pos; pos = (pos + a) % p; k += 1;
-    seats.forEach(function (s, i) { s.c.setAttribute("class", "seat" + (i === 0 ? " zero" : "") + (visited[i] ? " hit" : "") + (i === pos ? " now" : "")); s.t.setAttribute("class", "lbl" + (visited[i] ? " hit" : "")); });
-    $("ring-eq").innerHTML = "第 " + k + " 步：" + from + " + " + a + " = " + (from + a) + (from + a >= p ? " = " + Math.floor((from + a) / p) + " × " + p + " + " + pos : "") + " → 落在 <span class='hl'>" + pos + "</span>，即 " + a + " × " + k + " ≡ " + pos + " (mod " + p + ")";
-    $("ring-ex").innerHTML = "<b>第 " + k + " 步：</b>从 " + from + " 起跳 " + a + " 格" + (from + a >= p ? "，越过 0 回到 " + pos : "，到 " + pos) + "。" + (pos === 1 ? " <b>落到 1 了：" + k + " 步 × " + a + " 格 ≡ 1，所以 " + k + " 是 " + a + " 的逆元。</b>" : pos === 0 ? " <b>回到 0：p 是质数时这只会在第 p 步发生（0 不可逆）。</b>" : "");
-    visited[pos] = true; $("ring-count").textContent = "已跳 " + k + " 步";
-    if (pos === 1 || (pos === 0 && k > 1)) { $("ring-step").disabled = true; }
-  }
-  $("ring-step").addEventListener("click", step); $("ring-all").addEventListener("click", function () { var guard = 0; while (!$("ring-step").disabled && guard++ < 200) { step(); } }); $("ring-reset").addEventListener("click", build);
-  group("#lab-ring button[data-p]", "data-p", function (v) { p = v; build(); }); group("#lab-ring button[data-a]", "data-a", function (v) { a = v; build(); });
-  build();
-})();
-
-/* ===== 演示 2：弦图 ===== */
-(function () {
-  var p = 7, a = 3, st = -1, chords = [], pts, dots = [], used = [];
-  function build() {
-    var svg = $("chord"); svg.innerHTML = ""; st = -1; chords = []; used = [];
-    svgEl("circle", { cx: 160, cy: 160, r: 125, fill: "none", stroke: "#cfcab9" }, svg);
-    pts = ringLayout(p - 1, 125, 160, 160); dots = [];
-    for (var i = 0; i < p - 1; i++) { svgEl("circle", { cx: pts[i][0], cy: pts[i][1], r: 14, "class": "seat", id: "cd" + (i + 1) }, svg); var t = svgEl("text", { x: pts[i][0], y: pts[i][1] + 4, "class": "lbl" }, svg); t.textContent = i + 1; dots.push(t); }
-    $("chord-eq").innerHTML = "还没开始。"; $("chord-count").textContent = ""; $("chord-step").disabled = false;
-    $("chord-ex").innerHTML = "<b>说明：</b>前 p−1 步每步画一条弦 x → a·x mod p；后 4 步把两行乘起来、比较、约掉阶乘。";
-  }
-  function step() {
-    var n = p - 1, total = n + 4; if (st >= total - 1) { return; } st += 1;
-    chords.forEach(function (c) { c.setAttribute("class", "chord"); });
-    if (st < n) {
-      var x = st + 1, r = a * x % p, line = svgEl("line", { x1: pts[x - 1][0], y1: pts[x - 1][1], x2: pts[r - 1][0], y2: pts[r - 1][1], "class": "chord now" }, $("chord")); chords.push(line);
-      dots.forEach(function (d, i) { d.setAttribute("class", "lbl" + (used.indexOf(i + 1) >= 0 ? " hit" : "")); }); used.push(r);
-      $("chord-eq").innerHTML = "x = " + x + "：" + a + " × " + x + " = " + a * x + " ≡ <span class='hl'>" + r + "</span> (mod " + p + ")";
-      $("chord-ex").innerHTML = "<b>第 " + (st + 1) + " 步：</b>" + x + " 乘 " + a + " 除以 " + p + " 余 " + r + "，画一条弦从 " + x + " 到 " + r + "。" + (used.slice(0, -1).indexOf(r) >= 0 ? "（重复了！p 不是质数时会发生）" : "" + r + " 这个点之前没有被连到过。");
-    } else if (st === n) {
-      dots.forEach(function (d) { d.setAttribute("class", "lbl hit"); }); chords.forEach(function (c) { c.setAttribute("class", "chord"); });
-      $("chord-eq").innerHTML = "p − 1 条弦，终点 1…p−1 每个恰好一次：是排列 → " + a + " × 1 · " + a + " × 2 ··· " + a + " × " + n + " ≡ 1 · 2 ··· " + n;
-      $("chord-ex").innerHTML = "<b>第 " + (n + 1) + " 步：</b>每个终点恰好一条弦连入：不重复靠消去律，不遗漏靠「终点数等于弦数」。所以两边乘积相等。";
-    } else if (st === n + 1) {
-      $("chord-eq").innerHTML = a + "<sup>" + n + "</sup> × " + n + "! ≡ " + n + "! (mod " + p + ")";
-      $("chord-ex").innerHTML = "<b>第 " + (n + 2) + " 步：</b>左边提出 " + n + " 个 " + a + "，右边是 " + n + "!。";
-    } else if (st === n + 2) {
-      $("chord-eq").innerHTML = "gcd(" + n + "!, " + p + ") = 1 → 约掉 " + n + "! → <span class='hl'>" + a + "<sup>" + n + "</sup> ≡ 1 (mod " + p + ")</span>";
-      $("chord-ex").innerHTML = "<b>第 " + (n + 3) + " 步：</b>" + n + "! 的因数全都小于 p，质数 p 一个也整除不了，由消去律两边约去。";
-    } else {
-      $("chord-eq").innerHTML = "费马小定理：对任何质数 p 和与 p 互质的 a，a<sup>p−1</sup> ≡ 1 (mod p)。";
-      $("chord-ex").innerHTML = "<b>第 " + (n + 4) + " 步：</b>换 p = 11、a = 2 再演示一遍；再试试把 p 换成合数（例如 6）会在第几步出问题——这就是页面不提供合数选项的原因。";
-      $("chord-step").disabled = true;
+    function stop() { if (timer) { clearInterval(timer); timer = null; } q(".pl-play").textContent = "▶ 自动播放"; }
+    function rebuild() { var built = cfg.build(params); steps = built.steps; codes = built.codes; cur = 0; stop(); initTabs(); render(); }
+    function render() {
+      var st = steps[cur]; if (!st) { return; }
+      q(".pl-count").textContent = "第 " + (cur + 1) + " 步 / 共 " + steps.length + " 步";
+      var viz = q(".pl-viz"); viz.innerHTML = ""; st.draw(viz);
+      q(".pl-steptitle").innerHTML = st.t;
+      q(".pl-explain").innerHTML = st.d;
+      var lines = codes[tab] || [], hl = (st.code && st.code[tab]) || [];
+      q(".pl-code code").innerHTML = lines.map(function (ln, i) { return "<span class=\"" + (hl.indexOf(i + 1) >= 0 ? "ln hl" : "ln") + "\"><i>" + (i + 1) + "</i>" + esc(ln) + "</span>"; }).join("");
+      var stats = st.stats || {};
+      q(".pl-stats").innerHTML = Object.keys(stats).map(function (k) { return "<span class=\"pl-stat\"><small>" + k + "</small><b>" + stats[k] + "</b></span>"; }).join("");
+      var dots = q(".pl-dots"); dots.innerHTML = "";
+      steps.forEach(function (x, i) { var b = document.createElement("button"); b.type = "button"; b.className = "pl-dot" + (i === cur ? " on" : "") + (i < cur ? " done" : ""); b.textContent = i + 1; b.title = x.t; b.addEventListener("click", function () { stop(); cur = i; render(); }); dots.appendChild(b); });
+      q(".pl-prev").disabled = cur === 0;
+      q(".pl-next").disabled = cur >= steps.length - 1;
     }
-    $("chord-count").textContent = "第 " + (st + 1) + " / " + total + " 步";
+    q(".pl-prev").addEventListener("click", function () { stop(); if (cur > 0) { cur -= 1; render(); } });
+    q(".pl-next").addEventListener("click", function () { stop(); if (cur < steps.length - 1) { cur += 1; render(); } });
+    q(".pl-play").addEventListener("click", function () { if (timer) { stop(); return; } if (cur >= steps.length - 1) { cur = 0; render(); } this.textContent = "❚❚"; timer = setInterval(function () { if (cur >= steps.length - 1) { stop(); return; } cur += 1; render(); }, speed); });
+    q(".pl-speed").addEventListener("change", function () { speed = parseInt(this.value, 10); if (timer) { stop(); q(".pl-play").click(); } });
+    q(".pl-prev").addEventListener("click", function () { stop(); if (cur > 0) { cur -= 1; render(); } });
+    q(".pl-next").addEventListener("click", function () { stop(); if (cur < steps.length - 1) { cur += 1; render(); } });
+    q(".pl-play").addEventListener("click", function () { if (timer) { stop(); return; } if (cur >= steps.length - 1) { cur = 0; render(); } this.textContent = "❚❚ 暂停"; timer = setInterval(function () { if (cur >= steps.length - 1) { stop(); return; } cur += 1; render(); }, speed); });
+    q(".pl-speed").addEventListener("change", function () { speed = parseInt(this.value, 10); if (timer) { stop(); q(".pl-play").click(); } });
+    (cfg.params || []).forEach(function (p) { params[p.key] = p.def !== undefined ? p.def : p.values[0]; });
+    rebuild();
+    return { rebuild: rebuild };
   }
-  $("chord-step").addEventListener("click", step); $("chord-all").addEventListener("click", function () { while (st < p + 2) { step(); } }); $("chord-reset").addEventListener("click", build);
-  group("#lab-chord button[data-p]", "data-p", function (v) { p = v; build(); }); group("#lab-chord button[data-a]", "data-a", function (v) { a = v; build(); });
-  build();
+  return { mount: mount };
 })();
 
-/* ===== 演示 3：杨辉三角 mod p ===== */
+/* ===== 画图工具 ===== */
+function svgEl(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) { e.setAttribute(k, attrs[k]); } if (parent) { parent.appendChild(e); } return e; }
+function ringLayout(n, R, cx, cy) { var pts = []; for (var i = 0; i < n; i++) { var ang = -Math.PI / 2 + 2 * Math.PI * i / n; pts.push([cx + R * Math.cos(ang), cy + R * Math.sin(ang)]); } return pts; }
+function pm(a, e, m) { var r = 1, b = ((a % m) + m) % m; while (e > 0) { if (e % 2) { r = r * b % m; } b = b * b % m; e = Math.floor(e / 2); } return r; }
+function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+function order(a, p) { var x = a % p, d = 1; while (x !== 1) { x = x * a % p; d += 1; } return d; }
+function C(n, k) { var r = 1; for (var i = 0; i < k; i++) { r = r * (n - i) / (i + 1); } return r; }
+function dom(tag, cls, html, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (html !== undefined) { e.innerHTML = html; } if (parent) { parent.appendChild(e); } return e; }
+function circleDots(svg, pts, labels, cls) { for (var i = 0; i < pts.length; i++) { svgEl("circle", { cx: pts[i][0], cy: pts[i][1], r: 15, "class": "seat " + (cls ? cls(i) : "") }, svg); var t = svgEl("text", { x: pts[i][0], y: pts[i][1] + 4, "class": "lbl" + (cls && cls(i).indexOf("hit") >= 0 ? " hit" : "") }, svg); t.textContent = labels[i]; } }
+
+/* ===== 演示 1 · 模 p 的环 ===== */
 (function () {
-  var p = 7, row = [1], n = 0, maxN = 8;
-  function build() { row = [1]; n = 0; maxN = p + 1; $("binom-gram").innerHTML = ""; $("binom-note").textContent = "红 = C(n,k) 是 " + p + " 的倍数"; $("binom-ex").innerHTML = "<b>说明：</b>按「下一行」逐行生成（每个数 = 上一行左右两数之和，再除以 p 取余）。前 p − 1 行里有红有白；到第 p 行，中间全红——这就是「C(p, k) ≡ 0」。"; $("binom-count").textContent = ""; $("binom-step").disabled = false; render(); }
-  function render() {
-    var g = $("binom-gram"); g.innerHTML = ""; var cells = [];
-    for (var r = 0; r <= n; r++) { var c = []; for (var k = 0; k <= r; k++) { var v = C(r, k) % p; var d = document.createElement("div"); d.className = "g" + (v === 0 ? " zero" : "") + (r === p && v !== 0 ? " one" : "") + (r === n ? " now" : ""); d.textContent = v; g.appendChild(d); c.push(d); } cells.push(c); }
-    $("binom-count").textContent = "已到第 " + n + " 行" + (n >= p ? "　第 p 行：" + rowText(p) : "");
+  function build(pr) {
+    var p = pr.p, a = pr.a, steps = [], pos = 0, visited = {};
+    steps.push({ t: "从 0 出发", d: "红圈是 0。每一步跳 a = " + a + " 格，跳 k 次落在 a·k mod " + p + "。", code: { ps: [1], py: [1], cpp: [1] }, stats: { "已跳 k": 0, "当前位置": 0, "a·k mod p": 0 }, draw: function (v) { drawRing(v, p, a, 0); } });
+    for (var k = 1; k <= p - 1; k++) {
+      var from = pos, prod = from + a, q = Math.floor(prod / p), np = prod - q * p; pos = np; visited[np] = true;
+      (function (k, from, prod, q, np) {
+        steps.push({ t: "跳第 " + k + " 步", d: "从 " + from + " 起跳 " + a + " 格：" + from + " + " + a + " = " + prod + (prod >= p ? " = " + q + " × " + p + " + " + np : "") + "，落在 <b>" + np + "</b>，即 " + a + " × " + k + " ≡ " + np + " (mod " + p + ")。" + (np === 1 ? " 落到 1 了：" + k + " × " + a + " ≡ 1，所以 <b>" + k + " 是 " + a + " 的逆元</b>。" : ""),
+          code: { ps: [2, 3, 4], py: [2, 3, 4], cpp: [2, 3, 4] }, stats: { "已跳 k": k, "当前位置": np, "a·k mod p": np },
+          draw: function (v) { drawRing(v, p, a, k); } });
+      })(k, from, prod, q, np);
+      if (np === 1) { break; }
+    }
+    return { steps: steps, codes: {
+      ps: ["pos ← 0", "对 k = 1, 2, … :", "    pos ← (pos + a) mod p", "    若 pos = 1 则停", "输出 k：a 的逆元"],
+      py: ["pos = 0", "for k in range(1, p):", "    pos = (pos + a) % p", "    if pos == 1:", "        break", "print(k)  # a 的逆元"],
+      cpp: ["int pos = 0;", "for (int k = 1; k < p; k++) {", "    pos = (pos + a) % p;", "    if (pos == 1) break;", "}", "cout << k << endl;"] } };
   }
-  function C(n, k) { var r = 1; for (var i = 0; i < k; i++) { r = r * (n - i) / (i + 1); } return r; }
-  function rowText(r) { var s = []; for (var k = 0; k <= r; k++) { s.push(C(r, k) % p); } return s.join(" "); }
-  $("binom-step").addEventListener("click", function () { if (n >= maxN) { this.disabled = true; return; } n += 1; render(); if (n === p) { $("binom-ex").innerHTML = "<b>第 " + p + " 行：</b>" + rowText(p) + "——两端是 1，中间全是 0（原值：" + (function () { var s = []; for (var k = 0; k <= p; k++) { s.push(C(p, k)); } return s.join(", "); })() + "），每个中间数都是 " + p + " 的倍数。"; } else if (n > p) { $("binom-ex").innerHTML = "<b>第 " + n + " 行：</b>过了第 p 行，红色不再连成一片；卢卡斯定理（E20）解释了它们的分布规律。"; } });
-  $("binom-reset").addEventListener("click", build);
-  group("#lab-binom button[data-p]", "data-p", function (v) { p = v; build(); });
-  build();
+  function drawRing(v, p, a, k) {
+    var svg = svgEl("svg", { width: 300, height: 300, viewBox: "0 0 300 300" }, v);
+    svgEl("circle", { cx: 150, cy: 150, r: 95, fill: "none", stroke: "#cbd5e1", "stroke-dasharray": "4 4" }, svg);
+    var pts = ringLayout(p, 95, 150, 150), pos = 0, visited = {};
+    for (var i = 0; i < k; i++) { pos = (pos + a) % p; visited[pos] = true; }
+    circleDots(svg, pts, Array.prototype.map.call(pts, function (_, i) { return i; }), function (i) { return (i === 0 ? "zero" : "") + (visited[i] ? " hit" : "") + (k > 0 && i === pos ? " now" : ""); });
+  }
+  AlgoPlayer.mount({ el: "pl-ring", title: "演示 1 · 模 p 的世界是一个环：乘法就是一步一步跳", params: [{ key: "p", name: "质数 p", values: [7, 11] }, { key: "a", name: "每步跳 a 格", values: [2, 3, 5], def: 3 }], build: build });
 })();
 
-/* ===== 演示 4：元素的阶 ===== */
+/* ===== 演示 2 · 弦图（排列论证）===== */
 (function () {
-  var p = 7;
-  function build() {
-    var box = $("order-rows"); box.innerHTML = "";
+  function build(pr) {
+    var p = pr.p, a = pr.a, n = p - 1, steps = [], used = [];
+    for (var x = 1; x <= n; x++) {
+      var r = a * x % p, q = Math.floor(a * x / p);
+      (function (x, r, q, i) { used.push(r);
+        steps.push({ t: "x = " + x, d: x + " × " + a + " = " + a * x + " = " + q + " × " + p + " + " + r + "，余 <b>" + r + "</b>，画一条弦 " + x + " → " + r + "。" + (used.slice(0, -1).indexOf(r) >= 0 ? "重复了！（p 不是质数时才会）" : r + " 之前没被连到过。"),
+          code: { ps: [1, 2, 3], py: [1, 2, 3], cpp: [1, 2, 3] }, stats: { "已画弦": i + 1, "x": x, "a·x mod p": r }, draw: function (v) { drawChord(v, p, a, i); } });
+      })(x, r, q, x - 1);
+    }
+    var facts = 1; for (var i2 = 1; i2 <= n; i2++) { facts *= i2; }
+    steps.push({ t: "是排列", d: n + " 条弦的终点 1…" + n + " 每个恰好一次：不重复靠消去律，不遗漏靠「终点数 = 弦数」。所以 a·1 · a·2 ··· a·" + n + " ≡ 1 · 2 ··· " + n + "。", code: { ps: [4], py: [6, 7], cpp: [6, 7] }, stats: { "弦数": n, "不同终点": n }, draw: function (v) { drawChord(v, p, a, n); } });
+    steps.push({ t: "乘起来", d: "左边提出 " + n + " 个 a：" + a + "<sup>" + n + "</sup> × " + n + "! ≡ " + n + "! (mod " + p + ")。", code: { ps: [4], py: [8], cpp: [8] }, stats: { "(p−1)!": facts, "a^(p−1) × (p−1)! mod p": pm(a, n, p) * facts % p, "(p−1)! mod p": facts % p }, draw: function (v) { drawChord(v, p, a, n + 1); } });
+    steps.push({ t: "约掉阶乘", d: "(" + n + ")! 的因数全都小于 " + p + "，质数 " + p + " 一个也整除不了，由消去律两边约去：" + a + "<sup>" + n + "</sup> ≡ <b>1 (mod " + p + ")</b>。", code: { ps: [5], py: [9], cpp: [9] }, stats: { "gcd((p−1)!, p)": 1, "a^(p−1) mod p": 1 }, draw: function (v) { drawChord(v, p, a, n + 2); } });
+    return { steps: steps, codes: {
+      ps: ["对 x = 1 … p−1:", "    r ← a·x mod p", "    r 放入下一行（不重复）", "两行乘积相等：a^(p−1)·(p−1)! ≡ (p−1)!", "约去 (p−1)!：a^(p−1) ≡ 1 (mod p)"],
+      py: ["seen = []", "for x in range(1, p):", "    r = a * x % p", "    assert r not in seen", "    seen.append(r)", "# 乘积相等", "prod(set(seen)) ≡ prod(range(1, p))", "# 约去 (p-1)!（与 p 互质）", "print(pow(a, p - 1, p))  # 得 1"],
+      cpp: ["set<int> seen;", "for (int x = 1; x < p; x++) {", "    int r = a * x % p;", "    // r 不在 seen 中", "    seen.insert(r);", "}", "// 两行乘积相等", "// 约去 (p-1)!", "cout << power_mod(a, p - 1, p) << endl;  // 1"] } };
+  }
+  function drawChord(v, p, a, st) {
+    var n = p - 1, svg = svgEl("svg", { width: 320, height: 320, viewBox: "0 0 320 320" }, v);
+    svgEl("circle", { cx: 160, cy: 160, r: 125, fill: "none", stroke: "#cbd5e1" }, svg);
+    var pts = ringLayout(n, 125, 160, 160), cnt = Math.min(st + 1, n);
+    for (var x = 1; x <= cnt; x++) { var r = a * x % p; svgEl("line", { x1: pts[x - 1][0], y1: pts[x - 1][1], x2: pts[r - 1][0], y2: pts[r - 1][1], "class": "chord" + (x === cnt && st < n ? " now" : "") }, svg); }
+    circleDots(svg, pts, Array.prototype.map.call(pts, function (_, i) { return i + 1; }), function (i) { return st >= n ? "hit" : ""; });
+    if (st >= n + 1) { var t = svgEl("text", { x: 160, y: 166, "class": "lbl", "font-size": "17", "font-weight": "700", fill: "#0f2b5c" }, svg); t.textContent = a + "^(p-1) = 1"; }
+  }
+  AlgoPlayer.mount({ el: "pl-chord", title: "演示 2 · 为什么成立：乘 a 取余后还是那几个数", params: [{ key: "p", name: "质数 p", values: [7, 11] }, { key: "a", name: "a", values: [2, 3, 5], def: 3 }], build: build });
+})();
+
+/* ===== 演示 3 · 杨辉三角 mod p ===== */
+(function () {
+  function build(pr) {
+    var p = pr.p, steps = [];
+    for (var n = 0; n <= p + 1; n++) {
+      (function (n) {
+        var row = []; for (var k = 0; k <= n; k++) { row.push(C(n, k)); }
+        var d = n === 0 ? "第 0 行只有一个 1。" : "第 " + n + " 行 = 上一行相邻两数相加（原值：" + row.join(", ") + "），再对 " + p + " 取余。";
+        if (n === p) { d = "<b>第 p 行：中间全是 0。</b>原值 " + row.join(", ") + "，每个中间数都是 " + p + " 的倍数——这就是「C(p, k) ≡ 0」。"; }
+        if (n === p + 1) { d = "过了第 p 行，红色不再连成一片；卢卡斯定理（E20）解释它们的分布。"; }
+        steps.push({ t: "第 " + n + " 行", d: d, code: { ps: n === 0 ? [1] : n === p ? [4] : [2, 3], py: n === 0 ? [2] : [3, 4], cpp: n === 0 ? [2] : [3, 4] }, stats: { "行 n": n, "本行 0 的个数": row.filter(function (x) { return x % p === 0; }).length, "格子数": n + 1 }, draw: function (v) { drawBinom(v, p, n); } });
+      })(n);
+    }
+    return { steps: steps, codes: {
+      ps: ["第 0 行 ← [1]", "对 n = 1, 2, …:", "    第 n 行[k] ← (第 n−1 行[k−1] + 第 n−1 行[k]) mod p", "第 p 行：中间全为 0"],
+      py: ["row = [1]", "rows = [row]", "for n in range(1, p + 2):", "    row = [1] + [(row[k - 1] + row[k]) % p for k in range(1, n)] + [1]", "    rows.append(row)", "print(rows[p])  # 1 0 0 … 0 1"],
+      cpp: ["vector<int> row = {1};", "for (int n = 1; n <= p + 1; n++) {", "    vector<int> nxt(n + 1, 1);", "    for (int k = 1; k < n; k++) nxt[k] = (row[k - 1] + row[k]) % p;", "    row = nxt;", "}"] } };
+  }
+  function drawBinom(v, p, n) {
+    var g = dom("div", "gram", "", v); g.style.gridTemplateColumns = "repeat(" + (p + 2) + ", 34px)";
+    for (var r = 0; r <= n; r++) { for (var k = 0; k <= r; k++) { var val = C(r, k) % p; var pad = p + 1 - r; if (k === 0) { for (var z = 0; z < Math.floor(pad / 2); z++) { dom("div", "", "", g); } } dom("div", "g" + (val === 0 ? " zero" : "") + (r === p && val !== 0 ? " one" : "") + (r === n ? " now" : ""), val, g); } }
+    dom("div", "sub", "红 = 是 " + p + " 的倍数", v).style.width = "100%"; v.style.flexWrap = "wrap";
+  }
+  AlgoPlayer.mount({ el: "pl-binom", title: "演示 3 · 杨辉三角的第 p 行，除以 p 全是 0（除两端）", params: [{ key: "p", name: "质数 p", values: [7, 11] }], build: build });
+})();
+
+/* ===== 演示 4 · 元素的阶 ===== */
+(function () {
+  function build(pr) {
+    var p = pr.p, steps = [];
     for (var a = 1; a < p; a++) {
-      var seq = [], x = 1; for (var i = 0; i < p - 1; i++) { x = x * a % p; seq.push(x); } var d = order(a, p);
-      var div = document.createElement("div"); div.className = "bars";
-      div.innerHTML = "<span>a = " + a + "</span><span style='font-family:Consolas,monospace;font-size:13px'>" + seq.slice(0, d).join(" → ") + " → 1</span><span class='n'>阶 " + d + (d === p - 1 ? "（原根）" : " ｜ " + (p - 1) + " ÷ " + d + " = " + ((p - 1) / d)) + "</span>";
-      box.appendChild(div);
+      (function (a) {
+        var seq = [], x = 1; var d = order(a, p); for (var i = 0; i < d; i++) { x = x * a % p; seq.push(x); }
+        steps.push({ t: "a = " + a, d: "a = " + a + " 的幂：" + seq.join(" → ") + " → 1，<b>阶 = " + d + "</b>" + (d === p - 1 ? "，等于 p − 1，是<b>原根</b>。" : "，" + (p - 1) + " ÷ " + d + " = " + ((p - 1) / d) + "，整除 p − 1。"), code: { ps: [1, 2, 3, 4], py: [1, 2, 3, 4], cpp: [1, 2, 3, 4] }, stats: { "a": a, "阶": d, "(p−1) mod d": (p - 1) % d }, draw: function (v) { drawOrder(v, p, a); } });
+      })(a);
     }
-    $("order-ex").innerHTML = "<b>说明：</b>阶恰好等于 p − 1 的元素叫<strong>原根</strong>。p = 7 时 3 和 5 是原根；所有阶 1、2、3、6 都整除 6，这正是拉格朗日定理：子群的阶整除群的阶。";
+    return { steps: steps, codes: {
+      ps: ["对 a = 1 … p−1:", "    x ← a，d ← 1", "    只要 x ≠ 1：x ← x·a mod p，d ← d + 1", "d 一定整除 p − 1（拉格朗日定理）"],
+      py: ["for a in range(1, p):", "    x, d = a, 1", "    while x != 1:", "        x = x * a % p; d += 1", "    print(a, d)"],
+      cpp: ["for (int a = 1; a < p; a++) {", "    int x = a, d = 1;", "    while (x != 1) { x = x * a % p; d++; }", "    cout << a << \" \" << d << endl;", "}"] } };
   }
-  group("#lab-order button[data-p]", "data-p", function (v) { p = v; build(); }); build();
+  function drawOrder(v, p, a) {
+    var wrap = dom("div", "", "", v); wrap.style.width = "100%";
+    for (var b = 1; b <= a; b++) { var d = order(b, p), seq = [], x = 1; for (var i = 0; i < d; i++) { x = x * b % p; seq.push(x); } var row = dom("div", "bars" + (b === a ? " now" : ""), "", wrap); row.style.opacity = b === a ? "1" : ".55"; row.innerHTML = "<span class='n'>a=" + b + "</span><span style='font-family:Consolas,monospace;font-size:12.5px'>" + seq.join(" → ") + " → 1</span><span class='n'>阶 " + d + (d === p - 1 ? " 原根" : "") + "</span>"; if (b === a) { row.style.background = "#eef2ff"; row.style.borderRadius = "8px"; } }
+  }
+  AlgoPlayer.mount({ el: "pl-order", title: "演示 4 · 每个元素的幂循环多长？所有长度都整除 p − 1", params: [{ key: "p", name: "质数 p", values: [7, 11, 13] }], build: build });
 })();
 
-/* ===== 演示 5：RSA ===== */
+/* ===== 演示 5 · RSA ===== */
 (function () {
-  var m = 2, st = -1; var p = 3, q = 11, n = 33, phi = 20, e = 3, d = 7;
-  function build() { st = -1; $("rsa-eq").innerHTML = "还没开始。"; $("rsa-count").textContent = ""; $("rsa-step").disabled = false; $("rsa-ex").innerHTML = "<b>说明：</b>四步：建钥 → 加密 → 解密 → 为什么对。"; }
-  function step() {
-    if (st >= 3) { return; } st += 1; var c = pm(m, e, n), back = pm(c, d, n);
+  function build(pr) {
+    var m = pr.m, p = 3, q = 11, n = 33, phi = 20, e = 3, d = 7, c = pm(m, e, n), back = pm(c, d, n);
     var S = [
-      ["n = p·q = 3 × 11 = 33；φ(n) = 2 × 10 = 20；e = 3 与 20 互质；d = 7（3 × 7 = 21 ≡ 1 mod 20）", "公钥 (n, e) = (33, 3) 公开；私钥 d = 7 保密。d 就是 e 模 φ(n) 的逆元。"],
-      ["c = m<sup>e</sup> mod n = " + m + "<sup>3</sup> mod 33 = " + (m * m * m) + " mod 33 = <span class='hl'>" + c + "</span>", "发送方只知道公钥，把明文 " + m + " 加密成 " + c + " 发出去。"],
-      ["m = c<sup>d</sup> mod n = " + c + "<sup>7</sup> mod 33 = <span class='hl'>" + back + "</span>", "接收方用私钥 7 把 " + c + " 解回 " + back + (back === m ? "，和原文一致。" : "。")],
-      ["c<sup>d</sup> = m<sup>ed</sup> = m<sup>1 + k·φ(n)</sup> ≡ m · (m<sup>φ(n)</sup>)<sup>k</sup> ≡ m · 1 = m　（k = " + ((e * d - 1) / phi) + "）", "为什么对：ed ≡ 1 (mod φ(n))，所以 ed = 1 + kφ(n)；由欧拉定理 m<sup>φ(n)</sup> ≡ 1。没有费马–欧拉这条线，RSA 解不回来。"]
+      ["建钥", "n = p·q = 33，φ(n) = 20；e = 3 与 20 互质，d = 7（3 × 7 = 21 ≡ 1 mod 20）。公钥 (33, 3) 公开，私钥 7 保密。", { ps: [1, 2], py: [1, 2], cpp: [1, 2] }, { n: n, "φ(n)": phi, e: e, d: d }, 0],
+      ["加密", "c = m<sup>e</sup> mod n = " + m + "<sup>3</sup> mod 33 = " + (m * m * m) + " mod 33 = <b>" + c + "</b>。发送方只知道公钥。", { ps: [3], py: [4], cpp: [4] }, { 明文: m, 密文: c }, 1],
+      ["解密", "m = c<sup>d</sup> mod n = " + c + "<sup>7</sup> mod 33 = <b>" + back + "</b>" + (back === m ? "，和原文一致。" : "。"), { ps: [4], py: [5], cpp: [5] }, { 密文: c, 解出: back }, 2],
+      ["为什么对", "c<sup>d</sup> = m<sup>ed</sup> = m<sup>1 + k·φ(n)</sup> ≡ m · (m<sup>φ(n)</sup>)<sup>k</sup> ≡ m（k = " + ((e * d - 1) / phi) + "）。靠的是欧拉定理——费马小定理的推广。", { ps: [5], py: [6], cpp: [6] }, { "ed mod φ(n)": e * d % phi, k: (e * d - 1) / phi }, 3]
     ];
-    $("rsa-eq").innerHTML = S[st][0]; $("rsa-ex").innerHTML = "<b>第 " + (st + 1) + " 步：</b>" + S[st][1]; $("rsa-count").textContent = "第 " + (st + 1) + " / 4 步"; if (st >= 3) { $("rsa-step").disabled = true; }
+    var steps = S.map(function (x) { return { t: x[0], d: x[1], code: x[2], stats: x[3], draw: function (v) { drawRSA(v, m, c, back, x[4]); } }; });
+    return { steps: steps, codes: {
+      ps: ["n ← p·q，φ ← (p−1)(q−1)", "e 与 φ 互质，d ← e 的逆元 mod φ", "加密：c ← m^e mod n", "解密：m ← c^d mod n", "正确性：ed ≡ 1 (mod φ) ⇒ m^ed ≡ m"],
+      py: ["n, phi = 33, 20", "e, d = 3, 7", "c = pow(m, e, n)", "m2 = pow(c, d, n)", "assert m2 == m", "# 欧拉定理：pow(m, phi, n) == 1"],
+      cpp: ["long long n = 33, phi = 20;", "long long e = 3, d = 7;", "long long c = power_mod(m, e, n);", "long long m2 = power_mod(c, d, n);", "// m2 == m", "// power_mod(m, phi, n) == 1"] } };
   }
-  $("rsa-step").addEventListener("click", step); $("rsa-reset").addEventListener("click", build); group("#lab-rsa button[data-m]", "data-m", function (v) { m = v; build(); }); build();
+  function drawRSA(v, m, c, back, st) {
+    var f = dom("div", "pl-flow", "", v);
+    dom("div", "node" + (st === 0 ? " hot" : ""), "公钥 (n=33, e=3)　私钥 d=7", f);
+    dom("div", "arrow", "↓ 加密 c = m<sup>3</sup> mod 33" + (st >= 1 ? "：" + m + " → " + c : ""), f);
+    dom("div", "node" + (st === 1 ? " hot" : ""), "明文 m = " + m + "　→　密文 c = " + (st >= 1 ? c : "?"), f);
+    dom("div", "arrow", "↓ 解密 c<sup>7</sup> mod 33" + (st >= 2 ? "：" + c + " → " + back : ""), f);
+    dom("div", "node" + (st >= 2 ? "hot" : ""), "解出 m = " + (st >= 2 ? back : "?") + (st >= 2 ? (back === m ? " ✓" : " ✗") : ""), f);
+    if (st === 3) { dom("div", "pl-big", "m<sup>ed</sup> ≡ m · (m<sup>φ</sup>)<sup>k</sup> ≡ m", f); }
+  }
+  AlgoPlayer.mount({ el: "pl-rsa", title: "演示 5 · RSA：加密后为什么解得回来（p = 3，q = 11）", params: [{ key: "m", name: "明文 m", values: [2, 5, 7], def: 2 }], build: build });
 })();
 
-/* ===== 演示 6：伪素数与卡迈克尔数 ===== */
+/* ===== 演示 6 · 伪素数与卡迈克尔数 ===== */
 (function () {
-  var n = 341, st = -1, passed = [];
-  function build() { st = -1; passed = []; $("pseudo-eq").innerHTML = "还没开始。"; $("pseudo-count").textContent = ""; $("pseudo-step").disabled = false; $("pseudo-note").textContent = n === 341 ? "341 = 11 × 31（伪素数）" : "561 = 3 × 11 × 17（卡迈克尔数）"; $("pseudo-ex").innerHTML = "<b>说明：</b>每按一次，换一个底数 a（与 n 互质）检测。余数不是 1 → 识破为合数；一直是 1 → 被骗。"; }
-  function step() {
-    var a = st + 3; if (a > 20) { $("pseudo-step").disabled = true; return; } if (gcd(a, n) !== 1) { st += 1; return step(); } st += 1;
-    var r = pm(a, n - 1, n);
-    $("pseudo-eq").innerHTML = "a = " + a + "：" + a + "<sup>" + (n - 1) + "</sup> mod " + n + " = <span class='hl'>" + r + "</span>" + (r === 1 ? "　→ 通过检测（被骗）" : "　→ <b>识破：n 是合数</b>");
-    passed.push(a + ":" + r);
-    $("pseudo-ex").innerHTML = "<b>第 " + (st + 1) + " 次检测（底数 " + a + "）：</b>" + (r === 1 ? "余数是 1，费马检测认为 " + n + " 像质数。" : "余数 " + r + " ≠ 1，" + n + " 一定是合数。") + (n === 561 && a >= 20 ? "　底数 2 到 20 全部通过：卡迈克尔数骗过了所有这些底数，费马检测对它无能为力。" : "");
-    $("pseudo-count").textContent = "已测底数：" + passed.map(function (s) { return s.split(":")[0] + (s.split(":")[1] === "1" ? "✓" : "✗"); }).join(" ");
-    if (r !== 1) { $("pseudo-step").disabled = true; }
+  function build(pr) {
+    var n = pr.n, steps = [], passed = 0, caught = false;
+    for (var a = 2; a <= 20; a++) {
+      if (gcd(a, n) !== 1) { continue; }
+      var r = pm(a, n - 1, n);
+      (function (a, r, i, passedBefore) {
+        if (r === 1) { passed += 1; }
+        steps.push({ t: "底数 " + a, d: "a = " + a + "：" + a + "<sup>" + (n - 1) + "</sup> mod " + n + " = <b>" + r + "</b>" + (r === 1 ? "　通过检测（被骗）" : "　<b>识破：n 是合数</b>"), code: r === 1 ? { ps: [1, 2, 3], py: [1, 2, 3], cpp: [1, 2, 3] } : { ps: [1, 2, 4], py: [1, 2, 4], cpp: [1, 2, 4] }, stats: { "已测底数": i, "通过": passedBefore + (r === 1 ? 1 : 0), "余数": r }, draw: function (v) { drawPseudo(v, n, a, r); } });
+      })(a, r, steps.length + 1, passed - (r === 1 ? 1 : 0));
+      if (r !== 1) { caught = true; break; }
+    }
+    if (!caught) { steps.push({ t: "全部通过", d: "底数 2 到 20 全部通过：<b>" + n + " 是卡迈克尔数</b>，费马检测对它无能为力，需要米勒–拉宾。", code: { ps: [5], py: [6], cpp: [6] }, stats: { "已测底数": steps.length, "通过": passed }, draw: function (v) { drawPseudo(v, n, 0, 0); } }); }
+    return { steps: steps, codes: {
+      ps: ["对 a = 2, 3, … （与 n 互质）:", "    r ← a^(n−1) mod n", "    若 r = 1：通过，继续", "    否则：n 是合数，停", "全部通过：可能是质数，也可能是卡迈克尔数"],
+      py: ["for a in range(2, 21):", "    if gcd(a, n) != 1: continue", "    if pow(a, n - 1, n) != 1:", "        print('合数'); break", "else:", "    print('全部通过（可能被骗）')"],
+      cpp: ["for (int a = 2; a <= 20; a++) {", "    if (__gcd(a, n) != 1) continue;", "    if (power_mod(a, n - 1, n) != 1) { cout << \"合数\"; break; }", "}", "// 全部通过：可能被骗", ""] } };
   }
-  $("pseudo-step").addEventListener("click", step); $("pseudo-all").addEventListener("click", function () { var g = 0; while (!$("pseudo-step").disabled && g++ < 40) { step(); } }); $("pseudo-reset").addEventListener("click", build);
-  group("#lab-pseudo button[data-n]", "data-n", function (v) { n = v; build(); }); build();
+  function drawPseudo(v, n, a, r) {
+    var w = dom("div", "", "", v); w.style.width = "100%";
+    var tb = dom("table", "pl-table", "<tr><th>底数 a</th><th>a<sup>" + (n - 1) + "</sup> mod " + n + "</th><th>结果</th></tr>", w);
+    for (var b = 2; b <= (a || 20); b++) { if (gcd(b, n) !== 1) { continue; } var rr = pm(b, n - 1, n); var tr = dom("tr", b === a ? "now" : "", "", tb); tr.innerHTML = "<td>" + b + "</td><td>" + rr + "</td><td class='" + (rr === 1 ? "ok" : "bad") + "'>" + (rr === 1 ? "通过" : "识破") + "</td>"; if (b === a && rr !== 1) { break; } }
+    dom("div", "sub", n === 341 ? "341 = 11 × 31（伪素数）" : "561 = 3 × 11 × 17（卡迈克尔数）", w).style.marginTop = "6px";
+  }
+  AlgoPlayer.mount({ el: "pl-pseudo", title: "演示 6 · 伪素数与卡迈克尔数：换底数也未必识破", params: [{ key: "n", name: "n", values: [341, 561] }], build: build });
+})();
+
+/* ===== 侧栏学习进度 ===== */
+(function () {
+  var KEY = "algo_I1_progress";
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { st = {}; }
+  var links = document.querySelectorAll(".side-nav a[data-nav]");
+  var foot = document.querySelector(".side-foot");
+  function refresh() {
+    var done = 0;
+    Array.prototype.forEach.call(links, function (a) { var id = a.getAttribute("data-nav"); a.classList.toggle("done", !!st[id]); if (st[id]) { done += 1; } });
+    if (foot) { foot.innerHTML = "已学 <b>" + done + " / " + links.length + "</b> 节<div class=\"pbar\"><i style=\"width:" + Math.round(done * 100 / links.length) + "%\"></i></div>点目录前的小圆点可标记本节学完（保存在本机）"; }
+  }
+  Array.prototype.forEach.call(links, function (a) {
+    var dot = document.createElement("i"); dot.className = "dot"; a.insertBefore(dot, a.firstChild);
+    dot.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var id = a.getAttribute("data-nav"); st[id] = !st[id]; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) {} refresh(); });
+  });
+  refresh();
 })();
 </script>
 </body>
