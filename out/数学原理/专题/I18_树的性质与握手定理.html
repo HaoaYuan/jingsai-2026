@@ -702,7 +702,7 @@ $("btn-export").addEventListener("click", function () {
   var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + (tz >= 0 ? "+" : "-") + pad(Math.floor(Math.abs(tz) / 60)) + ":" + pad(Math.abs(tz) % 60); };
   var qs = QUESTIONS.map(function (q) {
     var a;
-    if (q.type === "code") { a = [val(q.id + "py"), val(q.id + "cpp")].join("\n\n----- C++ -----\n\n"); }
+    if (q.type === "code") { var py = val(q.id + "py"), cpp = val(q.id + "cpp"); a = (py.trim() || cpp.trim()) ? (py.trim() && cpp.trim() ? (py + "\n\n----- C++ -----\n\n" + cpp) : (py.trim() ? py : ("----- C++ -----\n\n" + cpp))) : ""; }
     else { var b = val(q.id + "b"); a = b ? (val(q.id) + "\n" + b) : val(q.id); }
     var s = qState[q.id];
     return { id: q.id, type: q.type, answer: a, correct: null, score: null, maxScore: q.maxScore, firstSeconds: s.firstSeconds, seconds: s.seconds, attempts: s.attempts, hintUsed: s.hintUsed };
