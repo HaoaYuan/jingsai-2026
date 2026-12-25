@@ -138,7 +138,7 @@ def classify(path, page_kind):
         return "mindmap"
     if rp == TPL_TEACHER.resolve() or "教师工具" in path.parts:
         return "teacher"
-    if rp == TPL_TOPIC.resolve() or "专题" in path.parts:
+    if rp == TPL_TOPIC.resolve() or "专题" in path.parts or "周课" in path.parts:
         return "topic"
     return "practice"
 
@@ -213,7 +213,7 @@ def check_mindmap_data(path, kind, script_all, text, errors):
         errors.append(f"导图 var DATA JSON 解析失败：{exc}")
         return 0
 
-    views = ("full", "plan", "status")
+    views = ("full", "discipline", "plan", "status")
     leaf_sets = {}
     full_leaves = []
     for vk in views:
@@ -232,13 +232,14 @@ def check_mindmap_data(path, kind, script_all, text, errors):
         if vk == "full":
             full_leaves = leaves
 
-    if len(leaf_sets) == 3:
-        if not (leaf_sets["full"] == leaf_sets["plan"] == leaf_sets["status"]):
-            diff_fp = sorted(leaf_sets["full"] ^ leaf_sets["plan"])
-            diff_fs = sorted(leaf_sets["full"] ^ leaf_sets["status"])
-            errors.append(f"导图三视图编号不一致：full^plan={diff_fp[:6]} full^status={diff_fs[:6]}")
+    if len(leaf_sets) == len(views):
+        base = leaf_sets["full"]
+        for vk in views[1:]:
+            if leaf_sets[vk] != base:
+                diff = sorted(base ^ leaf_sets[vk])
+                errors.append(f"导图四视图编号不一致：full^{vk}={diff[:6]}")
 
-    # 校验统计口径
+    # 校验统计口径（含 L1-L5 五级难度统计）
     st = data.get("stats") or {}
     expected_stats = {
         "total": len(full_leaves),
@@ -251,6 +252,11 @@ def check_mindmap_data(path, kind, script_all, text, errors):
     for k, exp_v in expected_stats.items():
         if st.get(k) != exp_v:
             errors.append(f"导图 stats.{k} 口径不符：声明 {st.get(k)}，实际 {exp_v}")
+    lv_st = st.get("levels") or {}
+    for lv in ("L1", "L2", "L3", "L4", "L5"):
+        exp_lv = sum(1 for x in full_leaves if x.get("level") == lv)
+        if lv_st.get(lv) != exp_lv:
+            errors.append(f"导图 stats.levels.{lv} 口径不符：声明 {lv_st.get(lv)}，实际 {exp_lv}")
 
     # 校验全部动态链接（学生版严禁出现 thref 或指向教师目录的 href）
     link_checked = set()
@@ -440,7 +446,7 @@ def main():
                 print(f"  - {e}")
         else:
             if kind in ("mindmap", "mindmap-teacher"):
-                info = f"{lcnt} 项三视图一致"
+                info = f"{lcnt} 项四视图与 L1–L5 一致"
             elif kind == "index":
                 info = f"{lcnt} 条链接零断链"
             elif kind == "teacher":
