@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
+<!-- ===== 替换区 0：标题（改成：<编号> <主题> · 教师讲义）===== -->
+<title>I1 费马小定理 · 教师讲义（请勿发给学生）</title>
+<!--
+  教师讲义 / 参考解答模板 v3（一屏一课，与学生单 100% 同视觉骨架）
+  适用：out/<项目>/teacher-tools/<名称>_参考解答.html
+  用法：复制本文件，仅修改「替换区 0--3」（标题、顶栏学生页链接、#src 讲义内容、COURSE 与 KEY），
+        不要改动「骨架禁改区」的应用壳、CSS 与打印归位逻辑。
+-->
+<style>
+/* ===== 骨架禁改区：统一一屏一课视觉壳（教师版适配）===== */
+:root{--bg:#f4f5f7;--panel:#ffffff;--panel2:#f6f7f9;--line:#e4e8ee;--ink:#1f2733;--text:#3e4857;--mut:#66707f;--acc:#ea580c;--acc2:#f97316;--acc-ink:#c2410c;--accsoft:#fff3ea;--ok:#16a34a;--red:#b91c1c;--redsoft:#fef2f2;--blue:#1d4ed8;--bluesoft:#eff6ff;--code-bg:#1f2630;--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04);}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.8;}
+a{color:var(--acc-ink);text-decoration:none;}
+a:hover{text-decoration:underline;}
+::selection{background:#fed7aa;color:#7c2d12;}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px;}
+[hidden]{display:none!important;}
+
+.sec:before{content:"";width:22px;height:3px;background:linear-gradient(90deg,#f97316,#ea580c);border-radius:2px;display:inline-block;align-self:center;flex:none;}
+.sec .pts{font-size:12.5px;color:var(--mut);font-weight:400;}
+h3{font-size:16px;font-weight:700;color:var(--ink);margin:14px 0 8px;}
+p{margin:8px 0;}
+ul,ol{margin:6px 0;padding-left:1.5em;}
+li{margin:4px 0;}
+code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.88em;background:var(--panel2);padding:1px 6px;border-radius:5px;color:var(--ink);}
+pre.code{margin:10px 0;padding:14px 16px;border-radius:12px;background:var(--code-bg);color:#e2e8f0;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:13px;line-height:1.68;overflow-x:auto;tab-size:4;}
+.impl{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.impl h4{font-size:12px;letter-spacing:2px;color:var(--acc-ink);font-weight:800;margin:0 0 6px;}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top;}
+th{background:var(--panel2);color:var(--ink);font-weight:700;white-space:nowrap;}
+td.q{text-align:center;font-weight:700;color:var(--acc-ink);white-space:nowrap;}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 22px;margin:10px 0;box-shadow:var(--shadow);}
+.sol{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px 24px;margin:10px 0;box-shadow:var(--shadow);}
+.sol h3{margin:0 0 10px;font-size:18px;line-height:1.5;}
+.sol .no{display:inline-flex;min-width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;margin-right:10px;vertical-align:middle;}
+.sol .tag{display:inline-block;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--panel2);font-weight:600;margin-left:8px;vertical-align:middle;}
+.ans{background:var(--accsoft);border:1px solid #fed7aa;border-left:4px solid var(--acc);border-radius:10px;padding:12px 16px;margin:10px 0;color:var(--ink);}
+.ans b{color:var(--red);}
+.note-line{margin:10px 0 0;font-size:.82em;line-height:1.75;color:var(--text);}
+.lbl{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--panel2);color:var(--text);border:1px solid var(--line);}
+.lbl.r{background:var(--redsoft);color:var(--red);border-color:#fecaca;}
+.lbl.b{background:var(--bluesoft);color:var(--blue);border-color:#bfdbfe;}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0;}
+.links a{display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;font-size:13.5px;line-height:1.6;color:var(--text);}
+.links a:hover{border-color:var(--acc);text-decoration:none;}
+.links a b{display:block;color:var(--ink);}
+.links a small{color:var(--mut);}
+.foot{border-top:1px solid var(--line);margin-top:24px;padding-top:10px;text-align:center;font-size:12.5px;color:var(--mut);}
+
+/* ===== 应用壳（与学生单同源）===== */
+.app{display:flex;flex-direction:column;height:100vh;min-height:660px;}
+.topbar{flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;height:60px;background:var(--panel);border-bottom:1px solid var(--line);}
+.logo{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:800;color:var(--ink);text-decoration:none;flex:none;}
+.logo:hover{text-decoration:none;}
+.logo .ico{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;}
+.logo i{font-style:normal;color:var(--red);}
+.t-badge{background:var(--redsoft);color:var(--red);border:1px solid #fecaca;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;flex:none;}
+.tabs{display:flex;gap:4px;margin-left:4px;flex:none;}
+.tab{border:0;background:none;font:inherit;font-size:14px;color:var(--text);padding:7px 14px;border-radius:10px;cursor:pointer;}
+.tab:hover{background:var(--panel2);}
+.tab.on{background:var(--ink);color:#fff;font-weight:700;}
+.sp{flex:1 1 auto;}
+.search{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;width:200px;flex:none;}
+.search span{color:var(--mut);font-size:13px;}
+.search input{border:0;background:none;font:inherit;font-size:13px;color:var(--ink);width:100%;outline:0;}
+.tb-btn{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;flex:none;text-decoration:none;}
+.tb-btn:hover{border-color:var(--acc);color:var(--acc-ink);text-decoration:none;}
+.tb-btn.pri{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;font-weight:700;}
+.tb-btn.pri:hover{filter:brightness(1.06);color:#fff;}
+
+.app-body{flex:1 1 auto;display:grid;grid-template-columns:268px minmax(0,1fr);min-height:0;}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;}
+.side-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-size:12.5px;color:var(--mut);font-weight:700;}
+.tree{flex:1 1 auto;overflow:auto;padding:0 8px 10px;}
+.ch{margin-bottom:2px;}
+.ch-h{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);padding:8px;border-radius:9px;cursor:pointer;text-align:left;}
+.ch-h:hover{background:var(--panel2);}
+.ch-h .caret{width:12px;flex:none;color:var(--mut);transition:transform .15s;}
+.ch.open .ch-h .caret{transform:rotate(90deg);}
+.ch-h .cnt{margin-left:auto;font-size:12px;font-weight:400;color:var(--mut);}
+.ch-l{display:none;padding:2px 0 6px 14px;}
+.ch.open .ch-l{display:block;}
+.ls{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;color:var(--text);padding:7px 10px;border-radius:9px;cursor:pointer;text-align:left;}
+.ls:hover{background:var(--panel2);}
+.ls.on{background:var(--accsoft);color:var(--acc-ink);font-weight:700;}
+.ls .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #c9d1db;flex:none;}
+.ls.done .dot{border-color:var(--ok);background:var(--ok);}
+.ls .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.side-foot{flex:none;border-top:1px solid var(--line);padding:12px 16px;}
+.side-foot .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:6px;}
+.pbar{height:6px;background:var(--panel2);border-radius:999px;overflow:hidden;}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:999px;transition:width .3s;}
+
+.main{min-width:0;display:flex;flex-direction:column;padding:16px 22px 14px;gap:12px;min-height:0;overflow:hidden;}
+.title-row{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;}
+.title-row h1{margin:0;font-size:28px;line-height:1.25;font-weight:800;}
+.title-row .sub{margin:4px 0 0;font-size:13px;color:var(--mut);}
+.badge{display:flex;align-items:center;gap:10px;flex:none;}
+.badge .chip{background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:7px;padding:3px 10px;}
+.badge .pos{font-size:12.5px;color:var(--mut);}
+
+.stage-grid{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:12px;min-height:0;}
+.canvas{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:auto;padding:52px 20px 24px;display:flex;flex-direction:column;align-items:center;min-height:0;}
+.grid-bg{position:absolute;inset:0;background-image:radial-gradient(#dfe4ec 1px,transparent 1.2px);background-size:20px 20px;opacity:.8;pointer-events:none;}
+.cv-step{position:absolute;top:14px;left:16px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px;letter-spacing:1px;z-index:2;}
+.viz{position:relative;z-index:1;width:100%;margin:auto 0;display:flex;flex-direction:column;align-items:center;}
+.stepwrap{width:100%;max-width:1120px;font-size:20px;line-height:1.9;}
+.stepwrap table{font-size:.82em;}
+.stepwrap pre.code{font-size:.68em;}
+.stepwrap code{font-size:.85em;}
+.stepwrap .sol h3{font-size:1.05em;}
+
+.rail{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);}
+.card-h{display:flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:2px;color:var(--mut);font-weight:800;margin-bottom:8px;}
+.card-h::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc);flex:none;}
+.card-h.red::before{background:var(--red);}
+.card-h .tag{margin-left:auto;letter-spacing:0;font-size:11.5px;color:var(--red);border:1px solid #fecaca;background:var(--redsoft);border-radius:999px;padding:1px 9px;}
+.step-meta{font-size:12px;color:var(--mut);margin-bottom:4px;}
+.step-title{font-size:17px;font-weight:800;line-height:1.45;margin-bottom:6px;}
+.step-why{font-size:13.5px;color:var(--text);line-height:1.8;}
+.nav-btns{display:flex;gap:8px;margin-top:12px;}
+.nav-btns .prev{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer;flex:none;}
+.nav-btns .prev:hover{border-color:var(--acc);color:var(--acc-ink);}
+.nav-btns .next{flex:1 1 auto;background:linear-gradient(135deg,var(--acc2),var(--acc));border:0;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-btns .next:hover{filter:brightness(1.06);}
+.nav-btns button:disabled{opacity:.45;cursor:not-allowed;}
+.rubric-box{font-size:13.5px;line-height:1.8;color:var(--text);}
+.rubric-box p{margin:6px 0;}
+.route{display:flex;flex-direction:column;gap:3px;}
+.route button{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13px;color:var(--text);padding:4px 6px;border-radius:7px;cursor:pointer;text-align:left;}
+.route button:hover{background:var(--panel2);}
+.route button.on{color:var(--acc-ink);font-weight:700;}
+.route .n{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--mut);}
+.route button.on .n{background:var(--acc);border-color:var(--acc);color:#fff;}
+
+.timeline{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 18px 12px;}
+.tl-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:8px;}
+.tl-head kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--panel2);margin:0 2px;}
+.tl-dots{display:flex;justify-content:center;}
+.tl-col{flex:0 1 118px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;border:0;background:none;padding:0;font-family:inherit;cursor:pointer;}
+.tl-col::before{content:"";position:absolute;top:12px;left:calc(-50% + 14px);right:calc(50% + 14px);height:2px;background:var(--line);}
+.tl-col:first-child::before{display:none;}
+.tl-col.done::before{background:#f9b28a;}
+.tl-dot{width:24px;height:24px;border-radius:50%;background:var(--panel);border:2px solid var(--line);color:var(--mut);font-family:Consolas,monospace;font-size:12px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+.tl-col.done .tl-dot{border-color:#f97316;color:var(--acc-ink);}
+.tl-col:hover .tl-dot{border-color:var(--acc);}
+.tl-col.on .tl-dot{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:var(--acc);color:#fff;font-weight:700;box-shadow:0 0 0 4px #ffe3d1;}
+.tl-st{font-size:11.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;}
+.tl-col.on .tl-st{color:var(--ink);font-weight:700;}
+.tl-col.done .tl-st{color:var(--acc-ink);}
+
+@media (max-width:1180px){.stage-grid{grid-template-columns:1fr;} .rail{flex-direction:row;} .rail .card{flex:1 1 0;min-width:0;} .search{width:140px;}}
+@media (max-width:900px){.app{height:auto;min-height:0;} .app-body{grid-template-columns:1fr;} .side{border-right:0;border-bottom:1px solid var(--line);} .main{overflow:visible;} .canvas{min-height:420px;} .tl-st{display:none;} .rail{flex-direction:column;} .tabs,.t-badge{display:none;} .impl{grid-template-columns:1fr;}}
+@media print{.app{display:none!important;} #src{display:block!important;} #src .content{display:block;max-width:none;padding:0;} body{background:#fff;color:#111;font-size:12.5px;line-height:1.65;} .sol,.box{box-shadow:none;break-inside:avoid;border-color:#bbb;padding:10px 14px;} .ans{background:#f7f4ea;border-color:#bbb;} pre.code{background:#fbfaf5;color:#111;border:1px solid #bbb;font-size:11.5px;} .links{display:none!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <a class="logo" href="#top"><span class="ico">师</span><b>foundation</b><i>教师讲义</i></a>
+  <span class="t-badge">教师用 · 请勿发给学生</span>
+  <nav class="tabs">
+    <button type="button" class="tab on" data-jump="t1">说明与速查</button>
+    <button type="button" class="tab" data-jump="t2">逐题解答</button>
+    <button type="button" class="tab" data-jump="t3">板书讲评</button>
+  </nav>
+  <span class="sp"></span>
+  <label class="search"><span>⌕</span><input id="q" type="search" placeholder="搜索题号、评分点…" autocomplete="off"></label>
+  <!-- ===== 替换区 1：配套学生页与目录链接 ===== -->
+  <a class="tb-btn" href="../../../teacher-practice.html">教师目录</a>
+  <a class="tb-btn" id="btn-student" href="../topics/I1_费马小定理.html">打开学生页</a>
+  <button type="button" class="tb-btn pri" id="btn-print">打印整份讲义</button>
+</header>
+<div class="app-body">
+  <aside class="side">
+    <div class="side-head"><span>讲义目录</span><span id="lesson-total"></span></div>
+    <nav class="tree" id="tree"></nav>
+    <div class="side-foot"><div class="row"><span>已讲</span><span id="prog-num"></span></div><div class="pbar"><i id="prog-bar"></i></div></div>
+  </aside>
+  <main class="main" id="top">
+    <div class="title-row" id="title-row">
+      <div><h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
+      <div class="badge"><span class="chip" id="ch-chip"></span><span class="pos" id="ch-pos"></span></div>
+    </div>
+    <div class="stage-grid" id="stage">
+      <section class="canvas">
+        <span class="cv-step" id="cv-step"></span>
+        <div class="grid-bg"></div>
+        <div class="viz" id="viz"></div>
+      </section>
+      <aside class="rail">
+        <div class="card">
+          <div class="card-h">讲评步进<span class="tag">教师用</span></div>
+          <div class="step-meta" id="step-meta"></div>
+          <div class="step-title" id="step-title"></div>
+          <div class="step-why" id="step-why"></div>
+          <div class="nav-btns"><button type="button" class="prev" id="btn-prev">← 上一步</button><button type="button" class="next" id="btn-next"></button></div>
+        </div>
+        <div class="card" id="card-rubric" hidden>
+          <div class="card-h red">评分点与易错</div>
+          <div class="rubric-box" id="rubric-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-h">本节路线</div>
+          <div class="route" id="route"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="timeline" id="tl">
+      <div class="tl-head"><span>本节content</span><span><kbd>←</kbd><kbd>→</kbd> 切换步骤　<span id="tl-pos"></span></span></div>
+      <div class="tl-dots" id="tl-dots"></div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- ===== 替换区 2：讲义全文（保留在 #src 供一屏一题展示与整份打印）===== -->
+<div id="src" hidden><div class="content">
+
+<h2 class="sec" id="t1">一、使用说明与答案速查 <span class="pts">I1 费马小定理 · 6 题 70 分（10 × 5 + 20）+ 整理 2 项 · 讲评建议 10 分钟</span></h2>
+<div class="box" data-step="使用说明" data-why="配套学生页《topics/I1_费马小定理.html》（一屏一课 · 5 章 19 课 · 6 个等距 3D 数学演示）。">
+  <ul>
+    <li><strong>定位</strong>：I 系列定理与证明的第一个专题，也是数论线的起点（见全景图第八节依赖链）。学生已学第 4 阶 W1–W3（质数、GCD、快速幂）。学生页采用一屏一课结构，把数学讲透：预备知识、三种表述、三种证法（排列 / 归纳 + 二项式 / 群与阶）、推论、推广、应用与历史。</li>
+    <li><strong>六个等距 3D 演示怎么用</strong>：① 模 p 的环——先建立「模 p 的世界」直觉，顺带发现逆元；② 弦图——本页核心，投影上逐步演示「为什么成立」，再让学生换 a = 2、5 重放；③ 杨辉三角 mod p——配合证法二，看到第 p 行中间全 0；④ 元素的阶——讲群论观点时用，看所有阶整除 p − 1；⑤ RSA——应用部分，看 m 加密后解回来；⑥ 伪素数与卡迈克尔数——讲完「定理只能淘汰」后放。</li>
+    <li><strong>数学深度要求</strong>（见专题页规范）：证明不跳步，每种证法说清用到「质数」的哪一处；学生至少能复述一种证法。</li>
+    <li><strong>计分与导出</strong>：每题过程分 + 结论分；第 4 题看「p 整除乘积 → p 整除 C(p, k)」有没有说清；第 6 题两种语言各 10 分，C++ 必须手写快速幂。学生在顶栏填班级姓名导出 <code>作答_I1_姓名.json</code>，6 题均为待批改类型，用学情分析器「人工批改」录分。</li>
+  </ul>
+</div>
+<div class="box" data-step="答案速查" data-why="6 题标准答案与一句话思路，一屏核对。">
+  <table>
+    <tr><th>题号</th><th>答案</th><th>一句话思路</th></tr>
+    <tr><td class="q">1</td><td>9</td><td>2<sup>10</sup> ≡ 1 (mod 11)，2026 = 10 × 202 + 6，2<sup>6</sup> = 64 ≡ 9</td></tr>
+    <tr><td class="q">2</td><td>8；5 × 8 = 40 ≡ 1 (mod 13)</td><td>5<sup>12</sup> ≡ 1，逆元 = 5<sup>11</sup>；5<sup>2</sup> ≡ −1，拼 8 + 2 + 1</td></tr>
+    <tr><td class="q">3</td><td>2 的阶 10（是原根）；3 的阶 5</td><td>依次算幂直到出现 1；阶必整除 10</td></tr>
+    <tr><td class="q">4</td><td>由 p | C(p,k)·k!(p−k)! 且 p ∤ k!(p−k)!，欧几里得引理给出 p | C(p,k)</td><td>分母不含质因数 p</td></tr>
+    <tr><td class="q">5</td><td>(1) 2<sup>10</sup> = 1024 ≡ 1 (mod 341)，故 2<sup>340</sup> ≡ 1 (2) 能，3<sup>340</sup> ≡ 56 (3) 561 = 3 × 11 × 17，卡迈克尔数</td><td>逆命题不成立；换底数能识破伪素数，识不破卡迈克尔数</td></tr>
+    <tr><td class="q">6</td><td>5 / 8 / 500000004 / 25170271</td><td>输出 a<sup>p−2</sup> mod p，快速幂 O(log p)</td></tr>
+  </table>
+</div>
+
+<h2 class="sec" id="t2">二、逐题参考解答 <span class="pts">课堂投影一屏一题，右栏同步显示评分点与常见错误</span></h2>
+<div class="sol" data-step="第 1 题 · 求余数" data-why="强调指数要除以 p − 1 = 10，不要除以 p = 11。">
+  <h3><span class="no">1</span>2<sup>2026</sup> mod 11 <span class="tag">变式 · 10 分</span></h3>
+  <div class="ans"><b>9。</b>11 是质数，2 与 11 互质，费马小定理给出 2<sup>10</sup> ≡ 1 (mod 11)。2026 = 10 × 202 + 6，所以 2<sup>2026</sup> = (2<sup>10</sup>)<sup>202</sup> × 2<sup>6</sup> ≡ 1 × 64 ≡ 64 − 55 = 9 (mod 11)。</div>
+  <p class="note-line"><span class="lbl">评分</span> 写出 2<sup>10</sup> ≡ 1 并说明条件 4 分；拆指数 3 分；结论 3 分。<br><span class="lbl r">常见错误</span> 直接算 2<sup>2026</sup>（算不动）；拆成 2026 = 11 × 184 + 2 后误用 2<sup>11</sup> ≡ 1（指数该除以 p − 1 = 10，不是 p）。</p>
+</div>
+
+<div class="sol" data-step="第 2 题 · 逆元" data-why="顺手用 5² ≡ −1 演示负余数化简的巧算，且提醒必须验证 5 × 8 ≡ 1。">
+  <h3><span class="no">2</span>5<sup>11</sup> mod 13 与验证 <span class="tag">变式 · 10 分</span></h3>
+  <div class="ans"><b>8。</b>13 是质数，5<sup>12</sup> ≡ 1 (mod 13)，两边除以 5：5<sup>11</sup> ≡ 5<sup>−1</sup>，它就是逆元。计算：5<sup>2</sup> = 25 ≡ 12 ≡ −1；5<sup>4</sup> ≡ (−1)<sup>2</sup> = 1；5<sup>8</sup> ≡ 1；11 = 8 + 2 + 1，5<sup>11</sup> ≡ 1 × (−1) × 5 = −5 ≡ 8。验证：5 × 8 = 40 = 3 × 13 + 1 ≡ 1。</div>
+  <p class="note-line"><span class="lbl">评分</span> 指出逆元关系 3 分；平方逐步取余算出 8 且过程 4 分；验证 3 分。<br><span class="lbl r">常见错误</span> 把 25 ≡ 12 写成 25 ≡ −2；忘记验证；误以为逆元是 1/5 的小数。</p>
+</div>
+
+<div class="sol" data-step="第 3 题 · 元素的阶" data-why="引导观察 10 与 5 都整除 p − 1 = 10，引出原根直觉。">
+  <h3><span class="no">3</span>2 与 3 模 11 的阶 <span class="tag">变式 · 10 分</span></h3>
+  <div class="ans"><b>2 的阶是 10，是原根；3 的阶是 5。</b><br>2：2 → 4 → 8 → 5 → 10 → 9 → 7 → 3 → 6 → 1，第 10 次出现 1，且 10 = 11 − 1，所以 2 是模 11 的原根。<br>3：3 → 9 → 5 → 4 → 1，阶 5，5 整除 10（不是原根）。</div>
+  <p class="note-line"><span class="lbl">评分</span> 2 的幂序列全对 4 分；阶 10 并判断为原根 2 分；3 的阶 5 且过程 4 分。<br><span class="lbl r">常见错误</span> 把「幂第一次等于 1」数错（多算或少算一步）；以为阶必须等于 p − 1。</p>
+</div>
+
+<div class="sol" data-step="第 4 题 · 证明题" data-why="这是证法二的核心引理，也是学生第一次正式使用欧几里得引理。">
+  <h3><span class="no">4</span>证明 C(p, k) 是 p 的倍数 <span class="tag">迁移 · 证明 · 10 分</span></h3>
+  <div class="ans"><b>证明</b>：由组合意义 C(p, k) 是整数，且 C(p, k) · k!(p − k)! = p!。右边 p! 含质因数 p；左边 k!(p − k)! 的每个因数都在 1 到 p − 1 之间，都不含质因数 p，所以 gcd(k!(p − k)!, p) = 1。p 整除左边的乘积，由欧几里得引理，p 整除 C(p, k)。∎</div>
+  <p class="note-line"><span class="lbl">评分</span> 写出恒等式 3 分；说明 k!(p−k)! 不含 p 3 分；引用欧几里得引理下结论 3 分；提到 C(p, k) 是整数 1 分。<br><span class="lbl b">讲评要点</span> 追问：p 换成合数 n 还成立吗？（不一定，如 C(4, 2) = 6 不是 4 的倍数。）</p>
+</div>
+
+<div class="sol" data-step="第 5 题 · 找错" data-why="打破「多试几个底数就万无一失」的错觉，顺势引出米勒–拉宾。">
+  <h3><span class="no">5</span>伪素数 341 与卡迈克尔数 561 <span class="tag">迁移 · 找错 · 10 分</span></h3>
+  <div class="ans"><b>(1)</b> 2<sup>10</sup> = 1024 = 3 × 341 + 1，所以 2<sup>340</sup> = (2<sup>10</sup>)<sup>34</sup> ≡ 1 (mod 341)，尽管 341 = 11 × 31。<br><b>(2)</b> 能：3<sup>340</sup> ≡ 56 (mod 341) ≠ 1，底数 3 把它识破。<br><b>(3)</b> 有：561 = 3 × 11 × 17 是卡迈克尔数，对每个与它互质的 a 都有 a<sup>560</sup> ≡ 1 (mod 561)（理由：a<sup>2</sup> ≡ 1 mod 3、a<sup>10</sup> ≡ 1 mod 11、a<sup>16</sup> ≡ 1 mod 17，而 560 同时是 2、10、16 的倍数，由中国剩余定理得 a<sup>560</sup> ≡ 1 mod 561）。</div>
+  <p class="note-line"><span class="lbl">评分</span> (1) 3 分；(2) 3 分；(3) 给出 561 并说明 2 分，写出理由 2 分。<br><span class="lbl r">常见错误</span> 以为「换几个底数」就万无一失；这正是要引出米勒–拉宾的地方。</p>
+</div>
+
+<div class="sol" data-step="第 6 题 · 双语编程" data-why="重点检查 C++ 是否用 long long 防乘法溢出、是否手写快速幂。">
+  <h3><span class="no">6</span>输出 a<sup>p−2</sup> mod p（Python + C++，已实跑 4 组测试） <span class="tag">迁移 · 20 分</span></h3>
+  <div class="impl">
+    <div><h4>Python 3</h4><pre class="code"><code>a, p = map(int, input().split())
+
+def power_mod(a, e, m):
+    result = 1
+    base = a % m
+    while e &gt; 0:
+        if e % 2 == 1:
+            result = result * base % m
+        base = base * base % m
+        e //= 2
+    return result
+
+print(power_mod(a, p - 2, p))
+# 也可直接写 print(pow(a, p - 2, p))</code></pre></div>
+    <div><h4>C++ 11</h4><pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+long long power_mod(long long a, long long e, long long m) {
+    long long result = 1;
+    long long base = a % m;
+    while (e &gt; 0) {
+        if (e % 2 == 1) result = result * base % m;
+        base = base * base % m;
+        e /= 2;
+    }
+    return result;
+}
+
+int main() {
+    long long a, p;
+    cin &gt;&gt; a &gt;&gt; p;
+    cout &lt;&lt; power_mod(a, p - 2, p) &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+  </div>
+  <div class="ans"><b>测试组输出：5、8、500000004、25170271</b>（Python 与 C++ 一致，每组 a × 输出 ≡ 1 mod p）。</div>
+  <p class="note-line"><span class="lbl">评分</span> 每种语言 4 组各 1.5 分（共 6 分）+ 说清 p − 2 来源 2 分 + 用快速幂 2 分。<br><span class="lbl r">常见错误</span> C++ 用 <code>int</code> 导致 <code>base * base</code> 溢出；<code>p - 2</code> 写成 <code>p - 1</code>；Python 写 <code>a ** (p-2) % p</code> 先算出天文数字再取余。</p>
+</div>
+
+<h2 class="sec" id="t3">三、板书与讲评要点 <span class="pts">下课前收口与延伸衔接</span></h2>
+<div class="box" data-step="板书与收口" data-why="用 5 条板书把定理、三证法、三坑和两应用钉牢。">
+  <ul>
+    <li><strong>一句话原理</strong>：p 质数、a 不是 p 的倍数 ⇒ a<sup>p−1</sup> ≡ 1 (mod p)；等价 a<sup>p</sup> ≡ a (mod p) 对一切 a。</li>
+    <li><strong>三种证法各用「质数」在哪</strong>：排列证明——消去律（欧几里得引理）；归纳证明——C(p, k) ≡ 0；群论证明——乘法群有逆元。</li>
+    <li><strong>推论与推广</strong>：逆元 a<sup>p−2</sup>、大指数化小、威尔逊定理、模 p 是域；换成任意模数就是欧拉定理（I2），循环长度整除 p − 1 指向原根（J2）。</li>
+    <li><strong>三个坑</strong>：p 不是质数不能用；a 是 p 的倍数时余 0；逆命题不成立（伪素数）。</li>
+    <li><strong>衔接</strong>：I2 欧拉定理把 p 换成任意 n；大数分解赛项的素性检测与 Pollard ρ 都以这里为起点。</li>
+  </ul>
+  <div class="links">
+    <a href="../topics/I1_费马小定理.html"><b>打开学生页 · I1 费马小定理</b><small>一屏一课学生版</small></a>
+    <a href="../topics/index.html"><b>专题目录</b><small>全部新专题列表</small></a>
+    <a href="../../../foundation/math-principles/training-plan/内功内容全景图.md"><b>内功内容全景图</b><small>查看排期与依赖链</small></a>
+    <a href="../../../teacher-practice.html"><b>教师目录</b><small>返回全部教师资料</small></a>
+  </div>
+</div>
+<p class="foot">内功 · 数学原理 · I1 费马小定理 · 教师讲义 · 请勿发给学生</p>
+
+</div></div>
+<script>
+/* ===== 替换区 3：讲义目录与本机标记键 ===== */
+var KEY = "teacher_I1_done";
+var COURSE = [
+  { name: "课前准备", lessons: [ { id: "t1", t: "说明与速查" } ] },
+  { name: "逐题讲评", lessons: [ { id: "t2", t: "逐题参考解答（6 题）" } ] },
+  { name: "收口板书", lessons: [ { id: "t3", t: "板书与讲评要点" } ] }
+];
+
+/* ===== 骨架禁改区：教师讲义一屏一课引擎（请勿修改）===== */
+var LESSONS = [], S = { li: 0, si: 0, q: "", open: {}, done: {} };
+function $(id) { return document.getElementById(id); }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function byId(id) { var r = null; LESSONS.forEach(function (L) { if (L.id === id) { r = L; } }); return r; }
+function sectionNodes(id) {
+  var kids = Array.prototype.slice.call(document.querySelectorAll("#src .content > *")), out = [], on = false;
+  kids.forEach(function (k) {
+    if (k.tagName === "H2" && k.className.indexOf("sec") >= 0) { on = (k.id === id); return; }
+    if (on) { out.push(k); }
+  });
+  return out;
+}
+function proseSteps(id) {
+  var steps = [], cur = null;
+  sectionNodes(id).forEach(function (n) {
+    if (n.hasAttribute("data-step")) {
+      cur = { t: n.getAttribute("data-step"), why: n.getAttribute("data-why") || "", wrap: document.createElement("div") };
+      cur.wrap.className = "stepwrap";
+      cur.mark = document.createComment("step");
+      n.parentNode.insertBefore(cur.mark, n);
+      n.parentNode.insertBefore(cur.wrap, cur.mark);
+      cur.wrap.__mark = cur.mark;
+      steps.push(cur);
+    }
+    if (cur) { cur.wrap.appendChild(n); }
+  });
+  return steps;
+}
+function flat() {
+  var idx = 0;
+  COURSE.forEach(function (ch, ci) {
+    ch.lessons.forEach(function (l) {
+      var L = { id: l.id, t: l.t, ch: ci, chName: ch.name, idx: idx++, steps: proseSteps(l.id) };
+      var h2 = document.querySelector('#src .content h2.sec[id="' + l.id + '"] .pts');
+      L.sub = h2 ? h2.textContent : "";
+      LESSONS.push(L);
+    });
+  });
+  $("lesson-total").textContent = LESSONS.length + " 节";
+}
+function homeWraps() {
+  var viz = $("viz");
+  Array.prototype.forEach.call(viz.querySelectorAll(".stepwrap"), function (w) {
+    if (w.__mark && w.__mark.parentNode) { w.__mark.parentNode.insertBefore(w, w.__mark); } else { $("src").appendChild(w); }
+  });
+}
+function render() {
+  var L = LESSONS[S.li], st = L.steps[S.si];
+  if (!st) { return; }
+  $("ttl").textContent = L.t;
+  $("sub").textContent = L.sub || "";
+  $("ch-chip").textContent = pad2(L.ch + 1) + " " + L.chName;
+  $("ch-pos").textContent = "第 " + (L.idx + 1) + " 节，共 " + LESSONS.length + " 节";
+  homeWraps();
+  var viz = $("viz"); viz.innerHTML = "";
+  if (viz.parentNode) { viz.parentNode.scrollTop = 0; }
+  viz.appendChild(st.wrap);
+  $("cv-step").textContent = "第 " + (S.si + 1) + " 步";
+
+  $("step-meta").textContent = "步骤 " + (S.si + 1) + " / " + L.steps.length;
+  $("step-title").innerHTML = st.t;
+  $("step-why").innerHTML = st.why || "";
+  $("btn-prev").disabled = S.si === 0;
+  var last = S.si >= L.steps.length - 1;
+  $("btn-next").textContent = last ? "标记已讲 ✓" : "下一项：" + L.steps[S.si + 1].t;
+
+  // 自动提取当前步里的评分点 / 常见错误 / 讲评要点到右栏醒目卡片
+  var notes = st.wrap.querySelectorAll(".note-line");
+  if (notes.length) {
+    $("card-rubric").hidden = false;
+    var rhtml = "";
+    Array.prototype.forEach.call(notes, function (n) { rhtml += "<p>" + n.innerHTML + "</p>"; });
+    $("rubric-box").innerHTML = rhtml;
+  } else {
+    $("card-rubric").hidden = true;
+  }
+
+  var route = $("route"); route.innerHTML = "";
+  L.steps.forEach(function (x, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = i === S.si ? "on" : "";
+    b.innerHTML = '<span class="n">' + (i + 1) + "</span><span>" + esc(x.t) + "</span>";
+    b.addEventListener("click", function () { go(L.idx, i); });
+    route.appendChild(b);
+  });
+
+  $("tl-pos").textContent = "第 " + (S.si + 1) + " 步，共 " + L.steps.length + " 步";
+  var tbox = $("tl-dots"); tbox.innerHTML = "";
+  L.steps.forEach(function (x, i) {
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "tl-col" + (i === S.si ? " on" : "") + (i < S.si ? " done" : "");
+    b.innerHTML = '<span class="tl-dot">' + (i + 1) + '</span><span class="tl-st">' + esc(x.t) + "</span>";
+    b.title = x.t;
+    b.addEventListener("click", function () { go(L.idx, i); });
+    tbox.appendChild(b);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab[data-jump]"), function (tb) {
+    tb.classList.toggle("on", tb.getAttribute("data-jump") === L.id);
+  });
+  renderTree(); renderProgress();
+}
+function go(li, si) { S.li = li; S.si = si; S.open[LESSONS[li].ch] = true; render(); }
+function finish() {
+  var L = LESSONS[S.li]; S.done[L.id] = true; save();
+  if (S.li < LESSONS.length - 1) { go(S.li + 1, 0); } else { render(); }
+}
+function match(L) {
+  if (!S.q) { return true; }
+  var q = S.q.toLowerCase();
+  if (L.t.toLowerCase().indexOf(q) >= 0) { return true; }
+  return L.steps.some(function (x) { return String(x.t).toLowerCase().indexOf(q) >= 0; });
+}
+function renderTree() {
+  var box = $("tree"); box.innerHTML = "";
+  COURSE.forEach(function (ch, ci) {
+    var ls = ch.lessons.filter(function (l) { return match(byId(l.id)); });
+    if (!ls.length) { return; }
+    var open = S.q ? true : !!S.open[ci];
+    var d = document.createElement("div"); d.className = "ch" + (open ? " open" : "");
+    var done = ch.lessons.filter(function (l) { return S.done[l.id]; }).length;
+    var h = document.createElement("button"); h.type = "button"; h.className = "ch-h";
+    h.innerHTML = '<span class="caret">▸</span><span>' + pad2(ci + 1) + ". " + ch.name + '</span><span class="cnt">' + done + "/" + ch.lessons.length + "</span>";
+    h.addEventListener("click", function () { S.open[ci] = !S.open[ci]; renderTree(); });
+    d.appendChild(h);
+    var ul = document.createElement("div"); ul.className = "ch-l";
+    ls.forEach(function (l) {
+      var L = byId(l.id);
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "ls" + (L.idx === S.li ? " on" : "") + (S.done[L.id] ? " done" : "");
+      b.innerHTML = '<span class="dot"></span><span class="nm">' + esc(L.t) + "</span>";
+      b.addEventListener("click", function () { go(L.idx, 0); });
+      ul.appendChild(b);
+    });
+    d.appendChild(ul); box.appendChild(d);
+  });
+}
+function renderProgress() {
+  var total = LESSONS.length, done = LESSONS.filter(function (L) { return S.done[L.id]; }).length;
+  $("prog-num").textContent = done + " / " + total;
+  $("prog-bar").style.width = Math.round(done * 100 / total) + "%";
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S.done)); } catch (e) {} }
+function load() { try { S.done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S.done = {}; } }
+(function () {
+  flat(); load();
+  Array.prototype.forEach.call(document.querySelectorAll(".tab[data-jump]"), function (b) {
+    b.addEventListener("click", function () { var L = byId(b.getAttribute("data-jump")); if (L) { go(L.idx, 0); } });
+  });
+  $("q").addEventListener("input", function () { S.q = this.value.trim(); renderTree(); });
+  $("btn-prev").addEventListener("click", function () { if (S.si > 0) { go(S.li, S.si - 1); } });
+  $("btn-next").addEventListener("click", function () { var L = LESSONS[S.li]; if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } else { finish(); } });
+  $("btn-print").addEventListener("click", function () { window.print(); });
+  window.addEventListener("beforeprint", function () { homeWraps(); });
+  window.addEventListener("afterprint", function () { render(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "INPUT") { return; }
+    if (e.key === "ArrowLeft" && S.si > 0) { go(S.li, S.si - 1); }
+    if (e.key === "ArrowRight") { var L = LESSONS[S.li]; if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } }
+  });
+  COURSE.forEach(function (_, ci) { S.open[ci] = true; });
+  go(0, 0);
+})();
+</script>
+</body>
+</html>

@@ -65,8 +65,8 @@ TEACHER_TOKENS = (
 )
 
 TEACHER_LEAK = ("参考解答与讲评", "评分点：", "请勿发给学生")
-STUDENT_MINDMAP_LEAK = ("教师工具", "teacher-practice", "参考解答", "请勿发给学生", '"thref"')
-INDEX_LEAK = ("教师工具", "teacher-practice", "参考解答", "请勿发给学生")
+STUDENT_MINDMAP_LEAK = ("teacher-tools", "teacher-practice", "参考解答", "请勿发给学生", '"thref"')
+INDEX_LEAK = ("teacher-tools", "teacher-practice", "参考解答", "请勿发给学生")
 BAD_CODE_JOIN = '[val(q.id + "py"), val(q.id + "cpp")].join('
 EXTERNAL_HREF = re.compile(r"^(https?:|mailto:|javascript:|data:|tel:|blob:|#|//)", re.I)
 
@@ -132,13 +132,13 @@ def classify(path, page_kind):
     rp = path.resolve()
     if path.name == "index.html":
         return "index"
-    if page_kind == "mindmap-teacher" and "教师工具" in path.parts:
+    if page_kind == "mindmap-teacher" and "teacher-tools" in path.parts:
         return "mindmap-teacher"
-    if page_kind == "mindmap" and "教师工具" not in path.parts and "专题" not in path.parts:
+    if page_kind == "mindmap" and "teacher-tools" not in path.parts and "topics" not in path.parts:
         return "mindmap"
-    if rp == TPL_TEACHER.resolve() or "教师工具" in path.parts:
+    if rp == TPL_TEACHER.resolve() or "teacher-tools" in path.parts:
         return "teacher"
-    if rp == TPL_TOPIC.resolve() or "专题" in path.parts or "周课" in path.parts:
+    if rp == TPL_TOPIC.resolve() or "topics" in path.parts or "weekly-lessons" in path.parts:
         return "topic"
     return "practice"
 
@@ -205,7 +205,7 @@ def check_mindmap_data(path, kind, script_all, text, errors):
 
     m = re.search(r"var\s+DATA\s*=\s*(\{[\s\S]*?\});", script_all)
     if not m:
-        errors.append("导图页面缺少内嵌 var DATA = {...}; 数据")
+        errors.append("导图页面缺少内嵌 var DATA = {...}; data-cn")
         return 0
     try:
         data = json.loads(m.group(1))
@@ -274,7 +274,7 @@ def check_mindmap_data(path, kind, script_all, text, errors):
                 raw = node.get(lk) or ""
                 if not raw or EXTERNAL_HREF.match(raw):
                     continue
-                if not is_teacher and ("教师工具" in raw or "参考解答" in raw or "teacher-practice" in raw):
+                if not is_teacher and ("teacher-tools" in raw or "参考解答" in raw or "teacher-practice" in raw):
                     errors.append(f"学生版导图节点 {nid} 链接指向教师资源：{raw}")
                 if (lk, raw) in link_checked:
                     continue
@@ -428,7 +428,7 @@ def main():
     seen_keys = {}
     failed = 0
     tag_map = {
-        "topic": "专题",
+        "topic": "topics",
         "practice": "练习单",
         "teacher": "教师讲义",
         "mindmap": "导图·学生",

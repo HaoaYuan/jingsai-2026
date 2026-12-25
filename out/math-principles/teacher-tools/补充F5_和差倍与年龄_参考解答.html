@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
+<!-- ===== 替换区 0：标题（改成：<编号> <主题> · 教师讲义）===== -->
+<title>F5 和差倍与年龄 · 教师讲义（请勿发给学生）</title>
+<!--
+  教师讲义 / 参考解答模板 v3（一屏一课，与学生单 100% 同视觉骨架）
+  适用：out/<项目>/teacher-tools/<名称>_参考解答.html
+  用法：复制本文件，仅修改「替换区 0--3」（标题、顶栏学生页链接、#src 讲义内容、COURSE 与 KEY），
+        不要改动「骨架禁改区」的应用壳、CSS 与打印归位逻辑。
+-->
+<style>
+/* ===== 骨架禁改区：统一一屏一课视觉壳（教师版适配）===== */
+:root{--bg:#f4f5f7;--panel:#ffffff;--panel2:#f6f7f9;--line:#e4e8ee;--ink:#1f2733;--text:#3e4857;--mut:#66707f;--acc:#ea580c;--acc2:#f97316;--acc-ink:#c2410c;--accsoft:#fff3ea;--ok:#16a34a;--red:#b91c1c;--redsoft:#fef2f2;--blue:#1d4ed8;--bluesoft:#eff6ff;--code-bg:#1f2630;--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04);}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.8;}
+a{color:var(--acc-ink);text-decoration:none;}
+a:hover{text-decoration:underline;}
+::selection{background:#fed7aa;color:#7c2d12;}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px;}
+[hidden]{display:none!important;}
+
+.sec:before{content:"";width:22px;height:3px;background:linear-gradient(90deg,#f97316,#ea580c);border-radius:2px;display:inline-block;align-self:center;flex:none;}
+.sec .pts{font-size:12.5px;color:var(--mut);font-weight:400;}
+h3{font-size:16px;font-weight:700;color:var(--ink);margin:14px 0 8px;}
+p{margin:8px 0;}
+ul,ol{margin:6px 0;padding-left:1.5em;}
+li{margin:4px 0;}
+code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.88em;background:var(--panel2);padding:1px 6px;border-radius:5px;color:var(--ink);}
+pre.code{margin:10px 0;padding:14px 16px;border-radius:12px;background:var(--code-bg);color:#e2e8f0;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:13px;line-height:1.68;overflow-x:auto;tab-size:4;}
+.impl{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.impl h4{font-size:12px;letter-spacing:2px;color:var(--acc-ink);font-weight:800;margin:0 0 6px;}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top;}
+th{background:var(--panel2);color:var(--ink);font-weight:700;white-space:nowrap;}
+td.q{text-align:center;font-weight:700;color:var(--acc-ink);white-space:nowrap;}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 22px;margin:10px 0;box-shadow:var(--shadow);}
+.sol{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px 24px;margin:10px 0;box-shadow:var(--shadow);}
+.sol h3{margin:0 0 10px;font-size:18px;line-height:1.5;}
+.sol .no{display:inline-flex;min-width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;margin-right:10px;vertical-align:middle;}
+.sol .tag{display:inline-block;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--panel2);font-weight:600;margin-left:8px;vertical-align:middle;}
+.ans{background:var(--accsoft);border:1px solid #fed7aa;border-left:4px solid var(--acc);border-radius:10px;padding:12px 16px;margin:10px 0;color:var(--ink);}
+.ans b{color:var(--red);}
+.note-line{margin:10px 0 0;font-size:.82em;line-height:1.75;color:var(--text);}
+.lbl{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--panel2);color:var(--text);border:1px solid var(--line);}
+.lbl.r{background:var(--redsoft);color:var(--red);border-color:#fecaca;}
+.lbl.b{background:var(--bluesoft);color:var(--blue);border-color:#bfdbfe;}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0;}
+.links a{display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;font-size:13.5px;line-height:1.6;color:var(--text);}
+.links a:hover{border-color:var(--acc);text-decoration:none;}
+.links a b{display:block;color:var(--ink);}
+.links a small{color:var(--mut);}
+.foot{border-top:1px solid var(--line);margin-top:24px;padding-top:10px;text-align:center;font-size:12.5px;color:var(--mut);}
+
+/* ===== 应用壳（与学生单同源）===== */
+.app{display:flex;flex-direction:column;height:100vh;min-height:660px;}
+.topbar{flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;height:60px;background:var(--panel);border-bottom:1px solid var(--line);}
+.logo{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:800;color:var(--ink);text-decoration:none;flex:none;}
+.logo:hover{text-decoration:none;}
+.logo .ico{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;}
+.logo i{font-style:normal;color:var(--red);}
+.t-badge{background:var(--redsoft);color:var(--red);border:1px solid #fecaca;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;flex:none;}
+.tabs{display:flex;gap:4px;margin-left:4px;flex:none;}
+.tab{border:0;background:none;font:inherit;font-size:14px;color:var(--text);padding:7px 14px;border-radius:10px;cursor:pointer;}
+.tab:hover{background:var(--panel2);}
+.tab.on{background:var(--ink);color:#fff;font-weight:700;}
+.sp{flex:1 1 auto;}
+.search{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;width:200px;flex:none;}
+.search span{color:var(--mut);font-size:13px;}
+.search input{border:0;background:none;font:inherit;font-size:13px;color:var(--ink);width:100%;outline:0;}
+.tb-btn{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;flex:none;text-decoration:none;}
+.tb-btn:hover{border-color:var(--acc);color:var(--acc-ink);text-decoration:none;}
+.tb-btn.pri{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;font-weight:700;}
+.tb-btn.pri:hover{filter:brightness(1.06);color:#fff;}
+
+.app-body{flex:1 1 auto;display:grid;grid-template-columns:268px minmax(0,1fr);min-height:0;}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;}
+.side-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-size:12.5px;color:var(--mut);font-weight:700;}
+.tree{flex:1 1 auto;overflow:auto;padding:0 8px 10px;}
+.ch{margin-bottom:2px;}
+.ch-h{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);padding:8px;border-radius:9px;cursor:pointer;text-align:left;}
+.ch-h:hover{background:var(--panel2);}
+.ch-h .caret{width:12px;flex:none;color:var(--mut);transition:transform .15s;}
+.ch.open .ch-h .caret{transform:rotate(90deg);}
+.ch-h .cnt{margin-left:auto;font-size:12px;font-weight:400;color:var(--mut);}
+.ch-l{display:none;padding:2px 0 6px 14px;}
+.ch.open .ch-l{display:block;}
+.ls{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;color:var(--text);padding:7px 10px;border-radius:9px;cursor:pointer;text-align:left;}
+.ls:hover{background:var(--panel2);}
+.ls.on{background:var(--accsoft);color:var(--acc-ink);font-weight:700;}
+.ls .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #c9d1db;flex:none;}
+.ls.done .dot{border-color:var(--ok);background:var(--ok);}
+.ls .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.side-foot{flex:none;border-top:1px solid var(--line);padding:12px 16px;}
+.side-foot .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:6px;}
+.pbar{height:6px;background:var(--panel2);border-radius:999px;overflow:hidden;}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:999px;transition:width .3s;}
+
+.main{min-width:0;display:flex;flex-direction:column;padding:16px 22px 14px;gap:12px;min-height:0;overflow:hidden;}
+.title-row{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;}
+.title-row h1{margin:0;font-size:28px;line-height:1.25;font-weight:800;}
+.title-row .sub{margin:4px 0 0;font-size:13px;color:var(--mut);}
+.badge{display:flex;align-items:center;gap:10px;flex:none;}
+.badge .chip{background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:7px;padding:3px 10px;}
+.badge .pos{font-size:12.5px;color:var(--mut);}
+
+.stage-grid{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:12px;min-height:0;}
+.canvas{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:auto;padding:52px 20px 24px;display:flex;flex-direction:column;align-items:center;min-height:0;}
+.grid-bg{position:absolute;inset:0;background-image:radial-gradient(#dfe4ec 1px,transparent 1.2px);background-size:20px 20px;opacity:.8;pointer-events:none;}
+.cv-step{position:absolute;top:14px;left:16px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px;letter-spacing:1px;z-index:2;}
+.viz{position:relative;z-index:1;width:100%;margin:auto 0;display:flex;flex-direction:column;align-items:center;}
+.stepwrap{width:100%;max-width:1120px;font-size:20px;line-height:1.9;}
+.stepwrap table{font-size:.82em;}
+.stepwrap pre.code{font-size:.68em;}
+.stepwrap code{font-size:.85em;}
+.stepwrap .sol h3{font-size:1.05em;}
+
+.rail{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);}
+.card-h{display:flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:2px;color:var(--mut);font-weight:800;margin-bottom:8px;}
+.card-h::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc);flex:none;}
+.card-h.red::before{background:var(--red);}
+.card-h .tag{margin-left:auto;letter-spacing:0;font-size:11.5px;color:var(--red);border:1px solid #fecaca;background:var(--redsoft);border-radius:999px;padding:1px 9px;}
+.step-meta{font-size:12px;color:var(--mut);margin-bottom:4px;}
+.step-title{font-size:17px;font-weight:800;line-height:1.45;margin-bottom:6px;}
+.step-why{font-size:13.5px;color:var(--text);line-height:1.8;}
+.nav-btns{display:flex;gap:8px;margin-top:12px;}
+.nav-btns .prev{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer;flex:none;}
+.nav-btns .prev:hover{border-color:var(--acc);color:var(--acc-ink);}
+.nav-btns .next{flex:1 1 auto;background:linear-gradient(135deg,var(--acc2),var(--acc));border:0;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-btns .next:hover{filter:brightness(1.06);}
+.nav-btns button:disabled{opacity:.45;cursor:not-allowed;}
+.rubric-box{font-size:13.5px;line-height:1.8;color:var(--text);}
+.rubric-box p{margin:6px 0;}
+.route{display:flex;flex-direction:column;gap:3px;}
+.route button{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13px;color:var(--text);padding:4px 6px;border-radius:7px;cursor:pointer;text-align:left;}
+.route button:hover{background:var(--panel2);}
+.route button.on{color:var(--acc-ink);font-weight:700;}
+.route .n{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--mut);}
+.route button.on .n{background:var(--acc);border-color:var(--acc);color:#fff;}
+
+.timeline{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 18px 12px;}
+.tl-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:8px;}
+.tl-head kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--panel2);margin:0 2px;}
+.tl-dots{display:flex;justify-content:center;}
+.tl-col{flex:0 1 118px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;border:0;background:none;padding:0;font-family:inherit;cursor:pointer;}
+.tl-col::before{content:"";position:absolute;top:12px;left:calc(-50% + 14px);right:calc(50% + 14px);height:2px;background:var(--line);}
+.tl-col:first-child::before{display:none;}
+.tl-col.done::before{background:#f9b28a;}
+.tl-dot{width:24px;height:24px;border-radius:50%;background:var(--panel);border:2px solid var(--line);color:var(--mut);font-family:Consolas,monospace;font-size:12px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+.tl-col.done .tl-dot{border-color:#f97316;color:var(--acc-ink);}
+.tl-col:hover .tl-dot{border-color:var(--acc);}
+.tl-col.on .tl-dot{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:var(--acc);color:#fff;font-weight:700;box-shadow:0 0 0 4px #ffe3d1;}
+.tl-st{font-size:11.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;}
+.tl-col.on .tl-st{color:var(--ink);font-weight:700;}
+.tl-col.done .tl-st{color:var(--acc-ink);}
+
+@media (max-width:1180px){.stage-grid{grid-template-columns:1fr;} .rail{flex-direction:row;} .rail .card{flex:1 1 0;min-width:0;} .search{width:140px;}}
+@media (max-width:900px){.app{height:auto;min-height:0;} .app-body{grid-template-columns:1fr;} .side{border-right:0;border-bottom:1px solid var(--line);} .main{overflow:visible;} .canvas{min-height:420px;} .tl-st{display:none;} .rail{flex-direction:column;} .tabs,.t-badge{display:none;} .impl{grid-template-columns:1fr;}}
+@media print{.app{display:none!important;} #src{display:block!important;} #src .content{display:block;max-width:none;padding:0;} body{background:#fff;color:#111;font-size:12.5px;line-height:1.65;} .sol,.box{box-shadow:none;break-inside:avoid;border-color:#bbb;padding:10px 14px;} .ans{background:#f7f4ea;border-color:#bbb;} pre.code{background:#fbfaf5;color:#111;border:1px solid #bbb;font-size:11.5px;} .links{display:none!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <a class="logo" href="#top"><span class="ico">师</span><b>foundation</b><i>教师讲义</i></a>
+  <span class="t-badge">教师用 · 请勿发给学生</span>
+  <nav class="tabs">
+    <button type="button" class="tab on" data-jump="t1">说明与速查</button>
+    <button type="button" class="tab" data-jump="t2">逐题解答</button>
+    <button type="button" class="tab" data-jump="t3">板书讲评</button>
+  </nav>
+  <span class="sp"></span>
+  <label class="search"><span>⌕</span><input id="q" type="search" placeholder="搜索题号、评分点…" autocomplete="off"></label>
+  <!-- ===== 替换区 1：配套学生页与目录链接（复制到 out/<项目>/teacher-tools/ 三级目录时，教师目录须改为 ../../../teacher-practice.html）===== -->
+  <a class="tb-btn" href="../../../teacher-practice.html">教师目录</a>
+  <a class="tb-btn" id="btn-student" href="../topics/F5_和差倍与年龄.html">打开学生页</a>
+  <button type="button" class="tb-btn pri" id="btn-print">打印整份讲义</button>
+</header>
+<div class="app-body">
+  <aside class="side">
+    <div class="side-head"><span>讲义目录</span><span id="lesson-total"></span></div>
+    <nav class="tree" id="tree"></nav>
+    <div class="side-foot"><div class="row"><span>已讲</span><span id="prog-num"></span></div><div class="pbar"><i id="prog-bar"></i></div></div>
+  </aside>
+  <main class="main" id="top">
+    <div class="title-row" id="title-row">
+      <div><h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
+      <div class="badge"><span class="chip" id="ch-chip"></span><span class="pos" id="ch-pos"></span></div>
+    </div>
+    <div class="stage-grid" id="stage">
+      <section class="canvas">
+        <span class="cv-step" id="cv-step"></span>
+        <div class="grid-bg"></div>
+        <div class="viz" id="viz"></div>
+      </section>
+      <aside class="rail">
+        <div class="card">
+          <div class="card-h">讲评步进<span class="tag">教师用</span></div>
+          <div class="step-meta" id="step-meta"></div>
+          <div class="step-title" id="step-title"></div>
+          <div class="step-why" id="step-why"></div>
+          <div class="nav-btns"><button type="button" class="prev" id="btn-prev">← 上一步</button><button type="button" class="next" id="btn-next"></button></div>
+        </div>
+        <div class="card" id="card-rubric" hidden>
+          <div class="card-h red">评分点与易错</div>
+          <div class="rubric-box" id="rubric-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-h">本节路线</div>
+          <div class="route" id="route"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="timeline" id="tl">
+      <div class="tl-head"><span>本节content</span><span><kbd>←</kbd><kbd>→</kbd> 切换步骤　<span id="tl-pos"></span></span></div>
+      <div class="tl-dots" id="tl-dots"></div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- ===== 替换区 2：讲义全文（保留在 #src 供一屏一题展示与整份打印）===== -->
+<div id="src" hidden><div class="content">
+
+<h2 class="sec" id="t1">一、使用说明与答案速查 <span class="pts">定位、3D 演示节奏、计分口径与速查表</span></h2>
+
+<div class="box" data-step="使用说明" data-why="上课前 2 分钟快速核对本课在三年排期中的位置、4 个 3D 演示投影顺序与回收口径。">
+  <ul>
+    <li><strong>定位</strong>：《内功内容全景图》第六节「三年排期」<strong>第 1 年上同步补的第一个topics</strong>（领域 1 数与运算 / 领域 14 奥数经典），前置只需第 1 阶 W2「数的分与合」，为后续一元一次方程（C6）铺路。</li>
+    <li><strong>4 个 3D 演示投影顺序</strong>：和差补齐与砍平（先演示补齐再切砍平，切两组 S/D）→ 和倍份数积木（让学生亲口数清「k + 1 份」）→ 差倍对齐抵消（指着蓝色虚线讲清为什么是「k − 1」）→ 年龄双人成长柱（点「▶ 播放」让学生看着两柱同步长高、蓝色差值桥纹丝不动）。</li>
+    <li><strong>计分与回收</strong>：共 5 题 65 分，全部人工批改（第 1–3 题各 10 分、第 4 题证明 15 分、第 5 题双语编程 20 分）。学生导出 <code>作答_F5_姓名.json</code> 后用学情分析器录分。</li>
+  </ul>
+</div>
+
+<div class="box" data-step="答案速查" data-why="报答案与批改核对一屏看全。">
+  <table>
+    <tr><th>题号</th><th>题型与分值</th><th>核心结论</th></tr>
+    <tr><td class="q">1</td><td>变式 · 和差（10 分）</td><td>差 = 5 × 2 = 10；原来第一箱 <b>32</b> 个，第二箱 <b>22</b> 个</td></tr>
+    <tr><td class="q">2</td><td>变式 · 和倍（10 分）</td><td>去多后 60 ÷ 4 = 15；故事书 <b>15</b> 本，科技书 <b>52</b> 本</td></tr>
+    <tr><td class="q">3</td><td>迁移 · 找错（10 分）</td><td>错在以为只有爸爸长岁；年龄差 28 不变，正确为 <b>4 年后</b>（42 岁 / 14 岁）</td></tr>
+    <tr><td class="q">4</td><td>迁移 · 证明（15 分）</td><td>① 50 + 15 = 65 非偶数；② a+b 与 a−b 同奇偶；条件：S ≥ D ≥ 0 且 S、D 同奇偶</td></tr>
+    <tr><td class="q">5</td><td>迁移 · 编程（20 分）</td><td>O(1) 判 <code>diff % (k - 1) == 0</code> 与 <code>child ≥ 1</code>，正数补 <code>+</code>，4 组全过</td></tr>
+  </table>
+</div>
+
+<h2 class="sec" id="t2">二、逐题参考解答（5 题 · 65 分） <span class="pts">课堂投影一屏一题，右栏自动提取评分点与常见错误</span></h2>
+
+<div class="sol" data-step="第 1 题 · 橘子暗差" data-why="重点追问「为什么差是 10 而不是 5」，当堂找一位学生反推演示。">
+  <h3><span class="no">1</span>两箱橘子移多补少 <span class="tag">变式 · 10 分</span></h3>
+  <div class="ans"><b>原来第一箱 32 个，第二箱 22 个。</b><br>从第一箱拿 5 个到第二箱后两箱相等，说明第一箱比原来少 5 个、第二箱比原来多 5 个才一样多，所以原来相差 <code>5 × 2 = 10</code> 个。由和差公式：第一箱 = <code>(54 + 10) ÷ 2 = 32</code>（个），第二箱 = <code>(54 − 10) ÷ 2 = 22</code>（个）。验算：<code>32 + 22 = 54</code>，<code>32 − 5 = 27 = 22 + 5</code>。</div>
+  <p class="note-line"><span class="lbl">评分</span>求出原来的差 10 个得 4 分；算出 32 与 22 得 4 分；写清过程或验算得 2 分。</p>
+  <p class="note-line"><span class="lbl r">常见错误</span>把差直接当成 5，算成 (54 + 5) ÷ 2 = 29.5 却没警觉橘子不能是半个！</p>
+</div>
+
+<div class="sol" data-step="第 2 题 · 图书室和倍" data-why="强调「先去多，再除 (3+1)」，算完科技书一定要把砍掉的 7 本加回来。">
+  <h3><span class="no">2</span>故事书与科技书 <span class="tag">变式 · 10 分</span></h3>
+  <div class="ans"><b>故事书 15 本，科技书 52 本。</b><br>把故事书看作 1 份，科技书是 3 份多 7 本。先去掉多出的 7 本，剩下 <code>67 − 7 = 60</code> 本，正好对应 <code>3 + 1 = 4</code> 份。每份（故事书）= <code>60 ÷ 4 = 15</code> 本，科技书 = <code>15 × 3 + 7 = 52</code> 本（或 <code>67 − 15 = 52</code> 本）。验算：<code>15 + 52 = 67</code>，<code>15 × 3 + 7 = 52</code>。</div>
+  <p class="note-line"><span class="lbl">评分</span>先减 7 得 60 分给 3 分；除以 (3 + 1) 得故事书 15 得 4 分；算出科技书 52 并验算得 3 分。</p>
+  <p class="note-line"><span class="lbl r">常见错误</span>① 忘记 +1，用 60 ÷ 3 = 20；② 算出 15 × 3 = 45 后忘记加回 7 本。</p>
+</div>
+
+<div class="sol" data-step="第 3 题 · 年龄找错" data-why="让学生先算「8 年后两人各几岁」用反例打脸，再切到差倍公式。">
+  <h3><span class="no">3</span>爸爸与小宇的年龄 <span class="tag">迁移 · 找错 · 10 分</span></h3>
+  <div class="ans"><b>正确答案为 4 年后（届时爸爸 42 岁、小宇 14 岁）。</b><br><strong>错因</strong>：小宇按 <code>10 × 3 = 30</code> 算，把小宇的年龄当成停在 10 岁不变了！实际上 8 年后爸爸 46 岁、小宇也长到 18 岁，46 不是 18 的 3 倍。<br><strong>正解</strong>：两人年龄差 <code>38 − 10 = 28</code> 岁永远不变。当爸爸是小宇的 3 倍时，28 岁对应 <code>3 − 1 = 2</code> 份，届时小宇 = <code>28 ÷ 2 = 14</code> 岁，所以还要过 <code>14 − 10 = 4</code> 年（爸爸 <code>38 + 4 = 42 = 14 × 3</code>）。</div>
+  <p class="note-line"><span class="lbl">评分</span>准确指出「小宇也在长岁 / 只固定了小孩年龄」得 4 分；用年龄差 28 ÷ (3 − 1) 算出 14 岁得 4 分；减 10 得 4 年后得 2 分。</p>
+  <p class="note-line"><span class="lbl r">常见错误</span>算出小宇 14 岁就答「14 年后」，忘记减去今年已经 10 岁。</p>
+</div>
+
+<div class="sol" data-step="第 4 题 · 整数解证明" data-why="这是本专题唯一的证明题，用和差公式与奇偶分类双角度打通数论与算术。">
+  <h3><span class="no">4</span>证明「和 50、差 15」无整数解 <span class="tag">迁移 · 证明 · 15 分</span></h3>
+  <div class="ans"><b>方法一（和差公式反证）</b>：设两整数为 <i>a</i> ≥ <i>b</i>，则 <code>2a = (a + b) + (a − b) = 50 + 15 = 65</code>。左边 <code>2a</code> 必为偶数，右边 65 是奇数，矛盾，故不存在整数解。<br><b>方法二（奇偶性分类）</b>：对任意两整数 <i>a</i>、<i>b</i>，因为 <code>(a + b) − (a − b) = 2b</code> 为偶数（或穷举偶偶、奇奇、奇偶三种情况），可知 <code>a + b</code> 与 <code>a − b</code> 奇偶性必然相同。而 50 是偶数、15 是奇数，奇偶不同，故无解。<br><b>一般条件</b>：存在非负整数解 ⇔ <b><i>S</i> ≥ <i>D</i> ≥ 0 且 <i>S</i> 与 <i>D</i> 同奇同偶</b>（等价于 <code>(S + D) % 2 == 0</code>）。</div>
+  <p class="note-line"><span class="lbl">评分</span>方法一说清 2a = 65 奇偶矛盾得 5 分；方法二说清和与差同奇偶得 5 分；一般条件写出「同奇同偶」且不漏「S ≥ D ≥ 0」得 5 分。</p>
+  <p class="note-line"><span class="lbl b">讲评要点</span>顺手带回第 1 题：如果把暗差错当 5，54 + 5 = 59 是奇数，用今天的奇偶定理一眼就能发现自己把差算错了！</p>
+</div>
+
+<div class="sol" data-step="第 5 题 · 年龄追倍编程" data-why="双语参考程序均经 Python 3 与 g++ -std=c++11 实跑 4 组测试全部逐字一致。">
+  <h3><span class="no">5</span>年龄追倍 O(1) 求解（Python + C++） <span class="tag">迁移 · 编程 · 20 分</span></h3>
+  <div class="ans"><b>核心思路</b>：年龄差 <code>diff = a − b</code> 恒定。先判 <code>diff % (k − 1) == 0</code>，再算 <code>child = diff / (k − 1)</code> 并校验 <code>child ≥ 1</code>；时间变化 <code>t = child − b</code>，正数显式输出 <code>+</code> 号，<code>0</code> 输出 <code>0</code>，负数直接输出。</div>
+  <div class="impl">
+    <div><h4>Python 参考程序</h4><pre class="code">a, b, k = map(int, input().split())
+diff = a - b
+if k &lt; 2 or diff &lt;= 0 or diff % (k - 1) != 0:
+    print("IMPOSSIBLE")
+else:
+    child = diff // (k - 1)
+    if child &lt; 1:
+        print("IMPOSSIBLE")
+    else:
+        t = child - b
+        if t &gt; 0:
+            print("+" + str(t))
+        else:
+            print(t)
+        print(child * k, child)</pre></div>
+    <div><h4>C++ 参考程序</h4><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    long long a, b, k;
+    if (!(cin &gt;&gt; a &gt;&gt; b &gt;&gt; k)) return 0;
+    long long diff = a - b;
+    if (k &lt; 2 || diff &lt;= 0 || diff % (k - 1) != 0) {
+        cout &lt;&lt; "IMPOSSIBLE\n";
+        return 0;
+    }
+    long long child = diff / (k - 1);
+    if (child &lt; 1) {
+        cout &lt;&lt; "IMPOSSIBLE\n";
+        return 0;
+    }
+    long long t = child - b;
+    if (t &gt; 0) cout &lt;&lt; "+" &lt;&lt; t &lt;&lt; "\n";
+    else cout &lt;&lt; t &lt;&lt; "\n";
+    cout &lt;&lt; child * k &lt;&lt; " " &lt;&lt; child &lt;&lt; "\n";
+    return 0;
+}</pre></div>
+  </div>
+  <p class="note-line"><span class="lbl">评分</span>Python 与 C++ 各 10 分：正确用 diff / (k - 1) 得 4 分；完整处理 IMPOSSIBLE（非整除或 child &lt; 1）得 3 分；正确处理 +t / 0 / -t 三分支并过 4 组测试得 3 分。</p>
+  <p class="note-line"><span class="lbl r">常见错误</span>① 写 <code>diff / (k - 1)</code> 在 Python 里产生浮点 <code>14.0</code>；② 只考虑几年后，漏掉测试组 3（几年前为负数）；③ 正数漏输出 <code>+</code> 号。</p>
+</div>
+
+<h2 class="sec" id="t3">三、板书与讲评要点 <span class="pts">10 分钟收口板书与课后分层建议</span></h2>
+
+<div class="box" data-step="收口板书" data-why="下课前在黑板中间画出四块积木总图，让学生合上屏幕复述四条口诀。">
+  <ul>
+    <li><strong>一句总口诀</strong>：<strong>「的」前「比」后当 1 份，去多补少成整份，算完必查和差倍！</strong></li>
+    <li><strong>四条公式并排板书</strong>：和差 <code>(和 ± 差) ÷ 2</code> · 和倍 <code>和 ÷ (k + 1)</code> · 差倍 <code>差 ÷ (k − 1)</code> · 年龄 <code>年龄差不变 → 差倍</code>。</li>
+    <li><strong>三个红字雷区</strong>：移多补少忘 <code>× 2</code> · 和倍忘 <code>+ 1</code> · 年龄问「几年后」忘减今年年龄。</li>
+    <li><strong>下节预告</strong>：按第 1 年上三年排期，下一个同步专题是 <strong>F6 植树问题</strong>（段数与棵数的 ±1 关系，和今天的份数思想无缝衔接）。</li>
+  </ul>
+</div>
+
+<p class="foot">内功 · 数学原理 · F5 和差倍与年龄 · 教师参考解答（请勿发给学生）</p>
+</div></div>
+
+<script>
+/* ===== 替换区 3：讲义目录与进度键 ===== */
+var KEY = "teacher_F5_done";
+var COURSE = [
+  { name: "课前准备", lessons: [ { id: "t1", t: "说明与速查" } ] },
+  { name: "逐题讲评", lessons: [ { id: "t2", t: "逐题参考解答（5 题）" } ] },
+  { name: "收口板书", lessons: [ { id: "t3", t: "板书与讲评要点" } ] }
+];
+
+/* ===== 骨架禁改区：教师讲义一屏一课引擎（请勿修改）===== */
+var LESSONS = [], S = { li: 0, si: 0, q: "", open: {}, done: {} };
+function $(id) { return document.getElementById(id); }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function byId(id) { var r = null; LESSONS.forEach(function (L) { if (L.id === id) { r = L; } }); return r; }
+function sectionNodes(id) {
+  var kids = Array.prototype.slice.call(document.querySelectorAll("#src .content > *")), out = [], on = false;
+  kids.forEach(function (k) {
+    if (k.tagName === "H2" && k.className.indexOf("sec") >= 0) { on = (k.id === id); return; }
+    if (on) { out.push(k); }
+  });
+  return out;
+}
+function proseSteps(id) {
+  var steps = [], cur = null;
+  sectionNodes(id).forEach(function (n) {
+    if (n.hasAttribute("data-step")) {
+      cur = { t: n.getAttribute("data-step"), why: n.getAttribute("data-why") || "", wrap: document.createElement("div") };
+      cur.wrap.className = "stepwrap";
+      cur.mark = document.createComment("step");
+      n.parentNode.insertBefore(cur.mark, n);
+      n.parentNode.insertBefore(cur.wrap, cur.mark);
+      cur.wrap.__mark = cur.mark;
+      steps.push(cur);
+    }
+    if (cur) { cur.wrap.appendChild(n); }
+  });
+  return steps;
+}
+function flat() {
+  var idx = 0;
+  COURSE.forEach(function (ch, ci) {
+    ch.lessons.forEach(function (l) {
+      var L = { id: l.id, t: l.t, ch: ci, chName: ch.name, idx: idx++, steps: proseSteps(l.id) };
+      var h2 = document.querySelector('#src .content h2.sec[id="' + l.id + '"] .pts');
+      L.sub = h2 ? h2.textContent : "";
+      LESSONS.push(L);
+    });
+  });
+  $("lesson-total").textContent = LESSONS.length + " 节";
+}
+function homeWraps() {
+  var viz = $("viz");
+  Array.prototype.forEach.call(viz.querySelectorAll(".stepwrap"), function (w) {
+    if (w.__mark && w.__mark.parentNode) { w.__mark.parentNode.insertBefore(w, w.__mark); } else { $("src").appendChild(w); }
+  });
+}
+function render() {
+  var L = LESSONS[S.li], st = L.steps[S.si];
+  if (!st) { return; }
+  $("ttl").textContent = L.t;
+  $("sub").textContent = L.sub || "";
+  $("ch-chip").textContent = pad2(L.ch + 1) + " " + L.chName;
+  $("ch-pos").textContent = "第 " + (L.idx + 1) + " 节，共 " + LESSONS.length + " 节";
+  homeWraps();
+  var viz = $("viz"); viz.innerHTML = "";
+  if (viz.parentNode) { viz.parentNode.scrollTop = 0; }
+  viz.appendChild(st.wrap);
+  $("cv-step").textContent = "第 " + (S.si + 1) + " 步";
+
+  $("step-meta").textContent = "步骤 " + (S.si + 1) + " / " + L.steps.length;
+  $("step-title").innerHTML = st.t;
+  $("step-why").innerHTML = st.why || "";
+  $("btn-prev").disabled = S.si === 0;
+  var last = S.si >= L.steps.length - 1;
+  $("btn-next").textContent = last ? "标记已讲 ✓" : "下一项：" + L.steps[S.si + 1].t;
+
+  // 自动提取当前步里的评分点 / 常见错误 / 讲评要点到右栏醒目卡片
+  var notes = st.wrap.querySelectorAll(".note-line");
+  if (notes.length) {
+    $("card-rubric").hidden = false;
+    var rhtml = "";
+    Array.prototype.forEach.call(notes, function (n) { rhtml += "<p>" + n.innerHTML + "</p>"; });
+    $("rubric-box").innerHTML = rhtml;
+  } else {
+    $("card-rubric").hidden = true;
+  }
+
+  var route = $("route"); route.innerHTML = "";
+  L.steps.forEach(function (x, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = i === S.si ? "on" : "";
+    b.innerHTML = '<span class="n">' + (i + 1) + "</span><span>" + esc(x.t) + "</span>";
+    b.addEventListener("click", function () { go(L.idx, i); });
+    route.appendChild(b);
+  });
+
+  $("tl-pos").textContent = "第 " + (S.si + 1) + " 步，共 " + L.steps.length + " 步";
+  var tbox = $("tl-dots"); tbox.innerHTML = "";
+  L.steps.forEach(function (x, i) {
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "tl-col" + (i === S.si ? " on" : "") + (i < S.si ? " done" : "");
+    b.innerHTML = '<span class="tl-dot">' + (i + 1) + '</span><span class="tl-st">' + esc(x.t) + "</span>";
+    b.title = x.t;
+    b.addEventListener("click", function () { go(L.idx, i); });
+    tbox.appendChild(b);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab[data-jump]"), function (tb) {
+    tb.classList.toggle("on", tb.getAttribute("data-jump") === L.id);
+  });
+  renderTree(); renderProgress();
+}
+function go(li, si) { S.li = li; S.si = si; S.open[LESSONS[li].ch] = true; render(); }
+function finish() {
+  var L = LESSONS[S.li]; S.done[L.id] = true; save();
+  if (S.li < LESSONS.length - 1) { go(S.li + 1, 0); } else { render(); }
+}
+function match(L) {
+  if (!S.q) { return true; }
+  var q = S.q.toLowerCase();
+  if (L.t.toLowerCase().indexOf(q) >= 0) { return true; }
+  return L.steps.some(function (x) { return String(x.t).toLowerCase().indexOf(q) >= 0; });
+}
+function renderTree() {
+  var box = $("tree"); box.innerHTML = "";
+  COURSE.forEach(function (ch, ci) {
+    var ls = ch.lessons.filter(function (l) { return match(byId(l.id)); });
+    if (!ls.length) { return; }
+    var open = S.q ? true : !!S.open[ci];
+    var d = document.createElement("div"); d.className = "ch" + (open ? " open" : "");
+    var done = ch.lessons.filter(function (l) { return S.done[l.id]; }).length;
+    var h = document.createElement("button"); h.type = "button"; h.className = "ch-h";
+    h.innerHTML = '<span class="caret">▸</span><span>' + pad2(ci + 1) + ". " + ch.name + '</span><span class="cnt">' + done + "/" + ch.lessons.length + "</span>";
+    h.addEventListener("click", function () { S.open[ci] = !S.open[ci]; renderTree(); });
+    d.appendChild(h);
+    var ul = document.createElement("div"); ul.className = "ch-l";
+    ls.forEach(function (l) {
+      var L = byId(l.id);
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "ls" + (L.idx === S.li ? " on" : "") + (S.done[L.id] ? " done" : "");
+      b.innerHTML = '<span class="dot"></span><span class="nm">' + esc(L.t) + "</span>";
+      b.addEventListener("click", function () { go(L.idx, 0); });
+      ul.appendChild(b);
+    });
+    d.appendChild(ul); box.appendChild(d);
+  });
+}
+function renderProgress() {
+  var total = LESSONS.length, done = LESSONS.filter(function (L) { return S.done[L.id]; }).length;
+  $("prog-num").textContent = done + " / " + total;
+  $("prog-bar").style.width = Math.round(done * 100 / total) + "%";
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S.done)); } catch (e) {} }
+function load() { try { S.done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S.done = {}; } }
+(function () {
+  flat(); load();
+  Array.prototype.forEach.call(document.querySelectorAll(".tab[data-jump]"), function (b) {
+    b.addEventListener("click", function () { var L = byId(b.getAttribute("data-jump")); if (L) { go(L.idx, 0); } });
+  });
+  $("q").addEventListener("input", function () { S.q = this.value.trim(); renderTree(); });
+  $("btn-prev").addEventListener("click", function () { if (S.si > 0) { go(S.li, S.si - 1); } });
+  $("btn-next").addEventListener("click", function () { var L = LESSONS[S.li]; if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } else { finish(); } });
+  $("btn-print").addEventListener("click", function () { window.print(); });
+  window.addEventListener("beforeprint", function () { homeWraps(); });
+  window.addEventListener("afterprint", function () { render(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "INPUT") { return; }
+    if (e.key === "ArrowLeft" && S.si > 0) { go(S.li, S.si - 1); }
+    if (e.key === "ArrowRight") { var L = LESSONS[S.li]; if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } }
+  });
+  COURSE.forEach(function (_, ci) { S.open[ci] = true; });
+  go(0, 0);
+})();
+</script>
+</body>
+</html>

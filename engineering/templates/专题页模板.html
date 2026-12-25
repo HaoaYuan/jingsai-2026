@@ -8,10 +8,10 @@
 <title>I0 专题标题 · 专题页模板</title>
 <!--
   专题页空白模板 v3（一屏一课 + 等距 3D 交互演示）
-  适用：out/数学原理/专题/<编号>_<主题>.html
+  适用：out/math-principles/topics/<编号>_<主题>.html
   工作流：engineering/workflows/做专题页.md
   规范与接口速查：engineering/templates/专题页规范.md
-  用法：复制本文件到 out/数学原理/专题/<编号>_<主题>.html，仅修改标有「替换区 0--4」的片段，
+  用法：复制本文件到 out/math-principles/topics/<编号>_<主题>.html，仅修改标有「替换区 0--4」的片段，
         不要改动「骨架禁改区」的样式、应用壳、导出/打印逻辑与等距 3D 基元。
 -->
 <style>
@@ -333,7 +333,7 @@ details .body{padding:0 0 8px;color:var(--text);}
 <!-- ===== 骨架禁改区：应用壳 HTML（请勿修改 id 与结构）===== -->
 <div class="app">
 <header class="topbar">
-  <a class="logo" href="#top"><span class="ico">∑</span><b>内功</b><i>实验室</i></a>
+  <a class="logo" href="#top"><span class="ico">∑</span><b>foundation</b><i>实验室</i></a>
   <nav class="tabs">
     <button type="button" class="tab on" data-tab="learn">学习</button>
     <button type="button" class="tab" data-tab="practice">练习</button>
@@ -375,20 +375,20 @@ details .body{padding:0 0 8px;color:var(--text);}
           <div class="nav-btns"><button type="button" class="prev" id="btn-prev">← 上一步</button><button type="button" class="next" id="btn-next"></button></div>
         </div>
         <div class="card" id="card-code">
-          <div class="card-h" id="code-h">伪代码</div>
+          <div class="card-h" id="code-h">伪code</div>
           <div class="code-tabs" id="code-tabs"></div>
           <pre class="code" id="code"></pre>
           <div class="keyline" id="keyline" hidden></div>
         </div>
         <div class="card">
-          <div class="card-h" id="data-h">数据</div>
+          <div class="card-h" id="data-h">data-cn</div>
           <div class="stats" id="stats"></div>
           <div class="route" id="route"></div>
         </div>
       </aside>
     </div>
     <div class="timeline" id="tl">
-      <div class="tl-head"><span>本课内容</span><span><kbd>←</kbd><kbd>→</kbd> 切换步骤　<span id="tl-pos"></span></span></div>
+      <div class="tl-head"><span>本课content</span><span><kbd>←</kbd><kbd>→</kbd> 切换步骤　<span id="tl-pos"></span></span></div>
       <div class="tl-dots" id="tl-dots"></div>
     </div>
     <div class="panel" id="panel" hidden></div>
@@ -438,7 +438,7 @@ details .body{padding:0 0 8px;color:var(--text);}
 
 <script>
 /* ===== 替换区 2：页面元数据、题目清单与存档键（每个新专题必须修改！）===== */
-var PAGE = { id: "I0", title: "专题标题", project: "数学原理", planDate: "", durationMin: 90, kind: "专题" };
+var PAGE = { id: "I0", title: "专题标题", project: "math-principles", planDate: "", durationMin: 90, kind: "topics" };
 var QUESTIONS = [
   { id: "q1", type: "fill", maxScore: 10 },
   { id: "q2", type: "code", maxScore: 20 }
@@ -601,7 +601,7 @@ function renderParams(L) {
 }
 function renderCode(L, st) {
   var tabs = $("code-tabs"); tabs.innerHTML = "";
-  [["ps", "伪代码"], ["py", "Python"], ["cpp", "C++"]].forEach(function (t) {
+  [["ps", "伪code"], ["py", "Python"], ["cpp", "C++"]].forEach(function (t) {
     if (!L.codes[t[0]]) { return; }
     var b = document.createElement("button"); b.type = "button"; b.className = "code-tab" + (S.codeTab === t[0] ? " on" : ""); b.textContent = t[1];
     b.addEventListener("click", function () { S.codeTab = t[0]; renderCode(L, st); });
@@ -625,7 +625,7 @@ function renderRail(L, st) {
   $("btn-next").textContent = last ? "完成本课 ✓" : "下一步：" + L.steps[S.si + 1].t;
   if (L.codes) {
     $("card-code").hidden = false;
-    $("code-h").firstChild.nodeValue = "伪代码";
+    $("code-h").firstChild.nodeValue = "伪code";
     $("code-tabs").hidden = false; $("code").hidden = false; $("keyline").hidden = true;
     renderCode(L, st);
   } else {
@@ -639,7 +639,7 @@ function renderRail(L, st) {
   }
   var stats = $("stats"), route = $("route");
   if (st.stats) {
-    $("data-h").firstChild.nodeValue = "数据";
+    $("data-h").firstChild.nodeValue = "data-cn";
     stats.hidden = false; route.hidden = true;
     stats.innerHTML = Object.keys(st.stats).map(function (k) { return '<div class="stat"><small>' + k + "</small><b>" + st.stats[k] + "</b></div>"; }).join("");
   } else {

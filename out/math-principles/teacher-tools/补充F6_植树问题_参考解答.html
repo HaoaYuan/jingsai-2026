@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
+<!-- ===== 替换区 0：标题（改成：<编号> <主题> · 教师讲义）===== -->
+<title>F6 植树问题（L1 启蒙） · 教师讲义（请勿发给学生）</title>
+<!--
+  教师讲义 / 参考解答模板 v3（一屏一课，与学生单 100% 同视觉骨架）
+  适用：out/<项目>/teacher-tools/<名称>_参考解答.html
+  用法：复制本文件，仅修改「替换区 0--3」（标题、顶栏学生页链接、#src 讲义内容、COURSE 与 KEY），
+        不要改动「骨架禁改区」的应用壳、CSS 与打印归位逻辑。
+-->
+<style>
+/* ===== 骨架禁改区：统一一屏一课视觉壳（教师版适配）===== */
+:root{--bg:#f4f5f7;--panel:#ffffff;--panel2:#f6f7f9;--line:#e4e8ee;--ink:#1f2733;--text:#3e4857;--mut:#66707f;--acc:#ea580c;--acc2:#f97316;--acc-ink:#c2410c;--accsoft:#fff3ea;--ok:#16a34a;--red:#b91c1c;--redsoft:#fef2f2;--blue:#1d4ed8;--bluesoft:#eff6ff;--code-bg:#1f2630;--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04);}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.8;}
+a{color:var(--acc-ink);text-decoration:none;}
+a:hover{text-decoration:underline;}
+::selection{background:#fed7aa;color:#7c2d12;}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px;}
+[hidden]{display:none!important;}
+
+.sec:before{content:"";width:22px;height:3px;background:linear-gradient(90deg,#f97316,#ea580c);border-radius:2px;display:inline-block;align-self:center;flex:none;}
+.sec .pts{font-size:12.5px;color:var(--mut);font-weight:400;}
+h3{font-size:16px;font-weight:700;color:var(--ink);margin:14px 0 8px;}
+p{margin:8px 0;}
+ul,ol{margin:6px 0;padding-left:1.5em;}
+li{margin:4px 0;}
+code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.88em;background:var(--panel2);padding:1px 6px;border-radius:5px;color:var(--ink);}
+pre.code{margin:10px 0;padding:14px 16px;border-radius:12px;background:var(--code-bg);color:#e2e8f0;font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:13px;line-height:1.68;overflow-x:auto;tab-size:4;}
+.impl{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.impl h4{font-size:12px;letter-spacing:2px;color:var(--acc-ink);font-weight:800;margin:0 0 6px;}
+table{border-collapse:collapse;width:100%;margin:8px 0;}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top;}
+th{background:var(--panel2);color:var(--ink);font-weight:700;white-space:nowrap;}
+td.q{text-align:center;font-weight:700;color:var(--acc-ink);white-space:nowrap;}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 22px;margin:10px 0;box-shadow:var(--shadow);}
+.sol{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px 24px;margin:10px 0;box-shadow:var(--shadow);}
+.sol h3{margin:0 0 10px;font-size:18px;line-height:1.5;}
+.sol .no{display:inline-flex;min-width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;margin-right:10px;vertical-align:middle;}
+.sol .tag{display:inline-block;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--panel2);font-weight:600;margin-left:8px;vertical-align:middle;}
+.ans{background:var(--accsoft);border:1px solid #fed7aa;border-left:4px solid var(--acc);border-radius:10px;padding:12px 16px;margin:10px 0;color:var(--ink);}
+.ans b{color:var(--red);}
+.note-line{margin:10px 0 0;font-size:.82em;line-height:1.75;color:var(--text);}
+.lbl{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--panel2);color:var(--text);border:1px solid var(--line);}
+.lbl.r{background:var(--redsoft);color:var(--red);border-color:#fecaca;}
+.lbl.b{background:var(--bluesoft);color:var(--blue);border-color:#bfdbfe;}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0;}
+.links a{display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px;font-size:13.5px;line-height:1.6;color:var(--text);}
+.links a:hover{border-color:var(--acc);text-decoration:none;}
+.links a b{display:block;color:var(--ink);}
+.links a small{color:var(--mut);}
+.foot{border-top:1px solid var(--line);margin-top:24px;padding-top:10px;text-align:center;font-size:12.5px;color:var(--mut);}
+
+/* ===== 应用壳（与学生单同源）===== */
+.app{display:flex;flex-direction:column;height:100vh;min-height:660px;}
+.topbar{flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;height:60px;background:var(--panel);border-bottom:1px solid var(--line);}
+.logo{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:800;color:var(--ink);text-decoration:none;flex:none;}
+.logo:hover{text-decoration:none;}
+.logo .ico{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;}
+.logo i{font-style:normal;color:var(--red);}
+.t-badge{background:var(--redsoft);color:var(--red);border:1px solid #fecaca;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;flex:none;}
+.tabs{display:flex;gap:4px;margin-left:4px;flex:none;}
+.tab{border:0;background:none;font:inherit;font-size:14px;color:var(--text);padding:7px 14px;border-radius:10px;cursor:pointer;}
+.tab:hover{background:var(--panel2);}
+.tab.on{background:var(--ink);color:#fff;font-weight:700;}
+.sp{flex:1 1 auto;}
+.search{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;width:200px;flex:none;}
+.search span{color:var(--mut);font-size:13px;}
+.search input{border:0;background:none;font:inherit;font-size:13px;color:var(--ink);width:100%;outline:0;}
+.tb-btn{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;flex:none;text-decoration:none;}
+.tb-btn:hover{border-color:var(--acc);color:var(--acc-ink);text-decoration:none;}
+.tb-btn.pri{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;font-weight:700;}
+.tb-btn.pri:hover{filter:brightness(1.06);color:#fff;}
+
+.app-body{flex:1 1 auto;display:grid;grid-template-columns:268px minmax(0,1fr);min-height:0;}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;}
+.side-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-size:12.5px;color:var(--mut);font-weight:700;}
+.tree{flex:1 1 auto;overflow:auto;padding:0 8px 10px;}
+.ch{margin-bottom:2px;}
+.ch-h{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);padding:8px;border-radius:9px;cursor:pointer;text-align:left;}
+.ch-h:hover{background:var(--panel2);}
+.ch-h .caret{width:12px;flex:none;color:var(--mut);transition:transform .15s;}
+.ch.open .ch-h .caret{transform:rotate(90deg);}
+.ch-h .cnt{margin-left:auto;font-size:12px;font-weight:400;color:var(--mut);}
+.ch-l{display:none;padding:2px 0 6px 14px;}
+.ch.open .ch-l{display:block;}
+.ls{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;color:var(--text);padding:7px 10px;border-radius:9px;cursor:pointer;text-align:left;}
+.ls:hover{background:var(--panel2);}
+.ls.on{background:var(--accsoft);color:var(--acc-ink);font-weight:700;}
+.ls .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #c9d1db;flex:none;}
+.ls.done .dot{border-color:var(--ok);background:var(--ok);}
+.ls .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.side-foot{flex:none;border-top:1px solid var(--line);padding:12px 16px;}
+.side-foot .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:6px;}
+.pbar{height:6px;background:var(--panel2);border-radius:999px;overflow:hidden;}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:999px;transition:width .3s;}
+
+.main{min-width:0;display:flex;flex-direction:column;padding:16px 22px 14px;gap:12px;min-height:0;overflow:hidden;}
+.title-row{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;}
+.title-row h1{margin:0;font-size:28px;line-height:1.25;font-weight:800;}
+.title-row .sub{margin:4px 0 0;font-size:13px;color:var(--mut);}
+.badge{display:flex;align-items:center;gap:10px;flex:none;}
+.badge .chip{background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:7px;padding:3px 10px;}
+.badge .pos{font-size:12.5px;color:var(--mut);}
+
+.stage-grid{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:12px;min-height:0;}
+.canvas{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:auto;padding:52px 20px 24px;display:flex;flex-direction:column;align-items:center;min-height:0;}
+.grid-bg{position:absolute;inset:0;background-image:radial-gradient(#dfe4ec 1px,transparent 1.2px);background-size:20px 20px;opacity:.8;pointer-events:none;}
+.cv-step{position:absolute;top:14px;left:16px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px;letter-spacing:1px;z-index:2;}
+.viz{position:relative;z-index:1;width:100%;margin:auto 0;display:flex;flex-direction:column;align-items:center;}
+.stepwrap{width:100%;max-width:1120px;font-size:20px;line-height:1.9;}
+.stepwrap table{font-size:.82em;}
+.stepwrap pre.code{font-size:.68em;}
+.stepwrap code{font-size:.85em;}
+.stepwrap .sol h3{font-size:1.05em;}
+
+.rail{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);}
+.card-h{display:flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:2px;color:var(--mut);font-weight:800;margin-bottom:8px;}
+.card-h::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc);flex:none;}
+.card-h.red::before{background:var(--red);}
+.card-h .tag{margin-left:auto;letter-spacing:0;font-size:11.5px;color:var(--red);border:1px solid #fecaca;background:var(--redsoft);border-radius:999px;padding:1px 9px;}
+.step-meta{font-size:12px;color:var(--mut);margin-bottom:4px;}
+.step-title{font-size:17px;font-weight:800;line-height:1.45;margin-bottom:6px;}
+.step-why{font-size:13.5px;color:var(--text);line-height:1.8;}
+.nav-btns{display:flex;gap:8px;margin-top:12px;}
+.nav-btns .prev{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer;flex:none;}
+.nav-btns .prev:hover{border-color:var(--acc);color:var(--acc-ink);}
+.nav-btns .next{flex:1 1 auto;background:linear-gradient(135deg,var(--acc2),var(--acc));border:0;color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nav-btns .next:hover{filter:brightness(1.06);}
+.nav-btns button:disabled{opacity:.45;cursor:not-allowed;}
+.rubric-box{font-size:13.5px;line-height:1.8;color:var(--text);}
+.rubric-box p{margin:6px 0;}
+.route{display:flex;flex-direction:column;gap:3px;}
+.route button{display:flex;align-items:center;gap:8px;border:0;background:none;font:inherit;font-size:13px;color:var(--text);padding:4px 6px;border-radius:7px;cursor:pointer;text-align:left;}
+.route button:hover{background:var(--panel2);}
+.route button.on{color:var(--acc-ink);font-weight:700;}
+.route .n{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--mut);}
+.route button.on .n{background:var(--acc);border-color:var(--acc);color:#fff;}
+
+.timeline{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 18px 12px;}
+.tl-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:8px;}
+.tl-head kbd{font:inherit;border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--panel2);margin:0 2px;}
+.tl-dots{display:flex;justify-content:center;}
+.tl-col{flex:0 1 118px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;border:0;background:none;padding:0;font-family:inherit;cursor:pointer;}
+.tl-col::before{content:"";position:absolute;top:12px;left:calc(-50% + 14px);right:calc(50% + 14px);height:2px;background:var(--line);}
+.tl-col:first-child::before{display:none;}
+.tl-col.done::before{background:#f9b28a;}
+.tl-dot{width:24px;height:24px;border-radius:50%;background:var(--panel);border:2px solid var(--line);color:var(--mut);font-family:Consolas,monospace;font-size:12px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+.tl-col.done .tl-dot{border-color:#f97316;color:var(--acc-ink);}
+.tl-col:hover .tl-dot{border-color:var(--acc);}
+.tl-col.on .tl-dot{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:var(--acc);color:#fff;font-weight:700;box-shadow:0 0 0 4px #ffe3d1;}
+.tl-st{font-size:11.5px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;}
+.tl-col.on .tl-st{color:var(--ink);font-weight:700;}
+.tl-col.done .tl-st{color:var(--acc-ink);}
+
+@media (max-width:1180px){.stage-grid{grid-template-columns:1fr;} .rail{flex-direction:row;} .rail .card{flex:1 1 0;min-width:0;} .search{width:140px;}}
+@media (max-width:900px){.app{height:auto;min-height:0;} .app-body{grid-template-columns:1fr;} .side{border-right:0;border-bottom:1px solid var(--line);} .main{overflow:visible;} .canvas{min-height:420px;} .tl-st{display:none;} .rail{flex-direction:column;} .tabs,.t-badge{display:none;} .impl{grid-template-columns:1fr;}}
+@media print{.app{display:none!important;} #src{display:block!important;} #src .content{display:block;max-width:none;padding:0;} body{background:#fff;color:#111;font-size:12.5px;line-height:1.65;} .sol,.box{box-shadow:none;break-inside:avoid;border-color:#bbb;padding:10px 14px;} .ans{background:#f7f4ea;border-color:#bbb;} pre.code{background:#fbfaf5;color:#111;border:1px solid #bbb;font-size:11.5px;} .links{display:none!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <a class="logo" href="#top"><span class="ico">师</span><b>foundation</b><i>教师讲义</i></a>
+  <span class="t-badge">教师用 · 请勿发给学生</span>
+  <nav class="tabs">
+    <button type="button" class="tab on" data-jump="t1">说明与速查</button>
+    <button type="button" class="tab" data-jump="t2">逐题解答</button>
+    <button type="button" class="tab" data-jump="t3">板书讲评</button>
+  </nav>
+  <span class="sp"></span>
+  <label class="search"><span>⌕</span><input id="q" type="search" placeholder="搜索题号、评分点…" autocomplete="off"></label>
+  <!-- ===== 替换区 1：配套学生页与目录链接（复制到 out/<项目>/teacher-tools/ 三级目录时，教师目录须改为 ../../../teacher-practice.html）===== -->
+  <a class="tb-btn" href="../../../teacher-practice.html">教师目录</a>
+  <a class="tb-btn" id="btn-student" href="../topics/F6_植树问题.html">打开学生页</a>
+  <button type="button" class="tb-btn pri" id="btn-print">打印整份讲义</button>
+</header>
+<div class="app-body">
+  <aside class="side">
+    <div class="side-head"><span>讲义目录</span><span id="lesson-total"></span></div>
+    <nav class="tree" id="tree"></nav>
+    <div class="side-foot"><div class="row"><span>已讲</span><span id="prog-num"></span></div><div class="pbar"><i id="prog-bar"></i></div></div>
+  </aside>
+  <main class="main" id="top">
+    <div class="title-row" id="title-row">
+      <div><h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
+      <div class="badge"><span class="chip" id="ch-chip"></span><span class="pos" id="ch-pos"></span></div>
+    </div>
+    <div class="stage-grid" id="stage">
+      <section class="canvas">
+        <span class="cv-step" id="cv-step"></span>
+        <div class="grid-bg"></div>
+        <div class="viz" id="viz"></div>
+      </section>
+      <aside class="rail">
+        <div class="card">
+          <div class="card-h">讲评步进<span class="tag">教师用</span></div>
+          <div class="step-meta" id="step-meta"></div>
+          <div class="step-title" id="step-title"></div>
+          <div class="step-why" id="step-why"></div>
+          <div class="nav-btns"><button type="button" class="prev" id="btn-prev">← 上一步</button><button type="button" class="next" id="btn-next"></button></div>
+        </div>
+        <div class="card" id="card-rubric" hidden>
+          <div class="card-h red">评分点与易错</div>
+          <div class="rubric-box" id="rubric-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-h">本节路线</div>
+          <div class="route" id="route"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="timeline" id="tl">
+      <div class="tl-head"><span>本节content</span><span><kbd>←</kbd><kbd>→</kbd> 切换步骤　<span id="tl-pos"></span></span></div>
+      <div class="tl-dots" id="tl-dots"></div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- ===== 替换区 2：讲义全文（保留在 #src 供一屏一题展示与整份打印）===== -->
+<div id="src" hidden><div class="content">
+
+<h2 class="sec" id="t1">一、使用说明与答案速查 <span class="pts">L1 启蒙定位、4 个 3D 演示节奏、计分口径与速查表</span></h2>
+
+<div class="box" data-step="使用说明" data-why="上课前 2 分钟快速核对本课在 L1 启蒙线中的定位与 4 个 3D 演示投影节奏。">
+  <ul>
+    <li><strong>定位</strong>：《内功内容全景图》第 1 年上同步专题（<strong>L1 启蒙</strong>，紧接 F5 和差倍与年龄），为后续编程循环边界（差一错误）打直觉底座。</li>
+    <li><strong>4 个 3D 演示投影节奏</strong>：直线植树三态打包（先看两端都种的橙色多出 +1 棵，再切换 mode=2/3）→ 环形花园配对（点「▶ 播放」看首尾闭环）→ 锯木头与敲钟间隔（切到最后 1 刀看最后两段同时分开）→ 正方形花坛（先看红色重复角，再看四色分组）。</li>
+    <li><strong>计分与回收</strong>：共 5 题 65 分，全部人工批改（1–3 题各 10 分、第 4 题证明 15 分、第 5 题双语编程 20 分）。学生导出 <code>作答_F6_姓名.json</code> 后由学情分析器录分。</li>
+  </ul>
+</div>
+
+<div class="box" data-step="答案速查" data-why="报答案与批改核对一屏看全。">
+  <table>
+    <tr><th>题号</th><th>题型与分值</th><th>核心结论</th></tr>
+    <tr><td class="q">1</td><td>变式 · 直线双侧（10 分）</td><td>一侧 60÷6+1 = 11 棵，两侧 <b>22</b> 棵</td></tr>
+    <tr><td class="q">2</td><td>变式 · 敲钟间隔（10 分）</td><td>敲 4 下 3 个间隔 → 3 秒/间隔；敲 12 下 11 个间隔 → <b>33</b> 秒</td></tr>
+    <tr><td class="q">3</td><td>迁移 · 找错（10 分）</td><td>4 个角各算重 1 次；方法一 8×4−4 = <b>28</b>，方法二 (8−1)×4 = <b>28</b></td></tr>
+    <tr><td class="q">4</td><td>迁移 · 证明（15 分）</td><td>「1 棵树 + 右边 1 段路」打包配对，分别说明多 1 棵、少 1 棵与闭环无剩</td></tr>
+    <tr><td class="q">5</td><td>迁移 · 编程（20 分）</td><td>先算 <code>seg = L // d</code>，4 分支 O(1) 输出（<code>mode=3</code> 护底 0），4 组全过</td></tr>
+  </table>
+</div>
+
+<h2 class="sec" id="t2">二、逐题参考解答（5 题 · 65 分） <span class="pts">课堂投影一屏一题，右栏自动提取评分点与常见错误</span></h2>
+
+<div class="sol" data-step="第 1 题 · 道路两侧栽桂花" data-why="重点检查学生有没有圈出「道路两侧」两个字！">
+  <h3><span class="no">1</span>道路两侧栽桂花树 <span class="tag">变式 · 10 分</span></h3>
+  <div class="ans"><b>一共需要 22 棵桂花树。</b><br>一侧段数 = <code>60 ÷ 6 = 10</code>（段）；因为两端都栽，一侧棵数 = <code>10 + 1 = 11</code>（棵）；道路<strong>两侧</strong>都栽，共 <code>11 × 2 = 22</code>（棵）。</div>
+  <p class="note-line"><span class="lbl">评分</span>算对一侧 11 棵得 6 分；正确乘以 2 得 22 棵得 4 分。</p>
+  <p class="note-line"><span class="lbl r">常见错误</span>① 漏看「两侧」只答 11 棵；② 忘加 1 算成 10 × 2 = 20 棵。</p>
+</div>
+
+<div class="sol" data-step="第 2 题 · 教学楼电子钟" data-why="用拍手演示「拍 4 下停顿 3 次」，让全班当堂体会间隔数 = 次数 − 1。">
+  <h3><span class="no">2</span>教学楼电子钟报时 <span class="tag">变式 · 10 分</span></h3>
+  <div class="ans"><b>中午 12 点敲 12 下需要 33 秒。</b><br>敲 4 下中间有 <code>4 − 1 = 3</code> 个间隔，每个间隔用时 <code>9 ÷ 3 = 3</code>（秒）；敲 12 下中间有 <code>12 − 1 = 11</code> 个间隔，总用时 <code>11 × 3 = 33</code>（秒）。</div>
+  <p class="note-line"><span class="lbl">评分</span>求出 1 个间隔 3 秒得 5 分；求出 11 个间隔并得 33 秒得 5 分。</p>
+  <p class="note-line"><span class="lbl r">常见错误</span>直接按比例算 9 × (12 ÷ 4) = 27 秒，忘了第 1 下是 0 秒瞬间响起！</p>
+</div>
+
+<div class="sol" data-step="第 3 题 · 花坛摆花找错" data-why="投影 3D 正方形花坛第 2 步与第 3 步，让全班直观对照两种减重/分组思路。">
+  <h3><span class="no">3</span>正方形花坛摆月季 <span class="tag">迁移 · 找错 · 10 分</span></h3>
+  <div class="ans"><b>正确答案为 28 盆。</b><br><strong>错因</strong>：正方形 4 个角落的花盆同时属于相邻两条边，<code>8 × 4</code> 把这 4 个角盆各算了 2 遍，多算了 4 盆。<br><strong>方法一（去重）</strong>：<code>8 × 4 − 4 = 28</code>（盆）；<strong>方法二（分组）</strong>：每边只管一头共 <code>8 − 1 = 7</code> 盆，4 条边共 <code>7 × 4 = 28</code>（盆）。</div>
+  <p class="note-line"><span class="lbl">评分</span>指出 4 个角重复计数得 4 分；写出两种正确方法各得 3 分。</p>
+  <p class="note-line"><span class="lbl b">讲评要点</span>顺手追问：如果每边摆 1 盆（退化情况），公式还适用吗？（注意 k ≥ 2 的前提！）</p>
+</div>
+
+<div class="sol" data-step="第 4 题 · 一一对应证明" data-why="L1 阶段的证明不求晦涩符号，重在用「树配路」把配对逻辑讲得滴水不漏。">
+  <h3><span class="no">4</span>用打包配对法证明三条公式 <span class="tag">迁移 · 证明 · 15 分</span></h3>
+  <div class="ans">把「1 棵树 + 它右边紧挨的 1 段路」绑成一个包：<br><b>① 两端都种</b>：每段路都能唯一配到它左端的 1 棵树，全部段配完后，最右端点还多出 1 棵没有右边路可配的树，故 <code>棵数 = 段数 + 1</code>。<br><b>② 两端不种</b>：从第 1 段路右端开始种树，每棵树配它左边的 1 段路，全部树配完后，最右边还剩 1 段路没有右端树可配，故 <code>棵数 = 段数 − 1</code>。<br><b>③ 封闭环形</b>：首尾相连没有端点，沿顺时针每棵树都唯一配它后面紧跟的 1 段路，一圈正好闭合，不剩树也不剩路，故 <code>棵数 = 段数</code>。</div>
+  <p class="note-line"><span class="lbl">评分</span>每条各 5 分：说清配对方式（2 分）+ 说清末端多出/缺少/闭合原因（3 分）。</p>
+  <p class="note-line"><span class="lbl r">常见错误</span>只举「20 米每 5 米」一个特例代替一般证明，应提醒举例子不能证明所有段数都成立。</p>
+</div>
+
+<div class="sol" data-step="第 5 题 · 植树计算器编程" data-why="双语参考程序均经 Python 3 与 g++ -std=c++11 实编译实跑 4 组测试逐字一致。">
+  <h3><span class="no">5</span>四模式植树计算器（Python + C++） <span class="tag">迁移 · 编程 · 20 分</span></h3>
+  <div class="ans"><b>核心思路</b>：先整除求段数 <code>seg = L // d</code>，再按 <code>mode = 1 / 2 / 3 / 4</code> 分支计算，其中 <code>mode = 3</code> 用 <code>max(0, seg - 1)</code> 防止负数。</div>
+  <div class="impl">
+    <div><h4>Python 参考程序</h4><pre class="code">L, d, mode = map(int, input().split())
+seg = L // d
+if mode == 1:
+    print(seg + 1)
+elif mode == 2:
+    print(seg)
+elif mode == 3:
+    print(max(0, seg - 1))
+else:
+    print((seg + 1) * 2)</pre></div>
+    <div><h4>C++ 参考程序</h4><pre class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    long long L, d, mode;
+    if (!(cin &gt;&gt; L &gt;&gt; d &gt;&gt; mode)) return 0;
+    long long seg = L / d;
+    if (mode == 1) cout &lt;&lt; seg + 1 &lt;&lt; "\n";
+    else if (mode == 2) cout &lt;&lt; seg &lt;&lt; "\n";
+    else if (mode == 3) cout &lt;&lt; (seg &gt; 0 ? seg - 1 : 0) &lt;&lt; "\n";
+    else cout &lt;&lt; (seg + 1) * 2 &lt;&lt; "\n";
+    return 0;
+}</pre></div>
+  </div>
+  <p class="note-line"><span class="lbl">评分</span>Python 与 C++ 各 10 分：正确整除求 seg 得 3 分；4 种分支正确得 5 分；处理 mode=3 护底与 long long 防溢出得 2 分。</p>
+  <p class="note-line"><span class="lbl r">常见错误</span>① Python 用 <code>L / d</code> 输出 <code>11.0</code>；② mode=4 误写成 <code>seg * 2 + 1</code>（漏括号）。</p>
+</div>
+
+<h2 class="sec" id="t3">三、板书与讲评要点 <span class="pts">5 分钟收口板书与衔接</span></h2>
+
+<div class="box" data-step="收口板书" data-why="下课前让全班举起左手比划 5 指 4 缝，齐声复述三句话。">
+  <ul>
+    <li><strong>一句总口诀</strong>：<strong>先算段数（总长 ÷ 间距），再看两头（双 +1、单/环不变、无 −1），两侧别忘 ×2！</strong></li>
+    <li><strong>变形翻译卡</strong>：锯木头（刀 = 段 − 1）· 敲钟（间隔 = 响 − 1）· 爬楼（层 = 目标 − 起点）· 方阵外圈 <code>4(k − 1)</code>。</li>
+    <li><strong>编程延伸</strong>：闭区间 <code>[L, R]</code> 的元素个数 = <code>R − L + 1</code>，以后写循环边界零差一错误。</li>
+    <li><strong>下节预告</strong>：第 1 年上 L1 启蒙下一个可选专题是 <strong>F2 几何计数</strong> 或 <strong>C1 小数与分数四则</strong>。</li>
+  </ul>
+</div>
+
+<p class="foot">内功 · 数学原理 · F6 植树问题（L1 启蒙）· 教师参考解答（请勿发给学生）</p>
+</div></div>
+
+<script>
+/* ===== 替换区 3：讲义目录与本机标记键 ===== */
+var KEY = "teacher_F6_done";
+var COURSE = [
+  { name: "课前准备", lessons: [ { id: "t1", t: "说明与速查" } ] },
+  { name: "逐题讲评", lessons: [ { id: "t2", t: "逐题参考解答（5 题）" } ] },
+  { name: "收口板书", lessons: [ { id: "t3", t: "板书与讲评要点" } ] }
+];
+
+/* ===== 骨架禁改区：教师讲义一屏一课引擎（请勿修改）===== */
+var LESSONS = [], S = { li: 0, si: 0, q: "", open: {}, done: {} };
+function $(id) { return document.getElementById(id); }
+function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function byId(id) { var r = null; LESSONS.forEach(function (L) { if (L.id === id) { r = L; } }); return r; }
+function sectionNodes(id) {
+  var kids = Array.prototype.slice.call(document.querySelectorAll("#src .content > *")), out = [], on = false;
+  kids.forEach(function (k) {
+    if (k.tagName === "H2" && k.className.indexOf("sec") >= 0) { on = (k.id === id); return; }
+    if (on) { out.push(k); }
+  });
+  return out;
+}
+function proseSteps(id) {
+  var steps = [], cur = null;
+  sectionNodes(id).forEach(function (n) {
+    if (n.hasAttribute("data-step")) {
+      cur = { t: n.getAttribute("data-step"), why: n.getAttribute("data-why") || "", wrap: document.createElement("div") };
+      cur.wrap.className = "stepwrap";
+      cur.mark = document.createComment("step");
+      n.parentNode.insertBefore(cur.mark, n);
+      n.parentNode.insertBefore(cur.wrap, cur.mark);
+      cur.wrap.__mark = cur.mark;
+      steps.push(cur);
+    }
+    if (cur) { cur.wrap.appendChild(n); }
+  });
+  return steps;
+}
+function flat() {
+  var idx = 0;
+  COURSE.forEach(function (ch, ci) {
+    ch.lessons.forEach(function (l) {
+      var L = { id: l.id, t: l.t, ch: ci, chName: ch.name, idx: idx++, steps: proseSteps(l.id) };
+      var h2 = document.querySelector('#src .content h2.sec[id="' + l.id + '"] .pts');
+      L.sub = h2 ? h2.textContent : "";
+      LESSONS.push(L);
+    });
+  });
+  $("lesson-total").textContent = LESSONS.length + " 节";
+}
+function homeWraps() {
+  var viz = $("viz");
+  Array.prototype.forEach.call(viz.querySelectorAll(".stepwrap"), function (w) {
+    if (w.__mark && w.__mark.parentNode) { w.__mark.parentNode.insertBefore(w, w.__mark); } else { $("src").appendChild(w); }
+  });
+}
+function render() {
+  var L = LESSONS[S.li], st = L.steps[S.si];
+  if (!st) { return; }
+  $("ttl").textContent = L.t;
+  $("sub").textContent = L.sub || "";
+  $("ch-chip").textContent = pad2(L.ch + 1) + " " + L.chName;
+  $("ch-pos").textContent = "第 " + (L.idx + 1) + " 节，共 " + LESSONS.length + " 节";
+  homeWraps();
+  var viz = $("viz"); viz.innerHTML = "";
+  if (viz.parentNode) { viz.parentNode.scrollTop = 0; }
+  viz.appendChild(st.wrap);
+  $("cv-step").textContent = "第 " + (S.si + 1) + " 步";
+
+  $("step-meta").textContent = "步骤 " + (S.si + 1) + " / " + L.steps.length;
+  $("step-title").innerHTML = st.t;
+  $("step-why").innerHTML = st.why || "";
+  $("btn-prev").disabled = S.si === 0;
+  var last = S.si >= L.steps.length - 1;
+  $("btn-next").textContent = last ? "标记已讲 ✓" : "下一项：" + L.steps[S.si + 1].t;
+
+  // 自动提取当前步里的评分点 / 常见错误 / 讲评要点到右栏醒目卡片
+  var notes = st.wrap.querySelectorAll(".note-line");
+  if (notes.length) {
+    $("card-rubric").hidden = false;
+    var rhtml = "";
+    Array.prototype.forEach.call(notes, function (n) { rhtml += "<p>" + n.innerHTML + "</p>"; });
+    $("rubric-box").innerHTML = rhtml;
+  } else {
+    $("card-rubric").hidden = true;
+  }
+
+  var route = $("route"); route.innerHTML = "";
+  L.steps.forEach(function (x, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = i === S.si ? "on" : "";
+    b.innerHTML = '<span class="n">' + (i + 1) + "</span><span>" + esc(x.t) + "</span>";
+    b.addEventListener("click", function () { go(L.idx, i); });
+    route.appendChild(b);
+  });
+
+  $("tl-pos").textContent = "第 " + (S.si + 1) + " 步，共 " + L.steps.length + " 步";
+  var tbox = $("tl-dots"); tbox.innerHTML = "";
+  L.steps.forEach(function (x, i) {
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "tl-col" + (i === S.si ? " on" : "") + (i < S.si ? " done" : "");
+    b.innerHTML = '<span class="tl-dot">' + (i + 1) + '</span><span class="tl-st">' + esc(x.t) + "</span>";
+    b.title = x.t;
+    b.addEventListener("click", function () { go(L.idx, i); });
+    tbox.appendChild(b);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab[data-jump]"), function (tb) {
+    tb.classList.toggle("on", tb.getAttribute("data-jump") === L.id);
+  });
+  renderTree(); renderProgress();
+}
+function go(li, si) { S.li = li; S.si = si; S.open[LESSONS[li].ch] = true; render(); }
+function finish() {
+  var L = LESSONS[S.li]; S.done[L.id] = true; save();
+  if (S.li < LESSONS.length - 1) { go(S.li + 1, 0); } else { render(); }
+}
+function match(L) {
+  if (!S.q) { return true; }
+  var q = S.q.toLowerCase();
+  if (L.t.toLowerCase().indexOf(q) >= 0) { return true; }
+  return L.steps.some(function (x) { return String(x.t).toLowerCase().indexOf(q) >= 0; });
+}
+function renderTree() {
+  var box = $("tree"); box.innerHTML = "";
+  COURSE.forEach(function (ch, ci) {
+    var ls = ch.lessons.filter(function (l) { return match(byId(l.id)); });
+    if (!ls.length) { return; }
+    var open = S.q ? true : !!S.open[ci];
+    var d = document.createElement("div"); d.className = "ch" + (open ? " open" : "");
+    var done = ch.lessons.filter(function (l) { return S.done[l.id]; }).length;
+    var h = document.createElement("button"); h.type = "button"; h.className = "ch-h";
+    h.innerHTML = '<span class="caret">▸</span><span>' + pad2(ci + 1) + ". " + ch.name + '</span><span class="cnt">' + done + "/" + ch.lessons.length + "</span>";
+    h.addEventListener("click", function () { S.open[ci] = !S.open[ci]; renderTree(); });
+    d.appendChild(h);
+    var ul = document.createElement("div"); ul.className = "ch-l";
+    ls.forEach(function (l) {
+      var L = byId(l.id);
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "ls" + (L.idx === S.li ? " on" : "") + (S.done[L.id] ? " done" : "");
+      b.innerHTML = '<span class="dot"></span><span class="nm">' + esc(L.t) + "</span>";
+      b.addEventListener("click", function () { go(L.idx, 0); });
+      ul.appendChild(b);
+    });
+    d.appendChild(ul); box.appendChild(d);
+  });
+}
+function renderProgress() {
+  var total = LESSONS.length, done = LESSONS.filter(function (L) { return S.done[L.id]; }).length;
+  $("prog-num").textContent = done + " / " + total;
+  $("prog-bar").style.width = Math.round(done * 100 / total) + "%";
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S.done)); } catch (e) {} }
+function load() { try { S.done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S.done = {}; } }
+(function () {
+  flat(); load();
+  Array.prototype.forEach.call(document.querySelectorAll(".tab[data-jump]"), function (b) {
+    b.addEventListener("click", function () { var L = byId(b.getAttribute("data-jump")); if (L) { go(L.idx, 0); } });
+  });
+  $("q").addEventListener("input", function () { S.q = this.value.trim(); renderTree(); });
+  $("btn-prev").addEventListener("click", function () { if (S.si > 0) { go(S.li, S.si - 1); } });
+  $("btn-next").addEventListener("click", function () { var L = LESSONS[S.li]; if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } else { finish(); } });
+  $("btn-print").addEventListener("click", function () { window.print(); });
+  window.addEventListener("beforeprint", function () { homeWraps(); });
+  window.addEventListener("afterprint", function () { render(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "INPUT") { return; }
+    if (e.key === "ArrowLeft" && S.si > 0) { go(S.li, S.si - 1); }
+    if (e.key === "ArrowRight") { var L = LESSONS[S.li]; if (S.si < L.steps.length - 1) { go(S.li, S.si + 1); } }
+  });
+  COURSE.forEach(function (_, ci) { S.open[ci] = true; });
+  go(0, 0);
+})();
+</script>
+</body>
+</html>

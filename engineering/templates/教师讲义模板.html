@@ -8,7 +8,7 @@
 <title>I0 专题标题 · 教师讲义（请勿发给学生）</title>
 <!--
   教师讲义 / 参考解答模板 v3（一屏一课，与学生单 100% 同视觉骨架）
-  适用：out/<项目>/教师工具/<名称>_参考解答.html
+  适用：out/<项目>/teacher-tools/<名称>_参考解答.html
   用法：复制本文件，仅修改「替换区 0--3」（标题、顶栏学生页链接、#src 讲义内容、COURSE 与 KEY），
         不要改动「骨架禁改区」的应用壳、CSS 与打印归位逻辑。
 -->
@@ -167,7 +167,7 @@ td.q{text-align:center;font-weight:700;color:var(--acc-ink);white-space:nowrap;}
 <body>
 <div class="app">
 <header class="topbar">
-  <a class="logo" href="#top"><span class="ico">师</span><b>内功</b><i>教师讲义</i></a>
+  <a class="logo" href="#top"><span class="ico">师</span><b>foundation</b><i>教师讲义</i></a>
   <span class="t-badge">教师用 · 请勿发给学生</span>
   <nav class="tabs">
     <button type="button" class="tab on" data-jump="t1">说明与速查</button>
@@ -176,7 +176,7 @@ td.q{text-align:center;font-weight:700;color:var(--acc-ink);white-space:nowrap;}
   </nav>
   <span class="sp"></span>
   <label class="search"><span>⌕</span><input id="q" type="search" placeholder="搜索题号、评分点…" autocomplete="off"></label>
-  <!-- ===== 替换区 1：配套学生页与目录链接（复制到 out/<项目>/教师工具/ 三级目录时，教师目录须改为 ../../../teacher-practice.html）===== -->
+  <!-- ===== 替换区 1：配套学生页与目录链接（复制到 out/<项目>/teacher-tools/ 三级目录时，教师目录须改为 ../../../teacher-practice.html）===== -->
   <a class="tb-btn" href="../../teacher-practice.html">教师目录</a>
   <a class="tb-btn" id="btn-student" href="专题页模板.html">打开学生页</a>
   <button type="button" class="tb-btn pri" id="btn-print">打印整份讲义</button>
@@ -217,7 +217,7 @@ td.q{text-align:center;font-weight:700;color:var(--acc-ink);white-space:nowrap;}
       </aside>
     </div>
     <div class="timeline" id="tl">
-      <div class="tl-head"><span>本节内容</span><span><kbd>←</kbd><kbd>→</kbd> 切换步骤　<span id="tl-pos"></span></span></div>
+      <div class="tl-head"><span>本节content</span><span><kbd>←</kbd><kbd>→</kbd> 切换步骤　<span id="tl-pos"></span></span></div>
       <div class="tl-dots" id="tl-dots"></div>
     </div>
   </main>

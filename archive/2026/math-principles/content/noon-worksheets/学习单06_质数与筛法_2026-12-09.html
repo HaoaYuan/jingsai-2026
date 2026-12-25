@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += " js";</script>
+<title>午间试卷 06 · 质数与筛法 · math-principles</title>
+<style>
+
+:root{--ink:#1b1b1b;--gray:#5a564e;--rule:#8f8a7e;--faint:#cfcab9;--paper:#fffdf8;--bg:#e9e6df;--red:#8a1f1f;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"SimSun","NSimSun","Songti SC","FangSong",serif;font-size:16.5px;line-height:1.9;}
+a{color:#1d4ed8;}
+.sheet{max-width:860px;margin:22px auto 60px;background:var(--paper);border:1px solid #c6c0b2;box-shadow:0 3px 16px rgba(40,35,20,.14);position:relative;padding:22px 42px 46px 108px;}
+.seal{position:absolute;left:40px;top:0;bottom:0;pointer-events:none;}
+.seal:before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px dashed #b5ae9e;}
+.seal .st{position:absolute;left:12px;top:130px;writing-mode:vertical-rl;font-size:12.5px;color:#9a9284;letter-spacing:12px;white-space:nowrap;}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;border-bottom:1px solid var(--faint);padding-bottom:8px;margin-bottom:14px;color:var(--gray);}
+.topbar a{color:#4a463e;text-decoration:none;border-bottom:1px dotted #9a9284;}
+.topbar a:hover{color:var(--red);}
+.topbar button{border:1px solid var(--rule);background:#fff;color:#3a372f;border-radius:2px;padding:2px 10px;font-size:13px;font-family:inherit;cursor:pointer;}
+.topbar button:hover{border-color:var(--red);color:var(--red);}
+.topbar .sp{flex:1 1 auto;}
+.paper-head{text-align:center;border-bottom:3px double var(--ink);padding-bottom:12px;margin-bottom:6px;}
+.paper-head .kick{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:14px;letter-spacing:4px;color:var(--gray);margin:0;}
+.paper-head h1{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:27px;margin:8px 0 4px;letter-spacing:3px;}
+.paper-head .sub{font-size:15px;color:var(--gray);margin:0;}
+.paper-head .who{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;font-size:15.5px;margin:12px 0 2px;}
+.who b{font-weight:400;color:var(--gray);}
+.u{display:inline-block;min-width:120px;border-bottom:1px solid var(--ink);height:1.2em;vertical-align:bottom;}
+table.scores{margin:14px auto 0;border-collapse:collapse;font-size:14px;line-height:1.5;}
+.scores th,.scores td{border:1px solid var(--ink);padding:2px 12px;text-align:center;}
+.scores th{font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+.notice{border:1px solid var(--rule);background:#f7f4ea;padding:8px 14px;font-size:14px;margin:14px 0 0;}
+.notice p{margin:4px 0;}
+.sec{font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:17.5px;margin:28px 0 8px;clear:both;scroll-margin-top:56px;}
+.sec .pts{font-family:"SimSun","NSimSun",serif;font-weight:400;font-size:14px;color:var(--gray);letter-spacing:0;}
+table.mark{float:right;width:106px;margin:2px 0 8px 16px;border-collapse:collapse;font-size:12.5px;line-height:1.4;}
+.mark th,.mark td{border:1px solid var(--rule);text-align:center;height:22px;font-family:"SimSun","NSimSun",serif;}
+.mark th{font-weight:400;width:54px;background:#f3f0e8;}
+p{margin:8px 0;}
+.kai{font-family:"KaiTi","STKaiti","FangSong",serif;}
+.big{font-weight:700;}
+.q{margin:14px 0 4px;}
+.q .no{font-family:"SimHei","Microsoft YaHei",sans-serif;}
+.opts{margin:2px 0 4px;text-indent:1.5em;}
+.blank{display:inline-block;min-width:110px;border-bottom:1px solid var(--ink);height:1.15em;vertical-align:bottom;}
+.blank.w6{min-width:180px;}
+.why{border-bottom:1px solid #55524a;height:27px;margin:2px 2px 9px;}
+.ansbox{border:1px solid var(--rule);background:repeating-linear-gradient(var(--paper) 0 27px,#ddd8ca 27px 28px);min-height:114px;padding:2px 12px;margin:6px 0 10px;}
+.ansbox.sm{min-height:84px;}
+.ansbox.lg{min-height:156px;}
+.tag{display:inline-block;padding:0 7px;border:1px solid var(--rule);border-radius:2px;font-size:12px;color:var(--gray);vertical-align:1px;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+.stars{color:#b45309;font-size:12.5px;letter-spacing:1px;}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:#f1eee4;padding:1px 5px;color:#1f2937;}
+pre.code{margin:8px 0 10px;padding:12px 14px;border:1px solid var(--rule);background:#fbfaf5;color:#1f2937;font-size:13.5px;line-height:1.6;font-family:Consolas,"Courier New",monospace;overflow-x:auto;tab-size:4;}
+table.tests{border-collapse:collapse;width:auto;margin:8px 0;font-size:13.5px;line-height:1.5;}
+.tests th,.tests td{border:1px solid var(--rule);padding:5px 11px;vertical-align:top;text-align:left;}
+.tests th{background:#f3f0e8;font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;white-space:nowrap;}
+pre.io{margin:0;padding:0;border:0;background:none;color:inherit;font-size:13px;line-height:1.5;white-space:pre;font-family:Consolas,"Courier New",monospace;}
+details{margin:8px 0 4px;border:1px dashed var(--rule);background:#fbfaf5;padding:0 12px;font-size:14px;}
+details>summary{cursor:pointer;padding:5px 0;color:#7a7466;font-weight:700;font-size:13.5px;list-style:none;font-family:"SimHei","Microsoft YaHei",sans-serif;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary:before{content:"\25B8 ";color:var(--gray);}
+details[open]>summary:before{content:"\25BE ";}
+details[open]>summary{border-bottom:1px solid var(--faint);margin-bottom:4px;}
+details .body{padding:0 0 6px;color:#3a372f;}
+details.ans>summary{color:var(--red);}
+details.ans .body{background:#f7f4ea;padding:6px 10px;margin-bottom:6px;}
+.judge-q{margin:12px 0;}
+.secnav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:4px;background:#fbfaf5;border:1px solid var(--rule);padding:4px;margin-bottom:14px;font-family:"SimHei","Microsoft YaHei",sans-serif;font-size:14px;}
+.secnav a{padding:4px 12px;text-decoration:none;color:#3a372f;}
+.secnav a:hover{background:#f1ede1;}
+.secnav a.on{background:var(--ink);color:#fff;}
+.secnav .sp{flex:1 1 auto;}
+.secnav .prog{align-self:center;font-size:12.5px;color:var(--gray);padding:0 8px;font-family:"SimSun","NSimSun",serif;}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:10px 0 6px;}
+.links a{display:block;border:1px solid var(--rule);background:#fff;padding:8px 12px;text-decoration:none;color:#2a2822;font-size:13.5px;line-height:1.6;}
+.links a:hover{border-color:var(--red);}
+.links a b{display:block;color:var(--ink);font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;}
+.links a small{color:var(--gray);}
+.foot{border-top:3px double var(--ink);margin-top:26px;padding-top:8px;text-align:center;font-size:13px;color:var(--gray);}
+/* ---- 实验台 ---- */
+.js .secwrap{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;}
+.js .secwrap.in{opacity:1;transform:none;}
+@keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.22);}100%{transform:scale(1);}}
+.lab{border:1px solid var(--rule);background:#f7f4ea;padding:10px 14px 12px;margin:10px 0;}
+.lab-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:6px;font-size:14px;}
+.lab-head b{font-family:"SimHei","Microsoft YaHei",sans-serif;font-weight:400;color:var(--ink);font-size:15px;}
+.sub{font-size:13px;color:var(--gray);}
+.lab-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:6px 0;}
+.lab-btn{border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:2px;padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit;line-height:1.6;transition:background .15s,color .15s,transform .1s;}
+.lab-btn:hover{border-color:var(--red);color:var(--red);}
+.lab-btn:active{transform:scale(.96);}
+.lab-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.lab-btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;}
+.lab-btn.primary:hover{background:#000;color:#fff;}
+.lab-btn.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.lab-btn.used{background:#e8e4d8;color:#9a9284;border-color:var(--faint);}
+.readout{font-family:Consolas,"Courier New",monospace;font-size:13.5px;background:#fff;border:1px solid var(--faint);padding:2px 10px;}
+.badge{display:inline-block;padding:0 9px;border:1px solid var(--rule);border-radius:2px;font-size:13px;font-weight:700;background:#fff;color:var(--ink);}
+.badge.good{border-color:var(--red);color:var(--red);}
+.glog{font-size:13px;color:#3a372f;background:#fff;border:1px dashed var(--rule);padding:4px 10px;margin:6px 0 0;max-height:96px;overflow:auto;line-height:1.6;}
+.glog:empty{display:none;}
+.glog div:before{content:"· ";color:var(--gray);}
+.glog div:last-child{font-weight:700;color:var(--red);}
+/* 埃氏筛网格 */
+.pgrid{display:grid;grid-template-columns:repeat(10,minmax(34px,1fr));gap:3px;max-width:430px;margin:8px 0;}
+.pc{height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--faint);background:#fff;font-family:Consolas,"Courier New",monospace;font-size:13.5px;color:var(--ink);transition:background .3s,color .3s,border-color .3s;}
+.pc.one{color:#9a9284;background:#f0ede4;border-style:dashed;}
+.pc.cut{color:#b3ada0;background:#eceadf;text-decoration:line-through;border-color:transparent;}
+.pc.prime{color:var(--red);font-weight:700;border-color:var(--red);background:#fff;}
+.pc.now{animation:pop .45s;}
+/* 试除台 */
+.tried{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;min-height:26px;}
+.tried span{border:1px solid var(--faint);background:#fff;padding:0 8px;font-family:Consolas,"Courier New",monospace;font-size:13px;}
+.tried span.hit{border-color:var(--red);color:var(--red);font-weight:700;}
+@media (max-width:640px){
+ .secnav{overflow-x:auto;flex-wrap:nowrap;}
+ .secnav .prog{display:none;}
+ .sheet{padding:18px 14px 36px 74px;margin:10px 6px 40px;}
+ .seal{left:22px;}
+ .seal .st{left:6px;letter-spacing:8px;}
+ .paper-head h1{font-size:22px;}
+ .topbar .sp{display:none;}
+}
+@media print{
+ body{background:#fff;font-size:12.5px;line-height:1.7;}
+ .sheet{max-width:none;margin:0;border:0;box-shadow:none;padding:0 0 0 104px;background:#fff;}
+ .topbar,.secnav,.lab,details.labbox,.links{display:none!important;}
+ .scr-only{display:none!important;}
+ .secwrap{opacity:1!important;transform:none!important;}
+ .paper-head{border-color:#000;}
+ .paper-head h1{font-size:20px;}
+ .sec{font-size:14.5px;margin:14px 0 6px;break-after:avoid;page-break-after:avoid;}
+ .q{margin:10px 0 3px;}
+ .ansbox{min-height:88px;background:repeating-linear-gradient(#fff 0 25px,#c9c4b6 25px 26px);}
+ .ansbox.sm{min-height:64px;}
+ .ansbox.lg{min-height:120px;}
+ .why{height:22px;}
+ details{border:0;padding:0;font-size:11.5px;color:#4a463e;margin:2px 0;}
+ details>summary{display:none;}
+ details .body{display:block!important;padding:0 0 3px;}
+ details.hint .body:before{content:"提示（先自己想 2 分钟再看）：";color:#7a7466;font-weight:700;}
+ details.ans{display:none;}
+ details.labbox{display:none!important;}
+ a{color:inherit;text-decoration:none;border-bottom:0!important;}
+ pre.code{font-size:11px;}
+ table.mark,.notice{break-inside:avoid;}
+ .q,.ansbox{break-inside:avoid;}
+ @page{size:A4;margin:12mm 12mm 14mm;}
+ .scores{font-size:11.5px;}
+ .notice{font-size:11.5px;}
+ .foot{font-size:11px;}
+}
+@media (prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important;}
+ .js .secwrap{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="seal" aria-hidden="true"><span class="st">密　封　线　内　不　要　答　题</span></div>
+
+<div class="topbar">
+  <a href="../../../portal/index.html">总入口</a><a href="../roadmap.html">数学原理路线图</a><a href="../weekly-page/第01周_质数与筛法.html">延伸 · 第 4 阶第 1 周</a><a href="学习单05_取石策略_2026-12-08.html">上一单 · 05 取石策略</a>
+  <span class="sp"></span>
+  <button type="button" id="btn-hints">展开全部提示</button>
+  <button type="button" id="btn-print">打印试卷</button>
+</div>
+
+<header class="paper-head">
+  <p class="kick">数学原理 · 午间训练（六） · 2026 年 12 月 9 日（星期三）</p>
+  <h1>质数与筛法</h1>
+  <p class="sub kai">只有 1 和它自己：判定一个数，试除到根号；找一批质数，用筛法划掉合数</p>
+  <p class="who"><span><b>班级：</b><span class="u"></span></span><span><b>姓名：</b><span class="u"></span></span><span><b>考号：</b><span class="u" style="min-width:80px"></span></span><span><b>得分：</b><span class="u" style="min-width:80px"></span></span></p>
+  <table class="scores">
+    <tr><th>题号</th><td>一</td><td>二</td><td>三</td><td>四</td><td>五</td><td>基础总分</td></tr>
+    <tr><th>满分</th><td>8</td><td>4</td><td>20</td><td>选做</td><td>选做</td><td>32</td></tr>
+    <tr><th>得分</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</header>
+
+<div class="notice">
+  <p><strong>考试说明</strong>：60 分钟。第 1 到 10 题全体必做，共 32 分，是达标线；第 11 到 14 题至少选做 1 题，第 15 到 17 题课后必做、第 18 题选做，每题 10 分。答案不随卷下发，做完交给老师；提示分两级，先自己想 2 分钟再看。建议节奏：知识准备 10 分钟 → 判断和选择 8 分钟 → 解答 20 分钟 → 拓展 15 分钟 → 小结 7 分钟。</p>
+</div>
+
+<nav class="secnav" aria-label="小节导航">
+  <a href="#read" data-nav="read">知识准备</a><a href="#s1" data-nav="s1">一 判断</a><a href="#s2" data-nav="s2">二 选择</a><a href="#s3" data-nav="s3">三 解答</a><a href="#s4" data-nav="s4">四 拓展</a><a href="#s5" data-nav="s5">五 编程</a><a href="#end" data-nav="end">小结</a><span class="sp"></span><span class="prog" id="prog">对照第 4 阶第 1 周 · 衔接factorization</span>
+</nav>
+
+<section class="secwrap" id="read">
+  <h2 class="sec">知识准备 <span class="pts">10 分钟 · 只读不写，读完做「例前热身」</span></h2>
+
+  <p class="big">大于 1 的整数里，只有 1 和它自己两个因数的叫<strong>质数</strong>；1 既不是质数也不是合数。判定一个数是不是质数：试除到 √n 就够；找一批质数：用<strong>埃氏筛</strong>把合数一个个划掉。</p>
+
+  <h2 class="sec" style="font-size:15.5px">1. 试除判定：除到 √n 就停</h2>
+  <p class="kai">判断 97 是不是质数，用 2、3、5、7 逐个去除，都除不尽。还要试 8 吗？不用：9 × 9 = 81 ≤ 97 &lt; 100 = 10 × 10，试到 9 就已经到了 √97。道理是：<strong>如果 n = a × b 两个因子一大一小，小的那个不会超过 √n</strong>。除到 √n 都除不尽，就没有小因子，也就没有大因子，n 是质数。</p>
+
+  <div class="lab" id="lab-sieve" data-ui>
+    <div class="lab-head"><b>动手玩一玩：埃氏筛 100 以内</b><span class="sub">点一个质数，看它的倍数（从它的平方开始）怎么被划掉。√100 = 10，筛完 2、3、5、7 就够了。</span><span class="badge" id="sv-count" style="margin-left:auto">1 已去掉</span></div>
+    <div class="pgrid" id="s-grid"></div>
+    <div class="lab-row">
+      <button type="button" class="lab-btn" data-p="2">筛 2 的倍数</button>
+      <button type="button" class="lab-btn" data-p="3">筛 3 的倍数</button>
+      <button type="button" class="lab-btn" data-p="5">筛 5 的倍数</button>
+      <button type="button" class="lab-btn" data-p="7">筛 7 的倍数</button>
+      <button type="button" class="lab-btn primary" id="sv-auto">自动筛完</button>
+      <button type="button" class="lab-btn" id="sv-reset">重来</button>
+    </div>
+    <div class="sub" id="sv-note">1 既不是质数也不是合数，先把它单独去掉。划完 2、3、5、7 的倍数，剩下的就是质数。</div>
+    <div class="glog" id="sv-log"></div>
+  </div>
+
+  <h2 class="sec" style="font-size:15.5px">2. 埃氏筛：不判每一个，划掉合数</h2>
+  <p class="kai">要找 100 以内的全部质数，不用把 100 个数都判一遍：从 2 开始，把 2 的倍数全部划掉；剩下的第一个没划的是 3，它是质数，把 3 的倍数划掉……划过的不再重复划。两个省时间的细节：<strong>① 每个质数从自己的平方开始划</strong>（筛 5 时从 25 开始，10、15、20 早已被 2 划掉）；<strong>② 划到 √100 = 10 就停</strong>，剩下没被划掉的就都是质数。这个办法叫埃拉托斯特尼筛，简称埃氏筛，也是第 4 阶第 1 周和大数分解的第一件工具。</p>
+
+  <p><strong>判定三步</strong>：① 先试小因子，2、3、5、7 优先；② 只试到 √n；③ 都除不尽才是质数。<strong>筛法三步</strong>：① 从 2 开始逐个处理；② 每个质数从自己的平方开始划；③ 划到 √limit 为止。</p>
+  <p><strong>三个容易踩的坑</strong>：① <strong>1 不是质数</strong>，筛完记得把 1 单独去掉；② <strong>2 是唯一的偶质数</strong>，试除先试 2，之后偶数不用再试；③ <strong>大因子跟着小因子</strong>，担心「万一有大因子」是多余的，没有小因子就没有大因子。</p>
+
+  <div style="border:1px solid var(--rule);background:#f7f4ea;padding:8px 14px;margin:10px 0;">
+    <p style="margin:2px 0"><strong>例前热身（做完再展开参考）</strong></p>
+    <ol style="margin:2px 0">
+      <li>91 除了 1 和它本身，还有哪两个因子？试除到几就能发现它不是质数？</li>
+      <li>把 1 到 20 里的 1 和所有合数划掉，剩下哪几个数？</li>
+    </ol>
+    <details class="ans"><summary>例前热身 · 参考</summary><div class="body">1. 91 = 7 × 13；7 ≤ √91 ≈ 9.5，试到 9 之前就能在 7 处发现。<br>2. 2、3、5、7、11、13、17、19，一共 8 个质数。</div></details>
+    <p class="print-only note">例前热身参考（做完再看）：1. 91 = 7 × 13，试到 7（不超过 √91）就能发现。　2. 2、3、5、7、11、13、17、19。</p>
+  </div>
+</section>
+
+<section class="secwrap" id="s1">
+  <table class="mark"><tr><th>得分</th><td></td></tr><tr><th>评卷人</th><td></td></tr></table>
+  <h2 class="sec">一、判断题 <span class="pts">第 1 ~ 4 题，每题 2 分，共 8 分。对的画「√」，错的画「×」，并写出一句理由</span></h2>
+
+  <p class="q judge-q"><span class="no">1.</span>（　　）1 是最小的质数。</p>
+  <div class="why"></div>
+
+  <p class="q judge-q"><span class="no">2.</span>（　　）除 2 以外，所有质数都是奇数。</p>
+  <div class="why"></div>
+
+  <p class="q judge-q"><span class="no">3.</span>（　　）判断 101 是不是质数，用 2、3、5、7、9 逐个试除都没除尽，就可以断定 101 是质数，不需要再试别的数。</p>
+  <div class="why"></div>
+
+  <p class="q judge-q"><span class="no">4.</span>（　　）用埃氏筛找 100 以内的质数，划掉 2、3、5、7 各自的倍数（都从自己的平方开始划），再单独去掉 1，剩下的就全是质数。</p>
+  <div class="why"></div>
+
+  <details class="hint"><summary>提示</summary><div class="body">第 1 题想「质数的定义要求大于 1」。第 3 题算 √101：10 × 10 = 100，101 比 100 大，√101 比 10 大一点点，试到 9 够不够？四舍五入会漏吗？——101 = 10.05 的平方附近，整数因子如果存在，小的不超过 10.05，试到 10 就够，第 3 题试到了 9 还差一个 10，10 是偶数、101 也是奇数……把第 2 题和这个想一想再下结论。</div></details>
+</section>
+
+<section class="secwrap" id="s2">
+  <table class="mark"><tr><th>得分</th><td></td></tr><tr><th>评卷人</th><td></td></tr></table>
+  <h2 class="sec">二、选择题 <span class="pts">第 5 ~ 6 题，每题 2 分，共 4 分。把答案填进括号</span></h2>
+
+  <p class="q"><span class="no">5.</span>（　　）下面的数中，是质数的是（　　）。</p>
+  <p class="opts">A．87　　B．91　　C．97　　D．119</p>
+  <div class="why"></div>
+
+  <p class="q"><span class="no">6.</span>（　　）在 1 到 100 的数表上，划掉 1、再划掉 2、3、5、7 各自的倍数之后，剩下的数（　　）。</p>
+  <p class="opts">A．恰好 25 个，全是质数　　B．还必须再划 11、13 的倍数才对　　C．剩下 49 个，全是奇数　　D．个数不确定，要看划的顺序</p>
+  <div class="why"></div>
+
+  <details class="hint"><summary>提示</summary><div class="body">第 5 题四个数逐个拆：87 和 39、63 一样是 3 的倍数；91 和 119 想想例前热身。第 6 题在实验台里点一遍「自动筛完」，数一数剩下的红格子。</div></details>
+</section>
+
+<section class="secwrap" id="s3">
+  <table class="mark"><tr><th>得分</th><td></td></tr><tr><th>评卷人</th><td></td></tr></table>
+  <h2 class="sec">三、解答题 <span class="pts">第 7 ~ 10 题，每题 5 分，共 20 分。写出过程</span></h2>
+
+  <p class="q"><span class="no">7.</span> 判断 221 是不是质数。写出你试除了哪些数、每个数的结果，并说明为什么试到这里就可以停。</p>
+  <div class="ansbox sm"></div>
+  <details class="labbox"><summary>实验台：试除判定台</summary>
+    <div class="lab" id="lab-try" data-ui>
+      <div class="lab-head"><span class="sub">换个数试试</span><button type="button" class="lab-btn" data-n="91">91</button><button type="button" class="lab-btn" data-n="97">97</button><button type="button" class="lab-btn on" data-n="221">221</button><button type="button" class="lab-btn" data-n="397">397</button><button type="button" class="lab-btn" data-n="9973">9973</button><button type="button" class="lab-btn primary" id="tp-step">试除下一个</button><button type="button" class="lab-btn" id="tp-all">试到底</button><button type="button" class="lab-btn" id="tp-reset">重来</button></div>
+      <div class="lab-row"><span class="sub">n =</span><span class="readout" id="tp-n">221</span><span class="sub">边界：</span><span class="readout" id="tp-bound"></span><span class="sub">结论：</span><span class="badge" id="tp-verdict">待判定</span></div>
+      <div class="tried" id="tp-tried"></div>
+      <div class="sub" id="tp-note">逐个试除：2 之后接着试 3、4、5……其实试过 2 以后，偶数不用再试，你能说出为什么吗？</div>
+    </div>
+  </details>
+  <details class="hint"><summary>提示 1</summary><div class="body">√221：14 × 14 = 196 ≤ 221 &lt; 225 = 15 × 15，试到 14 就够。先试 2，之后只试奇数 3、5、7、9、11、13。</div></details>
+  <details class="hint"><summary>提示 2</summary><div class="body">221 = 13 × 17。试到 13 就除尽了，所以 221 不是质数。</div></details>
+
+  <p class="q"><span class="no">8.</span> 写出 30 以内的全部质数，并说明你用什么办法保证不重不漏。</p>
+  <div class="ansbox"></div>
+  <details class="hint"><summary>提示</summary><div class="body">用 1 到 30 的数表按埃氏筛划一遍：划 1，划 2 的倍数，3 的倍数从 9 起，5 的倍数从 25 起，√30 取整是 5，划到这里就停。</div></details>
+
+  <p class="q"><span class="no">9.</span> 找错：小明说：「我判断质数，是把 2 到 n − 1 逐个除一遍，都没除尽才是质数。办法虽对但太慢。老师说除到 √n 就够，我不信：万一 n 恰好有一个比 √n 大的因子呢？」请指出小明的想法错在哪，并用 n = 35 举例说明。</p>
+  <div class="ansbox sm"></div>
+  <details class="hint"><summary>提示</summary><div class="body">大因子不会单独出现：n = a × b 且 a ≤ b 时，a 一定不超过 √n。35 = 5 × 7，试到 5（5 ≤ √35 ≈ 5.9）就发现了 7，不用试到 34。</div></details>
+
+  <p class="q"><span class="no">10.</span> 用埃氏筛找出 50 以内的全部质数：写出你划数的顺序（筛几、从几开始划、划掉哪些），最后数出一共几个。</p>
+  <div class="ansbox lg"></div>
+  <details class="hint"><summary>提示</summary><div class="body">√50 ≈ 7.07，筛 2、3、5、7 四轮。2 从 4 起，3 从 9 起，5 从 25 起（10、15、20、30、35、40、45 已被 2、3 划过），7 从 49 起。剩下 15 个质数。</div></details>
+</section>
+
+<section class="secwrap" id="s4">
+  <table class="mark"><tr><th>得分</th><td></td></tr><tr><th>评卷人</th><td></td></tr></table>
+  <h2 class="sec">四、拓展题 <span class="pts">第 11 ~ 14 题，至少选做 1 题，每题 10 分。做不出来，把思路写下来也给分</span></h2>
+
+  <p class="q"><span class="no">11.</span> 分解质因数：把 84 和 360 写成质数相乘的形式。<span class="tag">分解</span> <span class="stars">★★</span></p>
+  <p><strong>追问</strong>：只看质因数，84 和 360 都有哪几个？</p>
+  <div class="ansbox"></div>
+  <details class="hint"><summary>提示</summary><div class="body">84 = 2 × 42 = 2 × 2 × 21 = 2² × 3 × 7；360 = 2³ × 3² × 5。都有的质因数是 2 和 3。</div></details>
+
+  <p class="q"><span class="no">12.</span> 孪生质数：相差 2 的两个质数叫孪生质数，如 5 和 7。写出 20 以内的全部孪生质数对。<span class="tag">构造 · 找规律</span> <span class="stars">★★</span></p>
+  <p><strong>追问</strong>：50 以内还有哪几对？</p>
+  <div class="ansbox sm"></div>
+  <details class="hint"><summary>提示</summary><div class="body">20 以内：(3, 5)、(5, 7)、(11, 13)、(17, 19)。50 以内先写出 50 以内的质数表，再看哪两个相差 2：(29, 31)、(41, 43)。</div></details>
+
+  <p class="q"><span class="no">13.</span> 读程序：下面的程序先筛出一张质数表，再回答三个问题。<span class="tag">读程序</span> <span class="stars">★★★</span></p>
+<pre class="code"><code>def sieve(limit):
+    is_p = [True] * (limit + 1)
+    is_p[0] = is_p[1] = False
+    p = 2
+    while p * p &lt;= limit:
+        if is_p[p]:
+            for m in range(p * p, limit + 1, p):
+                is_p[m] = False
+        p += 1
+    return [n for n in range(2, limit + 1) if is_p[n]]
+
+print(sieve(30))
+print(len(sieve(100)))
+print(sieve(100)[-3:])</code></pre>
+  <ol style="margin:4px 0 0">
+    <li>三行分别输出什么？</li>
+    <li>为什么内层从 <code>p * p</code> 开始划，而不是从 <code>p * 2</code> 开始？</li>
+  </ol>
+  <div class="ansbox lg"></div>
+  <details class="hint"><summary>提示</summary><div class="body">第一行 [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]；第二行 25；第三行 [83, 89, 97]。(2) 比 p 小的 p 的倍数 2p、3p……里，一定有一个比 p 小的质因子，早被更小的质数划掉了。</div></details>
+
+  <p class="q"><span class="no">14.</span> 出题人：给同桌出一道质数判定题。<span class="tag">出题人</span> <span class="stars">★★★</span></p>
+  <p>要求：① 从 100 到 999 之间选一个「看起来像质数，其实不是」的合数，写出试除到哪个数发现了它的因子；② 再选一个真的是质数的，说明试除到几可以停；③ 和同桌交换判定，看同桌用的次数比不比你少。</p>
+  <div class="ansbox sm"></div>
+  <details class="hint"><summary>提示</summary><div class="body">「像质数的合数」可以从奇数里找：341 = 11 × 31、481 = 13 × 37、703 = 19 × 37。质数可以翻数表选一个，如 577、811。</div></details>
+</section>
+
+<section class="secwrap" id="end">
+  <h2 class="sec">考后小结 <span class="pts">7 分钟 · 合上卷子，自己写</span></h2>
+  <table class="mark" style="width:auto;float:none;margin:2px 0 10px;"><tr><th>基础得分（一至三）</th><td style="min-width:56px"></td><th>拓展得分</th><td style="min-width:56px"></td></tr></table>
+  <p><strong>1. 一句话写出「怎么判定一个数是不是质数」：</strong></p>
+  <div class="ansbox sm"></div>
+  <p><strong>2. 这张卷子里我踩过或避开的坑（1 不是质数、大因子跟着小因子、从平方开始划……）：</strong></p>
+  <div class="ansbox sm"></div>
+  <p><strong>3. 我还没弄懂的问题：</strong></p>
+  <div class="ansbox sm"></div>
+
+  <div class="scr-only">
+  <h2 class="sec" style="font-size:15.5px">延伸学习（课后选读）</h2>
+  <div class="links">
+    <a href="../weekly-page/第01周_质数与筛法.html"><b>第 4 阶 · 第 1 周 质数与筛法</b><small>质数表、唯一分解、因数个数，对接大数分解contests</small></a>
+    <a href="../weekly-page/第04周_因数分解与素性检测.html"><b>第 4 阶 · 第 4 周 因数分解与素性检测</b><small>试除之外的更快的判定：费马小定理的雏形</small></a>
+    <a href="学习单05_取石策略_2026-12-08.html"><b>午间学习单 05 · 取石策略</b><small>上一单：余数定第一步</small></a>
+    <a href="../archive.html"><b>第 4 阶 · 跨赛项拓展archive</b><small>16 周主线 + 20 个补充topics</small></a>
+  </div>
+  </div>
+</section>
+
+
+
+<section class="secwrap" id="s5">
+  <table class="mark"><tr><th>得分</th><td></td></tr><tr><th>评卷人</th><td></td></tr></table>
+  <h2 class="sec">五、编程题 <span class="pts">课后或机房约 20 分钟 · 第 15 到 17 题必做，第 18 题选做 · 每题 10 分</span></h2>
+  <p class="sub" style="margin-top:0">先把程序写在作答区；有电脑时誊到 IDLE，按测试组逐个运行，输出和「预期输出」一致才算通过。四道题分别衔接第 7、10、15、11 题。</p>
+
+  <p class="q"><span class="no">15.</span> 质数判定 <span class="tag">编程 · 试除到根号</span> <span class="stars">★★</span></p>
+  <p>读入：一行一个整数 n（2 ≤ n ≤ 10⁶）。输出：n 是质数输出 <code>yes</code>，否则输出 <code>no</code>。要求先判 2，之后只试奇数，除到 √n 为止。</p>
+  <table class="tests">
+    <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><pre class="io">97</pre></td><td><pre class="io">yes</pre></td></tr>
+      <tr><td>2</td><td><pre class="io">221</pre></td><td><pre class="io">no</pre></td></tr>
+      <tr><td>3</td><td><pre class="io">7919</pre></td><td><pre class="io">yes</pre></td></tr>
+      <tr><td>4</td><td><pre class="io">65537</pre></td><td><pre class="io">yes</pre></td></tr>
+    </tbody>
+  </table>
+<pre class="code"><code>n = int(input())
+# 从这里写：先看 n 是不是 2，再看偶数；之后 d = 3, 5, 7……只要 d * d &lt;= n</code></pre>
+  <div class="ansbox lg"></div>
+  <details class="hint"><summary>提示</summary><div class="body">n = 2 直接 yes；n 是偶数直接 no；否则 d 从 3 开始，while d * d &lt;= n：除不尽就 d += 2。循环结束后再看 d * d 是否还不超过 n：不超过说明中途除尽了，输出 no。第 4 组 65537 是有名的费马质数，试到 256 左右就能确认。</div></details>
+
+  <p class="q"><span class="no">16.</span> 质数表 <span class="tag">编程 · 埃氏筛</span> <span class="stars">★★</span></p>
+  <p>读入：一行一个整数 limit（2 ≤ limit ≤ 10000）。输出：第一行是 limit 以内质数的个数，第二行是全部质数，用空格隔开。</p>
+  <table class="tests">
+    <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><pre class="io">30</pre></td><td><pre class="io">10
+2 3 5 7 11 13 17 19 23 29</pre></td></tr>
+      <tr><td>2</td><td><pre class="io">2</pre></td><td><pre class="io">1
+2</pre></td></tr>
+      <tr><td>3</td><td><pre class="io">50</pre></td><td><pre class="io">15
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 47</pre></td></tr>
+      <tr><td>4</td><td><pre class="io">13</pre></td><td><pre class="io">6
+2 3 5 7 11 13</pre></td></tr>
+    </tbody>
+  </table>
+<pre class="code"><code>limit = int(input())
+is_p = [True] * (limit + 1)
+is_p[0] = is_p[1] = False
+# 从这里写：双重循环筛掉合数，p 从 2 起、从 p * p 开始划，划到根号为止
+primes = [n for n in range(2, limit + 1) if is_p[n]]
+print(len(primes))
+print(*primes)</code></pre>
+  <div class="ansbox lg"></div>
+  <details class="hint"><summary>提示</summary><div class="body">p = 2；while p * p &lt;= limit：若 is_p[p]，for m in range(p * p, limit + 1, p)：is_p[m] = False；然后 p += 1。最后一行已经写好，别动它。</div></details>
+
+  <p class="q"><span class="no">17.</span> 下一个质数 <span class="tag">编程 · 判定的运用</span> <span class="stars">★★</span></p>
+  <p>读入：一行一个整数 n（1 ≤ n ≤ 10000）。输出：比 n 大的最小质数。</p>
+  <table class="tests">
+    <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><pre class="io">1</pre></td><td><pre class="io">2</pre></td></tr>
+      <tr><td>2</td><td><pre class="io">10</pre></td><td><pre class="io">11</pre></td></tr>
+      <tr><td>3</td><td><pre class="io">20</pre></td><td><pre class="io">23</pre></td></tr>
+      <tr><td>4</td><td><pre class="io">30</pre></td><td><pre class="io">31</pre></td></tr>
+    </tbody>
+  </table>
+<pre class="code"><code>n = int(input())
+# 从这里写：把第 15 题的判定写成 is_prime(d)，从 d = n + 1 开始逐个检查
+# 找到第一个质数就输出并停</code></pre>
+  <div class="ansbox lg"></div>
+  <details class="hint"><summary>提示</summary><div class="body">def is_prime(d): 按「2、偶数、奇数试到 √d」返回 True / False；然后 d = n + 1，while not is_prime(d): d += 1，最后 print(d)。相邻质数的间隔不大，循环几次就停。</div></details>
+
+  <p class="q"><span class="no">18.</span> 最小质因子 <span class="tag">编程 · 选做 · 试除的副产品</span> <span class="stars">★★★</span></p>
+  <p>读入：一行一个大于 1 的整数 n（2 ≤ n ≤ 10⁶）。输出：n 的最小质因子；如果 n 本身是质数，输出 n。</p>
+  <table class="tests">
+    <thead><tr><th>测试组</th><th>输入</th><th>预期输出</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><pre class="io">91</pre></td><td><pre class="io">7</pre></td></tr>
+      <tr><td>2</td><td><pre class="io">221</pre></td><td><pre class="io">13</pre></td></tr>
+      <tr><td>3</td><td><pre class="io">49</pre></td><td><pre class="io">7</pre></td></tr>
+      <tr><td>4</td><td><pre class="io">97</pre></td><td><pre class="io">97</pre></td></tr>
+    </tbody>
+  </table>
+<pre class="code"><code>n = int(input())
+# 从这里写：试除过程中第一个除尽的 d 就是最小质因子；一个都没除尽，n 自己就是质数
+# 想一想：为什么「最小的因子」一定是质数？</code></pre>
+  <div class="ansbox lg"></div>
+  <details class="hint"><summary>提示</summary><div class="body">如果最小因子 a 是合数，a 还有更小的因子，那个更小的因子也是 n 的因子，和「a 最小」矛盾。所以试除时第一个除尽的数一定是质数，循环里不用再判 d 是不是质数。这就是第 4 阶「因数分解」的第一步。</div></details>
+</section>
+<p class="foot">数学原理 · 午间训练（六）· 质数与筛法 · 2026-12-09 · 答案不随卷下发，做完交给老师</p>
+</div>
+
+<script>
+var hints = document.querySelectorAll("details.hint");
+var btnHints = document.getElementById("btn-hints");
+function anyClosed(){ return Array.prototype.some.call(hints, function (d) { return !d.open; }); }
+function syncHintButton(){ if (btnHints) { btnHints.textContent = anyClosed() ? "展开全部提示" : "收起全部提示"; } }
+if (btnHints) {
+  btnHints.addEventListener("click", function () {
+    var open = anyClosed();
+    Array.prototype.forEach.call(hints, function (d) { d.open = open; });
+    syncHintButton();
+  });
+}
+var btnPrint = document.getElementById("btn-print");
+if (btnPrint) { btnPrint.addEventListener("click", function () { window.print(); }); }
+var beforePrint = {};
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(hints, function (d, i) { beforePrint[i] = d.open; d.open = true; });
+});
+window.addEventListener("afterprint", function () {
+  Array.prototype.forEach.call(hints, function (d, i) { d.open = !!beforePrint[i]; });
+  syncHintButton();
+});
+
+/* ---------- 小节淡入与导航高亮 ---------- */
+var wraps = document.querySelectorAll(".secwrap");
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.04 });
+  Array.prototype.forEach.call(wraps, function (c) { io.observe(c); });
+} else {
+  Array.prototype.forEach.call(wraps, function (c) { c.classList.add("in"); });
+}
+window.addEventListener("beforeprint", function () {
+  Array.prototype.forEach.call(wraps, function (c) { c.classList.add("in"); });
+});
+var navs = document.querySelectorAll(".secnav a[data-nav]");
+if ("IntersectionObserver" in window && navs.length) {
+  var nio = new IntersectionObserver(function (entries) {
+    Array.prototype.forEach.call(entries, function (en) {
+      if (!en.isIntersecting) { return; }
+      var id = en.target.id;
+      Array.prototype.forEach.call(navs, function (a) { a.classList.toggle("on", a.getAttribute("data-nav") === id); });
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  Array.prototype.forEach.call(document.querySelectorAll("section[id]"), function (s) { nio.observe(s); });
+}
+
+</script>
+<script>
+/* ---------- 埃氏筛网格 ---------- */
+(function () {
+  var grid = document.getElementById("s-grid"); if (!grid) { return; }
+  var cells = [], cut = [], used = {}, timer = null, busy = false;
+  var countEl = document.getElementById("sv-count"), noteEl = document.getElementById("sv-note"), logEl = document.getElementById("sv-log");
+  function log(s) { var d = document.createElement("div"); d.textContent = s; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; }
+  function counts() {
+    var c = 0, list = [];
+    for (var i = 2; i <= 100; i++) { if (!cut[i]) { c += 1; list.push(i); } }
+    return { cut: 100 - c, left: c, list: list };
+  }
+  function build() {
+    grid.innerHTML = ""; cells = []; cut = []; used = {}; busy = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    for (var i = 0; i <= 100; i++) { cut[i] = false; }
+    for (var n = 1; n <= 100; n++) {
+      var c = document.createElement("div"); c.className = "pc"; c.textContent = n;
+      grid.appendChild(c); cells[n] = c;
+    }
+    cells[1].className = "pc one"; cut[1] = true;
+    countEl.textContent = "1 已去掉"; countEl.className = "badge";
+    noteEl.textContent = "1 既不是质数也不是合数，先把它单独去掉。划完 2、3、5、7 的倍数，剩下的就是质数。";
+    logEl.innerHTML = "";
+    setButtons();
+  }
+  function setButtons() {
+    var btns = document.querySelectorAll("#lab-sieve button[data-p]");
+    Array.prototype.forEach.call(btns, function (b) {
+      var p = b.getAttribute("data-p");
+      b.disabled = busy || !!used[p];
+      b.classList.toggle("used", !!used[p]);
+    });
+  }
+  function finishAll() {
+    var r = counts();
+    for (var i = 2; i <= 100; i++) { if (!cut[i]) { cells[i].className = "pc prime"; } }
+    countEl.textContent = "划掉 " + (r.cut + 1) + " 个 · 质数 " + r.left + " 个"; countEl.className = "badge good";
+    noteEl.innerHTML = "筛完了：100 以内共 <b>" + r.left + "</b> 个质数（红色）。1 已单独去掉。";
+    log("筛完 2、3、5、7：剩下 " + r.left + " 个质数");
+  }
+  function maybeFinish() {
+    if (used[2] && used[3] && used[5] && used[7]) { finishAll(); }
+  }
+  function runSieve(p, done) {
+    used[p] = true; busy = true; setButtons();
+    log(p + " 是质数。从 " + (p * p) + " 开始划掉 " + p + " 的倍数");
+    var m = p * p;
+    timer = setInterval(function () {
+      if (m > 100) {
+        clearInterval(timer); timer = null; busy = false; setButtons();
+        if (done) { done(); } else { maybeFinish(); }
+        return;
+      }
+      if (!cut[m]) { cut[m] = true; cells[m].className = "pc cut now"; }
+      var r = counts();
+      countEl.textContent = "已划 " + (r.cut + 1) + " 个（含 1）· 剩 " + r.left + " 个";
+      m += p;
+    }, 50);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#lab-sieve button[data-p]"), function (b) {
+    b.addEventListener("click", function () {
+      var p = parseInt(b.getAttribute("data-p"), 10);
+      if (busy || used[p]) { return; }
+      runSieve(p);
+    });
+  });
+  document.getElementById("sv-auto").addEventListener("click", function () {
+    if (busy) { return; }
+    build();
+    runSieve(2, function () {
+      runSieve(3, function () {
+        runSieve(5, function () {
+          runSieve(7, function () { finishAll(); });
+        });
+      });
+    });
+  });
+  document.getElementById("sv-reset").addEventListener("click", build);
+  build();
+})();
+/* ---------- 试除判定台 ---------- */
+(function () {
+  var wrap = document.getElementById("lab-try"); if (!wrap) { return; }
+  var nEl = document.getElementById("tp-n"), bEl = document.getElementById("tp-bound"), vEl = document.getElementById("tp-verdict"), tEl = document.getElementById("tp-tried"), noteEl = document.getElementById("tp-note");
+  var n = 221, d = 2, done = false;
+  function bound() { return Math.floor(Math.sqrt(n)); }
+  function paint() {
+    nEl.textContent = n;
+    var s = bound();
+    bEl.textContent = "√" + n + " ≈ " + s + "，d 最多试到 " + s + "（d × d ≤ n）";
+  }
+  function reset(v) {
+    if (typeof v === "number") { n = v; }
+    d = 2; done = false; tEl.innerHTML = "";
+    vEl.textContent = "待判定"; vEl.className = "badge";
+    paint();
+  }
+  function addChip(v, hit) {
+    var s = document.createElement("span");
+    s.textContent = v + (hit ? " ✓" : "");
+    if (hit) { s.className = "hit"; }
+    tEl.appendChild(s);
+  }
+  function step() {
+    if (done) { return; }
+    if (d * d > n) {
+      done = true;
+      vEl.textContent = n + " 是质数"; vEl.className = "badge good";
+      noteEl.textContent = "试到 " + d + " 时 d × d > n 还没除尽：没有小因子就没有大因子，" + n + " 是质数";
+      return;
+    }
+    if (n % d === 0) {
+      done = true;
+      addChip(d, true);
+      vEl.textContent = n + " = " + d + " × " + (n / d) + "，不是质数"; vEl.className = "badge good";
+      noteEl.textContent = "在 " + d + " 处除尽。边界是 " + bound() + "，不用试到底";
+      return;
+    }
+    addChip(d, false);
+    d += (d === 2 ? 1 : 2);
+  }
+  var pres = wrap.querySelectorAll("button[data-n]");
+  Array.prototype.forEach.call(pres, function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(pres, function (x) { x.classList.toggle("on", x === b); });
+      reset(parseInt(b.getAttribute("data-n"), 10));
+    });
+  });
+  document.getElementById("tp-step").addEventListener("click", step);
+  document.getElementById("tp-all").addEventListener("click", function () { while (!done) { step(); } });
+  document.getElementById("tp-reset").addEventListener("click", function () { reset(); });
+  reset();
+})();
+</script>
+</body>
+</html>
